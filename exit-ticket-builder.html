@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Exit Ticket Builder | Murchison Consulting Group</title>
+<link rel="icon" type="image/png" href="assets/mcg-monogram.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0D3B66; --navy-deep: #0A2F52; --teal: #00A0A8; --teal-deep: #075457;
+    --orange: #FF8A3D; --orange-h: #F0731F; --sky: #55C4E0; --blue: #1D64A6; --lemon: #FFD83D;
+    --ink: #22303C; --muted: #586573; --line: #E4E9EE; --tint: #F6F8FA; --white: #FFFFFF;
+    --healthy: #0E8A8F; --developing: #D97706; --broken: #DC2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Source Sans 3", "Segoe UI", sans-serif; color: var(--ink); background: var(--tint); font-size: 17px; line-height: 1.5; }
+  h1, h2, h3 { font-family: Poppins, "Segoe UI", sans-serif; color: var(--navy); line-height: 1.2; margin: 0; }
+  a { color: var(--blue); }
+  [hidden] { display: none !important; }
+
+  .top { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%); color: #fff; border-bottom: 5px solid var(--lemon); }
+  .top .in { max-width: 980px; margin: 0 auto; padding: 18px 22px; display: flex; align-items: center; gap: 16px; }
+  .top img { height: 46px; }
+  .top .ttl { flex: 1; }
+  .top .ttl b { font-family: Poppins, sans-serif; font-size: 20px; display: block; }
+  .top .ttl span { color: var(--sky); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+  .top button.link { background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 6px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 28px 22px 60px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(13,59,102,.06); }
+  .card h2 { font-size: 21px; margin-bottom: 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+
+  label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 6px; color: var(--navy); }
+  .hint { font-weight: 400; color: var(--muted); font-size: 14px; }
+  input[type=password], input[type=text], select, textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); padding: 11px 12px;
+    border: 1px solid #C9D3DD; border-radius: 8px; background: #fff;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,160,168,.18); }
+  .row { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-bottom: 16px; }
+  .field { margin-bottom: 16px; }
+  @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; border: 0; border-radius: 8px; padding: 13px 24px; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--orange-h); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.quiet { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+  .btn.quiet:hover { background: var(--tint); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+
+  .msg { border-radius: 8px; padding: 12px 14px; margin: 14px 0 0; font-size: 15.5px; }
+  .msg.err { background: #FDECEC; color: #8A1C1C; border: 1px solid #F5C2C2; }
+  .objectives { background: var(--tint); border-left: 4px solid var(--teal); border-radius: 6px; padding: 12px 16px; margin: 0 0 18px; font-size: 15.5px; }
+  .objectives b { color: var(--navy); }
+  .objectives ul { margin: 6px 0 0; padding-left: 20px; }
+
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; background: #fff; }
+  summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  details[open] summary { margin-bottom: 14px; }
+
+  .working { display: flex; gap: 14px; align-items: center; color: var(--muted); margin-top: 16px; }
+  .spin { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--teal); border-radius: 50%; animation: s 0.9s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+
+  .status { border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; border-top: 4px solid; background: var(--tint); }
+  .status.ok { border-color: var(--healthy); }
+  .status.ok b { color: var(--healthy); }
+  .status.warn { border-color: var(--developing); }
+  .status.warn b { color: var(--developing); }
+  .status ul { margin: 6px 0 0; padding-left: 20px; }
+  .notes { font-size: 15px; color: var(--muted); }
+
+  .preview { border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; font-family: Georgia, serif; font-size: 16px; background: #fff; }
+  .preview h3 { font-family: Georgia, serif; text-align: center; font-size: 18px; margin: 6px 0 12px; }
+  .preview .obj { border: 1px solid #333; padding: 8px 12px; margin-bottom: 4px; }
+  .preview .std { font: 12px Arial, sans-serif; margin-bottom: 14px; }
+  .preview .psg { border: 1px solid #333; padding: 12px 16px; margin-bottom: 18px; }
+  .preview .q { margin: 0 0 14px; }
+  .preview .ch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; padding-left: 22px; margin-top: 4px; }
+  .preview .right { color: var(--healthy); font-weight: 700; }
+  .preview .scr { color: #800000; font-weight: 700; }
+  .meta { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <img src="assets/mcg-logo-reverse.png" alt="Murchison Consulting Group" />
+    <div class="ttl"><span>Contractor Portal</span><b>Grade 3 Exit Ticket Builder</b></div>
+    <button class="link" id="signout" hidden>Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Sign in -->
+  <section class="card" id="login" hidden>
+    <h2>Sign in</h2>
+    <p class="sub">This tool is for Murchison Consulting Group contractors. Enter the portal password you were given.</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="pw">Password</label>
+        <input type="password" id="pw" autocomplete="current-password" required />
+      </div>
+      <div class="actions"><button class="btn" type="submit" id="loginBtn">Sign In</button></div>
+      <div class="msg err" id="loginErr" hidden></div>
+    </form>
+  </section>
+
+  <!-- Builder -->
+  <section class="card" id="builder" hidden>
+    <h2>Build an exit ticket</h2>
+    <p class="sub">Pick the lesson. The more lesson material you paste in, the closer the ticket matches what scholars heard in class.</p>
+    <form id="buildForm">
+      <div class="row">
+        <div><label for="unit">Unit</label><select id="unit" required></select></div>
+        <div><label for="lesson">Lesson</label><select id="lesson" required></select></div>
+      </div>
+      <div class="objectives" id="objectives" hidden></div>
+
+      <details>
+        <summary>Add lesson materials (recommended)</summary>
+        <div class="field">
+          <label for="teacherGuide">Teacher guide excerpt <span class="hint">Paste the lesson's pages: vocabulary, read aloud, lesson language.</span></label>
+          <textarea id="teacherGuide"></textarea>
+        </div>
+        <div class="field">
+          <label for="reader">Reader chapter excerpt <span class="hint">Optional</span></label>
+          <textarea id="reader"></textarea>
+        </div>
+        <div class="field">
+          <label for="tlrData">Teacher Learning Report class data <span class="hint">Optional. Paste the filled Unit and Checkpoint results.</span></label>
+          <textarea id="tlrData"></textarea>
+        </div>
+      </details>
+
+      <details>
+        <summary>Override the objective, skill, or TEKS (optional)</summary>
+        <div class="field"><label for="objective">Lesson objective</label><input type="text" id="objective" /></div>
+        <div class="field"><label for="readingSkill">Reading skill of the day</label><input type="text" id="readingSkill" /></div>
+        <div class="field"><label for="teks">TEKS standard <span class="hint">Code plus full text</span></label><input type="text" id="teks" /></div>
+        <div class="field"><label for="notes">Anything else Claude should know</label><textarea id="notes" style="min-height:70px"></textarea></div>
+      </details>
+
+      <div class="actions">
+        <button class="btn" type="submit" id="buildBtn">Build Exit Ticket</button>
+      </div>
+      <div class="working" id="working" hidden><div class="spin"></div><div>Writing the passage, questions, and teacher key. This usually takes 1 to 3 minutes. <span id="timer"></span></div></div>
+      <div class="msg err" id="buildErr" hidden></div>
+    </form>
+  </section>
+
+  <!-- Results -->
+  <section class="card" id="results" hidden>
+    <h2 id="resTitle">Your exit ticket</h2>
+    <p class="sub">Download both files. Open them in Word and read every item before sending.</p>
+    <div id="status"></div>
+    <div class="actions" style="margin-bottom:20px">
+      <button class="btn" id="dlTicket">Download Exit Ticket</button>
+      <button class="btn" id="dlKey">Download Answer Key</button>
+    </div>
+    <div class="preview" id="preview"></div>
+    <p class="meta" id="usage"></p>
+
+    <div class="field" style="margin-top:22px">
+      <label for="revision">Need a change? <span class="hint">Describe it and rebuild. Example: make question 3 harder, or use a different paragraph for question 2.</span></label>
+      <textarea id="revision" style="min-height:70px"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn quiet" id="reviseBtn">Rebuild With This Change</button>
+      <button class="btn quiet" id="newBtn">Start a New Lesson</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let units = [];
+  let last = null;      // last successful response
+  let lastBody = null;  // last request body
+
+  function show(which) {
+    $("login").hidden = which !== "login";
+    $("builder").hidden = which === "login";
+    $("signout").hidden = which === "login";
+    if (which === "login") $("results").hidden = true;
+  }
+
+  async function api(path, body) {
+    const res = await fetch(path, {
+      method: body ? "POST" : "GET",
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined,
+      credentials: "same-origin",
+    });
+    let data = {};
+    try { data = await res.json(); } catch (e) { data = { error: "The server did not answer clearly. Try again." }; }
+    if (res.status === 401 && path !== "/api/login") { show("login"); }
+    if (!res.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  // ---------- Sign in ----------
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("loginErr").hidden = true; $("loginBtn").disabled = true;
+    try {
+      await api("/api/login", { password: $("pw").value });
+      $("pw").value = "";
+      await loadLessons();
+    } catch (err) {
+      $("loginErr").textContent = err.message; $("loginErr").hidden = false;
+    } finally { $("loginBtn").disabled = false; }
+  });
+
+  $("signout").addEventListener("click", async () => {
+    await fetch("/api/logout", { method: "POST" }).catch(() => {});
+    show("login");
+  });
+
+  // ---------- Lesson picker ----------
+  async function loadLessons() {
+    const data = await api("/api/lessons");
+    units = data.units;
+    $("unit").innerHTML = units.map((u) => `<option value="${u.unit}">Unit ${u.unit}: ${esc(u.title)}</option>`).join("");
+    fillLessons();
+    show("builder");
+  }
+
+  function fillLessons() {
+    const u = units.find((x) => x.unit === Number($("unit").value));
+    $("lesson").innerHTML = (u ? u.lessons : [])
+      .map((l) => {
+        const off = /unit assessment/i.test(l.title);
+        return `<option value="${l.lesson}" ${off ? "disabled" : ""}>Lesson ${l.lesson}: ${esc(l.title)}${off ? " (no exit ticket)" : ""}</option>`;
+      }).join("");
+    const firstOk = [...$("lesson").options].find((o) => !o.disabled);
+    if (firstOk) $("lesson").value = firstOk.value;
+    showObjectives();
+  }
+
+  function showObjectives() {
+    const u = units.find((x) => x.unit === Number($("unit").value));
+    const l = u && u.lessons.find((x) => x.lesson === Number($("lesson").value));
+    if (!l || !l.objectives.length) { $("objectives").hidden = true; return; }
+    $("objectives").innerHTML = "<b>Lesson objectives from the teacher guide</b><ul>" +
+      l.objectives.map((o) => `<li><b>${esc(o.strand)}:</b> ${esc(o.text)}</li>`).join("") + "</ul>";
+    $("objectives").hidden = false;
+  }
+
+  $("unit").addEventListener("change", fillLessons);
+  $("lesson").addEventListener("change", showObjectives);
+
+  // ---------- Build ----------
+  function formBody() {
+    const v = (id) => $(id).value.trim();
+    return {
+      unit: Number(v("unit")), lesson: Number(v("lesson")),
+      teacherGuide: v("teacherGuide"), reader: v("reader"), tlrData: v("tlrData"),
+      objective: v("objective"), readingSkill: v("readingSkill"), teks: v("teks"), notes: v("notes"),
+    };
+  }
+
+  async function build(body) {
+    $("buildErr").hidden = true;
+    $("buildBtn").disabled = true; $("reviseBtn").disabled = true;
+    $("working").hidden = false;
+    const t0 = Date.now();
+    const tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); $("timer").textContent = `(${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")})`; }, 1000);
+    try {
+      const data = await api("/api/exit-ticket", body);
+      last = data; lastBody = body;
+      renderResult(data);
+    } catch (err) {
+      $("buildErr").textContent = err.message; $("buildErr").hidden = false;
+      $("builder").scrollIntoView({ behavior: "smooth" });
+    } finally {
+      clearInterval(tick); $("timer").textContent = "";
+      $("working").hidden = true; $("buildBtn").disabled = false; $("reviseBtn").disabled = false;
+    }
+  }
+
+  $("buildForm").addEventListener("submit", (e) => { e.preventDefault(); build(formBody()); });
+
+  $("reviseBtn").addEventListener("click", () => {
+    const note = $("revision").value.trim();
+    if (!note || !last) { $("revision").focus(); return; }
+    build({ ...lastBody, revision: note, previous: last.ticket });
+  });
+
+  $("newBtn").addEventListener("click", () => {
+    $("results").hidden = true; $("revision").value = "";
+    ["teacherGuide", "reader", "tlrData", "objective", "readingSkill", "teks", "notes"].forEach((id) => ($(id).value = ""));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function download(file) {
+    const bin = atob(file.base64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  $("dlTicket").addEventListener("click", () => last && download(last.files.ticket));
+  $("dlKey").addEventListener("click", () => last && download(last.files.key));
+
+  function renderResult(d) {
+    const t = d.ticket, m = d.meta;
+    $("resTitle").textContent = `G${m.grade} U${m.unit} L${m.lesson}: ${t.passage.title}`;
+
+    const issues = d.checks.issues;
+    let html = issues.length
+      ? `<div class="status warn"><b>Review before sending</b><ul>${issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`
+      : `<div class="status ok"><b>All automatic checks passed.</b> Passage is ${d.checks.words} words. Still read every item before sending.</div>`;
+    if (t.notes_for_jennifer && t.notes_for_jennifer.length) {
+      html += `<div class="notes"><b>Notes:</b><ul>${t.notes_for_jennifer.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+    }
+    $("status").innerHTML = html;
+
+    let n = 0;
+    const passage = t.passage.sections.map((s) =>
+      (s.heading ? `<p><b>${esc(s.heading)}</b></p>` : "") +
+      s.paragraphs.map((p) => `<p><b>(${++n})</b> ${esc(p)}</p>`).join("")
+    ).join("");
+    const qs = t.questions.map((q, i) =>
+      `<div class="q"><b>${i + 1}.</b> ${esc(q.stem)}<div class="ch">${q.choices.map((c) =>
+        `<div class="${c.letter === q.correct ? "right" : ""}">${c.letter}) ${esc(c.text)}</div>`).join("")}</div></div>`
+    ).join("");
+    $("preview").innerHTML =
+      `<div class="obj">${esc(t.scholar_objective)}</div>` +
+      `<div class="std">Standard: TEKS ${esc(t.teks_code)} ${esc(t.teks_text)} (${esc(t.tlr_tag)})</div>` +
+      `<div class="psg"><b>Read the passage.</b><h3>${esc(t.passage.title)}</h3>${passage}</div>` +
+      qs +
+      `<div class="q"><span class="scr">4. Short Constructed Response</span><br><b>Read the question carefully.</b> ${esc(t.scr.question)} Support your answer with evidence from the selection.<br><span class="right">Expected: ${esc(t.scr.specific_answer)}</span></div>` +
+      `<p class="std">Correct answers shown in teal for review only. The scholar ticket has no answers marked.</p>`;
+    $("usage").textContent = d.usage && d.usage.model ? `Built with ${d.usage.model}.` : "";
+    $("results").hidden = false;
+    $("results").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // ---------- Start ----------
+  loadLessons().catch(() => show("login"));
+})();
+</script>
+</body>
+</html>

@@ -3,12 +3,74 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": false },
-    { "source": "/capability-statement-generator", "destination": "/", "permanent": false },
-    { "source": "/student-support", "destination": "https://go.bookmcg.com/student-support", "permanent": false },
-    { "source": "/student-support/:path*", "destination": "https://go.bookmcg.com/student-support/:path*", "permanent": false },
-    { "source": "/truancy-project", "destination": "https://go.bookmcg.com/truancy-project", "permanent": false },
-    { "source": "/truancy-project/:path*", "destination": "https://go.bookmcg.com/truancy-project/:path*", "permanent": false },
-    { "source": "/reading", "destination": "/tutorials/reading", "permanent": false }
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/capability-statement-generator",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/student-support",
+      "destination": "https://go.bookmcg.com/student-support",
+      "permanent": false
+    },
+    {
+      "source": "/student-support/:path*",
+      "destination": "https://go.bookmcg.com/student-support/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/truancy-project",
+      "destination": "https://go.bookmcg.com/truancy-project",
+      "permanent": false
+    },
+    {
+      "source": "/truancy-project/:path*",
+      "destination": "https://go.bookmcg.com/truancy-project/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/reading",
+      "destination": "/tutorials/reading",
+      "permanent": false
+    },
+    {
+      "source": "/api/_lib/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/exit-tickets",
+      "destination": "/exit-ticket-builder",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/exit-ticket.js": {
+      "maxDuration": 300,
+      "includeFiles": "api/_lib/**"
+    },
+    "api/lessons.js": {
+      "includeFiles": "api/_lib/**"
+    }
+  },
+  "headers": [
+    {
+      "source": "/exit-ticket-builder",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }
