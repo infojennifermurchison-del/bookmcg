@@ -66,3 +66,33 @@ To change a link, open the matching `*.html` file and edit the `href` on the
 
 Plain static HTML/CSS — no build step. Open `index.html` directly, or host the
 folder on Vercel, GoHighLevel, or any static host.
+
+## Exit Ticket Builder (contractor portal)
+
+Password protected page at `/exit-ticket-builder` (also `/exit-tickets`),
+linked as "Contractor Portal" in the homepage footer. The contractor picks a
+unit and lesson (optionally pastes teacher guide pages), and Claude writes the
+ticket using the Grade 3 Exit Ticket Builder skill. The app then builds
+`G3 U# L# Exit Ticket.docx` and `G3 U# L# Answer Key.docx` to the Lawson
+template spec.
+
+| File | Purpose |
+|------|---------|
+| `exit-ticket-builder.html` | Sign in, lesson picker, preview, downloads |
+| `api/login.js`, `api/logout.js` | Password check and 12 hour signed session cookie |
+| `api/lessons.js` | Lesson picker data (signed in only) |
+| `api/exit-ticket.js` | Calls Claude, runs quality checks, returns the Word files |
+| `api/_lib/skill-g3.md` | The skill itself (server side only, never served) |
+| `api/_lib/docx.js` | Word formatting (fonts, 2 by 2 grids, ruled SCR lines, footer) |
+| `api/_lib/checks.js` | Removes dashes, swaps "students" for "scholars", flags issues |
+
+**Vercel environment variables** (Project Settings, Environment Variables):
+
+| Name | Value |
+|------|-------|
+| `ANTHROPIC_API_KEY` | Claude API key from console.anthropic.com |
+| `EXIT_TICKET_PASSWORD` | The portal password. Separate several with commas to give each contractor their own. Changing it signs everyone out. |
+| `EXIT_TICKET_MODEL` | Optional. Defaults to `claude-opus-5-5`. |
+| `EXIT_TICKET_EFFORT` | Optional. `high` (default), `medium`, or `low`. Lower is faster and cheaper. |
+
+To update the skill, replace `api/_lib/skill-g3.md` with the new `SKILL.md`.
