@@ -1,5 +1,5 @@
 // POST /api/exit-ticket
-// Runs the Grade 3 Exit Ticket Builder skill with Claude, then returns the
+// Runs the Grade 3, 4, or 5 Exit Ticket Builder skill with Claude, then returns the
 // ticket content, the automatic quality checks, and the two Word files.
 //
 // Server environment variables (set in Vercel, never in this repository):
@@ -10,7 +10,8 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { requireAuth, noStore } from "./_lib/auth.js";
-import { loadSkill, lessonIndex } from "./_lib/skill.js";
+import { GRADES, loadSkill, lessonIndex, isAssessmentLesson } from "./_lib/skill.js";
+import { GRADE_FIELD_NOTES } from "./_lib/grades.js";
 import { TICKET_SCHEMA } from "./_lib/schema.js";
 import { deepClean, runChecks } from "./_lib/checks.js";
 import { buildDocs, fileNames } from "./_lib/docx.js";
@@ -22,7 +23,7 @@ const MAX_FIELD = 60000; // characters per pasted field
 const APP_NOTES = `
 ## Running inside the MCG Exit Ticket Builder web app
 
-You are running inside a password protected web app that Jennifer's contractor uses. The contractor fills in a form; you return one exit ticket as JSON that matches the provided schema. The app builds both Word files ("G3 U# L# Exit Ticket.docx" and "G3 U# L# Answer Key.docx") from your JSON to the Lawson template spec, so do not describe fonts, layout, or file names. Write content only.
+You are running inside a password protected web app that Jennifer's contractor uses. The contractor fills in a form; you return one exit ticket as JSON that matches the provided schema. The app builds both Word files (the scholar ticket and the key, named as the skill says) from your JSON to the Lawson template spec, so do not describe fonts, layout, or file names. Write content only.
 
 What you can and cannot see: you cannot open Project files or PDFs. The only sources are this skill (its Teacher Learning Report tags, End of Unit blueprint, and Lesson Index) plus whatever the contractor pasted in the request. When a source the skill lists is missing, say so in one line in notes_for_jennifer and keep going.
 
@@ -31,12 +32,14 @@ Field guidance:
 * objective_chosen: the teacher guide objective you built on, word for word from the Lesson Index or the pasted guide. objective_rule: which rule from the skill decided it. objective_inferred: true only if no objective was stated anywhere.
 * strand: "Knowledge" unless the lesson comes from another strand; if you change it, explain in strand_note, otherwise strand_note is "".
 * assessment_link: "Previews End of Unit [#] items [#s], DOK [level]." or the sentence saying the standard is not on the unit assessment.
-* passage.sections: one section with heading "" for a single text. For two short texts, two sections with headings "Text 1: [Title]" and "Text 2: [Title]". Paragraph numbers are added by the app, so do not number paragraphs yourself. Paragraph numbering runs continuously across sections; cite paragraphs with that numbering. The whole passage is 120 to 150 words.
-* questions: exactly 3, each with choices A, B, C, D in order, stems that end with "Select the best answer.", and one distractor entry for each of the three wrong letters. Do not number the stems.
+* passage.numbering: "paragraphs" normally; "lines" for poems (one line per item); "sentences" for a scholar draft with numbered sentences (one sentence per item).
+* passage.sections: one section with heading "" for a single text. For two short texts, two sections with headings "Text 1: [Title]" and "Text 2: [Title]". Numbers are added by the app, so do not number paragraphs, lines, or sentences yourself. Paragraph numbering runs continuously across sections; cite paragraphs with that numbering. The whole passage is 120 to 150 words.
+* questions: exactly 3, each with choices A, B, C, D in order, stems in the format your grade's skill sets, and one distractor entry for each of the three wrong letters. Do not number the stems.
 * scr.question: only the question itself. The app adds "Read the question carefully." before it and "Support your answer with evidence from the selection." after it.
 * scr.rubric_2, rubric_1, rubric_0: the Bluebonnet 2 point descriptors written for this prompt. acceptable_evidence lists each piece with its paragraph number.
 * tlr_line: the Teacher Learning Report row this ticket feeds (strand and TEKS) and, if class data was provided, how this ticket targets the gap.
 * notes_for_jennifer: short internal notes for Jennifer and the contractor (missing sources, inferences to confirm, tag disagreements). These do not print on the ticket or key.
+* When the skill says to ask Jennifer something, nobody can answer mid build: make the best choice the skill allows, build the ticket, and put the question in notes_for_jennifer.
 * Never use hyphens or dashes anywhere. Say "scholars", never "students".
 `.trim();
 
@@ -46,10 +49,11 @@ function clip(v) {
 
 function buildRequest(b, unitInfo, lessonInfo) {
   const lines = [
-    `Build the exit ticket for Grade 3, Unit ${b.unit}, Lesson ${b.lesson}.`,
+    `Build the exit ticket for Grade ${b.grade}, Unit ${b.unit}, Lesson ${b.lesson}.`,
     `Unit title: ${unitInfo.title}`,
-    `Lesson title: ${lessonInfo ? lessonInfo.title : "(not in the Lesson Index; use the pasted materials)"}`,
+    `Lesson title: ${lessonInfo ? lessonInfo.title || "(the index lists no title; use the pasted teacher guide if any)" : "(not in the Lesson Index; use the pasted materials)"}`,
   ];
+  if (lessonInfo) for (const o of lessonInfo.objectives) lines.push(`Lesson Index entry, ${o.strand}: ${o.text}`);
   if (b.objective) lines.push(`Lesson objective from the contractor: ${clip(b.objective)}`);
   if (b.readingSkill) lines.push(`Reading skill of the day from the contractor: ${clip(b.readingSkill)}`);
   if (b.teks) lines.push(`TEKS from the contractor: ${clip(b.teks)}`);
@@ -91,23 +95,25 @@ export default async function handler(req, res) {
   }
 
   const b = req.body || {};
+  const grade = Number(b.grade || 3);
+  if (!GRADES[grade]) return res.status(400).json({ error: "Choose Grade 3, 4, or 5." });
   const unit = Number(b.unit);
   const lesson = Number(b.lesson);
   if (!Number.isInteger(unit) || !Number.isInteger(lesson) || lesson < 1 || lesson > 40) {
     return res.status(400).json({ error: "Choose a unit and lesson." });
   }
-  const unitInfo = lessonIndex(3).find((u) => u.unit === unit);
-  if (!unitInfo) return res.status(400).json({ error: `Unit ${unit} is not in the Grade 3 Lesson Index.` });
+  const unitInfo = lessonIndex(grade).find((u) => u.unit === unit);
+  if (!unitInfo) return res.status(400).json({ error: `Unit ${unit} is not in the Grade ${grade} Lesson Index.` });
   const lessonInfo = unitInfo.lessons.find((l) => l.lesson === lesson);
-  if (lessonInfo && /unit assessment/i.test(lessonInfo.title)) {
+  if (lessonInfo && isAssessmentLesson(lessonInfo)) {
     return res.status(400).json({ error: "Lessons titled Unit Assessment get no exit ticket." });
   }
 
   const system = [
-    { type: "text", text: loadSkill(3) },
-    { type: "text", text: APP_NOTES, cache_control: { type: "ephemeral" } },
+    { type: "text", text: loadSkill(grade) },
+    { type: "text", text: `${APP_NOTES}\n\n${GRADE_FIELD_NOTES[grade]}`, cache_control: { type: "ephemeral" } },
   ];
-  const userText = buildRequest({ ...b, unit, lesson }, unitInfo, lessonInfo);
+  const userText = buildRequest({ ...b, grade, unit, lesson }, unitInfo, lessonInfo);
   const client = new Anthropic({ timeout: 285 * 1000, maxRetries: 1 });
 
   let msg;
@@ -147,8 +153,8 @@ export default async function handler(req, res) {
   }
 
   ticket = deepClean(ticket);
-  const checks = runChecks(ticket);
-  const meta = { grade: 3, unit, lesson };
+  const checks = runChecks(ticket, grade);
+  const meta = { grade, unit, lesson };
   const names = fileNames(meta);
 
   let docs;

@@ -1,8 +1,9 @@
 // Builds the two Lawson Word files from the generated ticket JSON, following the
 // Lawson Exit Ticket Template spec and the December 2026 contractor formatting
 // rules in the skill: US Letter, 1 inch margins, Georgia 13 pt body, Cardo
-// title, Arial labels, black text, 2 by 2 answer grids, questions that never
-// split across a page, real ruled SCR lines, no blank spacer paragraphs.
+// title, Arial labels, 2 by 2 answer grids, questions that never split across
+// a page, real ruled SCR lines, no blank spacer paragraphs. Grade differences
+// (colors, line count, key layout, file names) come from grades.js.
 
 import {
   AlignmentType,
@@ -12,6 +13,7 @@ import {
   HeightRule,
   Packer,
   Paragraph,
+  ShadingType,
   Table,
   TableCell,
   TableLayoutType,
@@ -20,12 +22,13 @@ import {
   VerticalAlign,
   WidthType,
 } from "docx";
+import { GRADE_RULES } from "./grades.js";
 
 const BODY = "Georgia";
 const TITLE = "Cardo";
 const LABEL = "Arial";
 const BLACK = "000000";
-const MAROON = "800000";
+const GOLD = "C9A227"; // gold accent under the Grade 4 and 5 maroon band
 const CONTENT_WIDTH = 9360; // 8.5 in minus two 1 in margins, in twips
 
 const pt = (n) => n * 2; // docx sizes are half points
@@ -47,6 +50,7 @@ function para(children, opts = {}) {
     keepNext: opts.keepNext,
     keepLines: true,
     border: opts.border,
+    shading: opts.shading,
     indent: opts.indent,
   });
 }
@@ -80,13 +84,13 @@ function boxed(children) {
   });
 }
 
-function header(t, meta, isKey) {
+function header(t, meta, isKey, R) {
   const left = [
     para([run("Exit Ticket", { font: TITLE, size: 22, bold: true })], { after: 40 }),
     para([run(t.strand || "Knowledge", { italics: true, size: 11 })], { after: 0 }),
   ];
   const right = isKey
-    ? [para([run("Teacher Key", { font: LABEL, size: 14, bold: true })], { align: AlignmentType.RIGHT, after: 0 })]
+    ? [para([run(R.keyHeaderLabel, { font: LABEL, size: 14, bold: true })], { align: AlignmentType.RIGHT, after: 0 })]
     : ["Name", "Date", "Cohort"].map((l, i) =>
         para([run(`${l} ______________________`, { font: LABEL, size: 10 })], { align: AlignmentType.RIGHT, after: i < 2 ? 80 : 0 })
       );
@@ -95,16 +99,24 @@ function header(t, meta, isKey) {
     [new TableRow({ children: [cell(left, { width: half, vAlign: VerticalAlign.CENTER, margins: { top: 0, bottom: 80, left: 0, right: 0 } }), cell(right, { width: half, vAlign: VerticalAlign.CENTER, margins: { top: 0, bottom: 80, left: 0, right: 0 } })] })],
     { columns: [half, half] }
   );
-  const infoBar = para(
-    [run(`Grade ${meta.grade}  |  Unit ${meta.unit}, Lesson ${meta.lesson}  |  ${t.unit_title}`, { font: LABEL, size: 10, bold: true })],
-    {
-      before: 120,
-      after: 160,
-      border: { top: { style: BorderStyle.SINGLE, size: 12, color: BLACK, space: 4 }, bottom: { style: BorderStyle.SINGLE, size: 12, color: BLACK, space: 4 } },
-    }
-  );
+  const barText = `Grade ${meta.grade}  |  Unit ${meta.unit}, Lesson ${meta.lesson}  |  ${t.unit_title}`;
+  // Grade 4 and 5: maroon band with white text and a gold rule beneath.
+  // Grade 3: black text between two black rules.
+  const infoBar =
+    R.band === "maroon"
+      ? para([run(barText, { font: LABEL, size: 10, bold: true, color: "FFFFFF" })], {
+          before: 120,
+          after: 160,
+          shading: { fill: R.accent, color: "auto", type: ShadingType.CLEAR },
+          border: { bottom: { style: BorderStyle.SINGLE, size: 18, color: GOLD, space: 2 } },
+        })
+      : para([run(barText, { font: LABEL, size: 10, bold: true })], {
+          before: 120,
+          after: 160,
+          border: { top: { style: BorderStyle.SINGLE, size: 12, color: BLACK, space: 4 }, bottom: { style: BorderStyle.SINGLE, size: 12, color: BLACK, space: 4 } },
+        });
   const objective = boxed([para([run(t.scholar_objective, { size: 13 })], { after: 0 })]);
-  const standard = para([run(`Standard: TEKS ${t.teks_code} ${t.teks_text}`, { font: LABEL, size: 9 })], { before: 80, after: 200 });
+  const standard = para([run(`Standard: TEKS ${t.teks_code}${R.standardSep}${t.teks_text}`, { font: LABEL, size: 9 })], { before: 80, after: 200 });
   return [headerTable, infoBar, objective, standard];
 }
 
@@ -122,12 +134,18 @@ function footer() {
 function passageBox(t) {
   const kids = [para([run("Read the passage.", { bold: true })], { after: 100 })];
   kids.push(para([run(t.passage.title, { bold: true })], { align: AlignmentType.CENTER, after: 120 }));
+  const lines = t.passage.numbering === "lines";
   let n = 0;
   for (const s of t.passage.sections) {
     if (s.heading) kids.push(para([run(s.heading, { bold: true })], { before: 60, after: 80, keepNext: true }));
     for (const p of s.paragraphs) {
       n += 1;
-      kids.push(para([run(`(${n})  `, { bold: true }), run(p)], { after: 100, line: 300 }));
+      // Poems: plain line numbers in a left margin column, tight spacing.
+      kids.push(
+        lines
+          ? para([run(`${n}`, { size: 10, font: LABEL }), new TextRun({ text: "\t" }), run(p)], { after: 20, indent: { left: 560, hanging: 560 } })
+          : para([run(`(${n})  `, { bold: true }), run(p)], { after: 100, line: 300 })
+      );
     }
   }
   return boxed(kids);
@@ -151,13 +169,14 @@ function questionBlock(q, i) {
   return [para([run(`${i + 1}.  `, { bold: true }), run(q.stem)], { before: 160, after: 80, keepNext: true }), choiceGrid(q)];
 }
 
-function scrBlock(t) {
-  const lines = Array.from({ length: 6 }, (_, i) =>
+function scrBlock(t, R) {
+  const n = R.scrLines;
+  const lines = Array.from({ length: n }, (_, i) =>
     new TableRow({
       cantSplit: true,
       height: { value: 520, rule: HeightRule.EXACT },
       children: [
-        cell([para("", { after: 0, keepNext: i < 5 })], {
+        cell([para("", { after: 0, keepNext: i < n - 1 })], {
           width: CONTENT_WIDTH,
           borders: { top: NONE, left: NONE, right: NONE, bottom: { style: BorderStyle.SINGLE, size: 6, color: BLACK } },
           margins: { top: 0, bottom: 0, left: 0, right: 0 },
@@ -166,7 +185,7 @@ function scrBlock(t) {
     })
   );
   return [
-    para([run("4.  Short Constructed Response", { bold: true, color: MAROON })], { before: 200, after: 80, keepNext: true }),
+    para([run("4.  Short Constructed Response", { bold: true, color: R.accent })], { before: 200, after: 80, keepNext: true }),
     para([run("Read the question carefully. ", { bold: true }), run(t.scr.question), run(" Support your answer with evidence from the selection.")], { after: 80, keepNext: true }),
     table(lines, { columns: [CONTENT_WIDTH] }),
   ];
@@ -212,8 +231,10 @@ function gridTable(head, rows, widths) {
   return table([mk(head, true), ...rows.map((r) => mk(r, false))], { columns: widths });
 }
 
-function keyChildren(t, meta) {
-  const kids = [...header(t, meta, true)];
+function keyChildren(t, meta, R) {
+  const kids = [...header(t, meta, true, R)];
+  const where = t.passage.numbering === "lines" ? "Line" : t.passage.numbering === "sentences" ? "Sentence" : "Paragraph";
+  if (R.keyTitle) kids.push(para([run(`${R.keyTitle}: ${t.passage.title}`, { font: LABEL, size: 14, bold: true })], { after: 120 }));
 
   kids.push(H("Lesson Alignment"));
   kids.push(LP("TEKS:", `${t.teks_code} ${t.teks_text}`));
@@ -223,16 +244,19 @@ function keyChildren(t, meta) {
   kids.push(LP("Reading skill:", t.reading_skill));
   kids.push(LP("Assessment link:", t.assessment_link));
   kids.push(LP("Passage:", `"${t.passage.title}." Original passage aligned to TEKS ${t.teks_code}.`));
+  if (t.think_it_up_skill) kids.push(LP("Think It Up skill:", t.think_it_up_skill));
   if (t.strand_note) kids.push(LP("Strand:", t.strand_note));
 
-  kids.push(H("Answer Summary"));
-  kids.push(
-    gridTable(
-      ["Question", "Correct Answer", "TEKS"],
-      [...t.questions.map((q, i) => [String(i + 1), q.correct, q.teks]), ["4", "See scoring guide", t.scr.teks]],
-      [1800, 3780, 3780]
-    )
-  );
+  if (R.summaryTable) {
+    kids.push(H("Answer Summary"));
+    kids.push(
+      gridTable(
+        ["Question", "Correct Answer", "TEKS"],
+        [...t.questions.map((q, i) => [String(i + 1), q.correct, q.teks]), ["4", "See scoring guide", t.scr.teks]],
+        [1800, 3780, 3780]
+      )
+    );
+  }
 
   kids.push(H("Answer Key"));
   t.questions.forEach((q, i) => {
@@ -247,7 +271,7 @@ function keyChildren(t, meta) {
       P(q.correct_rationale, { after: 80, keepNext: true }),
       ...ds.map((d, j) =>
         para(
-          [run(`${d.letter}) ${by[d.letter] || ""}: `, { size: 12, bold: true }), run(`Incorrect. Misconception: ${d.misconception.replace(/\.\s*$/, "")}. ${d.rationale}`, { size: 12 })],
+          [run(`${d.letter}) ${(by[d.letter] || "").replace(/[.!?]\s*$/, "")}: `, { size: 12, bold: true }), run(`Incorrect. Misconception: ${d.misconception.replace(/\.\s*$/, "")}. ${d.rationale}`, { size: 12 })],
           { after: 80, keepNext: j < ds.length - 1 }
         )
       )
@@ -256,17 +280,40 @@ function keyChildren(t, meta) {
 
   kids.push(H("Question 4: Short Constructed Response"));
   kids.push(LP("Prompt:", `Read the question carefully. ${t.scr.question} Support your answer with evidence from the selection.`));
-  kids.push(LP("TEKS:", `${t.scr.teks} (DOK ${t.scr.dok}). This response also feeds the Response Skills rows 3.7(B) and 3.7(C), both Readiness.`));
-  kids.push(LP("Expected answer:", t.scr.specific_answer));
-  kids.push(H("Two Point Scoring Guide"));
-  kids.push(gridTable(["Score", "Description"], [["2 points", t.scr.rubric_2], ["1 point", t.scr.rubric_1], ["0 points", t.scr.rubric_0]], [1800, 7560]));
-  kids.push(para([run("Acceptable evidence:", { size: 12, bold: true })], { before: 160, after: 60, keepNext: true }));
-  for (const e of t.scr.acceptable_evidence) kids.push(para([run(`Paragraph ${e.paragraph}: `, { size: 12, bold: true }), run(e.evidence, { size: 12 })], { after: 60, indent: { left: 360 } }));
+  kids.push(LP("TEKS:", `${t.scr.teks} (DOK ${t.scr.dok}). This response also feeds the Response Skills rows ${R.responseRows}, both Readiness.`));
+  const evidence = () => {
+    const out = [para([run("Acceptable evidence:", { size: 12, bold: true })], { before: 160, after: 60, keepNext: true })];
+    for (const e of t.scr.acceptable_evidence) out.push(para([run(`${where} ${e.paragraph}: `, { size: 12, bold: true }), run(e.evidence, { size: 12 })], { after: 60, indent: { left: 360 } }));
+    return out;
+  };
 
-  kids.push(H("Exemplar Scholar Responses"));
-  kids.push(LP("2 point response:", t.scr.exemplar_2));
-  kids.push(LP("1 point response:", t.scr.exemplar_1));
-  kids.push(LP("What moves a 1 to a 2:", t.scr.move_1_to_2));
+  if (R.keyStyle === "musthaves") {
+    kids.push(LP("Why this is DOK " + t.scr.dok + ":", t.scr.dok_reason));
+    kids.push(H("How to Score It"));
+    kids.push(LP("Must Have 1: Accurate answer.", t.scr.must_have_answer));
+    kids.push(LP("Must Have 2: Text evidence.", t.scr.must_have_evidence));
+    kids.push(...evidence());
+    kids.push(para([run("Scoring decision:", { size: 12, bold: true })], { before: 160, after: 60, keepNext: true }));
+    kids.push(gridTable(["Score", "Decision"], [["2 points", t.scr.rubric_2], ["1 point", t.scr.rubric_1], ["0 points", t.scr.rubric_0]], [1800, 7560]));
+    if (t.scr.zero_point_examples.length) {
+      kids.push(para([run("Responses that earn 0:", { size: 12, bold: true })], { before: 160, after: 60, keepNext: true }));
+      for (const z of t.scr.zero_point_examples) kids.push(para([run(z, { size: 12 })], { after: 60, indent: { left: 360 } }));
+    }
+    kids.push(H("Exemplar Scholar Responses"));
+    kids.push(LP("2 point response:", t.scr.exemplar_2));
+    kids.push(LP("1 point response:", t.scr.exemplar_1));
+    kids.push(LP("0 point response:", t.scr.exemplar_0));
+    kids.push(LP("What moves a 1 to a 2:", t.scr.move_1_to_2));
+  } else {
+    kids.push(LP("Expected answer:", t.scr.specific_answer));
+    kids.push(H("Two Point Scoring Guide"));
+    kids.push(gridTable(["Score", "Description"], [["2 points", t.scr.rubric_2], ["1 point", t.scr.rubric_1], ["0 points", t.scr.rubric_0]], [1800, 7560]));
+    kids.push(...evidence());
+    kids.push(H("Exemplar Scholar Responses"));
+    kids.push(LP("2 point response:", t.scr.exemplar_2));
+    kids.push(LP("1 point response:", t.scr.exemplar_1));
+    kids.push(LP("What moves a 1 to a 2:", t.scr.move_1_to_2));
+  }
 
   kids.push(H("Teacher Use Rating Guide (5 points)"));
   kids.push(P("Three multiple choice items at 1 point each plus the SCR at 2 points.", { size: 11, after: 80 }));
@@ -289,17 +336,17 @@ function keyChildren(t, meta) {
 }
 
 export function fileNames(meta) {
-  const base = `G${meta.grade} U${meta.unit} L${meta.lesson}`;
-  return { ticket: `${base} Exit Ticket.docx`, key: `${base} Answer Key.docx` };
+  return GRADE_RULES[meta.grade].files(meta.unit, meta.lesson);
 }
 
 export async function buildDocs(t, meta) {
-  const ticketChildren = [...header(t, meta, false), passageBox(t)];
+  const R = GRADE_RULES[meta.grade];
+  const ticketChildren = [...header(t, meta, false, R), passageBox(t)];
   t.questions.forEach((q, i) => ticketChildren.push(...questionBlock(q, i)));
-  ticketChildren.push(...scrBlock(t));
+  ticketChildren.push(...scrBlock(t, R));
   ticketChildren.push(teacherUseBar());
 
-  const [ticket, key] = await Promise.all([Packer.toBuffer(docFor(ticketChildren)), Packer.toBuffer(docFor(keyChildren(t, meta)))]);
+  const [ticket, key] = await Promise.all([Packer.toBuffer(docFor(ticketChildren)), Packer.toBuffer(docFor(keyChildren(t, meta, R)))]);
   return { ticket, key };
 }
 

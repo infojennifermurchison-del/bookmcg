@@ -7,8 +7,11 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+// Per grade differences the app needs, taken from each grade's skill.
 export const GRADES = {
   3: { file: "skill-g3.md", label: "Grade 3" },
+  4: { file: "skill-g4.md", label: "Grade 4" },
+  5: { file: "skill-g5.md", label: "Grade 5" },
 };
 
 const cache = {};
@@ -22,7 +25,17 @@ export function loadSkill(grade = 3) {
 
 // Parses "### Unit N: Title" blocks under the Lesson Index heading, then
 // "L# Title" lines with indented "XX: objective. TEKS" lines.
+const indexCache = {};
 export function lessonIndex(grade = 3) {
+  if (!indexCache[grade]) indexCache[grade] = parseIndex(grade);
+  return indexCache[grade];
+}
+
+export function isAssessmentLesson(l) {
+  return /assessment/i.test(l.title) && !/lesson \d+ of/i.test(l.title);
+}
+
+function parseIndex(grade) {
   const text = loadSkill(grade);
   const start = text.search(/^## .*Lesson Index/m);
   if (start === -1) return [];
@@ -39,6 +52,17 @@ export function lessonIndex(grade = 3) {
       continue;
     }
     if (!unit) continue;
+    // Grade 5 style: "L4 | TEKS: ... | Ticket standard: ..." (no lesson titles)
+    const piped = line.match(/^L(\d+)\s*(\([^)]*\))?\s*\|(.+)$/);
+    if (piped) {
+      lesson = { lesson: Number(piped[1]), title: piped[2] ? piped[2].replace(/[()]/g, "") : "", objectives: [] };
+      for (const part of piped[3].split("|")) {
+        const m = part.trim().match(/^([^:]+):\s*(.+)$/);
+        if (m) lesson.objectives.push({ strand: m[1].trim(), text: m[2].trim() });
+      }
+      unit.lessons.push(lesson);
+      continue;
+    }
     const l = line.match(/^L(\d+)\s+(.+)$/);
     if (l) {
       lesson = { lesson: Number(l[1]), title: l[2].trim(), objectives: [] };

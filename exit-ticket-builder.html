@@ -45,7 +45,8 @@
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,160,168,.18); }
   .row { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-bottom: 16px; }
   .field { margin-bottom: 16px; }
-  @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+  .row3 { display: grid; grid-template-columns: 0.7fr 1.6fr 1.6fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 680px) { .row, .row3 { grid-template-columns: 1fr; } }
 
   .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; border: 0; border-radius: 8px; padding: 13px 24px; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; text-decoration: none; }
   .btn:hover { background: var(--orange-h); }
@@ -93,7 +94,7 @@
 <header class="top">
   <div class="in">
     <img src="assets/mcg-logo-reverse.png" alt="Murchison Consulting Group" />
-    <div class="ttl"><span>Contractor Portal</span><b>Grade 3 Exit Ticket Builder</b></div>
+    <div class="ttl"><span>Contractor Portal</span><b>Exit Ticket Builder</b></div>
     <button class="link" id="signout" hidden>Sign out</button>
   </div>
 </header>
@@ -118,7 +119,8 @@
     <h2>Build an exit ticket</h2>
     <p class="sub">Pick the lesson. The more lesson material you paste in, the closer the ticket matches what scholars heard in class.</p>
     <form id="buildForm">
-      <div class="row">
+      <div class="row3">
+        <div><label for="grade">Grade</label><select id="grade" required></select></div>
         <div><label for="unit">Unit</label><select id="unit" required></select></div>
         <div><label for="lesson">Lesson</label><select id="lesson" required></select></div>
       </div>
@@ -182,6 +184,7 @@
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
+  let grades = [];
   let units = [];
   let last = null;      // last successful response
   let lastBody = null;  // last request body
@@ -230,18 +233,28 @@
   // ---------- Lesson picker ----------
   async function loadLessons() {
     const data = await api("/api/lessons");
-    units = data.units;
+    grades = data.grades;
+    $("grade").innerHTML = grades.map((g) => `<option value="${g.grade}">${esc(g.label)}</option>`).join("");
+    const saved = localStorage.getItem("etb_grade");
+    if (saved && grades.some((g) => String(g.grade) === saved)) $("grade").value = saved;
+    fillUnits();
+    show("builder");
+  }
+
+  function fillUnits() {
+    const g = grades.find((x) => x.grade === Number($("grade").value));
+    units = g ? g.units : [];
     $("unit").innerHTML = units.map((u) => `<option value="${u.unit}">Unit ${u.unit}: ${esc(u.title)}</option>`).join("");
     fillLessons();
-    show("builder");
   }
 
   function fillLessons() {
     const u = units.find((x) => x.unit === Number($("unit").value));
     $("lesson").innerHTML = (u ? u.lessons : [])
       .map((l) => {
-        const off = /unit assessment/i.test(l.title);
-        return `<option value="${l.lesson}" ${off ? "disabled" : ""}>Lesson ${l.lesson}: ${esc(l.title)}${off ? " (no exit ticket)" : ""}</option>`;
+        const off = l.noTicket;
+        const name = l.title && !/no exit ticket/i.test(l.title) ? `: ${esc(l.title)}` : off ? ": Unit Assessment" : "";
+        return `<option value="${l.lesson}" ${off ? "disabled" : ""}>Lesson ${l.lesson}${name}${off ? " (no exit ticket)" : ""}</option>`;
       }).join("");
     const firstOk = [...$("lesson").options].find((o) => !o.disabled);
     if (firstOk) $("lesson").value = firstOk.value;
@@ -252,11 +265,13 @@
     const u = units.find((x) => x.unit === Number($("unit").value));
     const l = u && u.lessons.find((x) => x.lesson === Number($("lesson").value));
     if (!l || !l.objectives.length) { $("objectives").hidden = true; return; }
-    $("objectives").innerHTML = "<b>Lesson objectives from the teacher guide</b><ul>" +
+    const pacing = l.objectives.some((o) => o.strand === "TEKS");
+    $("objectives").innerHTML = `<b>${pacing ? "From the pacing guide" : "Lesson objectives from the teacher guide"}</b><ul>` +
       l.objectives.map((o) => `<li><b>${esc(o.strand)}:</b> ${esc(o.text)}</li>`).join("") + "</ul>";
     $("objectives").hidden = false;
   }
 
+  $("grade").addEventListener("change", () => { localStorage.setItem("etb_grade", $("grade").value); fillUnits(); });
   $("unit").addEventListener("change", fillLessons);
   $("lesson").addEventListener("change", showObjectives);
 
@@ -264,7 +279,7 @@
   function formBody() {
     const v = (id) => $(id).value.trim();
     return {
-      unit: Number(v("unit")), lesson: Number(v("lesson")),
+      grade: Number(v("grade")), unit: Number(v("unit")), lesson: Number(v("lesson")),
       teacherGuide: v("teacherGuide"), reader: v("reader"), tlrData: v("tlrData"),
       objective: v("objective"), readingSkill: v("readingSkill"), teks: v("teks"), notes: v("notes"),
     };
@@ -330,9 +345,12 @@
     $("status").innerHTML = html;
 
     let n = 0;
+    const isLines = t.passage.numbering === "lines";
     const passage = t.passage.sections.map((s) =>
       (s.heading ? `<p><b>${esc(s.heading)}</b></p>` : "") +
-      s.paragraphs.map((p) => `<p><b>(${++n})</b> ${esc(p)}</p>`).join("")
+      s.paragraphs.map((p) => isLines
+        ? `<div><span style="display:inline-block;width:28px;font:12px Arial;color:#586573">${++n}</span>${esc(p)}</div>`
+        : `<p><b>(${++n})</b> ${esc(p)}</p>`).join("")
     ).join("");
     const qs = t.questions.map((q, i) =>
       `<div class="q"><b>${i + 1}.</b> ${esc(q.stem)}<div class="ch">${q.choices.map((c) =>

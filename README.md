@@ -71,10 +71,16 @@ folder on Vercel, GoHighLevel, or any static host.
 
 Password protected page at `/exit-ticket-builder` (also `/exit-tickets`),
 linked as "Contractor Portal" in the homepage footer. The contractor picks a
-unit and lesson (optionally pastes teacher guide pages), and Claude writes the
-ticket using the Grade 3 Exit Ticket Builder skill. The app then builds
-`G3 U# L# Exit Ticket.docx` and `G3 U# L# Answer Key.docx` to the Lawson
-template spec.
+grade (3, 4, or 5), unit, and lesson (optionally pastes teacher guide pages),
+and Claude writes the ticket using that grade's Exit Ticket Builder skill. The
+app then builds the scholar ticket and key Word files to the Lawson template
+spec, following each grade's own rules:
+
+| Grade | Files | Differences |
+|-------|-------|-------------|
+| 3 | `G3 U# L# Exit Ticket.docx`, `G3 U# L# Answer Key.docx` | Black band, 6 SCR lines, 2 point rubric |
+| 4 | `Lawson Exit Ticket G4 U# L#.docx`, `... Teacher Key.docx` | Maroon band, 5 SCR lines, How to Score It with Must Haves, Q3 and SCR at DOK 3 |
+| 5 | `G5 U# L# Exit Ticket.docx`, `G5 U# L# Answer Key.docx` | Maroon band, 6 SCR lines, 2 point rubric, numbered poem lines |
 
 | File | Purpose |
 |------|---------|
@@ -82,7 +88,8 @@ template spec.
 | `api/login.js`, `api/logout.js` | Password check and 12 hour signed session cookie |
 | `api/lessons.js` | Lesson picker data (signed in only) |
 | `api/exit-ticket.js` | Calls Claude, runs quality checks, returns the Word files |
-| `api/_lib/skill-g3.md` | The skill itself (server side only, never served) |
+| `api/_lib/skill-g3.md`, `skill-g4.md`, `skill-g5.md` | The skills themselves (server side only, never served) |
+| `api/_lib/grades.js` | Per grade layout rules, file names, and key style |
 | `api/_lib/docx.js` | Word formatting (fonts, 2 by 2 grids, ruled SCR lines, footer) |
 | `api/_lib/checks.js` | Removes dashes, swaps "students" for "scholars", flags issues |
 
@@ -95,4 +102,4 @@ template spec.
 | `EXIT_TICKET_MODEL` | Optional. Defaults to `claude-opus-5-5`. |
 | `EXIT_TICKET_EFFORT` | Optional. `high` (default), `medium`, or `low`. Lower is faster and cheaper. |
 
-To update the skill, replace `api/_lib/skill-g3.md` with the new `SKILL.md`.
+To update a skill, replace `api/_lib/skill-g#.md` with the new `SKILL.md`.
