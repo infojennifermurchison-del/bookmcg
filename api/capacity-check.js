@@ -12,7 +12,8 @@ const num = (v) => {
   if (!Number.isFinite(n)) return 0;
   return Math.round(Math.min(Math.max(n, -100000), 100000) * 10) / 10;
 };
-const today = () => new Date().toISOString().slice(0, 10);
+// Dated in Central time so an evening check in Texas does not land on tomorrow.
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function note(p) {
