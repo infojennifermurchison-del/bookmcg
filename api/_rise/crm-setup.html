@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Up Your RISEhigHER CRM | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D3B66; --teal:#00A0A8; --teal-deep:#0E7A80; --blue:#1D64A6; --sky:#55C4E0; --lemon:#FFD83D;
+  --orange:#FF8A3D; --orange-hover:#F0731F;
+  --ink:#22303C; --muted:#586573; --line:#E4E9EE; --tint:#F6F8FA; --white:#FFFFFF;
+  --display:"Poppins",-apple-system,Segoe UI,Roboto,sans-serif;
+  --body:"Source Sans 3",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EEF2F6;color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-text-size-adjust:100%}
+.sheet{max-width:760px;margin:0 auto;background:var(--white);padding:28px 26px 40px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+.brand{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+h1{font-size:28px;margin:6px 0 6px}
+.lede{color:var(--muted);margin:0;font-size:16.5px}
+.lemon{height:4px;background:var(--lemon);border:0;border-radius:2px;margin:18px 0 6px}
+h2{font-size:20px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:15px}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:0 0 5px}
+b{color:var(--ink)}
+.muted{color:var(--muted)}
+.callout{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--lemon);border-radius:12px;padding:14px 16px;margin:14px 0}
+.callout h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h3{margin:0 0 4px;font-size:15px}
+.box p{margin:0;font-size:15px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+th{font-family:var(--display);font-weight:600;font-size:13px;text-align:left;color:var(--navy);border-bottom:2px solid var(--line);padding:7px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.call{font-family:var(--display);font-weight:700;color:var(--navy);white-space:nowrap}
+.q{font-family:var(--display);font-weight:600;color:var(--teal-deep)}
+.cta{display:inline-block;font-family:var(--display);font-weight:700;font-size:16px;color:#fff;background:var(--orange);text-decoration:none;border-radius:10px;padding:13px 20px;margin:6px 10px 0 0}
+.cta:hover{background:var(--orange-hover)}
+.quiet{display:inline-block;font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;margin:6px 0 0;cursor:pointer}
+.quiet:hover{border-color:var(--teal);color:var(--teal)}
+.foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+.foot b{font-family:var(--display);color:var(--navy)}
+@page{size:letter;margin:0.55in}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12.5px;line-height:1.45}
+  .sheet{max-width:none;padding:0}
+  .no-print{display:none!important}
+  h1{font-size:22px} h2{font-size:15.5px;margin:16px 0 6px} h2 .n{width:24px;height:24px;font-size:12px} h3{font-size:13px}
+  table{font-size:12px} .box p{font-size:12px}
+  .callout,.box,table,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  h3+p,h3+table{break-before:avoid}
+}
+.shot{font-family:var(--display);font-weight:600;color:var(--navy);background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.warn{background:#FFF6C7;border:1px solid #F2C94C;border-radius:12px;padding:12px 14px;margin:12px 0}
+.warn h3{margin-top:0}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<div class="brand">RISEhigHER Network</div>
+<h1>Set Up Your RISEhigHER CRM</h1>
+<p class="lede">A simple contact list and a friendly email series that sends from your own Gmail, so the people you meet hear from you without you having to remember. About 15 minutes, one time.</p>
+<p class="no-print">
+  <a class="cta" href="{{CRM_TEMPLATE_URL}}" target="_blank" rel="noopener">Make my copy of the CRM</a>
+  <button type="button" class="quiet" onclick="window.print()">Save this sheet as PDF</button>
+</p>
+<hr class="lemon">
+
+<div class="callout">
+  <h3>What you need</h3>
+  <ul>
+    <li>A Google account (a Gmail address). The emails send from this account.</li>
+    <li>A computer, not a phone, for this first setup. After that, you can update your contacts from the Google Sheets app on your phone.</li>
+    <li>Your calendar link for booking calls, if you have one, and a mailing address. A PO box is fine.</li>
+  </ul>
+</div>
+
+<h2><span class="n">1</span>Make your copy</h2>
+<ol>
+  <li>Sign in to your Google account in your browser.</li>
+  <li>Click <span class="shot">Make my copy of the CRM</span> above. Google asks if you want to make a copy. Click <span class="shot">Make a copy</span>.</li>
+  <li>Your own copy opens. It belongs only to you. Rename it if you like, for example "My CRM."</li>
+</ol>
+<p class="muted">Wait a few seconds after it opens. A new menu called <b>RISEhigHER CRM</b> appears at the top, next to Help.</p>
+
+<h2><span class="n">2</span>Fill in your Settings</h2>
+<p>Click the <b>Settings</b> tab at the bottom of the screen and fill in the yellow boxes.</p>
+<table>
+  <thead><tr><th style="width:34%">Setting</th><th>What to put</th></tr></thead>
+  <tbody>
+    <tr><td class="q">Your name</td><td>How you sign your emails. People see this as the sender.</td></tr>
+    <tr><td class="q">Business name</td><td>Shows at the bottom of every email.</td></tr>
+    <tr><td class="q">Booking link</td><td>The link people use to book a call with you. Leave it blank if you do not have one yet.</td></tr>
+    <tr><td class="q">Mailing address</td><td>The law requires a mailing address at the bottom of marketing email. A PO box or a mailbox at a shipping store works.</td></tr>
+    <tr><td class="q">Send hour</td><td>About when each day your emails go out. 9 AM is a good start.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>Send yourself a test, and allow the CRM</h2>
+<ol>
+  <li>Click the menu <span class="shot">RISEhigHER CRM</span>, then <span class="shot">2. Send me a test of every email</span>.</li>
+  <li>Google asks you to allow it. Click <span class="shot">Continue</span>, then choose your account.</li>
+  <li>You will see a screen that says <b>Google hasn't verified this app</b>. That is normal, because the CRM was made for our community, not sold in a store. Click <span class="shot">Advanced</span>, then <span class="shot">Go to RISEhigHER CRM</span>.</li>
+  <li>Click <span class="shot">Allow</span>. Then click the menu item one more time.</li>
+  <li>Open your Gmail. You will have five test emails. Read them the way a stranger would.</li>
+</ol>
+
+<div class="warn">
+  <h3>What you are allowing, in plain words</h3>
+  <ul style="margin:0">
+    <li><b>Send email as you.</b> So your series comes from your own address.</li>
+    <li><b>See your email.</b> Only to notice when someone on your list replies, so it can stop their emails and tell you. It never deletes or changes anything.</li>
+    <li><b>Use this one spreadsheet.</b> Not your other files.</li>
+  </ul>
+  <p style="margin:8px 0 0">Everything stays in your Google account. Murchison Consulting Group cannot see your contacts or your email.</p>
+</div>
+
+<h2><span class="n">4</span>Make the emails sound like you</h2>
+<p>Click the <b>Nurture Emails</b> tab. Five friendly emails are already written. Change any words you like. A few tips:</p>
+<ul>
+  <li><b>Wait Days</b> is how many days after the last email. The first email has 0, so it goes out the first morning after you start someone.</li>
+  <li>These tags fill in for you: <span class="shot">{{first_name}}</span> <span class="shot">{{topic}}</span> <span class="shot">{{next_step}}</span> <span class="shot">{{my_name}}</span> <span class="shot">{{booking_link}}</span>. Type them exactly, with the double curly brackets.</li>
+  <li>Your business name, mailing address, and a line that says "reply STOP" are added to the bottom of every email for you.</li>
+  <li>To skip an email, change <b>Turned On</b> to No. To add one, give it the next number.</li>
+</ul>
+<p>Changed something? Send yourself the test again from the menu.</p>
+
+<h2><span class="n">5</span>Turn on daily sending</h2>
+<p>Click the menu <span class="shot">RISEhigHER CRM</span>, then <span class="shot">3. Turn on daily sending</span>. That is it. From now on, every day around your send hour, the CRM sends whatever is due. You will also get a short morning summary of who replied and who to follow up with.</p>
+
+<h2><span class="n">6</span>Every week: add people and start their emails</h2>
+<p>On the <b>Contacts</b> tab, add one row for each person.</p>
+<table>
+  <thead><tr><th style="width:30%">Column</th><th>What to put</th></tr></thead>
+  <tbody>
+    <tr><td class="q">Name and Email</td><td>Their first name, last name, and email address.</td></tr>
+    <tr><td class="q">Stage</td><td>New lead, Talking, Booked a call, Client, or Not right now.</td></tr>
+    <tr><td class="q">Came From</td><td>Where you met them. Church, a workshop, Facebook.</td></tr>
+    <tr><td class="q">Topic</td><td>One or two words about what they want help with, like "pricing."</td></tr>
+    <tr><td class="q">Next Step</td><td>What they agreed to do next, like "book a call."</td></tr>
+    <tr><td class="q">Follow Up Date</td><td>Your own reminder to reach out personally. It turns yellow when the day comes.</td></tr>
+    <tr><td class="q">Nurture</td><td>Choose <b>Start</b> to begin their emails.</td></tr>
+  </tbody>
+</table>
+<p>The gray columns fill in by themselves. They show which email is next and when.</p>
+
+<h3>When someone replies</h3>
+<p>Their emails stop on their own, and their Nurture changes to <b>Replied</b>. Answer them yourself. That reply is the whole reason for the series. If you want their emails to keep going after your conversation, change Nurture to <b>Resume</b>. To pause someone anytime, choose <b>Paused</b>.</p>
+
+<div class="callout">
+  <h3>Protect people's trust</h3>
+  <ul style="margin:0">
+    <li>Write only the topic and the next step. Never write down what someone shared with you in confidence.</li>
+    <li>Only add people who gave you their email and said yes to hearing from you.</li>
+    <li>If someone replies STOP, the CRM marks them Unsubscribed and will never email them again, even if their row is changed by mistake.</li>
+  </ul>
+</div>
+
+<h2><span class="n">7</span>Good to know</h2>
+<ul>
+  <li><b>Daily limit.</b> A free Gmail account can send to about 100 people a day from a tool like this. Your CRM stops at 40 a day to stay well under that. Anyone left waits until tomorrow.</li>
+  <li><b>Want to see what someone will get next?</b> Click their row, then the menu <span class="shot">Preview the next email for the selected person</span>.</li>
+  <li><b>Going on vacation?</b> Use <span class="shot">Turn off daily sending</span>. Nothing sends until you turn it back on.</li>
+  <li><b>Something look wrong?</b> Check the <b>Send Log</b> tab. It lists every email sent and anything that could not send.</li>
+</ul>
+
+<div class="foot">
+  <b>Let your light shine before others.</b> Matthew 5:16<br>
+  RISEhigHER Network by Murchison Consulting Group &nbsp;·&nbsp; bookmcg.com
+</div>
+
+</main>
+</body>
+</html>

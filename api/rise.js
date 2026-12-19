@@ -16,6 +16,8 @@ const PAGES = {
   "capacity-worksheet": ["capacity-worksheet.html", "text/html; charset=utf-8"],
   "capacity-worksheet.pdf": ["capacity-worksheet.pdf", "application/pdf"],
   "capacity-guide.pdf": ["capacity-guide.pdf", "application/pdf"],
+  "crm-setup": ["crm-setup.html", "text/html; charset=utf-8"],
+  "crm-setup.pdf": ["crm-setup.pdf", "application/pdf"],
 };
 
 const LOCK = (configured) => `<!DOCTYPE html>
@@ -85,5 +87,12 @@ export default async function handler(req, res) {
   }
   res.statusCode = 200;
   res.setHeader("Content-Type", page[1]);
-  return res.end(fs.readFileSync(path.join(DIR, page[0])));
+  let body = fs.readFileSync(path.join(DIR, page[0]));
+  if (page[0] === "crm-setup.html") {
+    // The Make a copy link for the CRM template lives in Vercel, so it can change without a code change.
+    const url = /^https:\/\/docs\.google\.com\//.test(process.env.CRM_TEMPLATE_URL || "") ? process.env.CRM_TEMPLATE_URL : "#not-ready";
+    body = body.toString("utf8").replaceAll("{{CRM_TEMPLATE_URL}}", url.replace(/"/g, "%22"));
+    if (url === "#not-ready") body = body.replace("Make my copy of the CRM</a>", "Make my copy of the CRM</a><span class=\"muted\"> Your coach will turn this link on soon.</span>");
+  }
+  return res.end(body);
 }
