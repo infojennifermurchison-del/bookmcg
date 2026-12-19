@@ -67,6 +67,11 @@
       "source": "/assets/capacity-check-instructions.pdf",
       "destination": "/rise/capacity-guide.pdf",
       "permanent": false
+    },
+    {
+      "source": "/members",
+      "destination": "/rise",
+      "permanent": false
     }
   ],
   "functions": {
@@ -113,6 +118,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/rise",
+      "destination": "/api/rise?p=home"
+    },
     {
       "source": "/rise/:page",
       "destination": "/api/rise?p=:page"
