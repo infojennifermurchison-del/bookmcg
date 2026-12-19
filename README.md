@@ -142,14 +142,13 @@ dialog, so it needs no server.
      `committed_hours`, `available_hours`, `considering`, `added_hours`,
      `revenue_per_hour`, `last_decision`, `last_check_date`.
    * Add Note from `note` (holds the full commitment list).
-   * Add Tag: `Capacity Check Completed`, plus the status tag from `tags`
-     (`Capacity Room to grow`, `Capacity Be selective`,
-     `Capacity Reallocate before adding`, or `Capacity Reduce commitments`).
+   * Add Tag: `Capacity Check Completed`.
+   * If/Else on Capacity Status: when it is `Reduce commitments` or
+     `Reallocate before adding`, Add Tag `Capacity Needs Support`.
    * Send Email to the contact from your branded domain, using the custom
      fields above in the body. Add yourself as BCC for the coach copy.
 5. Optional follow up: a second workflow triggered by the tag
-   `Capacity Reduce commitments` or `Capacity Reallocate before adding` that
-   waits a day and offers a coaching session.
+   `Capacity Needs Support` that waits a day and offers a coaching session.
 
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
