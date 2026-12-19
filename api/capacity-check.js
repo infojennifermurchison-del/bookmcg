@@ -4,6 +4,8 @@
 // CAPACITY_CHECK_WEBHOOK_URL, so it never shows in the page source.
 // GoHighLevel does the rest: contact match, custom fields, note, tags, email.
 
+import { isMember } from "./_lib/member.js";
+
 const MAX_ROWS = 40;
 
 const text = (v, max = 200) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max);
@@ -44,6 +46,10 @@ function note(p) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Use POST." });
+
+  if (!isMember(req)) {
+    return res.status(401).json({ ok: false, error: "Your member sign in ended. Refresh the page and enter your member code again. Your numbers are saved on this device." });
+  }
 
   const b = (req.body && typeof req.body === "object") ? req.body : {};
 

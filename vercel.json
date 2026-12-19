@@ -44,6 +44,11 @@
       "permanent": false
     },
     {
+      "source": "/api/_rise/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/exit-tickets",
       "destination": "/exit-ticket-builder",
       "permanent": false
@@ -51,6 +56,16 @@
     {
       "source": "/capacity",
       "destination": "/rise/capacity",
+      "permanent": false
+    },
+    {
+      "source": "/assets/capacity-worksheet.pdf",
+      "destination": "/rise/capacity-worksheet.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/capacity-check-instructions.pdf",
+      "destination": "/rise/capacity-guide.pdf",
       "permanent": false
     }
   ],
@@ -67,6 +82,10 @@
     },
     "api/capacity-review.js": {
       "maxDuration": 120
+    },
+    "api/rise.js": {
+      "maxDuration": 10,
+      "includeFiles": "api/_rise/**"
     }
   },
   "headers": [
@@ -91,6 +110,12 @@
           "value": "noindex, nofollow"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/rise/:page",
+      "destination": "/api/rise?p=:page"
     }
   ]
 }

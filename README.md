@@ -106,8 +106,13 @@ To update a skill, replace `api/_lib/skill-g#.md` with the new `SKILL.md`.
 
 ## RISEhigHER CEO Capacity Check (member tool)
 
-Lives at `/rise/capacity` (short link `/capacity`). Hidden from search engines
-and left off the public menu. Share it in the Skool classroom under the Scale
+Lives at `/rise/capacity` (short link `/capacity`). Members only: every page and
+PDF under `/rise` is served by `api/rise.js`, which shows a sign in screen until
+the member enters the code in `CAPACITY_REVIEW_CODE`. The real files live in
+`api/_rise/`, which is never served directly. Members stay signed in for 30 days
+on that device; changing the code signs everyone out. If the variable is not
+set, everything stays locked. Hidden from search engines and left off the public
+menu. Share it in the Skool classroom under the Scale
 phase and in the monthly check in.
 
 Members fill out the Last Month Worksheet, then enter their week (life hours,
@@ -117,14 +122,13 @@ times, and the dollars or leads it brought in. Support rows point at the activit
 they serve, and their hours roll into that activity's "real hours", so the tool
 shows dollars per real hour and hours per lead. Two questions per row (who has to
 do it, could you write the steps down) let the tool decide keep, automate,
-delegate, or reduce. The rules are in `decideCall()` in `rise/capacity.html`;
+delegate, or reduce. The rules are in `decideCall()` in `api/_rise/capacity.html`;
 update the instruction sheet if they change.
 
 The optional **CEO review** (`api/capacity-review.js`) sends the entries and a
 short business description to Claude and returns a coaching review: a call per
 activity, whether to hire a part time helper and at what top hourly rate, a call
-on the new commitment, three moves, and answers to double check. It is gated by a
-member code and limited to 6 runs per 10 minutes per visitor. Each run is billed
+on the new commitment, three moves, and answers to double check. It needs the member sign in and is limited to 6 runs per 10 minutes per visitor. Each run is billed
 to the Anthropic account behind `ANTHROPIC_API_KEY`.
 
 Numbers save in their browser as they type. They leave the device only when the
@@ -133,11 +137,12 @@ uses the browser's print dialog, so it needs no server.
 
 | File | Purpose |
 |------|---------|
-| `rise/capacity.html` | The tool |
-| `rise/capacity-worksheet.html` | Last Month Worksheet at `/rise/capacity-worksheet`, printable landscape |
-| `assets/capacity-worksheet.pdf` | The worksheet as a PDF for the Skool classroom |
-| `rise/capacity-guide.html` | Member instruction sheet at `/rise/capacity-guide`, linked from the tool |
-| `assets/capacity-check-instructions.pdf` | The same sheet as a PDF for the Skool classroom |
+| `api/_rise/capacity.html` | The tool, served at `/rise/capacity` |
+| `api/_rise/capacity-worksheet.html` | Last Month Worksheet at `/rise/capacity-worksheet`, printable landscape |
+| `api/_rise/capacity-worksheet.pdf` | The worksheet as a PDF, at `/rise/capacity-worksheet.pdf` |
+| `api/_rise/capacity-guide.html` | Member instruction sheet at `/rise/capacity-guide`, linked from the tool |
+| `api/_rise/capacity-guide.pdf` | The same sheet as a PDF, at `/rise/capacity-guide.pdf` |
+| `api/rise.js`, `api/_lib/member.js` | The member lock |
 | `api/capacity-check.js` | Checks the result, blocks bots, forwards it to GoHighLevel |
 | `api/capacity-review.js` | The CEO review (Claude) |
 
@@ -146,7 +151,7 @@ uses the browser's print dialog, so it needs no server.
 | Name | Value |
 |------|-------|
 | `CAPACITY_CHECK_WEBHOOK_URL` | The GoHighLevel Inbound Webhook URL for the workflow below. Until it is set, the Send button tells members sending is not set up yet, and Save as PDF still works. |
-| `CAPACITY_REVIEW_CODE` | The member code for the CEO review, shared in the Skool classroom. Separate several codes with commas. Until it is set, the review is switched off and costs nothing. |
+| `CAPACITY_REVIEW_CODE` | The RISEhigHER member code that unlocks everything under `/rise`, shared in the Skool classroom. Separate several codes with commas. Until it is set, the tools stay locked. |
 | `CAPACITY_REVIEW_MODEL` | Optional. Defaults to `claude-opus-5-5`. |
 | `CAPACITY_REVIEW_EFFORT` | Optional. `low`, `medium`, or `high` (default). Lower is faster and cheaper. |
 | `ANTHROPIC_API_KEY` | Already set for the Exit Ticket Builder; the review reuses it. |
