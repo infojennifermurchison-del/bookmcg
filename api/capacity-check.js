@@ -25,12 +25,19 @@ function note(p) {
     s += p.revPerHour ? `, $${p.revPerHour} per hour)` : ")";
     s += `\n${p.decision}\n`;
   }
+  s += `Last month: $${p.revenue} revenue, ${p.leads} leads`;
+  s += p.perHour !== "" ? `, $${p.perHour} per working hour\n` : "\n";
   if (p.rows.length) {
-    s += "Commitments:\n";
+    s += "Activities last month:\n";
     p.rows.forEach((r) => {
-      s += `  ${r.name || "Untitled"}, ${r.type}, ${r.hours}h${r.rev ? `, $${r.rev}` : ""}, ${r.handle}\n`;
+      s += `  ${r.name || "Untitled"}, ${r.type}, ${r.hours}h`;
+      if (r.real > r.hours) s += ` (${r.real}h with support)`;
+      if (r.rev) s += `, $${r.rev}`;
+      if (r.leads) s += `, ${r.leads} leads`;
+      s += `, ${r.handle}\n`;
     });
   }
+  if (p.review) s += `CEO review: ${p.review}\n`;
   return s;
 }
 
@@ -66,10 +73,17 @@ export default async function handler(req, res) {
     addedHours: num(b.addedHours),
     revPerHour: b.revPerHour === "" || b.revPerHour == null ? "" : Math.round(num(b.revPerHour)),
     decision: text(b.decision, 120),
+    revenue: Math.round(num(b.revenue)),
+    leads: Math.round(num(b.leads)),
+    perHour: b.perHour === "" || b.perHour == null ? "" : Math.round(num(b.perHour)),
+    review: text(b.review, 1500),
+    hire: b.hireRecommended === true,
     rows: (Array.isArray(b.rows) ? b.rows : []).slice(0, MAX_ROWS).map((r) => ({
       name: text(r && r.name, 120),
       type: text(r && r.type, 30),
       hours: num(r && r.hours),
+      real: num(r && r.real),
+      leads: Math.round(num(r && r.leads)),
       rev: num(r && r.rev),
       handle: text(r && r.handle, 30),
     })),
@@ -83,7 +97,7 @@ export default async function handler(req, res) {
     email: p.email,
     phone: p.phone,
     source: "RISEhigHER CEO Capacity Check",
-    tags: ["Capacity Check Completed", `Capacity ${p.status}`.trim()],
+    tags: ["Capacity Check Completed", `Capacity ${p.status}`.trim()].concat(p.hire ? ["Capacity Hire Recommended"] : []),
     capacity_status: p.status,
     capacity_percent: p.utilPct,
     monthly_capacity_hours: p.capacity,
@@ -94,6 +108,11 @@ export default async function handler(req, res) {
     revenue_per_hour: p.revPerHour,
     last_decision: p.decision,
     last_check_date: today(),
+    last_month_revenue: p.revenue,
+    last_month_leads: p.leads,
+    dollars_per_hour: p.perHour,
+    hire_recommended: p.hire ? "Yes" : "No",
+    ai_summary: p.review,
     note: note(p),
   };
 

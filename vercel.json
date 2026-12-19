@@ -64,6 +64,9 @@
     },
     "api/capacity-check.js": {
       "maxDuration": 15
+    },
+    "api/capacity-review.js": {
+      "maxDuration": 120
     }
   },
   "headers": [
