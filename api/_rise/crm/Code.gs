@@ -254,6 +254,9 @@ function missingSettings_(st) {
 }
 
 function hourOf_(label) {
+  // Sheets can turn "9 AM" into a time, so accept a time or a fraction of a day too.
+  if (label instanceof Date && !isNaN(label)) return label.getHours();
+  if (typeof label === 'number' && label >= 0 && label < 1) return Math.round(label * 24) % 24;
   const m = String(label).match(/^(\d{1,2})\s*(AM|PM)$/i);
   if (!m) return 9;
   let h = Number(m[1]) % 12;
@@ -509,7 +512,8 @@ function turnOnSending() {
   removeTriggers_();
   ScriptApp.newTrigger('runNurture').timeBased().everyDays(1).atHour(hourOf_(st.send_hour)).create();
   setSetting_(ss, 'sending', 'On');
-  alert_('Daily sending is on. Every day around ' + st.send_hour + ', the CRM sends any emails that are due, from your own Gmail.\n\nTo start someone, set their Nurture to Start on the Contacts tab.');
+  const h = hourOf_(st.send_hour);
+  alert_('Daily sending is on. Every day around ' + ((h % 12) || 12) + (h < 12 ? ' AM' : ' PM') + ', the CRM sends any emails that are due, from your own Gmail.\n\nTo start someone, set their Nurture to Start on the Contacts tab.');
 }
 
 function turnOffSending() {
