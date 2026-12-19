@@ -47,6 +47,11 @@
       "source": "/exit-tickets",
       "destination": "/exit-ticket-builder",
       "permanent": false
+    },
+    {
+      "source": "/capacity",
+      "destination": "/rise/capacity",
+      "permanent": false
     }
   ],
   "functions": {
@@ -56,6 +61,9 @@
     },
     "api/lessons.js": {
       "includeFiles": "api/_lib/**"
+    },
+    "api/capacity-check.js": {
+      "maxDuration": 15
     }
   },
   "headers": [
@@ -69,6 +77,15 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/rise/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

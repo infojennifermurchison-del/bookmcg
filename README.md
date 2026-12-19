@@ -103,3 +103,53 @@ spec, following each grade's own rules:
 | `EXIT_TICKET_EFFORT` | Optional. `high` (default), `medium`, or `low`. Lower is faster and cheaper. |
 
 To update a skill, replace `api/_lib/skill-g#.md` with the new `SKILL.md`.
+
+## RISEhigHER CEO Capacity Check (member tool)
+
+Lives at `/rise/capacity` (short link `/capacity`). Hidden from search engines
+and left off the public menu. Share it in the Skool classroom under the Scale
+phase and in the monthly check in.
+
+Members fill in their hours, commitments, and a new commitment to simulate.
+Numbers save in their browser as they type. Nothing leaves the device until
+they press **Email me my result**. **Save as PDF** uses the browser's print
+dialog, so it needs no server.
+
+| File | Purpose |
+|------|---------|
+| `rise/capacity.html` | The tool |
+| `api/capacity-check.js` | Checks the result, blocks bots, forwards it to GoHighLevel |
+
+**Vercel environment variable**
+
+| Name | Value |
+|------|-------|
+| `CAPACITY_CHECK_WEBHOOK_URL` | The GoHighLevel Inbound Webhook URL for the workflow below. Until it is set, the Send button tells members sending is not set up yet, and Save as PDF still works. |
+
+**GoHighLevel setup (once)**
+
+1. Settings, Custom Fields, on the Contact: Capacity Status, Capacity Percent,
+   Monthly Capacity Hours, Committed Hours, Available Hours, Considering,
+   Added Hours, Revenue Per Hour, Last Decision, Last Check Date.
+2. Automation, Workflows, new workflow with an **Inbound Webhook** trigger.
+   Copy its URL into the Vercel variable above and redeploy.
+3. Complete the tool once yourself so GoHighLevel captures a sample.
+4. Actions, in order:
+   * Create or Update Contact, matched on `email` (also map `firstName`,
+     `lastName`, `phone`).
+   * Update Contact Field for each custom field, from the incoming keys
+     `capacity_status`, `capacity_percent`, `monthly_capacity_hours`,
+     `committed_hours`, `available_hours`, `considering`, `added_hours`,
+     `revenue_per_hour`, `last_decision`, `last_check_date`.
+   * Add Note from `note` (holds the full commitment list).
+   * Add Tag: `Capacity Check Completed`, plus the status tag from `tags`
+     (`Capacity Room to grow`, `Capacity Be selective`,
+     `Capacity Reallocate before adding`, or `Capacity Reduce commitments`).
+   * Send Email to the contact from your branded domain, using the custom
+     fields above in the body. Add yourself as BCC for the coach copy.
+5. Optional follow up: a second workflow triggered by the tag
+   `Capacity Reduce commitments` or `Capacity Reallocate before adding` that
+   waits a day and offers a coaching session.
+
+The page never sees the webhook URL, so it cannot be copied from the page
+source.

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEO Capacity Check | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A stewardship decision tool for RISEhigHER members. Measure your monthly capacity, then simulate a new client or offer before you say yes.">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* CEO Capacity Check. MCG brand: navy leads, teal accents, orange is the only call to action.
+   Status colors (teal, amber, red) appear only on the capacity scorecard and verdict. */
+:root{
+  --navy:#0D3B66; --navy-deep:#0A2F52; --teal:#00A0A8; --blue:#1D64A6; --sky:#55C4E0; --lemon:#FFD83D;
+  --orange:#FF8A3D; --orange-hover:#F0731F;
+  --ink:#22303C; --muted:#586573; --line:#E4E9EE; --tint:#F6F8FA; --panel:#FFFFFF; --ground:#EEF2F6;
+  --s-healthy:#0E8A8F; --s-developing:#D97706; --s-broken:#DC2626; --s-idle:#586573;
+  --s-healthy-bg:#E3F3F2; --s-developing-bg:#FDF1E2; --s-broken-bg:#FBE6E6;
+  --display:"Poppins",-apple-system,Segoe UI,Roboto,sans-serif;
+  --body:"Source Sans 3",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  color-scheme:dark;
+  --navy:#CFE1F2; --navy-deep:#AFC8E4; --teal:#3FC6CE;
+  --ink:#E7EDF3; --muted:#9FB0BF; --line:#2A3A49; --tint:#17222C; --panel:#1B2730; --ground:#111A22;
+  --s-healthy:#2BB6AE; --s-developing:#F0A54A; --s-broken:#F0736B; --s-idle:#9FB0BF;
+  --s-healthy-bg:#123031; --s-developing-bg:#33240F; --s-broken-bg:#331A1A;
+}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);line-height:1.5;font-size:17px;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+
+/* masthead */
+.masthead{padding:4px 0 2px}
+.brand{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+.masthead h1{font-size:28px;color:var(--navy);margin:6px 0 4px}
+.masthead p{margin:0;color:var(--muted);font-size:15.5px}
+.lemon{height:4px;background:var(--lemon);border:0;border-radius:2px;margin:14px 0 0}
+
+/* dashboard: fixed dark navy hero in both themes */
+.dash{background:#0D3B66;border-radius:18px;padding:18px;margin:18px 0;color:#fff;box-shadow:0 6px 20px rgba(13,59,102,.25)}
+.dash .headline{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dash .dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.6)}
+.dash .headline b{font-family:var(--display);font-size:20px;color:#fff}
+.score-row{display:flex;gap:10px;margin-bottom:14px}
+.score-cell{flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;text-align:center}
+.score-cell .k{font-size:12px;color:#55C4E0;margin-bottom:3px}
+.score-cell .v{font-family:var(--display);font-weight:700;font-size:23px;color:#fff}
+.score-cell .u{font-size:11.5px;opacity:.8}
+.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:999px;transition:width .25s}
+.util-line{font-size:13px;opacity:.9;margin:8px 0 2px}
+.margin-note{font-size:12.5px;opacity:.85;margin-top:8px}
+.ceo-rec{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.ceo-rec b{font-family:var(--display)}
+
+/* cards and fields */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.card.accent{border-color:var(--teal);border-width:1.5px}
+.step{font-family:var(--display);font-weight:700;color:var(--teal);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.card h2{font-size:19px;color:var(--navy);margin-bottom:4px}
+.card .hint{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+input[type=number],input[type=text],input[type=email],input[type=tel],select{width:100%;font-family:var(--body);font-size:16px;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+select{appearance:none;-webkit-appearance:none}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.field-row{display:flex;gap:10px;flex-wrap:wrap}
+.field-row>div{flex:1;min-width:130px}
+.readout{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.readout b{color:var(--ink);font-family:var(--display)}
+
+/* commitments */
+.act{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--tint)}
+.act .top{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.act .top input{flex:1;background:var(--panel);font-weight:600}
+.act .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act .grid label{font-size:12px;color:var(--muted)}
+.act .grid input,.act .grid select{background:var(--panel);padding:9px 10px;font-size:15px}
+.act .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:10px}
+.act .foot select{background:var(--panel);padding:9px 10px;font-size:15px}
+.cat-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.act .mo{font-size:14px;color:var(--muted);white-space:nowrap;padding-bottom:9px}
+.act .mo b{color:var(--ink);font-family:var(--display)}
+.x{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
+.ghost-btn{font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px dashed var(--line);border-radius:10px;padding:11px 14px;width:100%;cursor:pointer}
+.ghost-btn:hover{border-color:var(--teal);color:var(--teal)}
+.legend{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.whywrap{margin-top:14px}
+.whywrap>label{font-size:14px;margin-bottom:6px}
+.whygroup,.goalgroup{display:flex;flex-wrap:wrap;gap:7px}
+.whygroup button,.goalgroup button{font-family:var(--body);font-weight:600;font-size:13.5px;color:var(--muted);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+.whygroup button.on{background:#1D64A6;color:#fff;border-color:#1D64A6}
+.goalgroup button.yes.on{background:#0E8A8F;color:#fff;border-color:#0E8A8F}
+.goalgroup button.no.on{background:#586573;color:#fff;border-color:#586573}
+
+/* verdict (scorecard: status colors allowed here) */
+.verdict{border-radius:16px;padding:18px;margin:16px 0;border:1.5px solid var(--line);background:var(--panel)}
+.verdict .vhead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.verdict .vhead .dot{width:13px;height:13px;border-radius:50%}
+.verdict h3{font-size:20px}
+.verdict .simrow{display:flex;gap:10px;margin:10px 0}
+.verdict .simrow .c{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+.verdict .simrow .c .k{font-size:11.5px;color:var(--muted)}
+.verdict .simrow .c .v{font-family:var(--display);font-weight:700;font-size:19px}
+.verdict p{margin:0 0 6px;font-size:15.5px}
+.verdict .decide{font-family:var(--display);font-weight:700;font-size:16px;margin:10px 0 2px}
+.verdict.idle{background:var(--tint)} .verdict.idle h3{color:var(--muted)}
+.verdict.healthy{background:var(--s-healthy-bg);border-color:var(--s-healthy)} .verdict.healthy h3{color:var(--s-healthy)}
+.verdict.developing{background:var(--s-developing-bg);border-color:var(--s-developing)} .verdict.developing h3{color:var(--s-developing)}
+.verdict.broken{background:var(--s-broken-bg);border-color:var(--s-broken)} .verdict.broken h3{color:var(--s-broken)}
+.cutlist{margin:10px 0 0;padding:0;list-style:none}
+.cutlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.cutlist li b{font-family:var(--display)}
+.cutlead{color:var(--muted);font-size:14px;margin:10px 0 2px}
+
+/* ROOM */
+.room table{width:100%;border-collapse:collapse}
+.room td{padding:8px 0;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+.room td.l{font-family:var(--display);font-weight:700;color:var(--teal);width:124px;white-space:nowrap}
+.room .make{font-family:var(--display);font-weight:700;color:var(--navy);margin-top:12px;font-size:16px}
+.decisions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.decisions span{font-size:13.5px;font-weight:600;color:var(--navy);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+/* finish */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-primary{flex:2;min-width:200px;font-family:var(--display);font-weight:700;font-size:16px;color:#fff;background:#FF8A3D;border:0;border-radius:10px;padding:13px 16px;cursor:pointer}
+.btn-primary:hover{background:#F0731F}
+.btn-primary[disabled]{opacity:.6;cursor:wait}
+.btn-quiet{flex:1;min-width:140px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.btn-quiet:hover{border-color:var(--teal);color:var(--teal)}
+.send-msg{margin:12px 0 0;font-size:15px;min-height:1.5em}
+.send-msg.ok{color:var(--s-healthy);font-weight:600}
+.send-msg.err{color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* scripture and footer */
+.scripture{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--lemon);border-radius:12px;padding:14px 16px;margin:14px 0}
+.scripture .ref{font-family:var(--display);font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px}
+.scripture p{margin:0 0 8px;font-size:15px}
+.scripture .prin{color:var(--muted);font-size:14.5px}
+.scripture .prin b{color:var(--ink)}
+.foot-note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:22px;line-height:1.6}
+.foot-note .v{font-family:var(--display);color:var(--navy);font-weight:600}
+
+.print-only{display:none}
+@media print{
+  :root{color-scheme:light;--navy:#0D3B66;--teal:#00A0A8;--ink:#22303C;--muted:#586573;--line:#E4E9EE;--tint:#F6F8FA;--panel:#FFFFFF;--ground:#FFFFFF;
+    --s-healthy:#0E8A8F;--s-developing:#D97706;--s-broken:#DC2626;--s-healthy-bg:#E3F3F2;--s-developing-bg:#FDF1E2;--s-broken-bg:#FBE6E6}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:13px}
+  .wrap{max-width:none;padding:0}
+  .no-print,.x,#addBtn{display:none!important}
+  .print-only{display:block;color:#586573;font-size:13px;margin-top:6px}
+  .card,.verdict,.dash,.act,.scripture{break-inside:avoid;box-shadow:none}
+  input,select{border:0!important;background:transparent!important;padding:2px 0!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="brand">RISEhigHER Network</div>
+  <h1>CEO Capacity Check</h1>
+  <p>Measure your margin. Protect your energy. Make profitable decisions.</p>
+  <p class="print-only" id="printFor"></p>
+  <hr class="lemon">
+</header>
+
+<section class="dash" aria-label="Your capacity">
+  <div class="headline"><span class="dot" id="dDot"></span><b id="dStatus">Start with Step 1</b></div>
+  <div class="score-row">
+    <div class="score-cell"><div class="k">Monthly capacity</div><div class="v num" id="capVal">0</div><div class="u">hours</div></div>
+    <div class="score-cell"><div class="k">Committed</div><div class="v num" id="comVal">0</div><div class="u">hours</div></div>
+    <div class="score-cell"><div class="k">Available</div><div class="v num" id="availVal">0</div><div class="u">hours</div></div>
+  </div>
+  <div class="util-line" id="utilPct">0% of capacity committed</div>
+  <div class="bar"><i id="utilBar"></i></div>
+  <div class="margin-note" id="marginNote"></div>
+  <div class="ceo-rec"><b>CEO note. </b><span id="ceoRec"></span></div>
+</section>
+
+<section class="card">
+  <div class="step">Step 1</div>
+  <h2>Your real hours</h2>
+  <p class="hint">Not the hours you wish you had. The hours you can truly give the business right now.</p>
+  <div class="field-row">
+    <div><label for="hpw">Hours a week for the business</label><input type="number" id="hpw" min="0" step="0.5" inputmode="decimal" placeholder="For example, 10"></div>
+    <div><label for="margin">Margin a week kept for rest</label><input type="number" id="margin" min="0" step="0.5" inputmode="decimal" placeholder="For example, 2"></div>
+  </div>
+  <p class="readout">That is <b class="num" id="availReadout">0</b> working hours a month, with <b class="num" id="marginReadout">0</b> protected for rest and the unexpected.</p>
+</section>
+
+<section class="card">
+  <div class="step">Step 2</div>
+  <h2>Where your time goes</h2>
+  <p class="hint">Minutes each time and times a month. Pick a type. The dollars and the handle are optional. Fill them in when you want to see what pays and what to hand off. Use your real numbers, not your best month.</p>
+  <div id="activities"></div>
+  <button type="button" id="addBtn" class="ghost-btn">Add a commitment</button>
+  <p class="readout" id="typeReadout"></p>
+  <p class="legend"><b>Revenue</b> generates income. <b>Impact</b> builds authority and relationships. <b>Systems</b> make the business run better. <b>Energy</b> protects you and is not counted as work.</p>
+</section>
+
+<section class="card accent">
+  <div class="step">Step 3</div>
+  <h2>New commitment simulator</h2>
+  <p class="hint">A new client, offer, or standing responsibility. See what saying yes would do before you say it.</p>
+  <div style="margin-bottom:10px"><label for="simName">What are you considering?</label><input type="text" id="simName" placeholder="New client, new offer, new group" style="font-weight:600"></div>
+  <div class="field-row">
+    <div><label for="simDel">Delivery minutes each</label><input type="number" id="simDel" min="0" step="5" inputmode="numeric"></div>
+    <div><label for="simTimes">Times a month</label><input type="number" id="simTimes" min="0" step="1" inputmode="numeric"></div>
+  </div>
+  <div class="field-row" style="margin-top:10px">
+    <div><label for="simSup">Support minutes each</label><input type="number" id="simSup" min="0" step="5" inputmode="numeric"></div>
+    <div><label for="simRev">Monthly revenue, if any</label><input type="number" id="simRev" min="0" step="5" inputmode="numeric"></div>
+  </div>
+  <p class="legend">Support is prep, notes, follow up, and travel. A one hour session is rarely one hour.</p>
+  <div class="whywrap">
+    <label>Why are you considering this?</label>
+    <div class="whygroup" id="whyGroup" role="group" aria-label="Why you are considering this">
+      <button type="button" data-w="revenue">Grows my revenue</button>
+      <button type="button" data-w="calling">Serves my calling</button>
+      <button type="button" data-w="asked">Someone asked me</button>
+      <button type="button" data-w="urgent">It feels urgent</button>
+      <button type="button" data-w="unsure">Not sure yet</button>
+    </div>
+  </div>
+  <div class="whywrap">
+    <label>Does it fit a goal you have right now?</label>
+    <div class="goalgroup" id="goalGroup" role="group" aria-label="Does it fit a current goal">
+      <button type="button" class="yes" data-g="yes">Yes</button>
+      <button type="button" class="no" data-g="no">No</button>
+    </div>
+  </div>
+</section>
+
+<section class="verdict idle" id="verdict" aria-live="polite">
+  <div class="vhead"><h3>Simulate a commitment above</h3></div>
+  <p id="vBody">Fill in Step 3 and this shows the hours, your new capacity, the revenue per hour, and whether to accept, defer, delegate, replace, or decline.</p>
+  <div id="vSim"></div>
+  <p id="vBody2"></p>
+  <div id="vDecide" class="decide"></div>
+  <div id="vCuts"></div>
+</section>
+
+<section class="card room">
+  <h2>Before you say yes, make ROOM</h2>
+  <p class="hint">Run every new ask through four questions.</p>
+  <table><tbody>
+    <tr><td class="l">R. Revenue</td><td>Will this generate or support revenue?</td></tr>
+    <tr><td class="l">O. Objective</td><td>Does it fit the goals I have right now?</td></tr>
+    <tr><td class="l">O. Obligations</td><td>What that I already carry will this affect?</td></tr>
+    <tr><td class="l">M. Margin</td><td>Will I still have room for rest and the unexpected?</td></tr>
+  </tbody></table>
+  <div class="make">Then choose one.</div>
+  <div class="decisions"><span>Accept</span><span>Defer</span><span>Delegate</span><span>Replace</span><span>Decline</span></div>
+</section>
+
+<section class="card no-print" id="doneCard">
+  <div class="step">Finish</div>
+  <h2>Send me my result</h2>
+  <p class="hint">You get your result by email, and your RISEhigHER coach gets a copy so your next session starts where you are.</p>
+  <form id="sendForm" novalidate>
+    <div class="field-row">
+      <div><label for="fName">Your name</label><input type="text" id="fName" autocomplete="name" required></div>
+      <div><label for="fEmail">Your email</label><input type="email" id="fEmail" autocomplete="email" inputmode="email" required></div>
+    </div>
+    <div class="field-row" style="margin-top:10px">
+      <div><label for="fPhone">Phone, optional</label><input type="tel" id="fPhone" autocomplete="tel" inputmode="tel"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="fWebsite">Leave this empty</label><input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></div>
+    <div class="btn-row">
+      <button type="submit" id="sendBtn" class="btn-primary">Email me my result</button>
+      <button type="button" id="pdfBtn" class="btn-quiet">Save as PDF</button>
+    </div>
+    <p class="send-msg" id="sendMsg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<aside class="scripture">
+  <div class="ref">Exodus 18 verses 17 to 18</div>
+  <p>Jethro told Moses, what you are doing is not good. You and these people will only wear yourselves out, for the work is too heavy for you. You cannot handle it alone.</p>
+  <p class="prin"><b>Everything you are capable of doing is not necessarily yours to do.</b> Measure your margin before you carry one more thing.</p>
+</aside>
+
+<p class="foot-note">
+  <span class="v">Steward your time the way you steward your money.</span><br>
+  Revisit this monthly, and before any new offer, client, partnership, or responsibility. In the RISE Framework this lives under Scale.<br>
+  Your numbers save on this device as you type. They leave it only when you press Email me my result, and then they go to you and your RISEhigHER coach. Keep client details to the topic and the next step only.<br>
+  <a href="/privacy">Privacy</a> &nbsp;·&nbsp; RISEhigHER Network by <a href="/">Murchison Consulting Group</a>
+</p>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "rise_capacity_check_v1";
+var WPM = 4.3;
+var CATS = {
+  revenue:{label:"Revenue", color:"#00A0A8"},
+  impact:{label:"Impact", color:"#1D64A6"},
+  systems:{label:"Systems", color:"#55C4E0"},
+  energy:{label:"Energy", color:"#F2C94C"}
+};
+var HANDLES = {keep:"Keep", delegate:"Delegate", automate:"Automate", reduce:"Reduce", drop:"Drop"};
+var PLACEHOLDERS = ["Client sessions", "Content and posts", "Admin and email"];
+
+function blankAct(cat){ return {name:"", min:0, times:0, cat:cat||"impact", rev:0, handle:"keep"}; }
+function defaults(){
+  return {
+    hpw:0, margin:0,
+    acts:[blankAct("revenue"), blankAct("impact"), blankAct("systems")],
+    sim:{name:"", del:0, times:0, sup:0, rev:0, why:"", fitsGoal:null},
+    contact:{name:"", email:"", phone:""}
+  };
+}
+function load(){
+  try{
+    var s = JSON.parse(localStorage.getItem(KEY));
+    if(s && Array.isArray(s.acts)){
+      var d = defaults();
+      s.sim = Object.assign(d.sim, s.sim||{});
+      s.contact = Object.assign(d.contact, s.contact||{});
+      s.acts.forEach(function(a){ a.cat = CATS[a.cat] ? a.cat : "impact"; a.rev = a.rev||0; a.handle = HANDLES[a.handle] ? a.handle : "keep"; });
+      return s;
+    }
+  }catch(e){}
+  return defaults();
+}
+var state = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+var r1 = function(n){ return Math.round(n*10)/10; };
+var u = function(n){ return r1(n) + " " + (Math.abs(r1(n)-1)<1e-9 ? "hour" : "hours"); };
+var hrs = function(a){ return ((+a.min||0)*(+a.times||0))/60; };
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* Four capacity tiers share the three brand status colors: two middle tiers are amber. */
+function tier(util, cap){
+  if(!(cap>0)) return {k:"idle", word:"Start with Step 1", rec:"Enter the hours you can truly give the business each week, then list where they go."};
+  if(util<=75) return {k:"healthy", word:"Room to grow", rec:"You have margin. You can take on more without strain, as long as it fits your goals."};
+  if(util<=90) return {k:"developing", word:"Be selective", rec:"You are filling up. Only say yes to what truly fits your goals, and protect your rest."};
+  if(util<=100) return {k:"developing", word:"Reallocate before adding", rec:"You are nearly full. Move, delegate, or drop something before you accept anything new."};
+  return {k:"broken", word:"Reduce commitments", rec:"You are over capacity. Protect your health first. Take something off before you add."};
+}
+var tierColor = {idle:"var(--s-idle)", healthy:"var(--s-healthy)", developing:"var(--s-developing)", broken:"var(--s-broken)"};
+var dashColor = {idle:"rgba(255,255,255,.35)", healthy:"#2BB6AE", developing:"#F0A54A", broken:"#F0736B"};
+
+function committedActs(){ return state.acts.filter(function(a){ return a.cat!=="energy"; }); }
+
+function renderActs(){
+  var box = $("activities"); box.innerHTML = "";
+  var catOpts = Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].label+'</option>'; }).join("");
+  var hOpts = Object.keys(HANDLES).map(function(k){ return '<option value="'+k+'">'+HANDLES[k]+'</option>'; }).join("");
+  state.acts.forEach(function(a, i){
+    var el = document.createElement("div"); el.className = "act";
+    var ph = PLACEHOLDERS[i] || "Name this commitment";
+    el.innerHTML =
+      '<div class="top"><input type="text" data-f="name" aria-label="Commitment name" placeholder="'+esc(ph)+'"><button type="button" class="x" title="Remove" aria-label="Remove this commitment" data-x>&times;</button></div>'+
+      '<div class="grid">'+
+        '<div><label>Minutes each</label><input type="number" min="0" step="5" inputmode="numeric" data-f="min"></div>'+
+        '<div><label>Times a month</label><input type="number" min="0" step="1" inputmode="numeric" data-f="times"></div>'+
+        '<div><label>Type</label><select data-f="cat">'+catOpts+'</select></div>'+
+        '<div><label>Dollars a month</label><input type="number" min="0" step="5" inputmode="numeric" data-f="rev" placeholder="optional"></div>'+
+      '</div>'+
+      '<div class="foot">'+
+        '<div style="flex:1"><label style="font-size:12px;color:var(--muted)">If you are full, this can be</label><select data-f="handle">'+hOpts+'</select></div>'+
+        '<div class="mo"><span class="cat-dot"></span>= <b class="num"></b> hrs</div>'+
+      '</div>';
+    var q = function(s){ return el.querySelector(s); };
+    var paint = function(){ q('.mo b').textContent = r1(hrs(a)); q('.cat-dot').style.background = CATS[a.cat].color; };
+    q('[data-f=name]').value = a.name;
+    q('[data-f=min]').value = a.min || "";
+    q('[data-f=times]').value = a.times || "";
+    q('[data-f=cat]').value = a.cat;
+    q('[data-f=rev]').value = a.rev || "";
+    q('[data-f=handle]').value = a.handle;
+    paint();
+    q('[data-f=name]').addEventListener('input', function(e){ a.name = e.target.value; recalc(); save(); });
+    q('[data-f=min]').addEventListener('input', function(e){ a.min = +e.target.value||0; paint(); recalc(); save(); });
+    q('[data-f=times]').addEventListener('input', function(e){ a.times = +e.target.value||0; paint(); recalc(); save(); });
+    q('[data-f=cat]').addEventListener('change', function(e){ a.cat = e.target.value; paint(); recalc(); save(); });
+    q('[data-f=rev]').addEventListener('input', function(e){ a.rev = +e.target.value||0; recalc(); save(); });
+    q('[data-f=handle]').addEventListener('change', function(e){ a.handle = e.target.value; recalc(); save(); });
+    q('[data-x]').addEventListener('click', function(){ state.acts.splice(i,1); renderActs(); recalc(); save(); });
+    box.appendChild(el);
+  });
+}
+
+var result = {};
+
+function recalc(){
+  var cap = (+state.hpw||0)*WPM;
+  var marginRes = (+state.margin||0)*WPM;
+  var committed = committedActs().reduce(function(s,a){ return s+hrs(a); }, 0);
+  var energy = state.acts.filter(function(a){ return a.cat==="energy"; }).reduce(function(s,a){ return s+hrs(a); }, 0);
+  var avail = cap - committed;
+  var util = cap>0 ? committed/cap*100 : 0;
+  var t = tier(util, cap);
+
+  $("capVal").textContent = r1(cap);
+  $("comVal").textContent = r1(committed);
+  $("availVal").textContent = r1(avail);
+  $("availReadout").textContent = r1(cap);
+  $("marginReadout").textContent = r1(marginRes);
+  $("utilPct").textContent = Math.round(util) + "% of capacity committed";
+  $("utilBar").style.width = Math.min(util,100) + "%";
+  $("utilBar").style.background = dashColor[t.k];
+  $("dDot").style.background = dashColor[t.k];
+  $("dStatus").textContent = t.word;
+  $("ceoRec").textContent = t.rec;
+  $("marginNote").textContent = cap>0
+    ? (r1(avail) + " hours available now. " + r1(marginRes) + " of those are your protected rest margin." + (energy>0 ? " " + r1(energy) + " energy hours are tracked but not counted as work." : ""))
+    : "";
+
+  var byCat = {};
+  committedActs().forEach(function(a){ byCat[a.cat] = (byCat[a.cat]||0) + hrs(a); });
+  var parts = Object.keys(CATS).filter(function(k){ return byCat[k]; }).map(function(k){ return CATS[k].label + " " + r1(byCat[k]) + "h"; });
+  $("typeReadout").textContent = parts.length ? ("Committed by type: " + parts.join(", ")) : "";
+
+  result = {
+    capacity:r1(cap), committed:r1(committed), available:r1(avail), utilPct:Math.round(util),
+    status:t.word, newThing:"", addedHours:0, revPerHour:"", decision:""
+  };
+
+  var s = state.sim;
+  var added = ((+s.del||0)+(+s.sup||0))*(+s.times||0)/60;
+  var v = $("verdict"), vb = $("vBody"), vsim = $("vSim"), vc = $("vCuts");
+  v.className = "verdict"; vsim.innerHTML = ""; vc.innerHTML = ""; $("vBody2").textContent = ""; $("vDecide").textContent = "";
+  if(added<=0){
+    v.classList.add("idle");
+    v.querySelector('.vhead').innerHTML = '<h3>Simulate a commitment above</h3>';
+    vb.textContent = "Fill in Step 3 and this shows the hours, your new capacity, the revenue per hour, and whether to accept, defer, delegate, replace, or decline.";
+    return;
+  }
+  if(!(cap>0)){
+    v.classList.add("idle");
+    v.querySelector('.vhead').innerHTML = '<h3>Add your hours first</h3>';
+    vb.textContent = "Step 1 tells this tool how much room you have. Without it, every yes looks too big.";
+    return;
+  }
+  var newCommitted = committed + added;
+  var newUtil = newCommitted/cap*100;
+  var nt = tier(newUtil, cap);
+  var revPerHour = (+s.rev>0) ? (+s.rev/added) : null;
+  var name = (s.name||"").trim() || "This";
+
+  v.classList.add(nt.k);
+  v.querySelector('.vhead').innerHTML = '<span class="dot" style="background:'+tierColor[nt.k]+'"></span><h3>'+esc(nt.word)+'</h3>';
+  vb.textContent = name + " adds about " + u(added) + " a month.";
+  vsim.innerHTML = '<div class="simrow">'+
+    '<div class="c"><div class="k">New capacity used</div><div class="v num" style="color:'+tierColor[nt.k]+'">'+Math.round(newUtil)+'%</div></div>'+
+    '<div class="c"><div class="k">Added hours</div><div class="v num">'+r1(added)+'</div></div>'+
+    '<div class="c"><div class="k">Revenue per hour</div><div class="v num">'+(revPerHour!=null ? ("$"+Math.round(revPerHour)) : "none")+'</div></div>'+
+  '</div>';
+
+  var roomy = newUtil<=90;
+  var why = s.why, goal = s.fitsGoal;
+  var strong = (why==="revenue"||why==="calling");
+  var weak = (why==="asked"||why==="urgent"||why==="unsure");
+  var fits = (goal===true)||(goal==null&&strong);
+  var misfit = (goal===false)||weak;
+  var over = Math.max(newCommitted-cap, 0);
+  var decide, body2 = "";
+  if(roomy && fits && !misfit){
+    decide = newUtil<=75 ? "Accept." : "Accept, and let it be one of your last yeses.";
+    body2 = newUtil<=75 ? "It fits your hours and your goal. Protect your rest margin and move." : "It fits your goal, but you are filling up. Say yes to this and guard the rest of your calendar.";
+  } else if(roomy && misfit){
+    var tail = why==="asked" ? ", and you are looking at it because someone asked" : why==="urgent" ? ", and it only feels urgent" : why==="unsure" ? ", and you are not sure of it yet" : "";
+    decide = "Defer, or decline.";
+    body2 = "You have the hours, but this is not what you are building toward right now" + tail + ". Having the time is not a reason to give it away. Ask if this is the best use of those hours.";
+  } else if(roomy){
+    decide = "Defer until you know why.";
+    body2 = "You have the hours. Tell it why above and whether it fits a goal, and this will sharpen the call.";
+  } else if(fits){
+    decide = "Replace, do not add.";
+    body2 = "This fits your calling, but it takes you to about " + Math.round(newUtil) + " percent of capacity" + (over>0 ? ", roughly " + u(over) + " over" : "") + ". If you say yes, take something off for it. Do not pile it on a full plate.";
+  } else {
+    decide = "Decline, or not yet.";
+    body2 = "This is beyond your capacity and it is not what you are building toward. " + (over>0 ? "You would be about " + u(over) + " over. " : "") + "This is a clear no for now.";
+  }
+  if(why===""&&goal==null&&!(roomy&&!fits&&!misfit)){ body2 += " Tell it why above to sharpen this call."; }
+  if(revPerHour!=null){ body2 += " At this rate you earn about $" + Math.round(revPerHour) + " per committed hour, before expenses and taxes."; }
+  $("vBody2").textContent = body2;
+  $("vDecide").textContent = "Decision: " + decide;
+  if(newUtil>90){ freeList(vc, Math.max(newCommitted-(cap-marginRes), newCommitted-cap)); }
+
+  result.newThing = (s.name||"").trim() || "A new commitment";
+  result.addedHours = r1(added);
+  result.revPerHour = revPerHour!=null ? Math.round(revPerHour) : "";
+  result.decision = decide;
+}
+
+function freeList(box, need){
+  var movable = committedActs().filter(function(a){ return hrs(a)>0 && (a.handle!=="keep" || a.cat!=="revenue"); })
+    .map(function(a){ return {a:a, free:(a.handle==="reduce"||a.handle==="keep") ? hrs(a)/2 : hrs(a)}; })
+    .sort(function(x,y){ return y.free-x.free; });
+  var lead = document.createElement("p"); lead.className = "cutlead";
+  if(movable.length){
+    lead.textContent = need>0.05
+      ? "Where to find about " + u(need) + ". Start with what you can hand off or do less of."
+      : "You are not over yet, but you are at the edge. If you say yes, make room here first.";
+    box.appendChild(lead);
+    var ul = document.createElement("ul"); ul.className = "cutlist";
+    movable.slice(0,5).forEach(function(m){
+      var verb = m.a.handle!=="keep" ? HANDLES[m.a.handle].toLowerCase() : "cut back";
+      var li = document.createElement("li");
+      li.innerHTML = '<span>'+esc(m.a.name||"Untitled")+'<br><span style="color:var(--muted);font-size:13px">'+CATS[m.a.cat].label+', '+verb+', frees about '+r1(m.free)+'h</span></span><b class="num">'+r1(hrs(m.a))+' h</b>';
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  } else {
+    lead.textContent = "Everything is marked keep and earns. The hours would have to come from raising your price so fewer hours earn the same money, or from saying not yet.";
+    box.appendChild(lead);
+  }
+}
+
+function bindTop(){
+  var s = state.sim;
+  $("hpw").value = state.hpw || ""; $("margin").value = state.margin || "";
+  $("simName").value = s.name||""; $("simDel").value = s.del||""; $("simTimes").value = s.times||""; $("simSup").value = s.sup||""; $("simRev").value = s.rev||"";
+  $("fName").value = state.contact.name||""; $("fEmail").value = state.contact.email||""; $("fPhone").value = state.contact.phone||"";
+  var num = function(id, set){ $(id).addEventListener('input', function(e){ set(+e.target.value||0); recalc(); save(); }); };
+  num("hpw", function(v){ state.hpw = v; });
+  num("margin", function(v){ state.margin = v; });
+  num("simDel", function(v){ s.del = v; });
+  num("simTimes", function(v){ s.times = v; });
+  num("simSup", function(v){ s.sup = v; });
+  num("simRev", function(v){ s.rev = v; });
+  $("simName").addEventListener('input', function(e){ s.name = e.target.value; recalc(); save(); });
+  var paintWhy = function(){ document.querySelectorAll('#whyGroup button').forEach(function(b){ b.classList.toggle('on', b.dataset.w===s.why); b.setAttribute('aria-pressed', b.dataset.w===s.why); }); };
+  var paintGoal = function(){ document.querySelectorAll('#goalGroup button').forEach(function(b){ var on = (b.dataset.g==='yes'&&s.fitsGoal===true)||(b.dataset.g==='no'&&s.fitsGoal===false); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  document.querySelectorAll('#whyGroup button').forEach(function(b){ b.addEventListener('click', function(){ s.why = (s.why===b.dataset.w ? "" : b.dataset.w); paintWhy(); recalc(); save(); }); });
+  document.querySelectorAll('#goalGroup button').forEach(function(b){ b.addEventListener('click', function(){ var val = b.dataset.g==='yes'; s.fitsGoal = (s.fitsGoal===val ? null : val); paintGoal(); recalc(); save(); }); });
+  paintWhy(); paintGoal();
+  $("addBtn").addEventListener('click', function(){ state.acts.push(blankAct("impact")); renderActs(); recalc(); save(); var ins = document.querySelectorAll('#activities .act input[data-f=name]'); if(ins.length) ins[ins.length-1].focus(); });
+}
+
+function bindFinish(){
+  var msg = $("sendMsg"), btn = $("sendBtn");
+  ["fName","fEmail","fPhone"].forEach(function(id){
+    $(id).addEventListener('input', function(){ state.contact = {name:$("fName").value.trim(), email:$("fEmail").value.trim(), phone:$("fPhone").value.trim()}; save(); });
+  });
+  $("pdfBtn").addEventListener('click', function(){
+    var who = $("fName").value.trim();
+    $("printFor").textContent = (who ? "Prepared for " + who + ", " : "") + new Date().toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+    window.print();
+  });
+  $("sendForm").addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.className = "send-msg"; msg.textContent = "";
+    var email = $("fEmail").value.trim();
+    if(!(+state.hpw>0)){ msg.className = "send-msg err"; msg.textContent = "Add your hours in Step 1 first, so your result means something."; $("hpw").focus(); return; }
+    if(!$("fName").value.trim()){ msg.className = "send-msg err"; msg.textContent = "Please add your name."; $("fName").focus(); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.className = "send-msg err"; msg.textContent = "Please add a valid email so we can send your result."; $("fEmail").focus(); return; }
+    recalc();
+    var payload = Object.assign({}, result, {
+      name:$("fName").value.trim(), email:email, phone:$("fPhone").value.trim(), website:$("fWebsite").value,
+      rows: state.acts.filter(function(a){ return hrs(a)>0 || a.name; }).map(function(a){ return {name:a.name, type:CATS[a.cat].label, hours:r1(hrs(a)), rev:a.rev||0, handle:HANDLES[a.handle]}; })
+    });
+    btn.disabled = true; btn.textContent = "Sending...";
+    fetch("/api/capacity-check", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
+      .then(function(res){
+        if(res && res.ok){ msg.className = "send-msg ok"; msg.textContent = "Sent. Your result will land in your inbox in a few minutes."; btn.textContent = "Sent"; setTimeout(function(){ btn.disabled = false; btn.textContent = "Email me my result"; }, 4000); }
+        else { var er = new Error((res && res.error) || ""); er.fromServer = true; throw er; }
+      })
+      .catch(function(err){
+        msg.className = "send-msg err";
+        msg.textContent = (err && err.fromServer && err.message) || "We could not send that just now. Your numbers are saved on this device. Please try again in a minute, or use Save as PDF.";
+        btn.disabled = false; btn.textContent = "Email me my result";
+      });
+  });
+}
+
+bindTop(); renderActs(); recalc(); bindFinish();
+})();
+</script>
+</body>
+</html>
