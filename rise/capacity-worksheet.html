@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Month Worksheet | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D3B66; --teal:#00A0A8; --teal-deep:#0E7A80; --blue:#1D64A6; --sky:#55C4E0; --lemon:#FFD83D;
+  --orange:#FF8A3D; --orange-hover:#F0731F;
+  --ink:#22303C; --muted:#586573; --line:#E4E9EE; --tint:#F6F8FA; --white:#FFFFFF;
+  --display:"Poppins",-apple-system,Segoe UI,Roboto,sans-serif;
+  --body:"Source Sans 3",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EEF2F6;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.sheet{max-width:1000px;margin:0 auto;background:var(--white);padding:26px 26px 36px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+.brand{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+h1{font-size:27px;margin:6px 0 4px}
+.lede{color:var(--muted);margin:0}
+.lemon{height:4px;background:var(--lemon);border:0;border-radius:2px;margin:14px 0 4px}
+h2{font-size:18px;margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px}
+h3{font-size:15px;margin:0 0 4px}
+p{margin:0 0 8px}
+ul{margin:0;padding-left:20px}
+li{margin:0 0 4px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box p,.box li{font-size:15px}
+.callout{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--lemon);border-radius:12px;padding:12px 14px;margin:12px 0}
+.check{list-style:none;padding:0;columns:2;column-gap:24px}
+@media (max-width:760px){.check{columns:1}}
+.check li{break-inside:avoid;padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:1.5px solid var(--navy);border-radius:3px}
+.life{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.life{grid-template-columns:1fr}}
+.blank{display:block;border-bottom:1.5px solid var(--muted);height:30px;margin-top:4px}
+.legend{font-size:14px;color:var(--muted);margin:0 0 6px}
+.legend b{color:var(--navy);font-family:var(--display)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:820px}
+th{font-family:var(--display);font-weight:600;font-size:12px;line-height:1.25;text-align:left;color:#fff;background:var(--navy);padding:7px 6px;vertical-align:bottom}
+th small{display:block;font-family:var(--body);font-weight:400;opacity:.85}
+td{border:1px solid var(--line);height:34px;padding:4px 6px}
+td.yn{text-align:center;color:var(--muted);font-size:12px;white-space:nowrap}
+tr.ex td{background:var(--tint);color:var(--muted);font-style:italic;font-size:13px}
+tr.ex td.yn{font-style:normal}
+.cta{display:inline-block;font-family:var(--display);font-weight:700;font-size:16px;color:#fff;background:var(--orange);text-decoration:none;border-radius:10px;padding:12px 20px;margin:8px 10px 0 0}
+.cta:hover{background:var(--orange-hover)}
+.quiet{display:inline-block;font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0 0;cursor:pointer;text-decoration:none}
+.quiet:hover{border-color:var(--teal);color:var(--teal)}
+.foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+.pagebreak{height:0}
+@page{size:letter landscape;margin:0.45in}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12px;line-height:1.4}
+  .sheet{max-width:none;padding:0}
+  .no-print{display:none!important}
+  h1{font-size:21px} h2{font-size:14.5px;margin:12px 0 6px} h2 .n{width:22px;height:22px;font-size:12px} h3{font-size:12.5px}
+  .box p,.box li,.check li{font-size:11.5px}
+  .cols,.life{grid-template-columns:repeat(3,1fr)}
+  .check{columns:2}
+  .pagebreak{break-after:page}
+  table{min-width:0;font-size:11px}
+  td{height:30px}
+  tr{break-inside:avoid}
+  .tablewrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<div class="brand">RISEhigHER Network</div>
+<h1>Last Month Worksheet</h1>
+<p class="lede">Fill this out before you open the CEO Capacity Check. You are not tracking anything new. You are looking back at last month with what you already have: your bank app, your phone, and your inbox. Plan on 20 minutes and a cup of coffee.</p>
+<p class="no-print">
+  <a class="cta" href="/rise/capacity">Open the Capacity Check</a>
+  <a class="quiet" href="/assets/capacity-worksheet.pdf" download>Download the PDF</a>
+  <button type="button" class="quiet" onclick="window.print()">Print this worksheet</button>
+</p>
+<hr class="lemon">
+
+<h2><span class="n">1</span>Where to look</h2>
+<div class="cols">
+  <div class="box">
+    <h3>Dollars</h3>
+    <ul>
+      <li>Bank deposits for last month</li>
+      <li>Cash App, PayPal, Venmo, Zelle, Square, Stripe</li>
+      <li>Invoices you sent and got paid</li>
+    </ul>
+    <p style="margin-top:6px">Count money that came in last month. Write it next to what earned it.</p>
+  </div>
+  <div class="box">
+    <h3>Leads</h3>
+    <ul>
+      <li>DMs and texts asking how to work with you</li>
+      <li>Calls booked on your calendar link</li>
+      <li>Form fills and email signups</li>
+    </ul>
+    <p style="margin-top:6px"><b>A lead</b> is someone who gave you their contact info, booked a call, or messaged you asking how to work with you. Likes and views do not count.</p>
+  </div>
+  <div class="box">
+    <h3>Time</h3>
+    <ul>
+      <li>Your texts and sent emails</li>
+      <li>Photos in your camera roll</li>
+      <li>Receipts, mileage, and your calendar if you keep one</li>
+    </ul>
+    <p style="margin-top:6px">For each thing, guess the minutes for one time, then count how many times. A good guess beats a blank.</p>
+  </div>
+</div>
+
+<div class="callout">
+  <h3>How to count the work behind the work</h3>
+  <p style="margin:0">Notes, invoicing, content prep, and live prep are real hours. Time one of them, or make your best guess, and multiply. If notes take 15 minutes after each of 12 sessions, that is 15 minutes, 12 times. Write it as its own row and mark it <b>S</b> for support, then write which activity it supports. The tool adds those hours to that activity, so you see what it really costs you.</p>
+</div>
+
+<h2><span class="n">2</span>Do not forget</h2>
+<ul class="check">
+  <li>Client sessions, calls, and visits</li>
+  <li>Travel and drive time to clients</li>
+  <li>Session notes and follow up emails</li>
+  <li>Invoicing, bookkeeping, and chasing payments</li>
+  <li>Content you made: posts, videos, emails, flyers</li>
+  <li>Live streams, and the prep before them</li>
+  <li>Answering DMs, comments, and texts</li>
+  <li>Discovery calls that did not turn into a sale</li>
+  <li>Proposals and quotes</li>
+  <li>Meetings, networking, and events</li>
+  <li>Classes or coaching you took for the business</li>
+  <li>Favors and free work you said yes to</li>
+  <li>Promises you made and have not started yet</li>
+  <li>Partnerships and side projects with other people</li>
+</ul>
+
+<h2><span class="n">3</span>Life first</h2>
+<p>Before the business gets a single hour, write down what life already takes in a normal week.</p>
+<div class="life">
+  <div><b>Job, family, church, and personal life</b><span class="blank"></span><span class="legend">hours a week</span></div>
+  <div><b>Hours truly left for the business</b><span class="blank"></span><span class="legend">hours a week</span></div>
+  <div><b>Of those, hours to keep empty</b><span class="blank"></span><span class="legend">hours a week, usually 1 to 3</span></div>
+</div>
+
+<div class="pagebreak"></div>
+
+<h2><span class="n">4</span>What you did last month</h2>
+<p class="legend">Role: <b>M</b> makes money &nbsp; <b>L</b> brings in leads &nbsp; <b>S</b> supports another activity &nbsp; <b>P</b> protects me (rest, family, church). Fill in dollars for M rows and leads for L rows. Write 0 if it brought in nothing. That is useful too.</p>
+<div class="tablewrap">
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%">Activity</th>
+      <th style="width:6%">Role<small>M L S P</small></th>
+      <th style="width:14%">If S, which activity</th>
+      <th style="width:8%">Minutes each time</th>
+      <th style="width:8%">Times last month</th>
+      <th style="width:8%">Dollars</th>
+      <th style="width:7%">Leads</th>
+      <th style="width:13%">Could someone else do it?</th>
+      <th style="width:14%">Could you write the steps down?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="ex"><td>Example: Client sessions</td><td>M</td><td></td><td>60</td><td>12</td><td>$1,200</td><td></td><td class="yn">Yes &nbsp; <b>No</b></td><td class="yn">Yes &nbsp; <b>No</b></td></tr>
+    <tr class="ex"><td>Example: Session notes and invoices</td><td>S</td><td>Client sessions</td><td>30</td><td>12</td><td></td><td></td><td class="yn"><b>Yes</b> &nbsp; No</td><td class="yn"><b>Yes</b> &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="yn">Yes &nbsp; No</td><td class="yn">Yes &nbsp; No</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="legend" style="margin-top:8px"><b>Could you write the steps down?</b> Answer yes if you do it the same basic way each time, even when the details change for each client. A checklist or a template could carry it. Answer no only if it truly takes your judgment from scratch every time. Use roles, not names, for your clients.</p>
+
+<p class="foot">Now open the CEO Capacity Check at bookmcg.com/capacity and copy each row in. &nbsp;·&nbsp; RISEhigHER Network by Murchison Consulting Group</p>
+</main>
+</body>
+</html>

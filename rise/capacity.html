@@ -180,6 +180,40 @@ details.how b{color:var(--ink)}
   .card,.verdict,.dash,.act,.scripture{break-inside:avoid;box-shadow:none}
   input,select{border:0!important;background:transparent!important;padding:2px 0!important}
 }
+
+/* v2: last month, roles, results, CEO review */
+.warn{margin-top:10px;font-size:14px;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--lemon);border-radius:8px;padding:8px 10px}
+.warn:empty{display:none}
+.act .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.act .row2 label,.act .one label{font-size:12px;color:var(--muted)}
+.act .row2 input,.act .row2 select,.act .one input,.act .one select{background:var(--panel);padding:9px 10px;font-size:15px}
+.act .one{margin-top:8px}
+.act textarea,.card textarea{width:100%;font-family:var(--body);font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px;resize:vertical;min-height:44px}
+.card textarea{background:var(--tint);min-height:84px}
+.hide{display:none!important}
+.res table{width:100%;border-collapse:collapse;font-size:14.5px}
+.res th{font-family:var(--display);font-weight:600;font-size:12.5px;text-align:left;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+.res td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.res td.n{text-align:right;white-space:nowrap;font-family:var(--display);font-weight:600}
+.res .sub{font-size:12.5px;color:var(--muted)}
+.tot{display:flex;gap:10px;margin:0 0 12px}
+.tot>div{flex:1;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+.tot .k{font-size:11.5px;color:var(--muted)}
+.tot .v{font-family:var(--display);font-weight:700;font-size:19px;color:var(--navy)}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.review-out{margin-top:14px}
+.review-out h3{font-size:16px;color:var(--navy);margin:16px 0 6px}
+.review-out .sum{font-size:16px;background:var(--tint);border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px}
+.review-out ol{padding-left:20px;margin:0}
+.review-out li{margin:0 0 6px}
+.rv{border-top:1px solid var(--line);padding:9px 0}
+.rv .t{display:flex;gap:8px;align-items:center;font-weight:600}
+.rv .why{font-size:14px;color:var(--muted);margin-top:3px}
+.rv .nx{font-size:14px;margin-top:3px}
+.hirebox{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--lemon);border-radius:10px;padding:12px}
+.hirebox b{font-family:var(--display)}
+.small{font-size:13px;color:var(--muted)}
+@media print{.review-out .sum{border-left-color:#00A0A8}}
 </style>
 </head>
 <body>
@@ -193,9 +227,10 @@ details.how b{color:var(--ink)}
   <div class="howto no-print">
     <b>How this works</b>
     <ol>
-      <li>Enter your real weekly hours.</li>
-      <li>List what fills your month. Answer three quick questions on each, and the tool tells you what to keep, automate, delegate, reduce, or drop.</li>
-      <li>Test any new yes before you say it.</li>
+      <li>Fill out the <a href="/rise/capacity-worksheet">Last Month Worksheet</a> first, or have last month in front of you.</li>
+      <li>Enter your real weekly hours, then each thing you did last month with its time, money, or leads.</li>
+      <li>The tool shows what each hour really earned and what to keep, automate, delegate, reduce, or drop.</li>
+      <li>Test any new yes before you say it, then get your CEO review.</li>
     </ol>
     <a href="/rise/capacity-guide">Read the instruction sheet</a>
   </div>
@@ -206,10 +241,10 @@ details.how b{color:var(--ink)}
   <div class="headline"><span class="dot" id="dDot"></span><b id="dStatus">Start with Step 1</b></div>
   <div class="score-row">
     <div class="score-cell"><div class="k">Monthly capacity</div><div class="v num" id="capVal">0</div><div class="u">hours</div></div>
-    <div class="score-cell"><div class="k">Committed</div><div class="v num" id="comVal">0</div><div class="u">hours</div></div>
+    <div class="score-cell"><div class="k">Used last month</div><div class="v num" id="comVal">0</div><div class="u">hours</div></div>
     <div class="score-cell"><div class="k">Available</div><div class="v num" id="availVal">0</div><div class="u">hours</div></div>
   </div>
-  <div class="util-line" id="utilPct">0% of capacity committed</div>
+  <div class="util-line" id="utilPct">0% of capacity used</div>
   <div class="bar"><i id="utilBar"></i></div>
   <div class="margin-note" id="marginNote"></div>
   <div class="ceo-rec"><b>CEO note. </b><span id="ceoRec"></span></div>
@@ -217,33 +252,54 @@ details.how b{color:var(--ink)}
 
 <section class="card">
   <div class="step">Step 1</div>
-  <h2>Your real hours</h2>
-  <p class="hint">Not the hours you wish you had. The hours you can truly give the business right now.</p>
+  <h2>Your real week</h2>
+  <p class="hint">Life comes first. Then count the hours that are truly left for the business, not the hours you wish you had.</p>
   <div class="field-row">
-    <div><label for="hpw">Hours a week for the business</label><input type="number" id="hpw" min="0" step="0.5" inputmode="decimal" placeholder="For example, 10"></div>
-    <div><label for="margin">Margin a week kept for rest</label><input type="number" id="margin" min="0" step="0.5" inputmode="decimal" placeholder="For example, 2"></div>
+    <div><label for="life">Hours a week for job, family, church, and personal life</label><input type="number" id="life" min="0" step="1" inputmode="decimal" placeholder="For example, 60"></div>
   </div>
-  <p class="readout">That is <b class="num" id="availReadout">0</b> working hours a month, with <b class="num" id="marginReadout">0</b> protected for rest and the unexpected.</p>
+  <div class="field-row" style="margin-top:10px">
+    <div><label for="hpw">Hours a week left for the business</label><input type="number" id="hpw" min="0" step="0.5" inputmode="decimal" placeholder="For example, 15"></div>
+    <div><label for="margin">Of those, hours to keep empty</label><input type="number" id="margin" min="0" step="0.5" inputmode="decimal" placeholder="For example, 2"></div>
+  </div>
+  <p class="readout">That is <b class="num" id="availReadout">0</b> business hours a month. <b class="num" id="marginReadout">0</b> of them stay empty for rest and the unexpected.</p>
+  <div class="warn" id="weekWarn" role="status"></div>
 </section>
 
 <section class="card">
   <div class="step">Step 2</div>
-  <h2>Where your time goes</h2>
-  <p class="hint">Minutes each time and times a month. Pick a type. The dollars are optional. Then answer three quick questions on each one, and the tool tells you whether to keep it, automate it, delegate it, reduce it, or drop it. Use your real numbers, not your best month.</p>
+  <h2>What you did last month</h2>
+  <p class="hint">One row for each thing you did last month, copied from your worksheet. Pick its role. Count support work like notes, invoicing, and prep as its own row, and choose what it supports.</p>
   <div id="activities"></div>
-  <button type="button" id="addBtn" class="ghost-btn">Add a commitment</button>
+  <button type="button" id="addBtn" class="ghost-btn">Add an activity</button>
   <p class="readout" id="typeReadout"></p>
-  <p class="legend"><b>Revenue</b> generates income. <b>Impact</b> builds authority and relationships. <b>Systems</b> make the business run better. <b>Energy</b> protects you and is not counted as work.</p>
   <details class="how">
-    <summary>How the tool decides</summary>
+    <summary>The four roles and how the tool decides</summary>
     <ul>
-      <li><b>Drop</b> when it does not move the business forward and does not earn.</li>
-      <li><b>Reduce</b> when it earns but does not move you forward. Do less of it, or raise the price.</li>
-      <li><b>Automate</b> when the steps are the same every time. Let a template, a scheduler, or a tool carry it.</li>
-      <li><b>Delegate</b> when someone else could do it but it takes judgment each time. Hand it to a person.</li>
-      <li><b>Keep</b> when only you can do it and it moves you forward. If you are full, these get trimmed last.</li>
+      <li><b>Makes money</b> brings in money directly. Enter what it brought in last month.</li>
+      <li><b>Brings in leads</b> brings in people who could buy. A lead is someone who gave you their contact info, booked a call, or messaged you asking how to work with you. Likes and views do not count.</li>
+      <li><b>Supports another activity</b> is work like notes, invoicing, content prep, or live prep. Its hours are added to the activity it supports.</li>
+      <li><b>Protects me</b> is rest, family, and church. It is not counted as work.</li>
+    </ul>
+    <ul>
+      <li><b>Keep</b> when it needs you and it earns or brings leads.</li>
+      <li><b>Automate</b> when the steps can be written down. A template, a scheduler, or AI can carry it.</li>
+      <li><b>Delegate</b> when someone else could do it. Hand it to a helper.</li>
+      <li><b>Reduce</b> when it brought in no money or no leads last month. Change it, or do less of it.</li>
     </ul>
   </details>
+</section>
+
+<section class="card res" id="resCard">
+  <div class="step">Your numbers</div>
+  <h2>What each hour earned last month</h2>
+  <p class="hint">Real hours include the support work that feeds each activity.</p>
+  <div class="tot">
+    <div><div class="k">Money last month</div><div class="v num" id="totRev">$0</div></div>
+    <div><div class="k">Leads last month</div><div class="v num" id="totLeads">0</div></div>
+    <div><div class="k">Per working hour</div><div class="v num" id="totPer">none</div></div>
+  </div>
+  <div id="resTable"></div>
+  <p class="note" id="resNote"></p>
 </section>
 
 <section class="card accent">
@@ -288,6 +344,23 @@ details.how b{color:var(--ink)}
   <div id="vCuts"></div>
 </section>
 
+<section class="card" id="reviewCard">
+  <div class="step">Step 4</div>
+  <h2>Get your CEO review</h2>
+  <p class="hint">An AI review that looks at everything above like a coach would. It checks your answers, finds what to hand off, and tells you whether hiring help would pay.</p>
+  <div class="no-print">
+    <label for="biz">In two or three sentences, what does your business sell, and who buys it?</label>
+    <textarea id="biz" maxlength="1200" placeholder="For example: I sell custom cakes to families in my town for birthdays and weddings. Most orders come from Facebook."></textarea>
+    <div class="field-row" style="margin-top:10px">
+      <div><label for="code">RISEhigHER member code</label><input type="text" id="code" autocomplete="off" placeholder="From the classroom"></div>
+    </div>
+    <p class="small" style="margin:8px 0 0">Use roles, not names, for your clients. When you press the button, your numbers and notes are sent to Claude, an AI from Anthropic, to write this review. AI can be wrong, so bring it to your coach.</p>
+    <div class="btn-row"><button type="button" id="reviewBtn" class="btn-quiet" style="flex:1">Get my CEO review</button></div>
+    <p class="send-msg" id="reviewMsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="review-out" id="reviewOut"></div>
+</section>
+
 <section class="card room">
   <h2>Before you say yes, make ROOM</h2>
   <p class="hint">Run every new ask through four questions.</p>
@@ -304,7 +377,7 @@ details.how b{color:var(--ink)}
 <section class="card no-print" id="doneCard">
   <div class="step">Finish</div>
   <h2>Send me my result</h2>
-  <p class="hint">You get your result by email, and your RISEhigHER coach gets a copy so your next session starts where you are.</p>
+  <p class="hint">You get your result by email, and your RISEhigHER coach gets a copy so your next session starts where you are. Your CEO review is included if you ran one.</p>
   <form id="sendForm" novalidate>
     <div class="field-row">
       <div><label for="fName">Your name</label><input type="text" id="fName" autocomplete="name" required></div>
@@ -331,7 +404,7 @@ details.how b{color:var(--ink)}
 <p class="foot-note">
   <span class="v">Steward your time the way you steward your money.</span><br>
   Revisit this monthly, and before any new offer, client, partnership, or responsibility. In the RISE Framework this lives under Scale.<br>
-  Your numbers save on this device as you type. They leave it only when you press Email me my result, and then they go to you and your RISEhigHER coach. Keep client details to the topic and the next step only.<br>
+  Your numbers save on this device as you type. They leave it only when you press Get my CEO review, which sends them to Claude, or Email me my result, which sends them to you and your RISEhigHER coach. Use roles, not client names.<br>
   <a href="/privacy">Privacy</a> &nbsp;·&nbsp; RISEhigHER Network by <a href="/">Murchison Consulting Group</a>
 </p>
 
@@ -340,72 +413,98 @@ details.how b{color:var(--ink)}
 <script>
 (function(){
 "use strict";
-var KEY = "rise_capacity_check_v1";
+var KEY = "rise_capacity_check_v2", OLD_KEY = "rise_capacity_check_v1";
 var WPM = 4.3;
-var CATS = {
-  revenue:{label:"Revenue", color:"#00A0A8"},
-  impact:{label:"Impact", color:"#1D64A6"},
-  systems:{label:"Systems", color:"#55C4E0"},
-  energy:{label:"Energy", color:"#F2C94C"}
+var ROLES = {
+  money:{label:"Makes money", short:"Money", color:"#00A0A8"},
+  leads:{label:"Brings in leads", short:"Leads", color:"#1D64A6"},
+  support:{label:"Supports another activity", short:"Support", color:"#55C4E0"},
+  protect:{label:"Protects me", short:"Protects me", color:"#F2C94C"}
 };
-var HANDLES = {keep:"Keep", delegate:"Delegate", automate:"Automate", reduce:"Reduce", drop:"Drop"};
+var CALLS = {keep:"Keep", delegate:"Delegate", automate:"Automate", reduce:"Reduce"};
+var PLACEHOLDERS = ["Client sessions", "Session notes and invoicing", "Weekly live or posts"];
 
-/* The tool makes the call so the member does not have to. Three questions a member can
-   answer about their own work: who has to do it, are the steps the same every time, and
-   does it move the business forward. */
-function decideHandle(a){
-  if(a.cat==="energy") return {h:"keep", why:"This protects you. It stays, and it does not count as work."};
-  if(a.who==null || a.same==null || a.forward==null) return {h:null, why:"Answer the three questions and the tool will make the call."};
-  var earns = a.cat==="revenue" || (+a.rev>0);
-  if(a.forward===false){
-    return earns
-      ? {h:"reduce", why:"It brings in money but does not move you forward. Do less of it, or raise the price so fewer hours earn the same."}
-      : {h:"drop", why:"It does not earn and it does not move the business forward. Let it go."};
-  }
-  if(a.who==="me"){
-    if(earns) return {h:"keep", why:"It earns and it needs you. Protect it."};
-    if(a.same===true) return {h:"automate", why:"It needs your voice, but the steps repeat. Build a template, batch it, or schedule it so it takes less of you."};
-    return {h:"keep", trim:true, why:"It needs you and it moves you forward. Keep it. If you are full, trim this before anything that earns."};
-  }
-  if(a.same===true) return {h:"automate", why:"The steps repeat and it does not need you. Let a template, a scheduler, or a tool do it."};
-  return {h:"delegate", why:"Someone else could do it, and it takes judgment each time. Hand it to a person and check the results."};
-}
-var PLACEHOLDERS = ["Client sessions", "Content and posts", "Admin and email"];
-
-function blankAct(cat){ return {name:"", min:0, times:0, cat:cat||"impact", rev:0, who:null, same:null, forward:null}; }
+function uid(){ return "a" + Math.random().toString(36).slice(2,9); }
+function blankAct(role){ return {id:uid(), name:"", role:role||"leads", supports:"", min:0, times:0, dollars:null, leads:null, who:null, steps:null, notes:""}; }
 function defaults(){
   return {
-    hpw:0, margin:0,
-    acts:[blankAct("revenue"), blankAct("impact"), blankAct("systems")],
+    life:0, hpw:0, margin:0,
+    acts:[blankAct("money"), blankAct("support"), blankAct("leads")],
     sim:{name:"", del:0, times:0, sup:0, rev:0, why:"", fitsGoal:null},
-    contact:{name:"", email:"", phone:""}
+    contact:{name:"", email:"", phone:""},
+    business:"", code:"", review:null
   };
+}
+function migrateV1(s){
+  var map = {revenue:"money", impact:"leads", systems:"support", energy:"protect"};
+  var d = defaults();
+  d.hpw = s.hpw||0; d.margin = s.margin||0;
+  d.sim = Object.assign(d.sim, s.sim||{});
+  d.contact = Object.assign(d.contact, s.contact||{});
+  d.acts = (s.acts||[]).map(function(a){
+    var n = blankAct(map[a.cat]||"leads");
+    n.name = a.name||""; n.min = a.min||0; n.times = a.times||0;
+    if(a.rev) n.dollars = a.rev;
+    n.who = a.who===undefined ? null : a.who;
+    n.steps = a.same===undefined ? null : a.same;
+    return n;
+  });
+  if(!d.acts.length) d.acts = defaults().acts;
+  return d;
 }
 function load(){
   try{
     var s = JSON.parse(localStorage.getItem(KEY));
     if(s && Array.isArray(s.acts)){
       var d = defaults();
-      s.sim = Object.assign(d.sim, s.sim||{});
-      s.contact = Object.assign(d.contact, s.contact||{});
-      s.acts.forEach(function(a){ a.cat = CATS[a.cat] ? a.cat : "impact"; a.rev = a.rev||0; ["who","same","forward"].forEach(function(k){ if(a[k]===undefined) a[k] = null; }); delete a.handle; });
-      return s;
+      ["sim","contact"].forEach(function(k){ s[k] = Object.assign(d[k], s[k]||{}); });
+      s.acts.forEach(function(a){ if(!a.id) a.id = uid(); if(!ROLES[a.role]) a.role = "leads"; });
+      return Object.assign(d, s);
     }
+  }catch(e){}
+  try{
+    var o = JSON.parse(localStorage.getItem(OLD_KEY));
+    if(o && Array.isArray(o.acts)) return migrateV1(o);
   }catch(e){}
   return defaults();
 }
-var state = load();
+var state = load(); save();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 var r1 = function(n){ return Math.round(n*10)/10; };
 var u = function(n){ return r1(n) + " " + (Math.abs(r1(n)-1)<1e-9 ? "hour" : "hours"); };
 var hrs = function(a){ return ((+a.min||0)*(+a.times||0))/60; };
+var money = function(n){ return "$" + Math.round(n).toLocaleString(); };
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nameOf(a, i){ return (a.name||"").trim() || (PLACEHOLDERS[i] ? PLACEHOLDERS[i] + " (unnamed)" : "Untitled"); }
 
-/* Four capacity tiers share the three brand status colors: two middle tiers are amber. */
+function workActs(){ return state.acts.filter(function(a){ return a.role!=="protect"; }); }
+function realHours(a){
+  if(a.role!=="money" && a.role!=="leads") return hrs(a);
+  return hrs(a) + state.acts.filter(function(s){ return s.role==="support" && s.supports===a.id; }).reduce(function(t,s){ return t+hrs(s); }, 0);
+}
+
+/* The tool makes the first call from the numbers and two questions. The CEO review goes deeper. */
+function decideCall(a){
+  if(a.role==="protect") return {h:"keep", why:"This protects you. It stays, and it does not count as work."};
+  if(a.role==="money" && a.dollars===0) return {h:"reduce", why:"It brought in no money last month. Change the offer or the price, or do less of it."};
+  if(a.role==="leads" && a.leads===0) return {h:"reduce", why:"It brought in no leads last month. Change how you do it, or do less of it."};
+  if(a.who==null || a.steps==null) return {h:null, why:"Answer the two questions and the tool will make the call."};
+  if(a.role==="money"){
+    if(a.who==="me") return {h:"keep", why:"It earns and it needs you. Protect it."};
+    return {h:"delegate", why:"It earns, and someone else could deliver it. Hire help and keep the difference."};
+  }
+  if(a.who==="me"){
+    if(a.steps===true) return {h:"automate", why:"It needs your voice, but the steps can be written down. Use a template, batch it, or let AI draft it so it takes less of you."};
+    return {h:"keep", trim:true, why:"It needs you right now. If you are full, trim this before anything that earns."};
+  }
+  if(a.steps===true) return {h:"automate", why:"The steps can be written down and it does not need you. Let a template, a scheduler, or a tool do it."};
+  return {h:"delegate", why:"Someone else could do it, and it takes judgment each time. Hand it to a helper and check the results."};
+}
+
 function tier(util, cap){
-  if(!(cap>0)) return {k:"idle", word:"Start with Step 1", rec:"Enter the hours you can truly give the business each week, then list where they go."};
+  if(!(cap>0)) return {k:"idle", word:"Start with Step 1", rec:"Enter the hours you can truly give the business each week, then list what you did last month."};
   if(util<=75) return {k:"healthy", word:"Room to grow", rec:"You have margin. You can take on more without strain, as long as it fits your goals."};
   if(util<=90) return {k:"developing", word:"Be selective", rec:"You are filling up. Only say yes to what truly fits your goals, and protect your rest."};
   if(util<=100) return {k:"developing", word:"Reallocate before adding", rec:"You are nearly full. Move, delegate, or drop something before you accept anything new."};
@@ -414,68 +513,118 @@ function tier(util, cap){
 var tierColor = {idle:"var(--s-idle)", healthy:"var(--s-healthy)", developing:"var(--s-developing)", broken:"var(--s-broken)"};
 var dashColor = {idle:"rgba(255,255,255,.35)", healthy:"#2BB6AE", developing:"#F0A54A", broken:"#F0736B"};
 
-function committedActs(){ return state.acts.filter(function(a){ return a.cat!=="energy"; }); }
-
 function renderActs(){
   var box = $("activities"); box.innerHTML = "";
-  var catOpts = Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].label+'</option>'; }).join("");
+  var roleOpts = Object.keys(ROLES).map(function(k){ return '<option value="'+k+'">'+ROLES[k].label+'</option>'; }).join("");
   state.acts.forEach(function(a, i){
     var el = document.createElement("div"); el.className = "act";
-    var ph = PLACEHOLDERS[i] || "Name this commitment";
+    var ph = PLACEHOLDERS[i] || "Name this activity";
     el.innerHTML =
-      '<div class="top"><input type="text" data-f="name" aria-label="Commitment name" placeholder="'+esc(ph)+'"><button type="button" class="x" title="Remove" aria-label="Remove this commitment" data-x>&times;</button></div>'+
-      '<div class="grid">'+
-        '<div><label>Minutes each</label><input type="number" min="0" step="5" inputmode="numeric" data-f="min"></div>'+
-        '<div><label>Times a month</label><input type="number" min="0" step="1" inputmode="numeric" data-f="times"></div>'+
-        '<div><label>Type</label><select data-f="cat">'+catOpts+'</select></div>'+
-        '<div><label>Dollars a month</label><input type="number" min="0" step="5" inputmode="numeric" data-f="rev" placeholder="optional"></div>'+
+      '<div class="top"><input type="text" data-f="name" aria-label="Activity name" placeholder="'+esc(ph)+'"><button type="button" class="x" title="Remove" aria-label="Remove this activity" data-x>&times;</button></div>'+
+      '<div class="one"><label>Role</label><select data-f="role">'+roleOpts+'</select></div>'+
+      '<div class="one" data-show="support"><label>Which activity does it support?</label><select data-f="supports"></select></div>'+
+      '<div class="row2">'+
+        '<div><label>Minutes each time</label><input type="number" min="0" step="5" inputmode="numeric" data-f="min"></div>'+
+        '<div><label>Times last month</label><input type="number" min="0" step="1" inputmode="numeric" data-f="times"></div>'+
       '</div>'+
-      '<div class="mo"><span class="cat-dot"></span>= <b class="num"></b> hrs a month</div>'+
+      '<div class="one" data-show="money"><label>Dollars it brought in last month</label><input type="number" min="0" step="5" inputmode="numeric" data-f="dollars" placeholder="Enter 0 if none"></div>'+
+      '<div class="one" data-show="leads"><label>Leads it brought in last month</label><input type="number" min="0" step="1" inputmode="numeric" data-f="leads" placeholder="Enter 0 if none"></div>'+
+      '<div class="mo"><span class="cat-dot"></span>= <b class="num"></b> hrs last month<span data-real></span></div>'+
       '<div class="qs">'+
         '<div class="qrow"><span>Who has to do it?</span><div class="chips"><button type="button" data-q="who" data-v="me">Only me</button><button type="button" data-q="who" data-v="other">Someone else could</button></div></div>'+
-        '<div class="qrow"><span>Same steps every time?</span><div class="chips"><button type="button" data-q="same" data-v="yes">Yes</button><button type="button" data-q="same" data-v="no">No</button></div></div>'+
-        '<div class="qrow"><span>Does it move the business forward?</span><div class="chips"><button type="button" data-q="forward" data-v="yes">Yes</button><button type="button" data-q="forward" data-v="no">Not really</button></div></div>'+
+        '<div class="qrow"><span>Could you write down the steps so someone else could follow them?</span><div class="chips"><button type="button" data-q="steps" data-v="yes">Yes</button><button type="button" data-q="steps" data-v="no">No</button></div></div>'+
+        '<div class="one"><label>What does it involve? Optional, for your CEO review</label><textarea data-f="notes" rows="1" maxlength="400" placeholder="For example: I customize each plan, but the steps are the same"></textarea></div>'+
       '</div>'+
       '<div class="call" aria-live="polite"><span class="badge"></span><span class="why"></span></div>';
     var q = function(s){ return el.querySelector(s); };
-    var val = {who:{me:"me", other:"other"}, same:{yes:true, no:false}, forward:{yes:true, no:false}};
+    var val = {who:{me:"me", other:"other"}, steps:{yes:true, no:false}};
     var paint = function(){
-      q('.mo b').textContent = r1(hrs(a)); q('.cat-dot').style.background = CATS[a.cat].color;
-      q('.qs').style.display = a.cat==="energy" ? "none" : "";
+      q('.mo b').textContent = r1(hrs(a)); q('.cat-dot').style.background = ROLES[a.role].color;
+      el.querySelectorAll('[data-show]').forEach(function(n){ n.classList.toggle('hide', n.dataset.show!==a.role); });
+      q('.qs').classList.toggle('hide', a.role==="protect");
+      var rh = realHours(a);
+      q('[data-real]').textContent = (rh > hrs(a)+0.01) ? ", " + r1(rh) + " real hrs with support" : "";
       el.querySelectorAll('.chips button').forEach(function(b){ var on = a[b.dataset.q]===val[b.dataset.q][b.dataset.v]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      var d = decideHandle(a), badge = q('.call .badge');
-      badge.textContent = d.h ? HANDLES[d.h] : "Your call";
+      var d = decideCall(a), badge = q('.call .badge');
+      badge.textContent = d.h ? CALLS[d.h] : "Your call";
       badge.className = "badge" + (d.h ? "" : " wait");
       q('.call .why').textContent = d.why;
     };
+    var fillSupports = function(){
+      var sel = q('[data-f=supports]');
+      var opts = '<option value="">Choose one</option>' + state.acts.map(function(o, j){
+        if(o===a || (o.role!=="money" && o.role!=="leads")) return "";
+        return '<option value="'+o.id+'">'+esc(nameOf(o, j))+'</option>';
+      }).join("");
+      sel.innerHTML = opts; sel.value = a.supports||"";
+    };
+    el._refresh = function(){ fillSupports(); paint(); };
+    q('[data-f=name]').value = a.name;
+    q('[data-f=role]').value = a.role;
+    q('[data-f=min]').value = a.min || "";
+    q('[data-f=times]').value = a.times || "";
+    q('[data-f=dollars]').value = a.dollars==null ? "" : a.dollars;
+    q('[data-f=leads]').value = a.leads==null ? "" : a.leads;
+    q('[data-f=notes]').value = a.notes || "";
+    fillSupports(); paint();
+    var optNum = function(v){ return v==="" ? null : (+v||0); };
+    q('[data-f=name]').addEventListener('input', function(e){ a.name = e.target.value; refreshAll(); save(); });
+    q('[data-f=role]').addEventListener('change', function(e){ a.role = e.target.value; if(a.role!=="support") a.supports = ""; refreshAll(); save(); });
+    q('[data-f=supports]').addEventListener('change', function(e){ a.supports = e.target.value; refreshAll(); save(); });
+    q('[data-f=min]').addEventListener('input', function(e){ a.min = +e.target.value||0; refreshAll(); save(); });
+    q('[data-f=times]').addEventListener('input', function(e){ a.times = +e.target.value||0; refreshAll(); save(); });
+    q('[data-f=dollars]').addEventListener('input', function(e){ a.dollars = optNum(e.target.value); refreshAll(); save(); });
+    q('[data-f=leads]').addEventListener('input', function(e){ a.leads = optNum(e.target.value); refreshAll(); save(); });
+    q('[data-f=notes]').addEventListener('input', function(e){ a.notes = e.target.value; save(); });
     el.querySelectorAll('.chips button').forEach(function(b){ b.addEventListener('click', function(){
       var v = val[b.dataset.q][b.dataset.v];
       a[b.dataset.q] = (a[b.dataset.q]===v) ? null : v;
       paint(); recalc(); save();
     }); });
-    q('[data-f=name]').value = a.name;
-    q('[data-f=min]').value = a.min || "";
-    q('[data-f=times]').value = a.times || "";
-    q('[data-f=cat]').value = a.cat;
-    q('[data-f=rev]').value = a.rev || "";
-    paint();
-    q('[data-f=name]').addEventListener('input', function(e){ a.name = e.target.value; recalc(); save(); });
-    q('[data-f=min]').addEventListener('input', function(e){ a.min = +e.target.value||0; paint(); recalc(); save(); });
-    q('[data-f=times]').addEventListener('input', function(e){ a.times = +e.target.value||0; paint(); recalc(); save(); });
-    q('[data-f=cat]').addEventListener('change', function(e){ a.cat = e.target.value; paint(); recalc(); save(); });
-    q('[data-f=rev]').addEventListener('input', function(e){ a.rev = +e.target.value||0; paint(); recalc(); save(); });
-    q('[data-x]').addEventListener('click', function(){ state.acts.splice(i,1); renderActs(); recalc(); save(); });
+    q('[data-x]').addEventListener('click', function(){
+      var id = a.id; state.acts.splice(i,1);
+      state.acts.forEach(function(o){ if(o.supports===id) o.supports = ""; });
+      renderActs(); recalc(); save();
+    });
     box.appendChild(el);
   });
+}
+function refreshAll(){
+  document.querySelectorAll('#activities .act').forEach(function(el){ if(el._refresh) el._refresh(); });
+  recalc();
 }
 
 var result = {};
 
+function renderResults(revenue, leadsTotal, committed){
+  var rows = state.acts.map(function(a, i){ return {a:a, i:i}; }).filter(function(m){ return (m.a.role==="money"||m.a.role==="leads") && hrs(m.a)>0; });
+  $("totRev").textContent = money(revenue);
+  $("totLeads").textContent = leadsTotal;
+  var per = (revenue>0 && committed>0) ? revenue/committed : null;
+  $("totPer").textContent = per!=null ? money(per) : "none";
+  if(!rows.length){ $("resTable").innerHTML = '<p class="small">Add an activity that makes money or brings in leads in Step 2 to see what each hour earned.</p>'; $("resNote").textContent = ""; return per; }
+  var html = '<table><thead><tr><th>Activity</th><th style="text-align:right">Real hours</th><th style="text-align:right">Each hour</th></tr></thead><tbody>';
+  rows.forEach(function(m){
+    var a = m.a, rh = realHours(a), out;
+    if(a.role==="money") out = a.dollars==null ? '<span class="sub">enter dollars</span>' : (a.dollars>0 ? money(a.dollars/rh) + '<div class="sub">per real hour</div>' : '$0');
+    else out = a.leads==null ? '<span class="sub">enter leads</span>' : (a.leads>0 ? r1(rh/a.leads) + ' hrs<div class="sub">per lead</div>' : 'no leads');
+    var sup = rh > hrs(a)+0.01 ? '<div class="sub">'+r1(hrs(a))+' own plus '+r1(rh-hrs(a))+' support</div>' : '';
+    html += '<tr><td>'+esc(nameOf(a, m.i))+'<div class="sub">'+ROLES[a.role].short+'</div></td><td class="n">'+r1(rh)+sup+'</td><td class="n">'+out+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  $("resTable").innerHTML = html;
+  var orphan = state.acts.filter(function(a){ return a.role==="support" && !a.supports && hrs(a)>0; }).reduce(function(t,a){ return t+hrs(a); }, 0);
+  var note = per!=null ? "Your work brought in about " + money(per) + " per working hour last month. A helper who costs less than that is worth it, if you use the time you get back to earn." : "Enter last month's dollars in Step 2 to see what your time is worth per hour.";
+  if(orphan>0) note += " " + u(orphan) + " of support work is not tied to an activity yet. Choose what it supports.";
+  $("resNote").textContent = note;
+  return per;
+}
+
 function recalc(){
   var cap = (+state.hpw||0)*WPM;
   var marginRes = (+state.margin||0)*WPM;
-  var committed = committedActs().reduce(function(s,a){ return s+hrs(a); }, 0);
-  var energy = state.acts.filter(function(a){ return a.cat==="energy"; }).reduce(function(s,a){ return s+hrs(a); }, 0);
+  var committed = workActs().reduce(function(s,a){ return s+hrs(a); }, 0);
+  var protect = state.acts.filter(function(a){ return a.role==="protect"; }).reduce(function(s,a){ return s+hrs(a); }, 0);
   var avail = cap - committed;
   var util = cap>0 ? committed/cap*100 : 0;
   var t = tier(util, cap);
@@ -485,24 +634,36 @@ function recalc(){
   $("availVal").textContent = r1(avail);
   $("availReadout").textContent = r1(cap);
   $("marginReadout").textContent = r1(marginRes);
-  $("utilPct").textContent = Math.round(util) + "% of capacity committed";
+  $("utilPct").textContent = Math.round(util) + "% of capacity used";
   $("utilBar").style.width = Math.min(util,100) + "%";
   $("utilBar").style.background = dashColor[t.k];
   $("dDot").style.background = dashColor[t.k];
   $("dStatus").textContent = t.word;
   $("ceoRec").textContent = t.rec;
   $("marginNote").textContent = cap>0
-    ? (r1(avail) + " hours available now. " + r1(marginRes) + " of those are your protected rest margin." + (energy>0 ? " " + r1(energy) + " energy hours are tracked but not counted as work." : ""))
+    ? (r1(avail) + " hours available. " + r1(marginRes) + " of your hours stay empty on purpose." + (protect>0 ? " " + r1(protect) + " protected hours are tracked but not counted as work." : ""))
     : "";
 
-  var byCat = {};
-  committedActs().forEach(function(a){ byCat[a.cat] = (byCat[a.cat]||0) + hrs(a); });
-  var parts = Object.keys(CATS).filter(function(k){ return byCat[k]; }).map(function(k){ return CATS[k].label + " " + r1(byCat[k]) + "h"; });
-  $("typeReadout").textContent = parts.length ? ("Committed by type: " + parts.join(", ")) : "";
+  var warn = [];
+  var hpw = +state.hpw||0, margin = +state.margin||0, life = +state.life||0;
+  if(hpw>0 && margin > hpw*0.5) warn.push("You plan to keep " + margin + " of your " + hpw + " business hours empty. That is more than half. Keep empty hours inside the business hours, usually one to three a week.");
+  if(life + hpw > 112) warn.push("Your life and business hours add up to " + (life+hpw) + " a week. With sleep, a week only has about 112 waking hours. Check both numbers.");
+  if(cap>0 && committed > cap*1.25) warn.push("Last month took " + r1(committed) + " hours, more than the " + r1(cap) + " you said you have. Your real business hours may be higher than you think.");
+  $("weekWarn").textContent = warn.join(" ");
+
+  var groups = {};
+  workActs().forEach(function(a){ groups[a.role] = (groups[a.role]||0) + hrs(a); });
+  var parts = ["money","leads","support"].filter(function(k){ return groups[k]; }).map(function(k){ return ROLES[k].short + " " + r1(groups[k]) + "h"; });
+  $("typeReadout").textContent = parts.length ? ("Last month by role: " + parts.join(", ")) : "";
+
+  var revenue = state.acts.filter(function(a){ return a.role==="money"; }).reduce(function(s,a){ return s+(+a.dollars||0); }, 0);
+  var leadsTotal = state.acts.filter(function(a){ return a.role==="leads"; }).reduce(function(s,a){ return s+(+a.leads||0); }, 0);
+  var per = renderResults(revenue, leadsTotal, committed);
 
   result = {
     capacity:r1(cap), committed:r1(committed), available:r1(avail), utilPct:Math.round(util),
-    status:t.word, newThing:"", addedHours:0, revPerHour:"", decision:""
+    status:t.word, newThing:"", addedHours:0, revPerHour:"", decision:"",
+    revenue:Math.round(revenue), leads:leadsTotal, perHour: per!=null ? Math.round(per) : ""
   };
 
   var s = state.sim;
@@ -533,7 +694,7 @@ function recalc(){
   vsim.innerHTML = '<div class="simrow">'+
     '<div class="c"><div class="k">New capacity used</div><div class="v num" style="color:'+tierColor[nt.k]+'">'+Math.round(newUtil)+'%</div></div>'+
     '<div class="c"><div class="k">Added hours</div><div class="v num">'+r1(added)+'</div></div>'+
-    '<div class="c"><div class="k">Revenue per hour</div><div class="v num">'+(revPerHour!=null ? ("$"+Math.round(revPerHour)) : "none")+'</div></div>'+
+    '<div class="c"><div class="k">Revenue per hour</div><div class="v num">'+(revPerHour!=null ? money(revPerHour) : "none")+'</div></div>'+
   '</div>';
 
   var roomy = newUtil<=90;
@@ -562,10 +723,13 @@ function recalc(){
     body2 = "This is beyond your capacity and it is not what you are building toward. " + (over>0 ? "You would be about " + u(over) + " over. " : "") + "This is a clear no for now.";
   }
   if(why===""&&goal==null&&!(roomy&&!fits&&!misfit)){ body2 += " Tell it why above to sharpen this call."; }
-  if(revPerHour!=null){ body2 += " At this rate you earn about $" + Math.round(revPerHour) + " per committed hour, before expenses and taxes."; }
+  if(revPerHour!=null){
+    body2 += " It pays about " + money(revPerHour) + " per hour, before expenses and taxes.";
+    if(per!=null) body2 += revPerHour < per*0.9 ? " That is less than the " + money(per) + " your current work brings in per hour." : (revPerHour > per*1.1 ? " That is more than the " + money(per) + " your current work brings in per hour." : " That is about what your current work brings in per hour.");
+  }
   $("vBody2").textContent = body2;
   $("vDecide").textContent = "Decision: " + decide;
-  if(newUtil>90){ freeList(vc, Math.max(newCommitted-(cap-marginRes), newCommitted-cap)); }
+  if(newUtil>90){ freeList(vc, newCommitted-cap); }
 
   result.newThing = (s.name||"").trim() || "A new commitment";
   result.addedHours = r1(added);
@@ -574,45 +738,80 @@ function recalc(){
 }
 
 function freeList(box, need){
-  /* Drop first, then automate, delegate, reduce, and last trim a keep that does not earn. */
-  var ORDER = {drop:0, automate:1, delegate:2, reduce:3, keep:4};
-  var SHARE = {drop:1, automate:0.75, delegate:1, reduce:0.5, keep:0.5};
-  var VERB = {drop:"drop it", automate:"automate it", delegate:"delegate it", reduce:"reduce it", keep:"trim it"};
+  /* Support work first, then automate, delegate, reduce, and last trim a keep that does not earn. */
+  var ORDER = {automate:1, delegate:2, reduce:3, keep:4};
+  var SHARE = {automate:0.75, delegate:0.85, reduce:0.5, keep:0.5};
+  var VERB = {automate:"automate it", delegate:"delegate it", reduce:"reduce it", keep:"trim it"};
   var unanswered = 0;
-  var movable = committedActs().filter(function(a){ return hrs(a)>0; })
-    .map(function(a){ var d = decideHandle(a); if(!d.h) unanswered++; return {a:a, d:d}; })
+  var movable = workActs().filter(function(a){ return hrs(a)>0; })
+    .map(function(a){ var d = decideCall(a); if(!d.h) unanswered++; return {a:a, d:d, i:state.acts.indexOf(a)}; })
     .filter(function(m){ return m.d.h && (m.d.h!=="keep" || m.d.trim); })
     .map(function(m){ m.free = hrs(m.a)*SHARE[m.d.h]; return m; })
-    .sort(function(x,y){ return (ORDER[x.d.h]-ORDER[y.d.h]) || (y.free-x.free); });
+    .sort(function(x,y){ return ((x.a.role==="support"?0:1)-(y.a.role==="support"?0:1)) || (ORDER[x.d.h]-ORDER[y.d.h]) || (y.free-x.free); });
   var lead = document.createElement("p"); lead.className = "cutlead";
   if(movable.length){
     lead.textContent = need>0.05
-      ? "Where to find about " + u(need) + ". Start with what you can hand off or do less of."
+      ? "Where to find about " + u(need) + ". Start with support work you can hand off or automate."
       : "You are not over yet, but you are at the edge. If you say yes, make room here first.";
     box.appendChild(lead);
     var ul = document.createElement("ul"); ul.className = "cutlist";
-    movable.slice(0,5).forEach(function(m){
-      var verb = VERB[m.d.h];
+    movable.slice(0,6).forEach(function(m){
       var li = document.createElement("li");
-      li.innerHTML = '<span>'+esc(m.a.name||"Untitled")+'<br><span style="color:var(--muted);font-size:13px">'+CATS[m.a.cat].label+', '+verb+', frees about '+r1(m.free)+'h</span></span><b class="num">'+r1(hrs(m.a))+' h</b>';
+      li.innerHTML = '<span>'+esc(nameOf(m.a, m.i))+'<br><span style="color:var(--muted);font-size:13px">'+ROLES[m.a.role].short+', '+VERB[m.d.h]+', frees about '+r1(m.free)+'h</span></span><b class="num">'+r1(hrs(m.a))+' h</b>';
       ul.appendChild(li);
     });
     box.appendChild(ul);
   } else if(unanswered){
-    lead.textContent = "Answer the three questions on each commitment in Step 2, and this will show you exactly where to find the hours.";
+    lead.textContent = "Answer the two questions on each activity in Step 2, and this will show you exactly where to find the hours.";
     box.appendChild(lead);
   } else {
-    lead.textContent = "Everything here earns and needs you. The hours would have to come from raising your price so fewer hours earn the same money, or from saying not yet.";
+    lead.textContent = "Everything here earns and needs you. The hours would have to come from raising your price so fewer hours earn the same money, from hiring help, or from saying not yet. Your CEO review below can show you the math.";
     box.appendChild(lead);
   }
 }
 
+function renderReview(rv){
+  var out = $("reviewOut");
+  if(!rv){ out.innerHTML = ""; return; }
+  var h = '<p class="sum">'+esc(rv.summary)+'</p>';
+  if(rv.moves && rv.moves.length){ h += '<h3>Your three moves this month</h3><ol>' + rv.moves.map(function(m){ return '<li>'+esc(m)+'</li>'; }).join("") + '</ol>'; }
+  if(rv.hire){
+    var hr = rv.hire;
+    h += '<h3>Should you hire help?</h3><div class="hirebox">';
+    if(hr.recommend){
+      h += '<b>Yes. Hire a ' + esc(hr.role) + '.</b>';
+      if(hr.hours_per_month) h += ' About ' + r1(hr.hours_per_month) + ' hours a month';
+      if(hr.max_hourly_rate) h += (hr.hours_per_month ? ', ' : ' ') + 'at no more than ' + money(hr.max_hourly_rate) + ' an hour';
+      h += '.';
+      if(hr.tasks && hr.tasks.length) h += '<ul style="margin:6px 0 0;padding-left:18px">' + hr.tasks.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("") + '</ul>';
+    } else {
+      h += '<b>Not yet.</b>';
+    }
+    h += '<p class="small" style="margin:6px 0 0">'+esc(hr.why)+'</p></div>';
+  }
+  if(rv.new_commitment && rv.new_commitment.call && rv.new_commitment.call!=="None"){
+    h += '<h3>The new commitment</h3><p><b>'+esc(rv.new_commitment.call)+'.</b> '+esc(rv.new_commitment.why)+'</p>';
+  }
+  if(rv.activities && rv.activities.length){
+    h += '<h3>Each activity</h3>' + rv.activities.map(function(a){
+      return '<div class="rv"><div class="t"><span class="call" style="margin:0;padding:0;border:0;background:none"><span class="badge">'+esc(a.call)+'</span></span>'+esc(a.name)+'</div><div class="why">'+esc(a.why)+'</div>'+(a.next_step ? '<div class="nx"><b>Next step:</b> '+esc(a.next_step)+'</div>' : '')+'</div>';
+    }).join("");
+  }
+  if(rv.check_answers && rv.check_answers.length){
+    h += '<h3>Double check these</h3><ul style="padding-left:18px;margin:0">' + rv.check_answers.map(function(c){ return '<li>'+esc(c)+'</li>'; }).join("") + '</ul>';
+  }
+  h += '<p class="small" style="margin-top:12px">Written by AI from your numbers. Bring it to your coach before you make big changes.</p>';
+  out.innerHTML = h;
+}
+
 function bindTop(){
   var s = state.sim;
-  $("hpw").value = state.hpw || ""; $("margin").value = state.margin || "";
+  $("life").value = state.life || ""; $("hpw").value = state.hpw || ""; $("margin").value = state.margin || "";
   $("simName").value = s.name||""; $("simDel").value = s.del||""; $("simTimes").value = s.times||""; $("simSup").value = s.sup||""; $("simRev").value = s.rev||"";
   $("fName").value = state.contact.name||""; $("fEmail").value = state.contact.email||""; $("fPhone").value = state.contact.phone||"";
+  $("biz").value = state.business||""; $("code").value = state.code||"";
   var num = function(id, set){ $(id).addEventListener('input', function(e){ set(+e.target.value||0); recalc(); save(); }); };
+  num("life", function(v){ state.life = v; });
   num("hpw", function(v){ state.hpw = v; });
   num("margin", function(v){ state.margin = v; });
   num("simDel", function(v){ s.del = v; });
@@ -620,12 +819,46 @@ function bindTop(){
   num("simSup", function(v){ s.sup = v; });
   num("simRev", function(v){ s.rev = v; });
   $("simName").addEventListener('input', function(e){ s.name = e.target.value; recalc(); save(); });
+  $("biz").addEventListener('input', function(e){ state.business = e.target.value; save(); });
+  $("code").addEventListener('input', function(e){ state.code = e.target.value.trim(); save(); });
   var paintWhy = function(){ document.querySelectorAll('#whyGroup button').forEach(function(b){ b.classList.toggle('on', b.dataset.w===s.why); b.setAttribute('aria-pressed', b.dataset.w===s.why); }); };
   var paintGoal = function(){ document.querySelectorAll('#goalGroup button').forEach(function(b){ var on = (b.dataset.g==='yes'&&s.fitsGoal===true)||(b.dataset.g==='no'&&s.fitsGoal===false); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
   document.querySelectorAll('#whyGroup button').forEach(function(b){ b.addEventListener('click', function(){ s.why = (s.why===b.dataset.w ? "" : b.dataset.w); paintWhy(); recalc(); save(); }); });
   document.querySelectorAll('#goalGroup button').forEach(function(b){ b.addEventListener('click', function(){ var val = b.dataset.g==='yes'; s.fitsGoal = (s.fitsGoal===val ? null : val); paintGoal(); recalc(); save(); }); });
   paintWhy(); paintGoal();
-  $("addBtn").addEventListener('click', function(){ state.acts.push(blankAct("impact")); renderActs(); recalc(); save(); var ins = document.querySelectorAll('#activities .act input[data-f=name]'); if(ins.length) ins[ins.length-1].focus(); });
+  $("addBtn").addEventListener('click', function(){ state.acts.push(blankAct("leads")); renderActs(); recalc(); save(); var ins = document.querySelectorAll('#activities .act input[data-f=name]'); if(ins.length) ins[ins.length-1].focus(); });
+}
+
+function bindReview(){
+  var btn = $("reviewBtn"), msg = $("reviewMsg");
+  btn.addEventListener('click', function(){
+    msg.className = "send-msg"; msg.textContent = "";
+    if(!(+state.hpw>0)){ msg.className = "send-msg err"; msg.textContent = "Add your hours in Step 1 first."; $("hpw").focus(); return; }
+    if(!workActs().some(function(a){ return hrs(a)>0; })){ msg.className = "send-msg err"; msg.textContent = "Add at least one activity from last month in Step 2 first."; return; }
+    if(!state.code){ msg.className = "send-msg err"; msg.textContent = "Enter your RISEhigHER member code."; $("code").focus(); return; }
+    var payload = {
+      code: state.code, business: state.business, life: state.life, hpw: state.hpw, margin: state.margin,
+      acts: state.acts.map(function(a, i){ var d = decideCall(a); return {id:a.id, name:nameOf(a, i), role:a.role, supports:a.supports, min:a.min, times:a.times, dollars:a.dollars, leads:a.leads, who:a.who, steps:a.steps, notes:a.notes, call: d.h ? CALLS[d.h] : ""}; }),
+      sim: state.sim
+    };
+    btn.disabled = true; btn.textContent = "Writing your review, about a minute...";
+    fetch("/api/capacity-review", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
+      .then(function(res){
+        if(res && res.ok && res.review){ state.review = res.review; save(); renderReview(res.review); msg.className = "send-msg ok"; msg.textContent = "Your review is ready below. It will be included when you email your result."; }
+        else { var er = new Error((res && res.error) || ""); er.fromServer = true; throw er; }
+      })
+      .catch(function(err){ msg.className = "send-msg err"; msg.textContent = (err && err.fromServer && err.message) || "The review could not be written just now. Try again in a minute."; })
+      .then(function(){ btn.disabled = false; btn.textContent = "Get my CEO review"; });
+  });
+}
+
+function reviewText(rv){
+  if(!rv) return "";
+  var t = rv.summary || "";
+  if(rv.moves && rv.moves.length) t += " Moves: " + rv.moves.map(function(m, i){ return (i+1) + ". " + m; }).join(" ");
+  if(rv.hire) t += rv.hire.recommend ? " Hire: " + rv.hire.role + (rv.hire.max_hourly_rate ? ", up to $" + Math.round(rv.hire.max_hourly_rate) + " an hour" : "") + "." : " Hire: not yet.";
+  return t;
 }
 
 function bindFinish(){
@@ -648,7 +881,11 @@ function bindFinish(){
     recalc();
     var payload = Object.assign({}, result, {
       name:$("fName").value.trim(), email:email, phone:$("fPhone").value.trim(), website:$("fWebsite").value,
-      rows: state.acts.filter(function(a){ return hrs(a)>0 || a.name; }).map(function(a){ return {name:a.name, type:CATS[a.cat].label, hours:r1(hrs(a)), rev:a.rev||0, handle:(function(d){ return d.h ? HANDLES[d.h] : "Not answered"; })(decideHandle(a))}; })
+      review: reviewText(state.review), hireRecommended: !!(state.review && state.review.hire && state.review.hire.recommend),
+      rows: state.acts.map(function(a, i){ return {a:a, i:i}; }).filter(function(m){ return hrs(m.a)>0 || m.a.name; }).map(function(m){
+        var a = m.a, d = decideCall(a);
+        return {name:nameOf(a, m.i), type:ROLES[a.role].short, hours:r1(hrs(a)), real:r1(realHours(a)), rev:a.dollars||0, leads:a.leads||0, handle: d.h ? CALLS[d.h] : "Not answered"};
+      })
     });
     btn.disabled = true; btn.textContent = "Sending...";
     fetch("/api/capacity-check", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})
@@ -665,7 +902,7 @@ function bindFinish(){
   });
 }
 
-bindTop(); renderActs(); recalc(); bindFinish();
+bindTop(); renderActs(); recalc(); renderReview(state.review); bindReview(); bindFinish();
 })();
 </script>
 </body>

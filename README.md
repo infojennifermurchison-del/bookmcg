@@ -110,34 +110,54 @@ Lives at `/rise/capacity` (short link `/capacity`). Hidden from search engines
 and left off the public menu. Share it in the Skool classroom under the Scale
 phase and in the monthly check in.
 
-Members fill in their hours, commitments, and a new commitment to simulate.
-For each commitment they answer three questions (who has to do it, are the
-steps the same every time, does it move the business forward) and the tool
-decides keep, automate, delegate, reduce, or drop. The rules are in
-`decideHandle()` in `rise/capacity.html`; update the instruction sheet if
-they change.
-Numbers save in their browser as they type. Nothing leaves the device until
-they press **Email me my result**. **Save as PDF** uses the browser's print
-dialog, so it needs no server.
+Members fill out the Last Month Worksheet, then enter their week (life hours,
+business hours, hours kept empty) and each activity from last month: its role
+(makes money, brings in leads, supports another activity, protects me), minutes,
+times, and the dollars or leads it brought in. Support rows point at the activity
+they serve, and their hours roll into that activity's "real hours", so the tool
+shows dollars per real hour and hours per lead. Two questions per row (who has to
+do it, could you write the steps down) let the tool decide keep, automate,
+delegate, or reduce. The rules are in `decideCall()` in `rise/capacity.html`;
+update the instruction sheet if they change.
+
+The optional **CEO review** (`api/capacity-review.js`) sends the entries and a
+short business description to Claude and returns a coaching review: a call per
+activity, whether to hire a part time helper and at what top hourly rate, a call
+on the new commitment, three moves, and answers to double check. It is gated by a
+member code and limited to 6 runs per 10 minutes per visitor. Each run is billed
+to the Anthropic account behind `ANTHROPIC_API_KEY`.
+
+Numbers save in their browser as they type. They leave the device only when the
+member presses **Get my CEO review** or **Email me my result**. **Save as PDF**
+uses the browser's print dialog, so it needs no server.
 
 | File | Purpose |
 |------|---------|
 | `rise/capacity.html` | The tool |
+| `rise/capacity-worksheet.html` | Last Month Worksheet at `/rise/capacity-worksheet`, printable landscape |
+| `assets/capacity-worksheet.pdf` | The worksheet as a PDF for the Skool classroom |
 | `rise/capacity-guide.html` | Member instruction sheet at `/rise/capacity-guide`, linked from the tool |
 | `assets/capacity-check-instructions.pdf` | The same sheet as a PDF for the Skool classroom |
 | `api/capacity-check.js` | Checks the result, blocks bots, forwards it to GoHighLevel |
+| `api/capacity-review.js` | The CEO review (Claude) |
 
 **Vercel environment variable**
 
 | Name | Value |
 |------|-------|
 | `CAPACITY_CHECK_WEBHOOK_URL` | The GoHighLevel Inbound Webhook URL for the workflow below. Until it is set, the Send button tells members sending is not set up yet, and Save as PDF still works. |
+| `CAPACITY_REVIEW_CODE` | The member code for the CEO review, shared in the Skool classroom. Separate several codes with commas. Until it is set, the review is switched off and costs nothing. |
+| `CAPACITY_REVIEW_MODEL` | Optional. Defaults to `claude-opus-5-5`. |
+| `CAPACITY_REVIEW_EFFORT` | Optional. `low`, `medium`, or `high` (default). Lower is faster and cheaper. |
+| `ANTHROPIC_API_KEY` | Already set for the Exit Ticket Builder; the review reuses it. |
 
 **GoHighLevel setup (once)**
 
 1. Settings, Custom Fields, on the Contact: Capacity Status, Capacity Percent,
    Monthly Capacity Hours, Committed Hours, Available Hours, Considering,
-   Added Hours, Revenue Per Hour, Last Decision, Last Check Date.
+   Added Hours, Revenue Per Hour, Last Decision, Last Check Date, and for v2
+   Last Month Revenue, Last Month Leads, Dollars Per Hour, Hire Recommended,
+   AI Summary (a large text field).
 2. Automation, Workflows, new workflow with an **Inbound Webhook** trigger.
    Copy its URL into the Vercel variable above and redeploy.
 3. Complete the tool once yourself so GoHighLevel captures a sample.
@@ -147,11 +167,15 @@ dialog, so it needs no server.
    * Update Contact Field for each custom field, from the incoming keys
      `capacity_status`, `capacity_percent`, `monthly_capacity_hours`,
      `committed_hours`, `available_hours`, `considering`, `added_hours`,
-     `revenue_per_hour`, `last_decision`, `last_check_date`.
+     `revenue_per_hour`, `last_decision`, `last_check_date`,
+     `last_month_revenue`, `last_month_leads`, `dollars_per_hour`,
+     `hire_recommended` (Yes or No), `ai_summary`.
    * Add Note from `note` (holds the full commitment list).
    * Add Tag: `Capacity Check Completed`.
    * If/Else on Capacity Status: when it is `Reduce commitments` or
      `Reallocate before adding`, Add Tag `Capacity Needs Support`.
+   * If/Else on `hire_recommended` equals `Yes`: Add Tag
+     `Capacity Hire Recommended`.
    * Send Email to the contact from your branded domain, using the custom
      fields above in the body. Add yourself as BCC for the coach copy.
 5. Optional follow up: a second workflow triggered by the tag
