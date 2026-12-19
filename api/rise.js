@@ -11,6 +11,7 @@ import { isMember, codeMatches, memberCodeSet, setMemberCookie, clearMemberCooki
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "_rise");
 const PAGES = {
+  "home": ["home.html", "text/html; charset=utf-8"],
   "capacity": ["capacity.html", "text/html; charset=utf-8"],
   "capacity-guide": ["capacity-guide.html", "text/html; charset=utf-8"],
   "capacity-worksheet": ["capacity-worksheet.html", "text/html; charset=utf-8"],
@@ -88,11 +89,15 @@ export default async function handler(req, res) {
   res.statusCode = 200;
   res.setHeader("Content-Type", page[1]);
   let body = fs.readFileSync(path.join(DIR, page[0]));
-  if (page[0] === "crm-setup.html") {
+  if (page[0] === "crm-setup.html" || page[0] === "home.html") {
     // The Make a copy link for the CRM template lives in Vercel, so it can change without a code change.
-    const url = /^https:\/\/docs\.google\.com\//.test(process.env.CRM_TEMPLATE_URL || "") ? process.env.CRM_TEMPLATE_URL : "#not-ready";
-    body = body.toString("utf8").replaceAll("{{CRM_TEMPLATE_URL}}", url.replace(/"/g, "%22"));
-    if (url === "#not-ready") body = body.replace("Make my copy of the CRM</a>", "Make my copy of the CRM</a><span class=\"muted\"> Your coach will turn this link on soon.</span>");
+    const ready = /^https:\/\/docs\.google\.com\//.test(process.env.CRM_TEMPLATE_URL || "");
+    const url = ready ? process.env.CRM_TEMPLATE_URL.replace(/"/g, "%22") : "/rise/crm-setup";
+    body = body.toString("utf8").replaceAll("{{CRM_TEMPLATE_URL}}", url);
+    if (!ready) {
+      body = body.replace("Make my copy of the CRM</a>", "Make my copy of the CRM</a><span class=\"muted\"> Your coach will turn this link on soon.</span>");
+      body = body.replace(/<a href="\/rise\/crm-setup" target="_blank" rel="noopener" data-copy>Make my copy<\/a>/, "");
+    }
   }
   return res.end(body);
 }

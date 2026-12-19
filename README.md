@@ -104,6 +104,12 @@ spec, following each grade's own rules:
 
 To update a skill, replace `api/_lib/skill-g#.md` with the new `SKILL.md`.
 
+## RISEhigHER member tools portal
+
+`/rise` (short link `/members`) is the members only home page, `api/_rise/home.html`.
+It lists each tool with what it is and when to use it. Add a card there for
+every new member tool, and add its pages to `PAGES` in `api/rise.js`.
+
 ## RISEhigHER CEO Capacity Check (member tool)
 
 Lives at `/rise/capacity` (short link `/capacity`). Members only: every page and
