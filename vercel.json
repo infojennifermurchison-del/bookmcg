@@ -91,6 +91,9 @@
     "api/rise.js": {
       "maxDuration": 10,
       "includeFiles": "api/_rise/**"
+    },
+    "api/crm-draft.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -113,6 +116,19 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/text",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     }

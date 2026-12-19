@@ -198,19 +198,29 @@ source.
 ## RISEhigHER CRM (member tool)
 
 A Google Sheet CRM with a nurture email series that sends from each member's own
-Gmail through Google Apps Script. No server and no stored passwords: the script
-lives inside each member's copy of the sheet and runs under their Google account.
+Gmail through Google Apps Script. Each morning the AI writer (`api/crm-draft.js`)
+drafts every email that is due, plus a short text when the person has a phone
+number. Nothing sends until the member approves it, and texts are never sent by
+a tool: the member taps "Text her," which opens `/text`, copies the text, and
+opens Google Voice so she sends it herself (Google Voice does not allow
+automated or bulk texting). The script lives inside each member's copy of the
+sheet and runs under their Google account.
 
 | File | Purpose |
 |------|---------|
 | `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, runs the daily send, checks replies, handles STOP |
 | `api/_rise/crm/appsscript.json` | The script manifest: narrow scopes, Gmail read only for reply checks |
+| `api/crm-draft.js` | The AI writer. POST with the member's code; gets first name, stage, came from, topic, next step, and the email plan. Never a last name, email, or phone. Stores nothing |
+| `text.html` | Public tap to text page at `/text`. The number and text ride after `#`, so they never reach the server |
 | `api/_rise/crm-setup.html` | Member setup guide at `/rise/crm-setup` (members only) |
 | `api/_rise/crm-setup.pdf` | The same guide as a PDF at `/rise/crm-setup.pdf` |
 
-**Vercel environment variable:** `CRM_TEMPLATE_URL` is the template's "make a copy"
+**Vercel environment variables:** `CRM_TEMPLATE_URL` is the template's "make a copy"
 link (it ends in `/copy`). Until it is set, the guide's button says the link is
-coming soon.
+coming soon. The AI writer uses `ANTHROPIC_API_KEY` and accepts any code in
+`CAPACITY_REVIEW_CODE` (give each member her own code there and she pastes it
+into her Settings tab). Optional: `CRM_DRAFT_MODEL` (default claude-opus-5-5) and
+`CRM_DRAFT_EFFORT` (default low, for speed).
 
 **Build the master template (once)**
 
@@ -227,8 +237,14 @@ coming soon.
 6. Share, General access, Anyone with the link, Viewer. Copy the link, replace
    everything after the long ID with `/copy`, and save it as `CRM_TEMPLATE_URL`.
 
-**How it behaves:** Nurture set to Start schedules email 1; each daily run sends
-what is due (default cap 40, under the Apps Script limit of 100 recipients a day
-on free Gmail), stops a person's emails when they reply, marks STOP replies
-Unsubscribed and remembers them, and emails the member a morning summary. Every
-email gets the business name, mailing address, and a reply STOP line.
+**How it behaves:** Nurture set to Start schedules email 1. Each daily run (an
+hour before the send hour) checks replies, writes a draft for everyone due
+(default cap 40, under the Apps Script limit of 100 recipients a day on free
+Gmail) onto the Drafts tab, and emails the member one morning email of cards.
+Approve opens the member's own web app (deployed from her copy, Execute as Me,
+Anyone), shows the email, and sends it on a second tap so link scanners cannot
+approve anything. Drafts set to Approved on the sheet send within the hour. A
+reply or STOP cancels waiting drafts; STOP replies are remembered. Every email
+gets the business name, mailing address, and a reply STOP line. If the AI is
+unreachable or the code is wrong, drafts come from the Nurture Emails tab as
+written, still waiting for approval.
