@@ -5,13 +5,13 @@
 //
 // Server environment variables (set in Vercel, never in this repository):
 //   ANTHROPIC_API_KEY        Claude API key (already set for the Exit Ticket Builder)
-//   CAPACITY_REVIEW_CODE     member access code. Separate several with commas.
-//                            Until this is set, the review stays switched off.
+//   CAPACITY_REVIEW_CODE     the RISEhigHER member code that unlocks /rise (see
+//                            api/_lib/member.js). Requests need the member cookie.
 //   CAPACITY_REVIEW_MODEL    optional, defaults to claude-opus-5-5
 //   CAPACITY_REVIEW_EFFORT   optional, low | medium | high (default high)
 
-import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
+import { isMember, memberCodeSet } from "./_lib/member.js";
 
 const MODEL = process.env.CAPACITY_REVIEW_MODEL || "claude-opus-5-5";
 const EFFORT = process.env.CAPACITY_REVIEW_EFFORT || "high";
@@ -115,15 +115,6 @@ function clean(v) {
   if (Array.isArray(v)) return v.map(clean);
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)]));
   return v;
-}
-
-function codeMatches(given) {
-  const codes = String(process.env.CAPACITY_REVIEW_CODE || "").split(",").map((c) => c.trim()).filter(Boolean);
-  const g = Buffer.from(String(given || "").trim());
-  return codes.some((c) => {
-    const b = Buffer.from(c);
-    return b.length === g.length && crypto.timingSafeEqual(b, g);
-  });
 }
 
 // Best effort limit per server instance, so one person cannot run up the bill.
@@ -241,7 +232,7 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Use POST." });
 
-  if (!process.env.CAPACITY_REVIEW_CODE) {
+  if (!memberCodeSet()) {
     return res.status(503).json({ ok: false, error: "The CEO review is not turned on yet. Everything else on this page still works." });
   }
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -249,9 +240,8 @@ export default async function handler(req, res) {
   }
 
   const b = (req.body && typeof req.body === "object") ? req.body : {};
-  if (!codeMatches(b.code)) {
-    await new Promise((r) => setTimeout(r, 900));
-    return res.status(401).json({ ok: false, error: "That member code did not match. You can find it in the RISEhigHER classroom." });
+  if (!isMember(req)) {
+    return res.status(401).json({ ok: false, error: "Your member sign in ended. Refresh the page and enter your member code again." });
   }
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (tooMany(ip)) {

@@ -351,9 +351,6 @@ details.how b{color:var(--ink)}
   <div class="no-print">
     <label for="biz">In two or three sentences, what does your business sell, and who buys it?</label>
     <textarea id="biz" maxlength="1200" placeholder="For example: I sell custom cakes to families in my town for birthdays and weddings. Most orders come from Facebook."></textarea>
-    <div class="field-row" style="margin-top:10px">
-      <div><label for="code">RISEhigHER member code</label><input type="text" id="code" autocomplete="off" placeholder="From the classroom"></div>
-    </div>
     <p class="small" style="margin:8px 0 0">Use roles, not names, for your clients. When you press the button, your numbers and notes are sent to Claude, an AI from Anthropic, to write this review. AI can be wrong, so bring it to your coach.</p>
     <div class="btn-row"><button type="button" id="reviewBtn" class="btn-quiet" style="flex:1">Get my CEO review</button></div>
     <p class="send-msg" id="reviewMsg" role="status" aria-live="polite"></p>
@@ -405,7 +402,7 @@ details.how b{color:var(--ink)}
   <span class="v">Steward your time the way you steward your money.</span><br>
   Revisit this monthly, and before any new offer, client, partnership, or responsibility. In the RISE Framework this lives under Scale.<br>
   Your numbers save on this device as you type. They leave it only when you press Get my CEO review, which sends them to Claude, or Email me my result, which sends them to you and your RISEhigHER coach. Use roles, not client names.<br>
-  <a href="/privacy">Privacy</a> &nbsp;·&nbsp; RISEhigHER Network by <a href="/">Murchison Consulting Group</a>
+  <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="#" id="signOut">Sign out</a> &nbsp;·&nbsp; RISEhigHER Network by <a href="/">Murchison Consulting Group</a>
 </p>
 
 </div>
@@ -432,7 +429,7 @@ function defaults(){
     acts:[blankAct("money"), blankAct("support"), blankAct("leads")],
     sim:{name:"", del:0, times:0, sup:0, rev:0, why:"", fitsGoal:null},
     contact:{name:"", email:"", phone:""},
-    business:"", code:"", review:null
+    business:"", review:null
   };
 }
 function migrateV1(s){
@@ -809,7 +806,7 @@ function bindTop(){
   $("life").value = state.life || ""; $("hpw").value = state.hpw || ""; $("margin").value = state.margin || "";
   $("simName").value = s.name||""; $("simDel").value = s.del||""; $("simTimes").value = s.times||""; $("simSup").value = s.sup||""; $("simRev").value = s.rev||"";
   $("fName").value = state.contact.name||""; $("fEmail").value = state.contact.email||""; $("fPhone").value = state.contact.phone||"";
-  $("biz").value = state.business||""; $("code").value = state.code||"";
+  $("biz").value = state.business||"";
   var num = function(id, set){ $(id).addEventListener('input', function(e){ set(+e.target.value||0); recalc(); save(); }); };
   num("life", function(v){ state.life = v; });
   num("hpw", function(v){ state.hpw = v; });
@@ -820,7 +817,6 @@ function bindTop(){
   num("simRev", function(v){ s.rev = v; });
   $("simName").addEventListener('input', function(e){ s.name = e.target.value; recalc(); save(); });
   $("biz").addEventListener('input', function(e){ state.business = e.target.value; save(); });
-  $("code").addEventListener('input', function(e){ state.code = e.target.value.trim(); save(); });
   var paintWhy = function(){ document.querySelectorAll('#whyGroup button').forEach(function(b){ b.classList.toggle('on', b.dataset.w===s.why); b.setAttribute('aria-pressed', b.dataset.w===s.why); }); };
   var paintGoal = function(){ document.querySelectorAll('#goalGroup button').forEach(function(b){ var on = (b.dataset.g==='yes'&&s.fitsGoal===true)||(b.dataset.g==='no'&&s.fitsGoal===false); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
   document.querySelectorAll('#whyGroup button').forEach(function(b){ b.addEventListener('click', function(){ s.why = (s.why===b.dataset.w ? "" : b.dataset.w); paintWhy(); recalc(); save(); }); });
@@ -835,9 +831,8 @@ function bindReview(){
     msg.className = "send-msg"; msg.textContent = "";
     if(!(+state.hpw>0)){ msg.className = "send-msg err"; msg.textContent = "Add your hours in Step 1 first."; $("hpw").focus(); return; }
     if(!workActs().some(function(a){ return hrs(a)>0; })){ msg.className = "send-msg err"; msg.textContent = "Add at least one activity from last month in Step 2 first."; return; }
-    if(!state.code){ msg.className = "send-msg err"; msg.textContent = "Enter your RISEhigHER member code."; $("code").focus(); return; }
     var payload = {
-      code: state.code, business: state.business, life: state.life, hpw: state.hpw, margin: state.margin,
+      business: state.business, life: state.life, hpw: state.hpw, margin: state.margin,
       acts: state.acts.map(function(a, i){ var d = decideCall(a); return {id:a.id, name:nameOf(a, i), role:a.role, supports:a.supports, min:a.min, times:a.times, dollars:a.dollars, leads:a.leads, who:a.who, steps:a.steps, notes:a.notes, call: d.h ? CALLS[d.h] : ""}; }),
       sim: state.sim
     };
@@ -902,6 +897,7 @@ function bindFinish(){
   });
 }
 
+$("signOut").addEventListener('click', function(e){ e.preventDefault(); fetch("/api/rise", {method:"POST", headers:{"Content-Type":"application/json"}, body:'{"signout":true}'}).then(function(){ location.reload(); }); });
 bindTop(); renderActs(); recalc(); renderReview(state.review); bindReview(); bindFinish();
 })();
 </script>
