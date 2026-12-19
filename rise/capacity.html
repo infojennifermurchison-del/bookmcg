@@ -43,6 +43,11 @@ a{color:var(--teal)}
 .brand{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
 .masthead h1{font-size:28px;color:var(--navy);margin:6px 0 4px}
 .masthead p{margin:0;color:var(--muted);font-size:15.5px}
+.howto{margin:12px 0 0;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:10px 12px;font-size:14.5px;color:var(--muted)}
+.howto b{color:var(--ink);font-family:var(--display)}
+.howto ol{margin:4px 0 4px;padding-left:20px}
+.howto li{margin:0 0 2px}
+.howto a{display:inline-block;margin-top:2px;font-weight:600}
 .lemon{height:4px;background:var(--lemon);border:0;border-radius:2px;margin:14px 0 0}
 
 /* dashboard: fixed dark navy hero in both themes */
@@ -85,9 +90,22 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .act .grid label{font-size:12px;color:var(--muted)}
 .act .grid input,.act .grid select{background:var(--panel);padding:9px 10px;font-size:15px}
 .act .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:10px}
-.act .foot select{background:var(--panel);padding:9px 10px;font-size:15px}
+.qs{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0}
+.qrow>span{font-size:13.5px;font-weight:600;color:var(--ink)}
+.chips{display:flex;gap:6px}
+.chips button{font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
+.chips button.on{background:#1D64A6;color:#fff;border-color:#1D64A6}
+.call{display:flex;align-items:flex-start;gap:9px;margin-top:9px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.call .badge{flex:none;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#0D3B66;border-radius:999px;padding:3px 10px;margin-top:1px}
+.call .badge.wait{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.call .why{font-size:13.5px;color:var(--muted);line-height:1.45}
+details.how{margin-top:10px;font-size:13.5px;color:var(--muted)}
+details.how summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details.how ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
+details.how b{color:var(--ink)}
 .cat-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.act .mo{font-size:14px;color:var(--muted);white-space:nowrap;padding-bottom:9px}
+.act .mo{font-size:14px;color:var(--muted);white-space:nowrap;margin-top:8px;text-align:right}
 .act .mo b{color:var(--ink);font-family:var(--display)}
 .x{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
 .ghost-btn{font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px dashed var(--line);border-radius:10px;padding:11px 14px;width:100%;cursor:pointer}
@@ -172,6 +190,15 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
   <h1>CEO Capacity Check</h1>
   <p>Measure your margin. Protect your energy. Make profitable decisions.</p>
   <p class="print-only" id="printFor"></p>
+  <div class="howto no-print">
+    <b>How this works</b>
+    <ol>
+      <li>Enter your real weekly hours.</li>
+      <li>List what fills your month. Answer three quick questions on each, and the tool tells you what to keep, automate, delegate, reduce, or drop.</li>
+      <li>Test any new yes before you say it.</li>
+    </ol>
+    <a href="/rise/capacity-guide">Read the instruction sheet</a>
+  </div>
   <hr class="lemon">
 </header>
 
@@ -202,11 +229,21 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 <section class="card">
   <div class="step">Step 2</div>
   <h2>Where your time goes</h2>
-  <p class="hint">Minutes each time and times a month. Pick a type. The dollars and the handle are optional. Fill them in when you want to see what pays and what to hand off. Use your real numbers, not your best month.</p>
+  <p class="hint">Minutes each time and times a month. Pick a type. The dollars are optional. Then answer three quick questions on each one, and the tool tells you whether to keep it, automate it, delegate it, reduce it, or drop it. Use your real numbers, not your best month.</p>
   <div id="activities"></div>
   <button type="button" id="addBtn" class="ghost-btn">Add a commitment</button>
   <p class="readout" id="typeReadout"></p>
   <p class="legend"><b>Revenue</b> generates income. <b>Impact</b> builds authority and relationships. <b>Systems</b> make the business run better. <b>Energy</b> protects you and is not counted as work.</p>
+  <details class="how">
+    <summary>How the tool decides</summary>
+    <ul>
+      <li><b>Drop</b> when it does not move the business forward and does not earn.</li>
+      <li><b>Reduce</b> when it earns but does not move you forward. Do less of it, or raise the price.</li>
+      <li><b>Automate</b> when the steps are the same every time. Let a template, a scheduler, or a tool carry it.</li>
+      <li><b>Delegate</b> when someone else could do it but it takes judgment each time. Hand it to a person.</li>
+      <li><b>Keep</b> when only you can do it and it moves you forward. If you are full, these get trimmed last.</li>
+    </ul>
+  </details>
 </section>
 
 <section class="card accent">
@@ -312,9 +349,30 @@ var CATS = {
   energy:{label:"Energy", color:"#F2C94C"}
 };
 var HANDLES = {keep:"Keep", delegate:"Delegate", automate:"Automate", reduce:"Reduce", drop:"Drop"};
+
+/* The tool makes the call so the member does not have to. Three questions a member can
+   answer about their own work: who has to do it, are the steps the same every time, and
+   does it move the business forward. */
+function decideHandle(a){
+  if(a.cat==="energy") return {h:"keep", why:"This protects you. It stays, and it does not count as work."};
+  if(a.who==null || a.same==null || a.forward==null) return {h:null, why:"Answer the three questions and the tool will make the call."};
+  var earns = a.cat==="revenue" || (+a.rev>0);
+  if(a.forward===false){
+    return earns
+      ? {h:"reduce", why:"It brings in money but does not move you forward. Do less of it, or raise the price so fewer hours earn the same."}
+      : {h:"drop", why:"It does not earn and it does not move the business forward. Let it go."};
+  }
+  if(a.who==="me"){
+    if(earns) return {h:"keep", why:"It earns and it needs you. Protect it."};
+    if(a.same===true) return {h:"automate", why:"It needs your voice, but the steps repeat. Build a template, batch it, or schedule it so it takes less of you."};
+    return {h:"keep", trim:true, why:"It needs you and it moves you forward. Keep it. If you are full, trim this before anything that earns."};
+  }
+  if(a.same===true) return {h:"automate", why:"The steps repeat and it does not need you. Let a template, a scheduler, or a tool do it."};
+  return {h:"delegate", why:"Someone else could do it, and it takes judgment each time. Hand it to a person and check the results."};
+}
 var PLACEHOLDERS = ["Client sessions", "Content and posts", "Admin and email"];
 
-function blankAct(cat){ return {name:"", min:0, times:0, cat:cat||"impact", rev:0, handle:"keep"}; }
+function blankAct(cat){ return {name:"", min:0, times:0, cat:cat||"impact", rev:0, who:null, same:null, forward:null}; }
 function defaults(){
   return {
     hpw:0, margin:0,
@@ -330,7 +388,7 @@ function load(){
       var d = defaults();
       s.sim = Object.assign(d.sim, s.sim||{});
       s.contact = Object.assign(d.contact, s.contact||{});
-      s.acts.forEach(function(a){ a.cat = CATS[a.cat] ? a.cat : "impact"; a.rev = a.rev||0; a.handle = HANDLES[a.handle] ? a.handle : "keep"; });
+      s.acts.forEach(function(a){ a.cat = CATS[a.cat] ? a.cat : "impact"; a.rev = a.rev||0; ["who","same","forward"].forEach(function(k){ if(a[k]===undefined) a[k] = null; }); delete a.handle; });
       return s;
     }
   }catch(e){}
@@ -361,7 +419,6 @@ function committedActs(){ return state.acts.filter(function(a){ return a.cat!=="
 function renderActs(){
   var box = $("activities"); box.innerHTML = "";
   var catOpts = Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].label+'</option>'; }).join("");
-  var hOpts = Object.keys(HANDLES).map(function(k){ return '<option value="'+k+'">'+HANDLES[k]+'</option>'; }).join("");
   state.acts.forEach(function(a, i){
     var el = document.createElement("div"); el.className = "act";
     var ph = PLACEHOLDERS[i] || "Name this commitment";
@@ -373,25 +430,40 @@ function renderActs(){
         '<div><label>Type</label><select data-f="cat">'+catOpts+'</select></div>'+
         '<div><label>Dollars a month</label><input type="number" min="0" step="5" inputmode="numeric" data-f="rev" placeholder="optional"></div>'+
       '</div>'+
-      '<div class="foot">'+
-        '<div style="flex:1"><label style="font-size:12px;color:var(--muted)">If you are full, this can be</label><select data-f="handle">'+hOpts+'</select></div>'+
-        '<div class="mo"><span class="cat-dot"></span>= <b class="num"></b> hrs</div>'+
-      '</div>';
+      '<div class="mo"><span class="cat-dot"></span>= <b class="num"></b> hrs a month</div>'+
+      '<div class="qs">'+
+        '<div class="qrow"><span>Who has to do it?</span><div class="chips"><button type="button" data-q="who" data-v="me">Only me</button><button type="button" data-q="who" data-v="other">Someone else could</button></div></div>'+
+        '<div class="qrow"><span>Same steps every time?</span><div class="chips"><button type="button" data-q="same" data-v="yes">Yes</button><button type="button" data-q="same" data-v="no">No</button></div></div>'+
+        '<div class="qrow"><span>Does it move the business forward?</span><div class="chips"><button type="button" data-q="forward" data-v="yes">Yes</button><button type="button" data-q="forward" data-v="no">Not really</button></div></div>'+
+      '</div>'+
+      '<div class="call" aria-live="polite"><span class="badge"></span><span class="why"></span></div>';
     var q = function(s){ return el.querySelector(s); };
-    var paint = function(){ q('.mo b').textContent = r1(hrs(a)); q('.cat-dot').style.background = CATS[a.cat].color; };
+    var val = {who:{me:"me", other:"other"}, same:{yes:true, no:false}, forward:{yes:true, no:false}};
+    var paint = function(){
+      q('.mo b').textContent = r1(hrs(a)); q('.cat-dot').style.background = CATS[a.cat].color;
+      q('.qs').style.display = a.cat==="energy" ? "none" : "";
+      el.querySelectorAll('.chips button').forEach(function(b){ var on = a[b.dataset.q]===val[b.dataset.q][b.dataset.v]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      var d = decideHandle(a), badge = q('.call .badge');
+      badge.textContent = d.h ? HANDLES[d.h] : "Your call";
+      badge.className = "badge" + (d.h ? "" : " wait");
+      q('.call .why').textContent = d.why;
+    };
+    el.querySelectorAll('.chips button').forEach(function(b){ b.addEventListener('click', function(){
+      var v = val[b.dataset.q][b.dataset.v];
+      a[b.dataset.q] = (a[b.dataset.q]===v) ? null : v;
+      paint(); recalc(); save();
+    }); });
     q('[data-f=name]').value = a.name;
     q('[data-f=min]').value = a.min || "";
     q('[data-f=times]').value = a.times || "";
     q('[data-f=cat]').value = a.cat;
     q('[data-f=rev]').value = a.rev || "";
-    q('[data-f=handle]').value = a.handle;
     paint();
     q('[data-f=name]').addEventListener('input', function(e){ a.name = e.target.value; recalc(); save(); });
     q('[data-f=min]').addEventListener('input', function(e){ a.min = +e.target.value||0; paint(); recalc(); save(); });
     q('[data-f=times]').addEventListener('input', function(e){ a.times = +e.target.value||0; paint(); recalc(); save(); });
     q('[data-f=cat]').addEventListener('change', function(e){ a.cat = e.target.value; paint(); recalc(); save(); });
-    q('[data-f=rev]').addEventListener('input', function(e){ a.rev = +e.target.value||0; recalc(); save(); });
-    q('[data-f=handle]').addEventListener('change', function(e){ a.handle = e.target.value; recalc(); save(); });
+    q('[data-f=rev]').addEventListener('input', function(e){ a.rev = +e.target.value||0; paint(); recalc(); save(); });
     q('[data-x]').addEventListener('click', function(){ state.acts.splice(i,1); renderActs(); recalc(); save(); });
     box.appendChild(el);
   });
@@ -502,9 +574,16 @@ function recalc(){
 }
 
 function freeList(box, need){
-  var movable = committedActs().filter(function(a){ return hrs(a)>0 && (a.handle!=="keep" || a.cat!=="revenue"); })
-    .map(function(a){ return {a:a, free:(a.handle==="reduce"||a.handle==="keep") ? hrs(a)/2 : hrs(a)}; })
-    .sort(function(x,y){ return y.free-x.free; });
+  /* Drop first, then automate, delegate, reduce, and last trim a keep that does not earn. */
+  var ORDER = {drop:0, automate:1, delegate:2, reduce:3, keep:4};
+  var SHARE = {drop:1, automate:0.75, delegate:1, reduce:0.5, keep:0.5};
+  var VERB = {drop:"drop it", automate:"automate it", delegate:"delegate it", reduce:"reduce it", keep:"trim it"};
+  var unanswered = 0;
+  var movable = committedActs().filter(function(a){ return hrs(a)>0; })
+    .map(function(a){ var d = decideHandle(a); if(!d.h) unanswered++; return {a:a, d:d}; })
+    .filter(function(m){ return m.d.h && (m.d.h!=="keep" || m.d.trim); })
+    .map(function(m){ m.free = hrs(m.a)*SHARE[m.d.h]; return m; })
+    .sort(function(x,y){ return (ORDER[x.d.h]-ORDER[y.d.h]) || (y.free-x.free); });
   var lead = document.createElement("p"); lead.className = "cutlead";
   if(movable.length){
     lead.textContent = need>0.05
@@ -513,14 +592,17 @@ function freeList(box, need){
     box.appendChild(lead);
     var ul = document.createElement("ul"); ul.className = "cutlist";
     movable.slice(0,5).forEach(function(m){
-      var verb = m.a.handle!=="keep" ? HANDLES[m.a.handle].toLowerCase() : "cut back";
+      var verb = VERB[m.d.h];
       var li = document.createElement("li");
       li.innerHTML = '<span>'+esc(m.a.name||"Untitled")+'<br><span style="color:var(--muted);font-size:13px">'+CATS[m.a.cat].label+', '+verb+', frees about '+r1(m.free)+'h</span></span><b class="num">'+r1(hrs(m.a))+' h</b>';
       ul.appendChild(li);
     });
     box.appendChild(ul);
+  } else if(unanswered){
+    lead.textContent = "Answer the three questions on each commitment in Step 2, and this will show you exactly where to find the hours.";
+    box.appendChild(lead);
   } else {
-    lead.textContent = "Everything is marked keep and earns. The hours would have to come from raising your price so fewer hours earn the same money, or from saying not yet.";
+    lead.textContent = "Everything here earns and needs you. The hours would have to come from raising your price so fewer hours earn the same money, or from saying not yet.";
     box.appendChild(lead);
   }
 }
@@ -566,7 +648,7 @@ function bindFinish(){
     recalc();
     var payload = Object.assign({}, result, {
       name:$("fName").value.trim(), email:email, phone:$("fPhone").value.trim(), website:$("fWebsite").value,
-      rows: state.acts.filter(function(a){ return hrs(a)>0 || a.name; }).map(function(a){ return {name:a.name, type:CATS[a.cat].label, hours:r1(hrs(a)), rev:a.rev||0, handle:HANDLES[a.handle]}; })
+      rows: state.acts.filter(function(a){ return hrs(a)>0 || a.name; }).map(function(a){ return {name:a.name, type:CATS[a.cat].label, hours:r1(hrs(a)), rev:a.rev||0, handle:(function(d){ return d.h ? HANDLES[d.h] : "Not answered"; })(decideHandle(a))}; })
     });
     btn.disabled = true; btn.textContent = "Sending...";
     fetch("/api/capacity-check", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)})
