@@ -188,3 +188,41 @@ uses the browser's print dialog, so it needs no server.
 
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
+
+## RISEhigHER CRM (member tool)
+
+A Google Sheet CRM with a nurture email series that sends from each member's own
+Gmail through Google Apps Script. No server and no stored passwords: the script
+lives inside each member's copy of the sheet and runs under their Google account.
+
+| File | Purpose |
+|------|---------|
+| `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, runs the daily send, checks replies, handles STOP |
+| `api/_rise/crm/appsscript.json` | The script manifest: narrow scopes, Gmail read only for reply checks |
+| `api/_rise/crm-setup.html` | Member setup guide at `/rise/crm-setup` (members only) |
+| `api/_rise/crm-setup.pdf` | The same guide as a PDF at `/rise/crm-setup.pdf` |
+
+**Vercel environment variable:** `CRM_TEMPLATE_URL` is the template's "make a copy"
+link (it ends in `/copy`). Until it is set, the guide's button says the link is
+coming soon.
+
+**Build the master template (once)**
+
+1. Signed in to the account that should own it, open sheets.new and name the
+   sheet `RISEhigHER CRM`.
+2. Extensions, Apps Script. Rename the project `RISEhigHER CRM` (members see this
+   name on Google's permission screen).
+3. Replace the starter code with `Code.gs`.
+4. Project Settings (the gear), check "Show appsscript.json manifest file in
+   editor". Back in the editor, replace `appsscript.json` with ours. Save.
+5. Reload the sheet. Menu RISEhigHER CRM, then 1. Set up my CRM, and allow it.
+   Delete the empty Sheet1 tab. Leave Settings blank, add no contacts, and do not
+   turn on sending in the template.
+6. Share, General access, Anyone with the link, Viewer. Copy the link, replace
+   everything after the long ID with `/copy`, and save it as `CRM_TEMPLATE_URL`.
+
+**How it behaves:** Nurture set to Start schedules email 1; each daily run sends
+what is due (default cap 40, under the Apps Script limit of 100 recipients a day
+on free Gmail), stops a person's emails when they reply, marks STOP replies
+Unsubscribed and remembers them, and emails the member a morning summary. Every
+email gets the business name, mailing address, and a reply STOP line.
