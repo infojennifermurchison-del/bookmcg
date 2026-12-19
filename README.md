@@ -111,6 +111,11 @@ and left off the public menu. Share it in the Skool classroom under the Scale
 phase and in the monthly check in.
 
 Members fill in their hours, commitments, and a new commitment to simulate.
+For each commitment they answer three questions (who has to do it, are the
+steps the same every time, does it move the business forward) and the tool
+decides keep, automate, delegate, reduce, or drop. The rules are in
+`decideHandle()` in `rise/capacity.html`; update the instruction sheet if
+they change.
 Numbers save in their browser as they type. Nothing leaves the device until
 they press **Email me my result**. **Save as PDF** uses the browser's print
 dialog, so it needs no server.
@@ -118,6 +123,8 @@ dialog, so it needs no server.
 | File | Purpose |
 |------|---------|
 | `rise/capacity.html` | The tool |
+| `rise/capacity-guide.html` | Member instruction sheet at `/rise/capacity-guide`, linked from the tool |
+| `assets/capacity-check-instructions.pdf` | The same sheet as a PDF for the Skool classroom |
 | `api/capacity-check.js` | Checks the result, blocks bots, forwards it to GoHighLevel |
 
 **Vercel environment variable**
