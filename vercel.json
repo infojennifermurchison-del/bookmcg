@@ -115,6 +115,19 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/text",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "rewrites": [

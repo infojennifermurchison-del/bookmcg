@@ -197,14 +197,22 @@ source.
 
 ## RISEhigHER CRM (member tool)
 
-A Google Sheet CRM with a nurture email series that sends from each member's own
-Gmail through Google Apps Script. No server and no stored passwords: the script
-lives inside each member's copy of the sheet and runs under their Google account.
+A Google Sheet CRM with a personal nurture series that sends from each member's
+own Gmail through Google Apps Script. No API key and no outside service: for each
+person, the member copies a W.A.R.N. prompt (built from Settings plus that
+person's "What They Want Help With" and "What I Remember," both required) into
+her own AI account, then pastes the AI's emails and texts back. The CRM puts them
+on the Messages tab with send dates and sends each email on its day. Texts are
+never sent by a tool: each morning the member gets one email with a card per text
+due, and "Text her" opens `/text`, which copies the text and opens Google Voice so
+she sends it herself (Google Voice does not allow automated or bulk texting). The
+script lives inside each member's copy of the sheet and runs under her account.
 
 | File | Purpose |
 |------|---------|
-| `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, runs the daily send, checks replies, handles STOP |
-| `api/_rise/crm/appsscript.json` | The script manifest: narrow scopes, Gmail read only for reply checks |
+| `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, writes the W.A.R.N. prompt, reads pasted messages, runs the daily send, checks replies, handles STOP, sends the morning text cards |
+| `api/_rise/crm/appsscript.json` | The script manifest: this spreadsheet only, send mail, Gmail read only for reply checks, triggers, dialogs |
+| `text.html` | Public tap to text page at `/text`. The number and text ride after `#`, so they never reach the server |
 | `api/_rise/crm-setup.html` | Member setup guide at `/rise/crm-setup` (members only) |
 | `api/_rise/crm-setup.pdf` | The same guide as a PDF at `/rise/crm-setup.pdf` |
 
@@ -227,8 +235,14 @@ coming soon.
 6. Share, General access, Anyone with the link, Viewer. Copy the link, replace
    everything after the long ID with `/copy`, and save it as `CRM_TEMPLATE_URL`.
 
-**How it behaves:** Nurture set to Start schedules email 1; each daily run sends
-what is due (default cap 40, under the Apps Script limit of 100 recipients a day
-on free Gmail), stops a person's emails when they reply, marks STOP replies
-Unsubscribed and remembers them, and emails the member a morning summary. Every
-email gets the business name, mailing address, and a reply STOP line.
+**How it behaves:** Saving pasted messages checks the row still matches, the
+email is valid, the person is not unsubscribed, and every turned on plan message
+is present; it then cancels any old waiting messages and sets Nurture to
+Sending. Each daily run at the send hour checks replies and STOP, sends at most
+one due email per person (default cap 40 a day, under the Apps Script limit of
+100 recipients a day on free Gmail), and emails the member her text cards (texts
+stay listed for 3 days unless marked Texted or Skipped). A reply sets Replied and
+holds the rest; Resume shifts the held dates so the next one goes today. Every
+email gets the business name, mailing address, and a reply STOP line. The
+member is told plainly that the CRM cannot know whether an email was delivered
+or read; the only signal is a reply.
