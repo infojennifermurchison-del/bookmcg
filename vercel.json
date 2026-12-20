@@ -91,9 +91,6 @@
     "api/rise.js": {
       "maxDuration": 10,
       "includeFiles": "api/_rise/**"
-    },
-    "api/crm-draft.js": {
-      "maxDuration": 60
     }
   },
   "headers": [

@@ -75,7 +75,7 @@ td.call{font-family:var(--display);font-weight:700;color:var(--navy);white-space
 <p class="no-print" style="margin:0 0 8px;font-size:15px"><a href="/rise" style="color:#1D64A6;font-weight:600">Back to my tools</a></p>
 <div class="brand">RISEhigHER Network</div>
 <h1>Set Up Your RISEhigHER CRM</h1>
-<p class="lede">A simple contact list, plus an AI that writes a personal email (and a text) for each person you meet. You approve every one before it goes out from your own Gmail. About 20 minutes, one time.</p>
+<p class="lede">A simple contact list that sends a personal email series from your own Gmail. You write each person's emails and texts with your own AI, using the W.A.R.N. method, and paste them in. The CRM sends the emails on their dates and tells you each morning who to text. About 15 minutes to set up, then about 5 minutes per person.</p>
 <p class="no-print">
   <a class="cta" href="{{CRM_TEMPLATE_URL}}" target="_blank" rel="noopener">Make my copy of the CRM</a>
   <button type="button" class="quiet" onclick="window.print()">Save this sheet as PDF</button>
@@ -86,9 +86,16 @@ td.call{font-family:var(--display);font-weight:700;color:var(--navy);white-space
   <h3>What you need</h3>
   <ul>
     <li>A Google account (a Gmail address). The emails send from this account.</li>
-    <li>A computer, not a phone, for this first setup. After that, you can update your contacts from the Google Sheets app on your phone.</li>
-    <li>Your calendar link for booking calls, if you have one, and a mailing address. A PO box is fine.</li>
+    <li>Your own AI account. ChatGPT, Claude, or Gemini all work, and the free version is fine.</li>
+    <li>Your W.A.R.N. Worksheet, for your warning signs and your reply word.</li>
+    <li>A computer, not a phone, for setup. After that, you can update contacts from the Google Sheets app on your phone.</li>
+    <li>Your booking link, if you have one, and a mailing address. A PO box is fine.</li>
   </ul>
+</div>
+
+<div class="warn">
+  <h3>Know this before you start</h3>
+  <p style="margin:0">Once your emails go out on their own, <b>you will not know if a person got them or read them.</b> An email can land in spam or sit unopened, and the CRM cannot tell you. The only sign is a reply. When someone goes quiet, your texts and your follow up dates are how you check in personally. This tool warms people up. It does not replace you.</p>
 </div>
 
 <h2><span class="n">1</span>Make your copy</h2>
@@ -100,7 +107,7 @@ td.call{font-family:var(--display);font-weight:700;color:var(--navy);white-space
 <p class="muted">Wait a few seconds after it opens. A new menu called <b>RISEhigHER CRM</b> appears at the top, next to Help.</p>
 
 <h2><span class="n">2</span>Fill in your Settings</h2>
-<p>Click the <b>Settings</b> tab at the bottom of the screen and fill in the yellow boxes.</p>
+<p>Click the <b>Settings</b> tab at the bottom of the screen and fill in the yellow boxes. These go into every AI prompt, so the better they are, the more your messages sound like you.</p>
 <table>
   <thead><tr><th style="width:34%">Setting</th><th>What to put</th></tr></thead>
   <tbody>
@@ -108,101 +115,100 @@ td.call{font-family:var(--display);font-weight:700;color:var(--navy);white-space
     <tr><td class="q">Business name</td><td>Shows at the bottom of every email.</td></tr>
     <tr><td class="q">Booking link</td><td>The link people use to book a call with you. Leave it blank if you do not have one yet.</td></tr>
     <tr><td class="q">Mailing address</td><td>The law requires a mailing address at the bottom of marketing email. A PO box or a mailbox at a shipping store works.</td></tr>
-    <tr><td class="q">RISEhigHER member code</td><td>The code from your coach. It lets the AI write your drafts. Without it, your drafts come from your Nurture Emails tab exactly as written.</td></tr>
-    <tr><td class="q">How you sound</td><td>A few words about how you talk, like "warm, a little funny, faith filled, short sentences." The AI writes the way you would.</td></tr>
-    <tr><td class="q">Send hour</td><td>About when your drafts are ready each morning. 9 AM is a good start.</td></tr>
+    <tr><td class="q">What you help people with</td><td>One sentence, like "I help moms who run a home bakery price their cakes so they make a profit."</td></tr>
+    <tr><td class="q">Warning signs you see</td><td>From your W.A.R.N. Worksheet: what people go through one to three months before they need you, in their own words.</td></tr>
+    <tr><td class="q">Your reply word</td><td>The one word people reply with to get help, like PLAN.</td></tr>
+    <tr><td class="q">How you sound</td><td>A few words, like "warm, a little funny, faith filled, short sentences."</td></tr>
+    <tr><td class="q">Send hour</td><td>About when your emails go out and your text list arrives. 9 AM is a good start.</td></tr>
   </tbody>
 </table>
 
-<h2><span class="n">3</span>Send yourself a test, and allow the CRM</h2>
+<h2><span class="n">3</span>Turn on daily sending, and allow the CRM</h2>
 <ol>
-  <li>Click the menu <span class="shot">RISEhigHER CRM</span>, then <span class="shot">2. Send me a test of every email</span>.</li>
+  <li>Click the menu <span class="shot">RISEhigHER CRM</span>, then <span class="shot">2. Turn on daily sending</span>.</li>
   <li>Google asks you to allow it. Click <span class="shot">Continue</span>, then choose your account.</li>
   <li>You will see a screen that says <b>Google hasn't verified this app</b>. That is normal, because the CRM was made for our community, not sold in a store. Click <span class="shot">Advanced</span>, then <span class="shot">Go to RISEhigHER CRM</span>.</li>
-  <li>Click <span class="shot">Allow</span>. Then click the menu item one more time.</li>
-  <li>Open your Gmail. You will have five test emails the AI wrote for a sample person. Read them the way a stranger would.</li>
+  <li>Click <span class="shot">Allow</span>. Then click the menu item one more time. Daily sending on your Settings tab now says On.</li>
 </ol>
 
 <div class="warn">
   <h3>What you are allowing, in plain words</h3>
   <ul style="margin:0">
-    <li><b>Send email as you.</b> So your emails come from your own address, and only after you approve them.</li>
-    <li><b>See your email.</b> Only to notice when someone on your list replies, so it can stop their emails and tell you. It never deletes or changes anything.</li>
-    <li><b>See and edit your spreadsheets.</b> Google words it broadly, but the CRM only opens this one sheet. The approve buttons need this to find it.</li>
-    <li><b>Connect to an outside service.</b> This is the RISEhigHER AI writer on bookmcg.com. It gets only a person's first name, stage, where you met, topic, and next step. Never their last name, email, or phone.</li>
-    <li><b>Run when you are not around.</b> So your drafts are ready each morning.</li>
+    <li><b>Send email as you.</b> So your emails come from your own address.</li>
+    <li><b>See your email.</b> Only to notice when someone on your list replies or says STOP, so it can stop their emails and tell you. It never deletes or changes anything.</li>
+    <li><b>See and edit this one spreadsheet.</b> Only the CRM sheet it lives in. Not your other files.</li>
+    <li><b>Run when you are not around.</b> So your emails go out on their dates and your text list arrives each morning.</li>
   </ul>
-  <p style="margin:8px 0 0">Your contacts stay in your Google account. Murchison Consulting Group cannot see your contacts or your email.</p>
+  <p style="margin:8px 0 0">The CRM does not connect to any outside service. Your contacts stay in your Google account, and Murchison Consulting Group cannot see your contacts or your email.</p>
 </div>
 
-<h2><span class="n">4</span>Turn on your approve buttons</h2>
-<p>This is what makes the buttons in your morning email work. Four clicks, one time.</p>
-<ol>
-  <li>Click the menu <span class="shot">Extensions</span>, then <span class="shot">Apps Script</span>. A new tab opens.</li>
-  <li>Top right, click <span class="shot">Deploy</span>, then <span class="shot">New deployment</span>.</li>
-  <li>Click the gear next to "Select type" and choose <span class="shot">Web app</span>. Leave "Execute as" on <b>Me</b> and "Who has access" on <b>Anyone</b>. Click <span class="shot">Deploy</span>, and allow the CRM if Google asks.</li>
-  <li>Click <span class="shot">Copy</span> under Web app URL. Go back to your sheet, paste it into <b>Approve button link</b> on the Settings tab, then click the menu <span class="shot">3. Turn on approve buttons</span>.</li>
-</ol>
-<p class="muted">"Anyone" sounds scary, but it only means a button in your email works without you signing in on your phone. Each button works for one draft only, and no one can see your sheet.</p>
-
-<h2><span class="n">5</span>Make the email plan yours</h2>
-<p>Click the <b>Nurture Emails</b> tab. Five emails are already written. Think of them as the plan: the AI keeps the purpose of each one and rewrites it for each person in your voice. A few tips:</p>
-<ul>
-  <li><b>Wait Days</b> is how many days after the last email. The first email has 0, so its draft comes the first morning after you start someone.</li>
-  <li>These tags fill in for you: <span class="shot">{{first_name}}</span> <span class="shot">{{topic}}</span> <span class="shot">{{next_step}}</span> <span class="shot">{{my_name}}</span> <span class="shot">{{booking_link}}</span>. Type them exactly, with the double curly brackets.</li>
-  <li>Your business name, mailing address, and a line that says "reply STOP" are added to the bottom of every email for you.</li>
-  <li>To skip an email, change <b>Turned On</b> to No. To add one, give it the next number.</li>
-</ul>
-
-<h2><span class="n">6</span>Turn on daily drafts</h2>
-<p>Click the menu <span class="shot">RISEhigHER CRM</span>, then <span class="shot">4. Turn on daily drafts</span>. From now on, your drafts are ready every morning around your send hour. Nothing sends until you approve it.</p>
-
-<h2><span class="n">7</span>Every morning: approve and text</h2>
-<p>You get one email from your CRM. Each person who is due has a card.</p>
-<table>
-  <thead><tr><th style="width:30%">Button</th><th>What it does</th></tr></thead>
-  <tbody>
-    <tr><td class="q">Approve</td><td>Shows you the email one more time. Tap <b>Send it</b> and it goes out from your Gmail.</td></tr>
-    <tr><td class="q">Edit first</td><td>Opens that draft on your Drafts tab. Change anything, then come back and tap Approve. Or set Status to Approved and it sends within the hour.</td></tr>
-    <tr><td class="q">Skip this one</td><td>Skips that email. They move on to the next one in the series.</td></tr>
-    <tr><td class="q">Text her</td><td>Shows on cards for people with a phone number. It copies the text the AI wrote and opens Google Voice. Start a message to their number, paste, read it once more, and send.</td></tr>
-  </tbody>
-</table>
-<p class="muted">You send every text yourself, one person at a time. Google Voice does not allow texts sent by a tool, so this keeps your number safe. Drafts you do not get to today wait for you tomorrow.</p>
-
-<h2><span class="n">8</span>Every week: add people and start their emails</h2>
+<h2><span class="n">4</span>For each new person: add them</h2>
 <p>On the <b>Contacts</b> tab, add one row for each person.</p>
 <table>
-  <thead><tr><th style="width:30%">Column</th><th>What to put</th></tr></thead>
+  <thead><tr><th style="width:32%">Column</th><th>What to put</th></tr></thead>
   <tbody>
     <tr><td class="q">Name and Email</td><td>Their first name, last name, and email address.</td></tr>
-    <tr><td class="q">Phone</td><td>Only if they gave it to you. It turns on the Text her button.</td></tr>
-    <tr><td class="q">Stage</td><td>New lead, Talking, Booked a call, Client, or Not right now. The AI writes differently for each.</td></tr>
+    <tr><td class="q">Phone</td><td>Only if they gave it to you. It turns on their texts.</td></tr>
+    <tr><td class="q">Stage</td><td>New lead, Talking, Booked a call, Client, or Not right now.</td></tr>
     <tr><td class="q">Came From</td><td>Where you met them. Church, a workshop, Facebook.</td></tr>
-    <tr><td class="q">Topic</td><td>One or two words about what they want help with, like "pricing."</td></tr>
+    <tr><td class="q">What They Want Help With</td><td><b>Required.</b> A few words, like "pricing her cakes." Every message ties back to this.</td></tr>
     <tr><td class="q">Next Step</td><td>What they agreed to do next, like "book a call."</td></tr>
+    <tr><td class="q">What I Remember</td><td><b>Required.</b> A friendly detail, like "met at the vendor fair, makes wedding cakes." This is what makes the messages feel like you.</td></tr>
     <tr><td class="q">Follow Up Date</td><td>Your own reminder to reach out personally. It turns yellow when the day comes.</td></tr>
-    <tr><td class="q">Nurture</td><td>Choose <b>Start</b> to begin their emails.</td></tr>
   </tbody>
 </table>
+<p class="muted">Leave Nurture blank. It changes to Sending when you paste their messages.</p>
+
+<h2><span class="n">5</span>Copy the prompt into your own AI</h2>
+<ol>
+  <li>Click anywhere on their row.</li>
+  <li>Click the menu <span class="shot">RISEhigHER CRM</span>, then <span class="shot">Copy the AI prompt for the selected person</span>. Click <span class="shot">Copy</span>.</li>
+  <li>Open your AI. Paste the prompt and send it.</li>
+  <li>Read what it writes the way the person would. Ask it to fix anything that does not sound like you, like "make email 2 shorter" or "less formal."</li>
+</ol>
+<p>The prompt already teaches your AI the W.A.R.N. method, so each series follows it:</p>
+<div class="grid2">
+  <div class="box"><h3>W: Write down the signs</h3><p>The moments one to three months before they need help.</p></div>
+  <div class="box"><h3>A: Analyze how they describe it</h3><p>Their exact words, not yours.</p></div>
+  <div class="box"><h3>R: Record one message per sign</h3><p>Each email opens with one sign, then says what it costs to keep ignoring it. True and kind.</p></div>
+  <div class="box"><h3>N: Name the next step</h3><p>One free fix today, then exactly how to get help: your booking link or your reply word.</p></div>
+</div>
+
+<h2><span class="n">6</span>Paste the messages back</h2>
+<ol>
+  <li>Copy the AI's whole answer. It is fine if it includes a hello or a "let me know" at the end. The CRM skips that.</li>
+  <li>Back in your sheet, click their row again. Click the menu <span class="shot">Paste messages for the selected person</span>.</li>
+  <li>Paste and click <span class="shot">Save</span>. The CRM checks that every email is there and puts them on the <b>Messages</b> tab with their send dates.</li>
+</ol>
+<p>That is it. Their emails go out on their dates. Want to read them in your inbox first? Click their row, then <span class="shot">Send me a test of the selected person's emails</span>. You can also change any subject, message, or date on the Messages tab before it sends.</p>
+
+<h2><span class="n">7</span>Every morning: send your texts</h2>
+<p>You get one email from your CRM with a card for each person who has a text due. Each card shows the text your AI wrote.</p>
+<ol>
+  <li>Tap <span class="shot">Text her</span>. Your text is copied and Google Voice opens.</li>
+  <li>Start a message to their number, paste, read it once more, and send.</li>
+  <li>If you like, mark it <b>Texted</b> on the Messages tab and it leaves your morning email. If you do not, it drops off after 3 days.</li>
+</ol>
+<p class="muted">You send every text yourself, one person at a time. Google Voice does not allow texts sent by a tool, so this keeps your number safe.</p>
 
 <h3>When someone replies</h3>
-<p>Their emails stop on their own, and their Nurture changes to <b>Replied</b>. Any draft still waiting for them is cancelled. Answer them yourself. That reply is the whole reason for the series. To keep their emails going after your conversation, change Nurture to <b>Resume</b>. To pause someone anytime, choose <b>Paused</b>.</p>
+<p>Their emails stop on their own, and their Nurture changes to <b>Replied</b>. Answer them yourself. That reply is the whole reason for the series. To continue their emails after your conversation, change Nurture to <b>Resume</b>. To pause someone anytime, choose <b>Paused</b>.</p>
 
 <div class="callout">
   <h3>Protect people's trust</h3>
   <ul style="margin:0">
-    <li>Write only the topic and the next step. Never write down what someone shared with you in confidence. The AI sees only first name, stage, where you met, topic, and next step.</li>
+    <li>What I Remember is a friendly detail only. Never write what someone shared with you in confidence. It goes into the prompt you paste into your AI.</li>
     <li>Only email people who said yes to hearing from you. Only text people who gave you their number.</li>
     <li>If someone replies STOP, the CRM marks them Unsubscribed and will never email them again, even if their row is changed by mistake.</li>
   </ul>
 </div>
 
-<h2><span class="n">9</span>Good to know</h2>
+<h2><span class="n">8</span>Good to know</h2>
 <ul>
-  <li><b>Daily limit.</b> A free Gmail account can send to about 100 people a day from a tool like this. Your CRM writes at most 40 new drafts a day to stay well under that. Anyone left gets a draft tomorrow.</li>
-  <li><b>The AI is not perfect.</b> Read every draft before you approve it. You know these people. It does not.</li>
-  <li><b>Going on vacation?</b> Use <span class="shot">Turn off daily drafts</span>. Nothing new is written or sent until you turn it back on.</li>
+  <li><b>Change the plan.</b> The <b>Series Plan</b> tab lists what each message does and how many days to wait. Change the words to fit your business, or set Turned On to No to skip one. Your next prompt follows the new plan.</li>
+  <li><b>Daily limit.</b> A free Gmail account can send to about 100 people a day from a tool like this. Your CRM sends at most 40 a day to stay well under that. Anyone left goes out tomorrow.</li>
+  <li><b>Read before you paste.</b> Your AI does not know these people. You do.</li>
+  <li><b>Going on vacation?</b> Use <span class="shot">Turn off daily sending</span>. Nothing sends until you turn it back on.</li>
   <li><b>Something look wrong?</b> Check the <b>Send Log</b> tab. It lists every email sent and anything that could not send.</li>
 </ul>
 

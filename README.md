@@ -197,30 +197,28 @@ source.
 
 ## RISEhigHER CRM (member tool)
 
-A Google Sheet CRM with a nurture email series that sends from each member's own
-Gmail through Google Apps Script. Each morning the AI writer (`api/crm-draft.js`)
-drafts every email that is due, plus a short text when the person has a phone
-number. Nothing sends until the member approves it, and texts are never sent by
-a tool: the member taps "Text her," which opens `/text`, copies the text, and
-opens Google Voice so she sends it herself (Google Voice does not allow
-automated or bulk texting). The script lives inside each member's copy of the
-sheet and runs under their Google account.
+A Google Sheet CRM with a personal nurture series that sends from each member's
+own Gmail through Google Apps Script. No API key and no outside service: for each
+person, the member copies a W.A.R.N. prompt (built from Settings plus that
+person's "What They Want Help With" and "What I Remember," both required) into
+her own AI account, then pastes the AI's emails and texts back. The CRM puts them
+on the Messages tab with send dates and sends each email on its day. Texts are
+never sent by a tool: each morning the member gets one email with a card per text
+due, and "Text her" opens `/text`, which copies the text and opens Google Voice so
+she sends it herself (Google Voice does not allow automated or bulk texting). The
+script lives inside each member's copy of the sheet and runs under her account.
 
 | File | Purpose |
 |------|---------|
-| `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, runs the daily send, checks replies, handles STOP |
-| `api/_rise/crm/appsscript.json` | The script manifest: narrow scopes, Gmail read only for reply checks |
-| `api/crm-draft.js` | The AI writer. POST with the member's code; gets first name, stage, came from, topic, next step, and the email plan. Never a last name, email, or phone. Stores nothing |
+| `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, writes the W.A.R.N. prompt, reads pasted messages, runs the daily send, checks replies, handles STOP, sends the morning text cards |
+| `api/_rise/crm/appsscript.json` | The script manifest: this spreadsheet only, send mail, Gmail read only for reply checks, triggers, dialogs |
 | `text.html` | Public tap to text page at `/text`. The number and text ride after `#`, so they never reach the server |
 | `api/_rise/crm-setup.html` | Member setup guide at `/rise/crm-setup` (members only) |
 | `api/_rise/crm-setup.pdf` | The same guide as a PDF at `/rise/crm-setup.pdf` |
 
-**Vercel environment variables:** `CRM_TEMPLATE_URL` is the template's "make a copy"
+**Vercel environment variable:** `CRM_TEMPLATE_URL` is the template's "make a copy"
 link (it ends in `/copy`). Until it is set, the guide's button says the link is
-coming soon. The AI writer uses `ANTHROPIC_API_KEY` and accepts any code in
-`CAPACITY_REVIEW_CODE` (give each member her own code there and she pastes it
-into her Settings tab). Optional: `CRM_DRAFT_MODEL` (default claude-opus-5-5) and
-`CRM_DRAFT_EFFORT` (default low, for speed).
+coming soon.
 
 **Build the master template (once)**
 
@@ -237,14 +235,14 @@ into her Settings tab). Optional: `CRM_DRAFT_MODEL` (default claude-opus-5-5) an
 6. Share, General access, Anyone with the link, Viewer. Copy the link, replace
    everything after the long ID with `/copy`, and save it as `CRM_TEMPLATE_URL`.
 
-**How it behaves:** Nurture set to Start schedules email 1. Each daily run (an
-hour before the send hour) checks replies, writes a draft for everyone due
-(default cap 40, under the Apps Script limit of 100 recipients a day on free
-Gmail) onto the Drafts tab, and emails the member one morning email of cards.
-Approve opens the member's own web app (deployed from her copy, Execute as Me,
-Anyone), shows the email, and sends it on a second tap so link scanners cannot
-approve anything. Drafts set to Approved on the sheet send within the hour. A
-reply or STOP cancels waiting drafts; STOP replies are remembered. Every email
-gets the business name, mailing address, and a reply STOP line. If the AI is
-unreachable or the code is wrong, drafts come from the Nurture Emails tab as
-written, still waiting for approval.
+**How it behaves:** Saving pasted messages checks the row still matches, the
+email is valid, the person is not unsubscribed, and every turned on plan message
+is present; it then cancels any old waiting messages and sets Nurture to
+Sending. Each daily run at the send hour checks replies and STOP, sends at most
+one due email per person (default cap 40 a day, under the Apps Script limit of
+100 recipients a day on free Gmail), and emails the member her text cards (texts
+stay listed for 3 days unless marked Texted or Skipped). A reply sets Replied and
+holds the rest; Resume shifts the held dates so the next one goes today. Every
+email gets the business name, mailing address, and a reply STOP line. The
+member is told plainly that the CRM cannot know whether an email was delivered
+or read; the only signal is a reply.
