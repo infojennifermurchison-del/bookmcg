@@ -47,11 +47,11 @@ const TEXT_DAYS = 3;             // a text stays on your morning email for 3 day
 
 const PLAN_HEADERS = ['Message #', 'Wait Days', 'What This Message Does', 'Turned On'];
 const DEFAULT_PLAN = [
-  [1, 0, 'Thank them for connecting and mention what I remember about them. Teach one warning sign, in their words, that ties to what they want help with.'],
-  [2, 3, 'Teach a second warning sign in their words. Give one free fix they can do today.'],
-  [3, 4, 'Teach a third warning sign. Say kindly what it costs if they keep ignoring it. Encourage them.'],
-  [4, 5, 'Name the next step: invite them to book a call with my booking link, or to reply with my reply word.'],
-  [5, 7, 'Close the loop. Remind them of the one sign that matters most, and leave the door open. Invite them to reply anytime.'],
+  [1, 0, 'Thank them for connecting, in a way that shows I was listening. Teach one warning sign that their goal is slipping, then one action step for when it shows up, backed by research or what I have my clients try. Close with a low pressure way to work with me.'],
+  [2, 3, 'A second warning sign tied to their goal, and one action step for it. Back it with one thing that has always worked for me. Low pressure invite.'],
+  [3, 4, 'A third warning sign. Say kindly what it costs if they keep ignoring it, then one action step backed by research or a client example. Low pressure invite.'],
+  [4, 5, 'A fourth warning sign and its action step. Then a clear, friendly invitation to book a call with my booking link or reply with my reply word.'],
+  [5, 7, 'Close the loop. Name the one sign that matters most for their goal, give the one action step to remember, and leave the door open. Invite them to reply anytime.'],
 ];
 
 const LOG_HEADERS = ['When', 'Name', 'Email', 'Message #', 'Subject', 'Result'];
@@ -64,6 +64,7 @@ const SETTINGS = [
   ['reply_to', 'Reply to email (optional)', '', 'Leave blank to get replies at the Gmail you send from.'],
   ['help_with', 'What you help people with', '', 'One sentence, like "I help moms who run a home bakery price their cakes so they make a profit."'],
   ['signs', 'Warning signs you see', '', 'From your W.A.R.N. Worksheet: what people go through one to three months before they need you, in their words. Leave blank and the AI will suggest some.'],
+  ['go_to', 'Your go to fixes', '', 'What you have your clients try, and one thing that has always worked for you. A few short lines. The AI uses these to build trust in each email. Leave blank and the AI will suggest some, and list them for you to check.'],
   ['reply_word', 'Your reply word', '', 'The one word people reply with to get help, like PLAN or BUDGET.'],
   ['my_voice', 'How you sound', '', 'A few words, like "warm, a little funny, faith filled, short sentences."'],
   ['send_hour', 'Send hour', '9 AM', 'About when each day your emails go out and your text list arrives.'],
@@ -72,7 +73,7 @@ const SETTINGS = [
   ['summary', 'Email me each morning', 'Yes', 'Your texts for the day, who replied, and who to follow up with. Choose No to skip it on days with no texts.'],
   ['sending', 'Daily sending', 'Off', 'Use the RISEhigHER CRM menu to turn this on or off.'],
 ];
-const YELLOW_SETTINGS = ['my_name', 'business', 'booking_link', 'address', 'reply_to', 'help_with', 'signs', 'reply_word', 'my_voice'];
+const YELLOW_SETTINGS = ['my_name', 'business', 'booking_link', 'address', 'reply_to', 'help_with', 'signs', 'go_to', 'reply_word', 'my_voice'];
 const HOURS = ['6 AM', '7 AM', '8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM'];
 
 const TEXT_PAGE = 'https://www.bookmcg.com/text';
@@ -518,16 +519,25 @@ function buildPrompt_(row, st, plan) {
     'Please write a short, personal follow up series for one person I met. I will send the emails from my own Gmail' + (hasPhone ? ' and the texts from my own phone' : '') + '.',
     '',
     'Use the W.A.R.N. method from my RISEhigHER coach. Each email teaches ONE warning sign:',
-    'W, Write down the signs: a sign is a moment they could see or hear one to three months before they need help, like "my receipts are in a grocery bag," not a feeling like "I feel overwhelmed."',
+    'W, Write down the signs: a sign is a moment they could see or hear one to three months before they need help, like "my receipts are in a grocery bag," not a feeling like "I feel overwhelmed." Every sign must be a sign that THEIR goal (what they want help with) is slipping. Start from their goal, not from my general list.',
     'A, Analyze how they describe it: open the email with the sign in their own everyday words, the way they would say it to a friend or type it into a search bar.',
     'R, Record one message per sign: right after the sign, say kindly and truthfully what it costs if they keep ignoring it. True and kind, never scary.',
-    'N, Name the next step: give one free fix they can do today, then tell them exactly how to get help from me.',
+    'N, Name the next step: one tactical action step for when the sign shows up, then a low pressure way to work with me.',
+    '',
+    'EVERY EMAIL HAS THESE PARTS, IN THIS ORDER',
+    '1. Hi and their first name.',
+    '2. The sign, tied to what they want help with, in their words.',
+    '3. The cost of ignoring it, in one or two sentences.',
+    '4. One tactical action step: exactly what to do the next time the sign shows up. Specific, doable in 10 minutes or less, with the how spelled out (what to say, write, or do). Not "notice it" or "be kind to yourself."',
+    '5. Why they can trust that step, in one or two sentences, using ONE of these: real research ("Research from ... found ..."), what I have my clients try ("I have my clients try ..."), or one thing that has always worked for me ("One thing that has always worked for me is ..."). Use each kind at least once across the series.',
+    '6. A low pressure way to work with me, in one sentence. Rotate between replying with my reply word, booking with my booking link, and just hitting reply. Make it easy to say yes and easy to ignore. No pressure, no urgency.',
     '',
     'ABOUT ME',
     'My name: ' + val(st.my_name, '(not given)'),
     'My business: ' + val(st.business, '(not given)'),
     'What I help people with: ' + val(st.help_with, '(not given)'),
     'Warning signs I see: ' + val(st.signs, '(not given, so suggest the best ones for what I help with)'),
+    'My go to fixes (what I have clients try, and what has always worked for me): ' + val(st.go_to, '(not given, so suggest some and list them under NOTES FOR ME)'),
     'My reply word: ' + val(st.reply_word, '(none, so ask them to reply to the email)'),
     'My booking link: ' + val(st.booking_link, '(none, so ask them to reply instead)'),
     'How I sound: ' + val(st.my_voice, 'warm, plain, and encouraging'),
@@ -548,8 +558,10 @@ function buildPrompt_(row, st, plan) {
     'Tie every email to what they want help with. Never invent details about them or anything they said.',
     'What I remember about them is background for you, not words to repeat. Let it shape message 1 so it feels like it came from someone who was really listening, the way a friend would bring it up. Never write "I remember," never repeat it back word for word, and never list what they told me.',
     'Keep what you say about them light and public. Never bring up anything private about them personally, like their health, money troubles, work hours, family or marriage problems, grief, or faith struggles, even if it is in what I remember. If it would feel awkward to read out loud in a coffee shop, leave it out. Warning signs are fine, because they describe what many people go through, not this one person.',
-    'Every email teaches a different warning sign.',
-    'Each email is 60 to 140 words, plain text, short paragraphs, one clear next step, signed with my first name.',
+    'Every email teaches a different warning sign, and every sign ties to what they want help with. Use my warning signs list only where a sign truly fits their goal.',
+    'Research: only cite research you are certain is real and widely known, and name who did it in plain words. Never make up a study, a number, a quote, or a source. If you are not sure, use a client example or what works for me instead.',
+    'Client examples and what works for me: use my go to fixes. If I did not give any, write a sensible one, and list it under NOTES FOR ME so I can check it is true before I send it.',
+    'Each email is 100 to 180 words, plain text, short paragraphs, signed with my first name.',
     'Write out my booking link in full exactly as given. Never make up a link, price, date, offer, or result.',
     'Do not add an unsubscribe line or my address. My CRM adds those.',
     'No hyphens or dashes. Write at an eighth grade reading level. Never promise income or results.',
@@ -558,7 +570,7 @@ function buildPrompt_(row, st, plan) {
       : 'They did not give me a phone number, so write the emails only. No texts.',
     '',
     'FORMAT',
-    'Answer in exactly this format so my CRM can read it. Nothing before EMAIL 1 and nothing after the last message.',
+    'Answer in exactly this format so my CRM can read it. Nothing before EMAIL 1. After the last message, add NOTES FOR ME with every research claim, client example, or fix you made up or are not sure of, so I can check them. If there is nothing to check, write NOTES FOR ME: none.',
     '',
   ]);
   plan.forEach((p) => {
@@ -566,12 +578,23 @@ function buildPrompt_(row, st, plan) {
     if (hasPhone) lines.push('TEXT ' + p.n + ': (the text)');
     lines.push('');
   });
+  lines.push('NOTES FOR ME:', '(anything I should check before I send)');
   return lines.join('\n').trim();
 }
 
 /* Reads the AI's answer. Forgiving about bold marks, headings, and spacing. */
+function notesOf_(raw) {
+  const t = String(raw || '').replace(/\r/g, '').replace(/\*\*|__/g, '');
+  const i = t.search(/^[ \t]*#*[ \t]*NOTES FOR ME\b/im);
+  if (i === -1) return '';
+  const n = t.slice(i).replace(/^[ \t]*#*[ \t]*NOTES FOR ME[ \t]*:?[ \t]*/i, '').trim();
+  return /^none\.?$/i.test(n) ? '' : n;
+}
+
 function parseMessages_(raw) {
-  const text = String(raw || '').replace(/\r/g, '').replace(/\*\*|__/g, '').replace(/^[ \t]*#+[ \t]*/gm, '');
+  let text = String(raw || '').replace(/\r/g, '').replace(/\*\*|__/g, '').replace(/^[ \t]*#+[ \t]*/gm, '');
+  const cut = text.search(/^[ \t]*NOTES FOR ME\b/im);   // the AI's notes to the member are never sent
+  if (cut !== -1) text = text.slice(0, cut);
   const re = /^[ \t]*(EMAIL|TEXT)[ \t]*#?[ \t]*(\d+)[ \t]*[:.)]?[ \t]*(.*)$/gim;
   const marks = [];
   let m;
@@ -625,7 +648,9 @@ function showPrompt() {
     alert_('Fill in ' + missing.join(' and ') + ' for ' + (String(pick.row[C.first] || '').trim() || 'this person') + ' on the Contacts tab first.\n\nThose are what make the messages personal. Without them, the AI can only write something general.');
     return;
   }
-  const tip = !String(st.help_with).trim() ? '<p class="muted" style="background:#FFF6C7;padding:8px 10px;border-radius:8px">Tip: fill in "What you help people with" on the Settings tab for even better messages.</p>' : '';
+  const bl = String(st.booking_link || '').trim();
+  const linkTip = bl && !/^https?:\/\/\S+$/i.test(bl) ? '<p class="muted" style="background:#FFF6C7;padding:8px 10px;border-radius:8px">Your Booking link on the Settings tab is not a web address. Paste the full link, starting with https://, so people can click it.</p>' : '';
+  const tip = linkTip + (!String(st.help_with).trim() ? '<p class="muted" style="background:#FFF6C7;padding:8px 10px;border-radius:8px">Tip: fill in "What you help people with" on the Settings tab for even better messages.</p>' : '');
   const prompt = buildPrompt_(pick.row, st, plan);
   dialog_(tip +
     '<p>Copy this, paste it into your own AI, and send it. <a href="https://chatgpt.com" target="_blank">ChatGPT</a> &middot; <a href="https://claude.ai" target="_blank">Claude</a> &middot; <a href="https://gemini.google.com" target="_blank">Gemini</a></p>' +
@@ -717,10 +742,12 @@ function savePastedMessages(rowNum, emailKey, raw) {
 
     const texts = rows.filter((r) => r[M.text]).length;
     const missingTexts = phone && texts < rows.length ? '\nSome texts were missing, so those days have an email only.' : '';
+    const notes = notesOf_(raw);
+    const check = notes ? '\n\nYour AI asked you to check these before they send. Fix anything that is not true on the Messages tab:\n' + notes : '';
     const on = String(readSettings_(ss).sending) === 'On' ? '' : '\n\nDaily sending is off. Turn it on from the menu so these go out.';
     const list = rows.map((r) => 'Email ' + r[M.n] + ', ' + Utilities.formatDate(r[M.date], tz, 'MMM d') + ': ' + r[M.subject] + (r[M.text] ? ' (plus a text)' : '')).join('\n');
     return 'Saved. ' + rows.length + ' emails' + (texts ? ' and ' + texts + ' texts' : '') + ' are scheduled for ' + name + ', each on its own row on the Messages tab:\n\n' + list +
-      '\n\nEach one goes out at your send hour on its date. Change a date on the Messages tab if you like.' + missingTexts + on + '\n\nRemember: you will not know if they got or read an email. The only sign is a reply.';
+      '\n\nEach one goes out at your send hour on its date. Change a date on the Messages tab if you like.' + check + missingTexts + on + '\n\nRemember: you will not know if they got or read an email. The only sign is a reply.';
   } finally {
     lock.releaseLock();
   }
