@@ -559,9 +559,9 @@ function buildPrompt_(row, st, plan) {
     'What I remember about them is background for you, not words to repeat. Let it shape message 1 so it feels like it came from someone who was really listening, the way a friend would bring it up. Never write "I remember," never repeat it back word for word, and never list what they told me.',
     'Keep what you say about them light and public. Never bring up anything private about them personally, like their health, money troubles, work hours, family or marriage problems, grief, or faith struggles, even if it is in what I remember. If it would feel awkward to read out loud in a coffee shop, leave it out. Warning signs are fine, because they describe what many people go through, not this one person.',
     'Every email teaches a different warning sign, and every sign ties to what they want help with. Use my warning signs list only where a sign truly fits their goal.',
-    'Research: only cite research you are certain is real and widely known, and name who did it in plain words. Never make up a study, a number, a quote, or a source. If you are not sure, use a client example or what works for me instead.',
+    'Research: only cite research you are certain is real and widely known, and name who did it in plain words. Never make up a study, a number, a quote, or a source. Write researchers\' names only as published, and if you are not sure of a first name, use last names or their university instead. If you are not sure, use a client example or what works for me instead.',
     'Client examples and what works for me: use my go to fixes. If I did not give any, write a sensible one, and list it under NOTES FOR ME so I can check it is true before I send it.',
-    'Each email is 100 to 180 words, plain text, short paragraphs, signed with my first name.',
+    'Each email is 100 to 180 words, plain text, short paragraphs with a blank line between them, signed with my first name.',
     'Write out my booking link in full exactly as given. Never make up a link, price, date, offer, or result.',
     'Do not add an unsubscribe line or my address. My CRM adds those.',
     'No hyphens or dashes. Write at an eighth grade reading level. Never promise income or results.',
@@ -591,6 +591,16 @@ function notesOf_(raw) {
   return /^none\.?$/i.test(n) ? '' : n;
 }
 
+/* Some AI apps drop the blank lines between paragraphs when you copy. If a
+   message has none, give each line its own paragraph, but keep a sign off
+   like "Warmly," right above the name. */
+function spaceParagraphs_(body) {
+  if (/\n[ \t]*\n/.test(body) || body.indexOf('\n') === -1) return body;
+  const lines = body.split('\n').map((l) => l.trim()).filter(Boolean);
+  const signOff = /^(warmly|best|best wishes|thanks|thank you|many thanks|blessings|many blessings|with love|love|cheers|sincerely|talk soon|grace and peace|rooting for you|with gratitude|gratefully)[ \w]{0,12}[,!.]?$/i;
+  return lines.map((l, i) => l + (i === lines.length - 1 ? '' : (signOff.test(l) ? '\n' : '\n\n'))).join('');
+}
+
 function parseMessages_(raw) {
   let text = String(raw || '').replace(/\r/g, '').replace(/\*\*|__/g, '').replace(/^[ \t]*#+[ \t]*/gm, '');
   const cut = text.search(/^[ \t]*NOTES FOR ME\b/im);   // the AI's notes to the member are never sent
@@ -612,7 +622,7 @@ function parseMessages_(raw) {
     const msg = body.search(/^[ \t]*Message[ \t]*:/im);
     if (msg !== -1) body = body.slice(msg).replace(/^[ \t]*Message[ \t]*:[ \t]*/i, '');
     else if (sub) body = body.replace(sub[0], '');
-    item.body = body.replace(/\n{3,}/g, '\n\n').trim();
+    item.body = spaceParagraphs_(body.replace(/\n{3,}/g, '\n\n').trim());
   });
   return Object.keys(out).map((k) => out[k]).sort((a, b) => a.n - b.n);
 }
