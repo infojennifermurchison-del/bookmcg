@@ -97,6 +97,30 @@ function onOpen() {
     .addToUi();
 }
 
+/* Stamps Date Added the moment you type a new person on the Contacts tab.
+   A simple trigger: it needs no permission and touches only that column. */
+function onEdit(e) {
+  try {
+    const r = e && e.range;
+    if (!r) return;
+    const sh = r.getSheet();
+    if (sh.getName() !== TAB.contacts || r.getLastRow() < 2 || r.getColumn() > MEMBER_COLS) return;
+    const top = Math.max(2, r.getRow());
+    const n = r.getLastRow() - top + 1;
+    const rows = sh.getRange(top, 1, n, CONTACT_HEADERS.length).getValues();
+    const tz = tz_(sh.getParent());
+    const today = dateFromKey_(dayKey_(new Date(), tz), tz);
+    let changed = false;
+    const added = rows.map((row) => {
+      if (!row[C.added] && (row[C.first] || row[C.last] || row[C.email])) { changed = true; return [today]; }
+      return [row[C.added]];
+    });
+    if (changed) sh.getRange(top, C.added + 1, n, 1).setValues(added);
+  } catch (err) {
+    // Never get in the way of typing. The daily run fills any date this misses.
+  }
+}
+
 /* ---------------- Setup ---------------- */
 
 function setupCrm() {
@@ -135,7 +159,7 @@ const START_LINES = [
   '1. Contacts tab: add their name, email, phone if they gave it, stage, what they want help with, their next step, and What I Remember. The last two make your messages personal.',
   '2. Click their row. Menu RISEhigHER CRM, then "Copy the AI prompt for the selected person." Click Copy.',
   '3. Open your own AI (ChatGPT, Claude, or Gemini, free is fine). Paste the prompt and send it. Read what it writes and ask it to fix anything that does not sound like you.',
-  '4. Copy the AI\'s whole answer. Back in your sheet, click their row, then menu "Paste messages for the selected person." Paste and click Save.',
+  '4. Copy the AI\'s whole answer, all of the emails and texts at once. Back in your sheet, click their row, then menu "Paste messages for the selected person." Paste everything into the one box and click Save. The CRM gives each email its own row on the Messages tab, with its name, email, phone, and send date filled in for you.',
   '5. That is it. Their emails go out on their dates. Want to see them first? Use "Send me a test of the selected person\'s emails."',
   '',
   'Every morning',
@@ -192,6 +216,7 @@ function buildContacts_(ss) {
   sh.getRange(1, C.nextStep + 1).setNote('What they agreed to do next, like "book a call" or "read the guide".');
   sh.getRange(1, C.remember + 1).setNote('A friendly detail, like "met at the vendor fair, makes wedding cakes." Never what they shared with you in confidence.');
   sh.getRange(1, C.nurture + 1).setNote('Pasting their messages sets this to Sending. Paused stops them. Resume continues after a reply. The CRM sets the rest.');
+  sh.getRange(1, C.added + 1).setNote('Fills in by itself the moment you type a new person.');
   sh.getRange(1, C.followUp + 1).setNote('Your own reminder to reach out personally. It turns yellow when the day comes.');
   const fu = sh.getRange(2, C.followUp + 1, rows, 1);
   const nu = sh.getRange(2, C.nurture + 1, rows, 1);
@@ -220,7 +245,8 @@ function buildMessages_(ss) {
   const v = (list) => SpreadsheetApp.newDataValidation().requireValueInList(list, true).setAllowInvalid(false).build();
   sh.getRange(2, M.status + 1, rows, 1).setDataValidation(v(EMAIL_STATUS));
   sh.getRange(2, M.textStatus + 1, rows, 1).setDataValidation(v(TEXT_STATUS));
-  sh.getRange(1, M.date + 1).setNote('The day this email goes out, and the day its text shows up in your morning email. Change it if you like.');
+  sh.getRange(1, M.name + 1).setNote('Name, Email, Phone, and Send On fill in for you from the Contacts tab when you paste their messages. Make changes to a person on the Contacts tab.');
+  sh.getRange(1, M.date + 1).setNote('Filled in for you: message 1 goes out the day they were added (or today, if that day has passed), then the Wait Days on your Series Plan. Change a date here if you like.');
   sh.getRange(1, M.subject + 1).setNote('Edit anything before it sends.');
   sh.getRange(1, M.text + 1).setNote('You send this yourself from your phone. Tap Text her in your morning email.');
   sh.getRange(1, M.status + 1).setNote('Waiting sends on its date. Held means paused or they replied. Cancelled never sends.');
@@ -446,6 +472,18 @@ function writeMessages_(ms) {
   ms.sh.getRange(2, M.status + 1, ms.data.length, MESSAGE_HEADERS.length - M.status).setValues(ms.data.map((r) => r.slice(M.status)));
 }
 
+/* Keeps Name and Phone on messages not sent yet matching the Contacts tab,
+   so a fix you make on Contacts shows up on Messages too. */
+function syncPerson_(ms, idx, name, phone) {
+  idx.forEach((i) => {
+    const r = ms.data[i];
+    if (r[M.status] !== 'Waiting' && r[M.status] !== 'Held') return;
+    if (String(r[M.name]) === name && String(r[M.phone]) === phone) return;
+    r[M.name] = name; r[M.phone] = phone;
+    ms.sh.getRange(i + 2, M.name + 1, 1, 3).setValues([[name, r[M.email], phone]]);
+  });
+}
+
 function messagesFor_(ms, email) {
   const e = key_(email);
   const out = [];
@@ -601,15 +639,19 @@ function showPaste() {
   if (!pick) { alert_('Click on a person\'s row on the Contacts tab first.'); return; }
   const first = String(pick.row[C.first] || '').trim() || 'this person';
   dialog_(
-    '<p>Paste your AI\'s whole answer for <b>' + esc_(first) + '</b> here, then click Save.</p>' +
-    '<textarea id="t" rows="18" placeholder="EMAIL 1&#10;Subject: ...&#10;Message:&#10;..."></textarea>' +
+    '<p>Paste your AI\'s <b>whole answer</b> for <b>' + esc_(first) + '</b> into this one box: all of the emails and all of the texts at once, from EMAIL 1 to the last TEXT. ' +
+    'You do not paste them one at a time. The CRM splits them up and gives each one its own row on the Messages tab, with its own send date.</p>' +
+    '<textarea id="t" rows="15" oninput="count()" placeholder="EMAIL 1&#10;Subject: ...&#10;Message:&#10;...&#10;TEXT 1: ...&#10;&#10;EMAIL 2&#10;Subject: ...&#10;..."></textarea>' +
+    '<p id="c" class="muted">Found so far: 0 emails, 0 texts.</p>' +
     '<button class="go" id="s" onclick="save()">Save and schedule</button><button class="alt" onclick="google.script.host.close()">Cancel</button>' +
     '<p id="m" class="ok" style="white-space:pre-wrap"></p>' +
-    '<script>function save(){var b=document.getElementById("s");b.disabled=true;var m=document.getElementById("m");m.textContent="Saving...";' +
+    '<script>function count(){var v=document.getElementById("t").value;var e=(v.match(/^[\\s*#]*EMAIL\\s*\\d+/gim)||[]).length;var x=(v.match(/^[\\s*#]*TEXT\\s*\\d+/gim)||[]).length;' +
+    'document.getElementById("c").textContent="Found so far: "+e+(e===1?" email, ":" emails, ")+x+(x===1?" text.":" texts.");}' +
+    'function save(){var b=document.getElementById("s");b.disabled=true;var m=document.getElementById("m");m.textContent="Saving...";' +
     'google.script.run.withSuccessHandler(function(t){m.textContent=t;b.style.display="none";})' +
     '.withFailureHandler(function(e){m.textContent=e.message;b.disabled=false;})' +
     '.savePastedMessages(' + pick.r + ',' + JSON.stringify(key_(pick.row[C.email])) + ',document.getElementById("t").value);}</script>',
-    'Paste messages for ' + first, 520);
+    'Paste messages for ' + first, 620);
 }
 
 /* Called from the paste dialog. Schedules this person's emails and texts. */
@@ -647,12 +689,23 @@ function savePastedMessages(rowNum, emailKey, raw) {
     // Replace anything not sent yet.
     mine.forEach((i) => { const s = ms.data[i][M.status]; if (s === 'Waiting' || s === 'Held') { ms.data[i][M.status] = 'Cancelled'; ms.data[i][M.textStatus] = 'Cancelled'; } });
     writeMessages_(ms);
-    let day = today;
+    // Message 1 goes out on the day they were added. If that day has passed, it
+    // goes out today instead, and the rest keep their spacing, so no one gets
+    // a pile of emails on back to back days.
+    const addedOn = asDate_(row[C.added]);
+    const addedKey = addedOn ? dayKey_(addedOn, tz) : today;
+    let day = !sentNs.length && addedKey > today ? addedKey : today;
     const rows = ready.map((x, i) => {
       if (i > 0 || sentNs.length) day = addDays_(day, x.p.wait, tz);
       return [name, email, phone, x.p.n, dateFromKey_(day, tz), x.f.subject, x.f.body, phone ? x.f.text : '', 'Waiting', '', ''];
     });
-    ms.sh.getRange(ms.sh.getLastRow() + 1, 1, rows.length, MESSAGE_HEADERS.length).setValues(rows);
+    const start = ms.sh.getLastRow() + 1;
+    const room = ms.sh.getMaxRows() - start + 1;
+    if (room < rows.length) ms.sh.insertRowsAfter(ms.sh.getMaxRows(), rows.length - room + 500);
+    const put = ms.sh.getRange(start, 1, rows.length, MESSAGE_HEADERS.length);
+    put.setValues(rows).setVerticalAlignment('top');
+    ms.sh.getRange(start, M.body + 1, rows.length, 2).setWrap(true);   // Email Message and Text Message wrap
+    ms.sh.getRange(start, M.date + 1, rows.length, 1).setNumberFormat('mmm d, yyyy');
 
     row[C.nurture] = 'Sending';
     if (!asDate_(row[C.watchSince])) row[C.watchSince] = new Date();
@@ -663,8 +716,9 @@ function savePastedMessages(rowNum, emailKey, raw) {
     const texts = rows.filter((r) => r[M.text]).length;
     const missingTexts = phone && texts < rows.length ? '\nSome texts were missing, so those days have an email only.' : '';
     const on = String(readSettings_(ss).sending) === 'On' ? '' : '\n\nDaily sending is off. Turn it on from the menu so these go out.';
-    return 'Saved. ' + rows.length + ' emails' + (texts ? ' and ' + texts + ' texts' : '') + ' are scheduled for ' + name + '. The first one goes out at your next send hour.' +
-      missingTexts + on + '\n\nRemember: you will not know if they got or read an email. The only sign is a reply.';
+    const list = rows.map((r) => 'Email ' + r[M.n] + ', ' + Utilities.formatDate(r[M.date], tz, 'MMM d') + ': ' + r[M.subject] + (r[M.text] ? ' (plus a text)' : '')).join('\n');
+    return 'Saved. ' + rows.length + ' emails' + (texts ? ' and ' + texts + ' texts' : '') + ' are scheduled for ' + name + ', each on its own row on the Messages tab:\n\n' + list +
+      '\n\nEach one goes out at your send hour on its date. Change a date on the Messages tab if you like.' + missingTexts + on + '\n\nRemember: you will not know if they got or read an email. The only sign is a reply.';
   } finally {
     lock.releaseLock();
   }
@@ -714,6 +768,7 @@ function runNurtureLocked_(opts) {
     const email = String(row[C.email] || '').trim();
     const mine = messagesFor_(ms, email);
     let status = String(row[C.nurture] || '').trim();
+    syncPerson_(ms, mine, name || email, phoneOf_(row[C.phone]));
 
     if (!row[C.added] && (name || email)) row[C.added] = dateFromKey_(today, tz);
     const fu = asDate_(row[C.followUp]);
