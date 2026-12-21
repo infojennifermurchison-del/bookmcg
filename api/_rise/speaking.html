@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker Opportunity Board | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D3B66; --navy-deep:#0A2F52; --teal:#00A0A8; --teal-door:#0A757A; --blue:#1D64A6; --sky:#55C4E0; --lemon:#FFD83D;
+  --orange:#FF8A3D; --orange-hover:#F0731F;
+  --ink:#22303C; --muted:#586573; --line:#E4E9EE; --tint:#F6F8FA; --white:#FFFFFF;
+  --display:"Poppins",-apple-system,Segoe UI,Roboto,sans-serif;
+  --body:"Source Sans 3",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EEF2F6;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+.top{background:linear-gradient(160deg,var(--navy),var(--navy-deep));color:#fff;padding:34px 22px 30px}
+.top .in,.wrap{max-width:980px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.12em;color:var(--sky);text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+h1{font-size:30px;margin:8px 0 8px;color:#fff}
+.top p{margin:0;color:rgba(255,255,255,.85);max-width:640px}
+.lemon{height:5px;background:var(--lemon)}
+.wrap{padding:26px 18px 40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.tool{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(13,59,102,.06)}
+.tool .bar{height:8px}
+.tool .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.tag{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tool h2{font-size:23px;color:var(--navy);margin:4px 0 10px}
+.what{margin:0 0 14px}
+.tool h3{font-size:15px;color:var(--navy);margin:0 0 6px}
+ul{margin:0 0 18px;padding-left:20px}
+li{margin:0 0 6px}
+.cta{display:block;text-align:center;font-family:var(--display);font-weight:700;font-size:16px;color:#fff;background:var(--orange);text-decoration:none;border-radius:12px;padding:14px 18px;margin-top:auto}
+.cta:hover{background:var(--orange-hover)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px}
+.links a{color:var(--blue);font-weight:600}
+.soon{font-size:14px;color:var(--muted);margin:10px 0 0}
+.how{margin-top:24px;background:var(--white);border:1px solid var(--line);border-top:5px solid var(--lemon);border-radius:16px;padding:18px 20px}
+.how h3{color:var(--navy);font-size:17px;margin:0 0 6px}
+.how p{margin:0}
+.foot{margin-top:26px;text-align:center;color:var(--muted);font-size:14px}
+.foot a{color:var(--blue)}
+.foot .v{font-family:var(--display);font-weight:600;color:var(--navy)}
+@media (prefers-color-scheme:dark){
+  body{background:#0F1A24;color:#E6EDF3}
+  .tool,.how{background:#16222E;border-color:#243443}
+  .how{border-top-color:var(--lemon)}
+  .tool h2,.tool h3,.how h3,.foot .v{color:#E6EDF3}
+  .links a,.foot a{color:var(--sky)}
+  .foot,.soon{color:#9FB0C0}
+}
+
+.back{color:var(--sky);font-size:15px;font-weight:600;text-decoration:none}
+.checked{margin-top:12px!important;font-size:15px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+@media (max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+.filters label{font-weight:600;font-size:14px}
+.filters input,.filters select{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--tint);color:var(--ink);min-width:0}
+.count{margin:0 0 14px;color:var(--muted)}
+.op{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--teal-door);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.op h2{font-size:20px;color:var(--navy);margin:0 0 2px}
+.op p{margin:0 0 8px}
+.meta{color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.badge{font-size:13px;font-weight:600;border-radius:999px;padding:2px 11px;background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.badge.soon2{background:var(--lemon);border-color:var(--lemon);color:var(--navy)}
+.badge.pay{background:var(--teal-door);border-color:var(--teal-door);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.acts .cta{margin:0;padding:10px 18px;font-size:15px}
+.ghost,.acts select{font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.acts select{background:var(--white)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.empty{text-align:center;padding:30px 18px;color:var(--muted)}
+@media (prefers-color-scheme:dark){
+  .filters,.op{background:#16222E;border-color:#243443}
+  .op{border-left-color:var(--teal)}
+  .op h2{color:#E6EDF3}
+  .meta,.count,.empty{color:#9FB0C0}
+  .filters input,.filters select,.acts select,.badge{background:#0F1A24;border-color:#33475A;color:#E6EDF3}
+  .badge.soon2{background:var(--lemon);color:var(--navy)}
+  .badge.pay{background:var(--teal-door);color:#fff}
+  .ghost{color:#E6EDF3;border-color:#33475A}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" href="/rise">Back to your tools</a>
+  <div class="brand" style="margin-top:14px">RISEhigHER Network</div>
+  <h1>Speaker Opportunity Board</h1>
+  <p>Open calls for speakers, sorted by what closes first. Pick one that fits, read the rules, and send your pitch.</p>
+  <p class="checked" id="checked"></p>
+</div></header>
+<div class="lemon"></div>
+<main class="wrap">
+  <div class="filters">
+    <label>Search<input id="q" type="search" placeholder="Try Texas or leadership"></label>
+    <label>Topic<select id="topic"><option value="">All topics</option></select></label>
+    <label>Pay<select id="pay"><option value="">Any</option><option value="money">Paid or may pay</option></select></label>
+    <label>My list<select id="mine"><option value="">All open calls</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="hide">Not yet applied</option></select></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <section class="how">
+    <h3>Before you hit submit</h3>
+    <p>Open the organizer's page and confirm the deadline, who can apply, and what it will cost you. Details change after we check them. If there is no speaker fee, make sure the room is full of people who could hire you.</p>
+  </section>
+  <p class="foot">Saved and Applied marks stay on this device only.<br><a href="/rise">Your tools</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></p>
+</main>
+<script type="application/json" id="data">{{SPEAKING_DATA}}</script>
+<script>
+(function(){
+var data = JSON.parse(document.getElementById("data").textContent), KEY = "rise_speaking_v1", marks = {};
+try{ marks = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+var $ = function(id){ return document.getElementById(id); };
+var PAY = {paid:"Paid", possible:"May pay", costs:"Presenter pays to attend", unpaid:"Unpaid", unknown:"Pay not confirmed"};
+function utc(s){ var p = s.split("-"); return Date.UTC(+p[0], p[1]-1, +p[2]); }
+function nice(s){ return new Date(utc(s)).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"}); }
+var n = new Date(), today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+function days(s){ return Math.round((utc(s)-today)/864e5); }
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+
+var open = data.listings.filter(function(l){ return days(l.deadline) >= 0; }).sort(function(a,b){ return utc(a.deadline)-utc(b.deadline); });
+$("checked").textContent = "Last checked " + nice(data.lastChecked) + "." + (days(data.lastChecked) < -21 ? " This list is due for an update, so double check every date." : "");
+var topics = {}; open.forEach(function(l){ l.topics.forEach(function(t){ topics[t] = 1; }); });
+Object.keys(topics).sort().forEach(function(t){ var o = el("option","",t); o.value = t; $("topic").appendChild(o); });
+
+function prompt(l){
+  return "Help me write a speaker proposal.\n\nEvent: " + l.event + "\nHost: " + l.host + "\nWhere and when: " + l.place + ", " + l.when +
+    "\nDeadline: " + nice(l.deadline) + "\nWho can apply and what they want: " + l.who + "\nCall page: " + l.url +
+    "\n\nFirst, ask me one question at a time about my topic, who I serve, a real result I have helped someone get, and what I want the audience to do next. " +
+    "Then ask me to paste the submission questions from the call page. Write a session title, a 100 word description, three learning objectives, and a short bio. " +
+    "Use only facts I give you. Never make up results, credentials, or numbers. Plain, warm language.";
+}
+function card(l){
+  var c = el("article","op"), d = days(l.deadline), notYet = l.opens && days(l.opens) > 0;
+  c.appendChild(el("h2","",l.event));
+  c.appendChild(el("p","meta",l.host + ". " + l.place + ". " + l.when + "."));
+  var b = el("div","badges");
+  b.appendChild(el("span","badge" + (d <= 14 ? " soon2" : ""), d === 0 ? "Closes today" : d === 1 ? "Closes tomorrow" : d <= 30 ? "Closes in " + d + " days" : "Closes " + nice(l.deadline)));
+  if(notYet) b.appendChild(el("span","badge","Opens " + nice(l.opens)));
+  b.appendChild(el("span","badge" + (l.pay === "paid" || l.pay === "possible" ? " pay" : ""), PAY[l.pay]));
+  l.topics.forEach(function(t){ b.appendChild(el("span","badge",t)); });
+  c.appendChild(b);
+  function line(k,v){ var p = el("p"); p.appendChild(el("b","",k + " ")); p.appendChild(document.createTextNode(v)); c.appendChild(p); }
+  line("Deadline:", nice(l.deadline) + (l.deadlineNote ? ". " + l.deadlineNote : "") + ".");
+  line("Who can apply:", l.who);
+  line("Money:", l.payNote);
+  var a = el("div","acts"), go = el("a","cta", notYet ? "See the details" : "See the call");
+  go.href = l.url; go.target = "_blank"; go.rel = "noopener"; go.setAttribute("aria-label", go.textContent + " for " + l.event); a.appendChild(go);
+  var cp = el("button","ghost","Copy my pitch prompt"); cp.type = "button";
+  cp.addEventListener("click",function(){
+    var done = function(ok){ cp.textContent = ok ? "Copied. Paste it into your AI" : "Copy did not work"; setTimeout(function(){ cp.textContent = "Copy my pitch prompt"; }, 3000); };
+    if(!navigator.clipboard) return done(false);
+    navigator.clipboard.writeText(prompt(l)).then(function(){ done(true); }, function(){ done(false); });
+  });
+  a.appendChild(cp);
+  var s = el("select"); s.setAttribute("aria-label","My status for " + l.event);
+  [["","Mark it"],["saved","Saved"],["applied","Applied"]].forEach(function(o){ var x = el("option","",o[1]); x.value = o[0]; s.appendChild(x); });
+  s.value = marks[l.id] || "";
+  s.addEventListener("change",function(){ if(s.value) marks[l.id] = s.value; else delete marks[l.id]; try{ localStorage.setItem(KEY, JSON.stringify(marks)); }catch(e){} if($("mine").value) draw(); });
+  a.appendChild(s); c.appendChild(a);
+  return c;
+}
+function draw(){
+  var q = $("q").value.trim().toLowerCase(), t = $("topic").value, p = $("pay").value, m = $("mine").value;
+  var show = open.filter(function(l){
+    if(t && l.topics.indexOf(t) < 0) return false;
+    if(p && l.pay !== "paid" && l.pay !== "possible") return false;
+    if(m === "hide" ? marks[l.id] === "applied" : m && marks[l.id] !== m) return false;
+    var hay = [l.event,l.host,l.place,l.when,l.who,l.payNote].concat(l.topics).join(" ").toLowerCase();
+    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+  });
+  var box = $("list"); box.textContent = "";
+  show.forEach(function(l){ box.appendChild(card(l)); });
+  $("count").textContent = "Showing " + show.length + " of " + open.length + " calls";
+  if(!show.length) box.appendChild(el("div","op empty", open.length ? "Nothing matches yet. Try clearing a filter." : "No open calls right now. A new batch is on the way."));
+}
+["q","topic","pay","mine"].forEach(function(id){ $(id).addEventListener("input",draw); });
+draw();
+})();
+</script>
+</body>
+</html>

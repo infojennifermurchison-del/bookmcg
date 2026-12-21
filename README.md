@@ -195,6 +195,32 @@ uses the browser's print dialog, so it needs no server.
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
 
+## Speaker Opportunity Board (member tool)
+
+Lives at `/rise/speaking` (short link `/speaking`), behind the member code.
+Shows open calls for speakers by deadline, with filters, a pitch prompt to copy,
+and Saved or Applied marks kept in the member's browser. Closed calls disappear
+on their own the day after the deadline. If the list has not been checked in
+three weeks, the page says so.
+
+| File | Purpose |
+|------|---------|
+| `api/_rise/speaking.html` | The page |
+| `api/_rise/speaking.json` | The listings. This is the only file a routine update touches |
+| `scripts/check-speaking.mjs` | Run `node scripts/check-speaking.mjs` before publishing |
+
+**Updating the list**
+
+1. Search for new calls in the United States (education, early childhood,
+   leadership, workforce, health and human services, small business, women and
+   faith events).
+2. Confirm each one on the organizer's own page, never a roundup. Skip it if the
+   deadline cannot be confirmed. Say "not confirmed" for any other gap.
+3. Recheck listings already on the board, remove closed ones, and add new ones.
+   `pay` is `paid`, `possible`, `costs`, `unpaid`, or `unknown`.
+4. Set `lastChecked` only when the whole list was rechecked, run the check
+   script, and publish.
+
 ## RISEhigHER CRM (member tool)
 
 A Google Sheet CRM with a personal nurture series that sends from each member's

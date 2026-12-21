@@ -69,6 +69,11 @@
       "permanent": false
     },
     {
+      "source": "/speaking",
+      "destination": "/rise/speaking",
+      "permanent": false
+    },
+    {
       "source": "/members",
       "destination": "/rise",
       "permanent": false

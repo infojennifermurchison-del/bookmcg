@@ -17,6 +17,7 @@ const PAGES = {
   "capacity-worksheet": ["capacity-worksheet.html", "text/html; charset=utf-8"],
   "capacity-worksheet.pdf": ["capacity-worksheet.pdf", "application/pdf"],
   "capacity-guide.pdf": ["capacity-guide.pdf", "application/pdf"],
+  "speaking": ["speaking.html", "text/html; charset=utf-8"],
   "crm-setup": ["crm-setup.html", "text/html; charset=utf-8"],
   "crm-setup.pdf": ["crm-setup.pdf", "application/pdf"],
 };
@@ -98,6 +99,11 @@ export default async function handler(req, res) {
       body = body.replace("Make my copy of the CRM</a>", "Make my copy of the CRM</a><span class=\"muted\"> Your coach will turn this link on soon.</span>");
       body = body.replace(/<a href="\/rise\/crm-setup" target="_blank" rel="noopener" data-copy>Make my copy<\/a>/, "");
     }
+  }
+  if (page[0] === "speaking.html") {
+    // Escape < so nothing in a listing can close the script tag it sits in.
+    const data = fs.readFileSync(path.join(DIR, "speaking.json"), "utf8").replace(/</g, "\\u003c");
+    body = body.toString("utf8").replace("{{SPEAKING_DATA}}", () => data);
   }
   return res.end(body);
 }
