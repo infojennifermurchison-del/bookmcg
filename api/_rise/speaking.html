@@ -79,11 +79,12 @@ li{margin:0 0 6px}
 .ghost,.acts select{font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
 .acts select{background:var(--white)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.also{font-size:18px;color:var(--navy);margin:22px 0 12px}
 .empty{text-align:center;padding:30px 18px;color:var(--muted)}
 @media (prefers-color-scheme:dark){
   .filters,.op{background:#16222E;border-color:#243443}
   .op{border-left-color:var(--teal)}
-  .op h2{color:#E6EDF3}
+  .op h2,.also{color:#E6EDF3}
   .meta,.count,.empty{color:#9FB0C0}
   .filters input,.filters select,.acts select,.badge{background:#0F1A24;border-color:#33475A;color:#E6EDF3}
   .badge.soon2{background:var(--lemon);color:var(--navy)}
@@ -97,14 +98,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <a class="back" href="/members">Back to your tools</a>
   <div class="brand" style="margin-top:14px">RISEhigHER Network</div>
   <h1>Speaker Opportunity Board</h1>
-  <p>Open calls for speakers, sorted by what closes first. Pick one that fits, read the rules, and send your pitch.</p>
+  <p>Open calls for speakers in every field, sorted by what closes first. Pick your field or type what you do, read the rules, and send your pitch.</p>
   <p class="checked" id="checked"></p>
 </div></header>
 <div class="lemon"></div>
 <main class="wrap">
   <div class="filters">
-    <label>Search<input id="q" type="search" placeholder="Try Texas or leadership"></label>
-    <label>Topic<select id="topic"><option value="">All topics</option></select></label>
+    <label>Search<input id="q" type="search" placeholder="Try your job, like baker, or a place"></label>
+    <label>Field<select id="topic"><option value="">All fields</option></select></label>
     <label>Pay<select id="pay"><option value="">Any</option><option value="money">Paid or may pay</option></select></label>
     <label>My list<select id="mine"><option value="">All open calls</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="hide">Not yet applied</option></select></label>
   </div>
@@ -129,12 +130,16 @@ var n = new Date(), today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())
 function days(s){ return Math.round((utc(s)-today)/864e5); }
 function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
 
-// A call with no posted deadline carries hideAfter instead, the last day it should show.
-function ends(l){ return l.deadline || l.hideAfter; }
+// A call with no posted deadline carries hideAfter instead, the last day it should show. Year round stages carry always.
+function ends(l){ return l.always ? "9999-12-31" : l.deadline || l.hideAfter; }
+var ANY = "Any topic";
+function any(l){ return l.topics.indexOf(ANY) >= 0; }
+function words(s){ return " " + s.toLowerCase().replace(/[\u2019']/g,"").replace(/[^a-z0-9$]+/g," ").trim() + " "; }
 var open = data.listings.filter(function(l){ return days(ends(l)) >= 0; }).sort(function(a,b){ return utc(ends(a))-utc(ends(b)); });
 $("checked").textContent = "Last checked " + nice(data.lastChecked) + "." + (days(data.lastChecked) < -21 ? " This list is due for an update, so double check every date." : "");
-var topics = {}; open.forEach(function(l){ l.topics.forEach(function(t){ topics[t] = 1; }); });
-Object.keys(topics).sort().forEach(function(t){ var o = el("option","",t); o.value = t; $("topic").appendChild(o); });
+Object.keys(data.fields).sort().forEach(function(t){
+  var c = open.filter(function(l){ return l.topics.indexOf(t) >= 0; }).length, o = el("option","",t + " (" + c + ")"); o.value = t; $("topic").appendChild(o);
+});
 
 function prompt(l){
   return "Help me write a speaker proposal.\n\nEvent: " + l.event + "\nHost: " + l.host + "\nWhere and when: " + l.place + ", " + l.when +
@@ -148,13 +153,13 @@ function card(l){
   c.appendChild(el("h2","",l.event));
   c.appendChild(el("p","meta",l.host + ". " + l.place + ". " + l.when + "."));
   var b = el("div","badges");
-  b.appendChild(el("span","badge" + (l.deadline && d <= 14 ? " soon2" : ""), !l.deadline ? "No deadline posted" : d === 0 ? "Closes today" : d === 1 ? "Closes tomorrow" : d <= 30 ? "Closes in " + d + " days" : "Closes " + nice(l.deadline)));
+  b.appendChild(el("span","badge" + (l.deadline && d <= 14 ? " soon2" : ""), l.always ? "Always open" : !l.deadline ? "No deadline posted" : d === 0 ? "Closes today" : d === 1 ? "Closes tomorrow" : d <= 30 ? "Closes in " + d + " days" : "Closes " + nice(l.deadline)));
   if(notYet) b.appendChild(el("span","badge","Opens " + nice(l.opens)));
   b.appendChild(el("span","badge" + (l.pay === "paid" || l.pay === "possible" ? " pay" : ""), PAY[l.pay]));
-  l.topics.forEach(function(t){ b.appendChild(el("span","badge",t)); });
+  l.topics.forEach(function(t){ b.appendChild(el("span","badge",t === ANY ? "Open to any topic" : t)); });
   c.appendChild(b);
   function line(k,v){ var p = el("p"); p.appendChild(el("b","",k + " ")); p.appendChild(document.createTextNode(v)); c.appendChild(p); }
-  line("Deadline:", l.deadline ? nice(l.deadline) + "." + (l.deadlineNote ? " " + l.deadlineNote + "." : "") : l.deadlineNote);
+  line(l.always ? "When:" : "Deadline:", l.deadline ? nice(l.deadline) + "." + (l.deadlineNote ? " " + l.deadlineNote + "." : "") : l.deadlineNote);
   line("Who can apply:", l.who);
   line("Money:", l.payNote);
   var a = el("div","acts"), go = el("a","cta", notYet ? "See the details" : "See the call");
@@ -174,18 +179,30 @@ function card(l){
   return c;
 }
 function draw(){
-  var q = $("q").value.trim().toLowerCase(), t = $("topic").value, p = $("pay").value, m = $("mine").value;
-  var show = open.filter(function(l){
-    if(t && l.topics.indexOf(t) < 0) return false;
+  var q = words($("q").value).trim(), t = $("topic").value, p = $("pay").value, m = $("mine").value;
+  function keep(l){
     if(p && l.pay !== "paid" && l.pay !== "possible") return false;
     if(m === "hide" ? marks[l.id] === "applied" : m && marks[l.id] !== m) return false;
-    var hay = [l.event,l.host,l.place,l.when,l.who,l.payNote].concat(l.topics).join(" ").toLowerCase();
-    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
-  });
+    return true;
+  }
+  // Match the start of a word, and count the everyday job words listed for each field.
+  function fits(l){
+    if(t && l.topics.indexOf(t) < 0) return false;
+    if(!q) return true;
+    var hay = words([l.event,l.host,l.place,l.when,l.who,l.payNote].concat(l.topics, l.topics.map(function(x){ return data.fields[x] || ""; })).join(" "));
+    return q.split(" ").every(function(w){ return hay.indexOf(" " + w) >= 0; });
+  }
+  var kept = open.filter(keep), show = kept.filter(fits);
+  // Stages that take any topic follow the direct matches, so no field comes up empty.
+  var extra = t || q ? kept.filter(function(l){ return any(l) && show.indexOf(l) < 0; }) : [];
   var box = $("list"); box.textContent = "";
   show.forEach(function(l){ box.appendChild(card(l)); });
-  $("count").textContent = "Showing " + show.length + " of " + open.length + " calls";
-  if(!show.length) box.appendChild(el("div","op empty", open.length ? "Nothing matches yet. Try clearing a filter." : "No open calls right now. A new batch is on the way."));
+  if(extra.length){
+    box.appendChild(el("h2","also", show.length ? "These take any topic" : "No direct match right now, but these take any topic"));
+    extra.forEach(function(l){ box.appendChild(card(l)); });
+  }
+  $("count").textContent = "Showing " + (show.length + extra.length) + " of " + open.length + " calls";
+  if(!show.length && !extra.length) box.appendChild(el("div","op empty", open.length ? "Nothing matches yet. Try clearing a filter." : "No open calls right now. A new batch is on the way."));
 }
 ["q","topic","pay","mine"].forEach(function(id){ $(id).addEventListener("input",draw); });
 draw();

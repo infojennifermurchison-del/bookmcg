@@ -211,13 +211,15 @@ three weeks, the page says so.
 
 **Updating the list**
 
-1. Search for new calls in the United States. Start with the fields members work
-   in: personal finance, real estate, life coaching, digital products, sewing and
-   crafts, and family caregiving. Then education, early childhood, leadership,
-   workforce, health and human services, small business, women and faith events.
+1. Search for new calls in the United States across all 18 fields in `fields`.
+   The check script prints how many calls each field has. Search the thin ones
+   first and aim for at least three in each, so whoever joins finds something.
+   Every listing uses those exact field names, or `Any topic`. The words after
+   each field are everyday job titles the search box understands.
 2. Confirm each one on the organizer's own page, never a roundup. If the call is
    clearly open but no closing date is posted, leave out `deadline` and set
-   `deadlineNote` plus `hideAfter` (the day before the event). Skip it if you
+   `deadlineNote` plus `hideAfter` (the day before the event).
+   Year round stages use `always: true` with a `deadlineNote`. Skip it if you
    cannot tell that it is open, or if it charges people to speak. Say "not
    confirmed" for any other gap.
 3. Recheck listings already on the board, remove closed ones, and add new ones.

@@ -1,12 +1,33 @@
 {
   "lastChecked": "2026-12-21",
+  "fields": {
+    "Beauty and fashion": "hair hairstylist stylist braider barber nails makeup lashes skincare esthetician cosmetology salon spa boutique clothing style",
+    "Business and entrepreneurship": "small business owner startup consultant consulting sales virtual assistant operations franchise ecommerce freelancer notary cleaning trucking logistics trades plumber electrician handyman law legal attorney",
+    "Caregiving and aging": "caregiver caregivers dementia alzheimers seniors elder home health disability foster kinship",
+    "Coaching and personal growth": "life coach coaching mindset confidence motivation motivational purpose productivity organizer career resume relationship",
+    "Crafts and creative arts": "sewing seamstress quilting fabric fiber embroidery art artist crochet knitting crafter maker music photography photographer",
+    "Education and teaching": "teacher teachers tutor tutoring school principal college curriculum literacy training trainer early childhood daycare childcare",
+    "Faith and ministry": "church christian pastor bible prayer devotional nonprofit ministry author",
+    "Family and parenting": "parent parents mom moms marriage family homeschool children kids youth teens daycare childcare doula",
+    "Food and hospitality": "chef baker baking catering caterer cook cooking restaurant food nutrition hotel event planner travel agent tourism",
+    "Government and contracting": "govcon government contracting contractor procurement grants grant writer proposal bid certification public service",
+    "Health and mental health": "nurse nursing doctor wellness fitness trainer yoga nutrition therapist therapy counselor counseling mental health social worker doula midwife community health",
+    "Leadership and HR": "leader leaders leadership management manager hr human resources workplace workforce talent culture inclusion payroll career",
+    "Marketing and content": "digital product products creator content social media podcast podcaster branding brand marketing course courses author writer publishing video influencer",
+    "Money and finance": "financial finance money budget budgeting credit tax taxes bookkeeper bookkeeping accountant accounting insurance investing wealth payroll",
+    "Nonprofit and community": "nonprofit charity fundraising fundraiser donor grants grant writer volunteer community advocacy social services",
+    "Real estate": "realtor realtors agent broker housing homebuyer mortgage property investor landlord home staging",
+    "Technology and AI": "tech technology ai artificial intelligence automation software app website web designer data cybersecurity",
+    "Women's events": "women woman ladies female sisterhood"
+  },
   "listings": [
     {
       "id": "naccho360-2027",
       "event": "NACCHO360",
       "host": "National Association of County and City Health Officials",
       "topics": [
-        "Health and human services"
+        "Health and mental health",
+        "Nonprofit and community"
       ],
       "place": "Orlando, Florida",
       "when": "July 20 to 23, 2027",
@@ -18,11 +39,29 @@
       "url": "https://naccho360.org/documents/2027_NACCHO360_Call_for_Abstracts_Guideline_120926.pdf"
     },
     {
+      "id": "apmp-bpc-2027",
+      "event": "Bid and Proposal Con",
+      "host": "Association of Proposal Management Professionals",
+      "topics": [
+        "Government and contracting",
+        "Business and entrepreneurship"
+      ],
+      "place": "Anaheim, California",
+      "when": "May 18 to 21, 2027",
+      "deadline": "2027-01-11",
+      "deadlineNote": "Closes at 5:00 in the evening, Eastern",
+      "pay": "costs",
+      "payNote": "Selected speakers get $100 off registration, so expect to pay the rest.",
+      "who": "Proposal writing and bid topics. All experience levels are welcome, with extra help for first time speakers.",
+      "url": "https://www.apmp.org/Web/Web/Events/BPCUS27.aspx"
+    },
+    {
       "id": "wfcca-2027",
       "event": "Wisconsin Family Child Care Association Conference",
       "host": "Wisconsin Family Child Care Association",
       "topics": [
-        "Early childhood"
+        "Education and teaching",
+        "Family and parenting"
       ],
       "place": "Pewaukee, Wisconsin",
       "when": "April 22 to 24, 2027",
@@ -37,8 +76,8 @@
       "event": "HEFWA 2027 Summit",
       "host": "Higher Education Financial Wellness Alliance",
       "topics": [
-        "Finance",
-        "Education"
+        "Money and finance",
+        "Education and teaching"
       ],
       "place": "Kansas City, Missouri",
       "when": "July 11 to 14, 2027",
@@ -64,12 +103,43 @@
       "url": "https://narnxt.realtor/call-for-proposals/"
     },
     {
+      "id": "premiere-orlando-2027",
+      "event": "Premiere Orlando",
+      "host": "Premiere Beauty Shows",
+      "topics": [
+        "Beauty and fashion"
+      ],
+      "place": "Orlando, Florida",
+      "when": "June 5 to 7, 2027",
+      "deadline": "2027-01-15",
+      "pay": "unknown",
+      "payNote": "Pay and classroom costs not confirmed. Ask before you commit.",
+      "who": "You must work in the professional beauty industry. Sessions teach, they do not sell. Each speaker applies on their own.",
+      "url": "https://www.premiereorlandoshow.com/education/become-an-educator/"
+    },
+    {
+      "id": "alliance-nw-2027",
+      "event": "Alliance Northwest",
+      "host": "Alliance Northwest",
+      "topics": [
+        "Government and contracting",
+        "Business and entrepreneurship"
+      ],
+      "place": "Tacoma, Washington",
+      "when": "March 25, 2027",
+      "deadline": "2027-01-15",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "Sessions must teach a government contracting topic. Reviewed as they come in, so go early.",
+      "url": "https://alliancenorthwest.org/call-for-speakers/"
+    },
+    {
       "id": "nisod-2027",
       "event": "CCCSE and NISOD Annual Conference",
       "host": "National Institute for Staff and Organizational Development",
       "topics": [
-        "Education",
-        "Leadership"
+        "Education and teaching",
+        "Leadership and HR"
       ],
       "place": "Austin, Texas",
       "when": "May 26 to 29, 2027",
@@ -84,8 +154,8 @@
       "event": "Creators and Brands in The Spotlight",
       "host": "Creator Brand Media",
       "topics": [
-        "Digital products and content",
-        "Small business"
+        "Marketing and content",
+        "Business and entrepreneurship"
       ],
       "place": "Virtual",
       "when": "January 25 to 31, 2027",
@@ -97,11 +167,59 @@
       "url": "https://creatorbrandmedia.com/guest-expert-speakers/"
     },
     {
+      "id": "icaa-2027",
+      "event": "ICAA Conference",
+      "host": "International Council on Active Aging",
+      "topics": [
+        "Caregiving and aging",
+        "Health and mental health"
+      ],
+      "place": "Raleigh, North Carolina",
+      "when": "November 16 to 18, 2027",
+      "deadline": "2027-01-29",
+      "pay": "unpaid",
+      "payNote": "Past lead presenters got free registration. Confirm it for 2027.",
+      "who": "Active aging and wellness for older adults, taught to professionals. Up to three proposals each.",
+      "url": "https://icaaconference.icaa.cc/call_for_presentation.php"
+    },
+    {
+      "id": "gcs-2027",
+      "event": "Gulf Coast Symposium on HR Issues",
+      "host": "HR Houston",
+      "topics": [
+        "Leadership and HR"
+      ],
+      "place": "Houston, Texas",
+      "when": "May 26 to 27, 2027",
+      "deadlineNote": "No closing date is listed, but proposals are being reviewed through January 2027. Apply now.",
+      "hideAfter": "2027-01-31",
+      "pay": "unpaid",
+      "payNote": "No fee or travel. Presenters get free full registration, listed at $1,385.",
+      "who": "Topics include talent, pay and benefits, learning, and employment law. Sessions run one hour or less.",
+      "url": "https://gulfcoastsymposium.org/submit-to-speak/"
+    },
+    {
+      "id": "aicc-dallas-2027",
+      "event": "AI Community Conference Dallas",
+      "host": "AI Community Conference",
+      "topics": [
+        "Technology and AI"
+      ],
+      "place": "Las Colinas, Texas",
+      "when": "March 5, 2027",
+      "deadline": "2027-01-31",
+      "pay": "unpaid",
+      "payNote": "No pay, travel, or hotel.",
+      "who": "Beginner through expert sessions are welcome. Topics lean toward Microsoft tools like Copilot.",
+      "url": "https://sessionize.com/ai-community-conference-dallas-2027"
+    },
+    {
       "id": "families-rising-2027",
       "event": "Families Rising Conference",
       "host": "Families Rising",
       "topics": [
-        "Caregiving"
+        "Caregiving and aging",
+        "Family and parenting"
       ],
       "place": "Virtual",
       "when": "September 27 to 29, 2027",
@@ -112,12 +230,26 @@
       "url": "https://wearefamiliesrising.org/families-rising-adoption-and-foster-care-conference/"
     },
     {
+      "id": "sd-fundraising-2027",
+      "event": "San Diego Fundraising Conference",
+      "host": "San Diego Fundraising Conference",
+      "topics": [
+        "Nonprofit and community"
+      ],
+      "place": "San Diego, California",
+      "when": "September 14 to 15, 2027",
+      "deadline": "2027-02-12",
+      "pay": "unknown",
+      "payNote": "Pay and speaker benefits not confirmed.",
+      "who": "Open to nonprofit leaders, fundraisers, consultants, and educators. They want fresh ideas that challenge the usual advice.",
+      "url": "https://www.sdfundraisingconference.com/speakers"
+    },
+    {
       "id": "tacte-2027",
       "event": "TACTE 2027",
       "host": "Texas career and technical education association",
       "topics": [
-        "Education",
-        "Workforce"
+        "Education and teaching"
       ],
       "place": "Grapevine, Texas",
       "when": "April 7 to 8, 2027",
@@ -128,12 +260,27 @@
       "url": "https://tacte.org/call-for-proposals/"
     },
     {
+      "id": "mcn-fundraising-2027",
+      "event": "Nonprofit Fundraising Conference",
+      "host": "Minnesota Council of Nonprofits",
+      "topics": [
+        "Nonprofit and community"
+      ],
+      "place": "St. Paul, Minnesota",
+      "when": "August 5, 2027",
+      "deadline": "2027-02-18",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed for this event.",
+      "who": "Fundraising, communications, and grant topics for nonprofit staff.",
+      "url": "https://minnesotanonprofits.org/events/conferences/fundraising-conference/rfp"
+    },
+    {
       "id": "ncpea-2027",
       "event": "NCPEA and ICPEL Annual Conference",
       "host": "NCPEA and ICPEL",
       "topics": [
-        "Education",
-        "Leadership"
+        "Education and teaching",
+        "Leadership and HR"
       ],
       "place": "Location not confirmed",
       "when": "Dates not confirmed",
@@ -148,7 +295,8 @@
       "event": "CHI Community Health Conference",
       "host": "National Association of Community Health Centers",
       "topics": [
-        "Health and human services"
+        "Health and mental health",
+        "Nonprofit and community"
       ],
       "place": "Nashville, Tennessee",
       "when": "August 29 to 31, 2027",
@@ -164,8 +312,8 @@
       "event": "Leadership in Higher Education Conference",
       "host": "Magna Publications",
       "topics": [
-        "Education",
-        "Leadership"
+        "Education and teaching",
+        "Leadership and HR"
       ],
       "place": "Denver, Colorado",
       "when": "October 14 to 16, 2027",
@@ -176,11 +324,44 @@
       "url": "https://www.magnapubs.com/leadership-in-higher-education-conference/call-for-proposals/"
     },
     {
+      "id": "oai-2027",
+      "event": "Optimized AI Conference",
+      "host": "Optimized AI Conference",
+      "topics": [
+        "Technology and AI",
+        "Business and entrepreneurship"
+      ],
+      "place": "Atlanta, Georgia",
+      "when": "March 31 to April 1, 2027",
+      "deadline": "2027-02-28",
+      "pay": "unpaid",
+      "payNote": "No travel or hotel. Other speaker terms not confirmed.",
+      "who": "Includes AI leadership and business results as well as technical talks. In person only, and no sales pitches.",
+      "url": "https://oaiconference.com/call-for-proposals"
+    },
+    {
+      "id": "asot-2027",
+      "event": "Adolescent Symposium of Texas",
+      "host": "Mental Health America of Greater Dallas",
+      "topics": [
+        "Health and mental health",
+        "Family and parenting"
+      ],
+      "place": "Plano, Texas",
+      "when": "March 3 to 4, 2027",
+      "deadlineNote": "No closing date is listed. The event is in March, so ask right away whether they are still choosing presenters.",
+      "hideAfter": "2027-03-02",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "Youth mental health. The theme is growing up in a connected world.",
+      "url": "https://mhadallas.org/"
+    },
+    {
       "id": "osqe-irving-2027",
       "event": "Original Sewing and Quilt Expo, Irving",
       "host": "Original Sewing and Quilt Expo",
       "topics": [
-        "Sewing and crafts"
+        "Crafts and creative arts"
       ],
       "place": "Irving, Texas",
       "when": "August 5 to 7, 2027",
@@ -195,8 +376,8 @@
       "event": "CaringKind Dementia Education Conference",
       "host": "CaringKind",
       "topics": [
-        "Caregiving",
-        "Health and human services"
+        "Caregiving and aging",
+        "Health and mental health"
       ],
       "place": "New York, New York",
       "when": "March 22, 2027",
@@ -212,7 +393,7 @@
       "event": "Original Sewing and Quilt Expo, Tinley Park",
       "host": "Original Sewing and Quilt Expo",
       "topics": [
-        "Sewing and crafts"
+        "Crafts and creative arts"
       ],
       "place": "Tinley Park, Illinois",
       "when": "August 19 to 21, 2027",
@@ -227,8 +408,9 @@
       "event": "Western Partnerships Conference on Human Services",
       "host": "Western Partnerships Conference",
       "topics": [
-        "Health and human services",
-        "Caregiving"
+        "Health and mental health",
+        "Caregiving and aging",
+        "Nonprofit and community"
       ],
       "place": "Boise, Idaho",
       "when": "July 28 to 30, 2027",
@@ -239,12 +421,28 @@
       "url": "https://westernpchs.com/call-for-presentations-2027/"
     },
     {
+      "id": "connect-thrive-2027",
+      "event": "Connect and Thrive Women's Conference",
+      "host": "The Lady'z Lounge",
+      "topics": [
+        "Women's events",
+        "Business and entrepreneurship"
+      ],
+      "place": "New York, New York",
+      "when": "Spring 2027, date not confirmed",
+      "deadlineNote": "Open until the panel spots are filled.",
+      "hideAfter": "2027-03-31",
+      "pay": "unpaid",
+      "payNote": "Panel spots are volunteer, with no travel help. Ask if there is any application fee.",
+      "who": "Women who can speak on a panel and join planning calls before the event.",
+      "url": "https://theladyzlounge.com/panel-speaker-application/"
+    },
+    {
       "id": "seramount-emerge-2027",
       "event": "EmERGe 2027",
       "host": "Seramount",
       "topics": [
-        "Leadership",
-        "Workforce"
+        "Leadership and HR"
       ],
       "place": "Jersey City, New Jersey, and virtual",
       "when": "May 11 to 12, 2027",
@@ -255,11 +453,60 @@
       "url": "https://seramount.com/events-conferences/call-for-speakers-for-seramount-events/"
     },
     {
+      "id": "mpe-2027",
+      "event": "Homeschool Conference and Curriculum Fair",
+      "host": "Midwest Parent Educators",
+      "topics": [
+        "Family and parenting",
+        "Faith and ministry",
+        "Education and teaching"
+      ],
+      "place": "Kansas City area",
+      "when": "April 2 to 3, 2027",
+      "deadlineNote": "No closing date is listed and spots are limited, so go early.",
+      "hideAfter": "2027-04-01",
+      "pay": "unpaid",
+      "payNote": "They do not typically pay speakers or trade booths for speaking.",
+      "who": "A Christian organization. Speakers confirm they are not opposed to its statement of faith. Workshops are for homeschool families.",
+      "url": "https://midwesthomeschoolers.org/conference-workshop-speaker-opportunities/"
+    },
+    {
+      "id": "premiere-sa-2027",
+      "event": "Premiere San Antonio",
+      "host": "Premiere Beauty Shows",
+      "topics": [
+        "Beauty and fashion"
+      ],
+      "place": "San Antonio, Texas",
+      "when": "August 29 to 30, 2027",
+      "deadline": "2027-04-14",
+      "pay": "unknown",
+      "payNote": "The site says presenting is free, and also says independent educators may pay for a private classroom. Ask which applies to you.",
+      "who": "Beauty professionals. Experts from other fields are considered case by case. You need a title, a short bio, five learning objectives, and past speaking experience.",
+      "url": "https://www.premieresanantonioshow.com/education/become-an-educator/"
+    },
+    {
+      "id": "mcn-annual-2027",
+      "event": "Minnesota Council of Nonprofits Annual Conference",
+      "host": "Minnesota Council of Nonprofits",
+      "topics": [
+        "Nonprofit and community",
+        "Leadership and HR"
+      ],
+      "place": "St. Paul, Minnesota",
+      "when": "October 14 to 15, 2027",
+      "deadline": "2027-04-15",
+      "pay": "paid",
+      "payNote": "Presenters receive $80 each, up to $240 per session. Travel help not confirmed.",
+      "who": "Practical sessions for nonprofit leaders and staff.",
+      "url": "https://minnesotanonprofits.org/events/conferences/annual-conference/rfp"
+    },
+    {
       "id": "osqe-fredericksburg-2027",
       "event": "Original Sewing and Quilt Expo, Fredericksburg",
       "host": "Original Sewing and Quilt Expo",
       "topics": [
-        "Sewing and crafts"
+        "Crafts and creative arts"
       ],
       "place": "Fredericksburg, Virginia",
       "when": "September 23 to 25, 2027",
@@ -270,13 +517,30 @@
       "url": "https://www.sewingexpo.com/Teach"
     },
     {
+      "id": "fann-2027",
+      "event": "FANN Nutrition Symposium",
+      "host": "Food Access and Nutrition Network",
+      "topics": [
+        "Food and hospitality",
+        "Health and mental health"
+      ],
+      "place": "Houston, Texas",
+      "when": "April 28, 2027",
+      "deadlineNote": "No closing date is listed.",
+      "hideAfter": "2027-04-27",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "Community nutrition, school nutrition, and food as medicine topics.",
+      "url": "https://fanntx.org/nutrition-symposium"
+    },
+    {
       "id": "wlc-so-2027",
       "event": "Women's Leadership Conference: Seasons of Her",
       "host": "Women's Leadership Connection",
       "topics": [
-        "Coaching and wellness",
         "Women's events",
-        "Leadership"
+        "Coaching and personal growth",
+        "Leadership and HR"
       ],
       "place": "Southern Oregon",
       "when": "April 30, 2027",
@@ -292,8 +556,9 @@
       "event": "Women Professionals Wellness Conference",
       "host": "Women Professionals Wellness",
       "topics": [
-        "Coaching and wellness",
-        "Women's events"
+        "Coaching and personal growth",
+        "Women's events",
+        "Health and mental health"
       ],
       "place": "They assign the location",
       "when": "2027, date assigned by topic",
@@ -308,7 +573,7 @@
       "event": "Original Sewing and Quilt Expo, Novi",
       "host": "Original Sewing and Quilt Expo",
       "topics": [
-        "Sewing and crafts"
+        "Crafts and creative arts"
       ],
       "place": "Novi, Michigan",
       "when": "November 4 to 6, 2027",
@@ -323,7 +588,7 @@
       "event": "Sew and Quilt Expo Reno 2028",
       "host": "Sew and Quilt Expo Reno",
       "topics": [
-        "Sewing and crafts"
+        "Crafts and creative arts"
       ],
       "place": "Reno, Nevada",
       "when": "June 6 to 10, 2028",
@@ -332,6 +597,38 @@
       "payNote": "Teachers get 50 percent of their class sales and collect kit fees directly. Travel help not confirmed.",
       "who": "Workshop, lecture, and demo teachers.",
       "url": "https://quiltshowreno.com/teacher-application.html"
+    },
+    {
+      "id": "sff-2027",
+      "event": "Southern Family Farmers and Food Systems Conference",
+      "host": "Southern Family Farmers and Food Systems Conference",
+      "topics": [
+        "Food and hospitality"
+      ],
+      "place": "San Marcos, Texas",
+      "when": "August 2 to 3, 2027",
+      "deadlineNote": "No closing date is listed.",
+      "hideAfter": "2027-08-01",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "You can suggest yourself as a speaker or suggest a session. Best for food business, farm, and local food topics.",
+      "url": "https://www.southernfamilyfarmersconference.org/"
+    },
+    {
+      "id": "byu-wc-2028",
+      "event": "BYU Women's Conference 2028",
+      "host": "Brigham Young University",
+      "topics": [
+        "Faith and ministry",
+        "Women's events"
+      ],
+      "place": "Provo, Utah",
+      "when": "May 3 to 5, 2028",
+      "deadline": "2027-09-10",
+      "pay": "unpaid",
+      "payNote": "No pay, and you may not promote your business.",
+      "who": "Planned for Latter day Saint women, and women of all faiths may attend. Presenters go through a church clearance. You need a short video.",
+      "url": "https://womensconference.byu.edu/volunteer/presenter-application"
     },
     {
       "id": "ohio-realtors-2027",
@@ -350,12 +647,29 @@
       "url": "https://www.ohiorealtors.org/meetings-events-calendar/"
     },
     {
+      "id": "tx-payroll-2027",
+      "event": "Texas Payroll Conference",
+      "host": "Texas Payroll Conference",
+      "topics": [
+        "Leadership and HR",
+        "Money and finance"
+      ],
+      "place": "Round Rock, Texas",
+      "when": "September 22 to 25, 2027",
+      "deadlineNote": "No closing date is listed.",
+      "hideAfter": "2027-09-21",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "Payroll, pay, and workplace topics. Download the proposal form from the page.",
+      "url": "https://txpayrollconference.org/Speaker_s_Proposal_to_Present"
+    },
+    {
       "id": "fincon-2027",
       "event": "FinCon 2027",
       "host": "FinCon",
       "topics": [
-        "Finance",
-        "Digital products and content"
+        "Money and finance",
+        "Marketing and content"
       ],
       "place": "Dallas and Allen, Texas",
       "when": "October 18 to 20, 2027",
@@ -371,7 +685,7 @@
       "event": "Southwest Quilt and Fiber Art Festival",
       "host": "Southwest Quilt and Fiber Art Festival",
       "topics": [
-        "Sewing and crafts"
+        "Crafts and creative arts"
       ],
       "place": "St. George, Utah",
       "when": "November 12 to 13, 2027",
@@ -381,6 +695,56 @@
       "payNote": "Teacher pay not confirmed.",
       "who": "A newer show still building its teacher list. They want sewing, garment construction, embroidery, and quilting teachers.",
       "url": "https://www.southwestquilt.com/teach"
+    },
+    {
+      "id": "podcast-guests",
+      "event": "Podcast Guests",
+      "host": "PodcastGuests.com",
+      "topics": [
+        "Any topic"
+      ],
+      "place": "Virtual",
+      "when": "Year round",
+      "always": true,
+      "deadlineNote": "Always open. Each show sets its own dates.",
+      "pay": "unpaid",
+      "payNote": "The email list is free. A directory listing costs money and is optional. You cannot charge hosts.",
+      "who": "Join the free email and it sends you shows looking for guests. Reply to the ones that fit.",
+      "url": "https://podcastguests.com/"
+    },
+    {
+      "id": "tedx",
+      "event": "TEDx events near you",
+      "host": "Local TEDx teams",
+      "topics": [
+        "Any topic"
+      ],
+      "place": "Local events everywhere",
+      "when": "Year round",
+      "always": true,
+      "deadlineNote": "Always open. Each local team sets its own dates.",
+      "pay": "unpaid",
+      "payNote": "Speakers are never paid and never pay. Walk away from anyone selling you a TEDx spot.",
+      "who": "You need one clear idea worth sharing, not a business pitch. Find an event near you, then follow that team's own speaker form. Some teams do not take applications.",
+      "url": "https://www.ted.com/tedx/speaking-at-tedx"
+    },
+    {
+      "id": "score",
+      "event": "SCORE workshop presenter",
+      "host": "SCORE",
+      "topics": [
+        "Business and entrepreneurship",
+        "Money and finance",
+        "Marketing and content"
+      ],
+      "place": "Local chapters and virtual",
+      "when": "Year round",
+      "always": true,
+      "deadlineNote": "Always open.",
+      "pay": "unpaid",
+      "payNote": "A volunteer role that puts you in front of small business owners.",
+      "who": "Teach marketing, money, operations, or planning. You apply online, then interview with a local chapter.",
+      "url": "https://www.score.org/volunteer-score/"
     }
   ]
 }
