@@ -5,7 +5,9 @@
       "id": "naccho360-2027",
       "event": "NACCHO360",
       "host": "National Association of County and City Health Officials",
-      "topics": ["Health and human services"],
+      "topics": [
+        "Health and human services"
+      ],
       "place": "Orlando, Florida",
       "when": "July 20 to 23, 2027",
       "deadline": "2027-01-04",
@@ -19,7 +21,9 @@
       "id": "wfcca-2027",
       "event": "Wisconsin Family Child Care Association Conference",
       "host": "Wisconsin Family Child Care Association",
-      "topics": ["Early childhood"],
+      "topics": [
+        "Early childhood"
+      ],
       "place": "Pewaukee, Wisconsin",
       "when": "April 22 to 24, 2027",
       "deadline": "2027-01-15",
@@ -29,10 +33,44 @@
       "url": "https://wisconsinfamilychildcare.org/conference-presenters.shtml"
     },
     {
+      "id": "hefwa-2027",
+      "event": "HEFWA 2027 Summit",
+      "host": "Higher Education Financial Wellness Alliance",
+      "topics": [
+        "Finance",
+        "Education"
+      ],
+      "place": "Kansas City, Missouri",
+      "when": "July 11 to 14, 2027",
+      "deadline": "2027-01-15",
+      "pay": "unknown",
+      "payNote": "Pay and presenter fees not confirmed.",
+      "who": "The audience is college staff who help students with money. Bring practical, research informed ideas. Presenter rules not confirmed.",
+      "url": "https://hefwa.org/page/2027-summit"
+    },
+    {
+      "id": "nar-nxt-2027",
+      "event": "NAR NXT 2027",
+      "host": "National Association of REALTORS",
+      "topics": [
+        "Real estate"
+      ],
+      "place": "San Diego, California",
+      "when": "November 12 to 14, 2027",
+      "deadline": "2027-01-15",
+      "pay": "unpaid",
+      "payNote": "No fee, travel, or hotel. Selected speakers get free full registration.",
+      "who": "Up to three proposals per speaker. They receive as many as 650, so make yours specific. Older rules asked for a video link and allowed nonmembers. Check this year's form.",
+      "url": "https://narnxt.realtor/call-for-proposals/"
+    },
+    {
       "id": "nisod-2027",
       "event": "CCCSE and NISOD Annual Conference",
       "host": "National Institute for Staff and Organizational Development",
-      "topics": ["Education", "Leadership"],
+      "topics": [
+        "Education",
+        "Leadership"
+      ],
       "place": "Austin, Texas",
       "when": "May 26 to 29, 2027",
       "deadline": "2027-01-20",
@@ -42,10 +80,45 @@
       "url": "https://www.nisod.org/events/annual-conference/call-for-presentations/"
     },
     {
+      "id": "creators-brands-jan-2027",
+      "event": "Creators and Brands in The Spotlight",
+      "host": "Creator Brand Media",
+      "topics": [
+        "Digital products and content",
+        "Small business"
+      ],
+      "place": "Virtual",
+      "when": "January 25 to 31, 2027",
+      "deadlineNote": "The event starts January 25, so apply soon.",
+      "hideAfter": "2027-01-24",
+      "pay": "unknown",
+      "payNote": "Speaker pay not mentioned. Ask if there is any cost to you.",
+      "who": "Creators, founders, podcasters, and entrepreneurs. Topics include content, marketing, AI, and making money from what you create.",
+      "url": "https://creatorbrandmedia.com/guest-expert-speakers/"
+    },
+    {
+      "id": "families-rising-2027",
+      "event": "Families Rising Conference",
+      "host": "Families Rising",
+      "topics": [
+        "Caregiving"
+      ],
+      "place": "Virtual",
+      "when": "September 27 to 29, 2027",
+      "deadline": "2027-02-01",
+      "pay": "unknown",
+      "payNote": "The 2026 conference gave presenters free registration. Not confirmed for 2027.",
+      "who": "Focused on adoption, foster care, and kinship care. Caregivers and people with lived experience are welcome.",
+      "url": "https://wearefamiliesrising.org/families-rising-adoption-and-foster-care-conference/"
+    },
+    {
       "id": "tacte-2027",
       "event": "TACTE 2027",
       "host": "Texas career and technical education association",
-      "topics": ["Education", "Workforce"],
+      "topics": [
+        "Education",
+        "Workforce"
+      ],
       "place": "Grapevine, Texas",
       "when": "April 7 to 8, 2027",
       "deadline": "2027-02-15",
@@ -58,7 +131,10 @@
       "id": "ncpea-2027",
       "event": "NCPEA and ICPEL Annual Conference",
       "host": "NCPEA and ICPEL",
-      "topics": ["Education", "Leadership"],
+      "topics": [
+        "Education",
+        "Leadership"
+      ],
       "place": "Location not confirmed",
       "when": "Dates not confirmed",
       "deadline": "2027-02-20",
@@ -71,7 +147,9 @@
       "id": "nachc-chi-2027",
       "event": "CHI Community Health Conference",
       "host": "National Association of Community Health Centers",
-      "topics": ["Health and human services"],
+      "topics": [
+        "Health and human services"
+      ],
       "place": "Nashville, Tennessee",
       "when": "August 29 to 31, 2027",
       "opens": "2027-01-11",
@@ -85,7 +163,10 @@
       "id": "magna-lhe-2027",
       "event": "Leadership in Higher Education Conference",
       "host": "Magna Publications",
-      "topics": ["Education", "Leadership"],
+      "topics": [
+        "Education",
+        "Leadership"
+      ],
       "place": "Denver, Colorado",
       "when": "October 14 to 16, 2027",
       "deadline": "2027-02-26",
@@ -95,10 +176,60 @@
       "url": "https://www.magnapubs.com/leadership-in-higher-education-conference/call-for-proposals/"
     },
     {
+      "id": "osqe-irving-2027",
+      "event": "Original Sewing and Quilt Expo, Irving",
+      "host": "Original Sewing and Quilt Expo",
+      "topics": [
+        "Sewing and crafts"
+      ],
+      "place": "Irving, Texas",
+      "when": "August 5 to 7, 2027",
+      "deadline": "2027-03-12",
+      "pay": "unknown",
+      "payNote": "Teacher pay not confirmed. Student material fees are paid back to you after the show.",
+      "who": "Expect hands on classes with something fresh. Each class idea needs at least one photo. Read the teacher terms closely. If you do not show up, they may bill you for 80 percent of expected sales.",
+      "url": "https://www.sewingexpo.com/Teach"
+    },
+    {
+      "id": "caringkind-2027",
+      "event": "CaringKind Dementia Education Conference",
+      "host": "CaringKind",
+      "topics": [
+        "Caregiving",
+        "Health and human services"
+      ],
+      "place": "New York, New York",
+      "when": "March 22, 2027",
+      "deadlineNote": "The call is open and no closing date is listed. The event is in March, so apply soon.",
+      "hideAfter": "2027-03-21",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "Experts in dementia care who can teach family caregivers, professionals, or people living with dementia. Say which audience your session is for.",
+      "url": "https://www.ckconference.org/proposals/"
+    },
+    {
+      "id": "osqe-tinley-2027",
+      "event": "Original Sewing and Quilt Expo, Tinley Park",
+      "host": "Original Sewing and Quilt Expo",
+      "topics": [
+        "Sewing and crafts"
+      ],
+      "place": "Tinley Park, Illinois",
+      "when": "August 19 to 21, 2027",
+      "deadline": "2027-03-26",
+      "pay": "unknown",
+      "payNote": "Teacher pay not confirmed. Student material fees are paid back to you after the show.",
+      "who": "Expect hands on classes with something fresh. Each class idea needs at least one photo. Read the teacher terms closely. If you do not show up, they may bill you for 80 percent of expected sales.",
+      "url": "https://www.sewingexpo.com/Teach"
+    },
+    {
       "id": "wpchs-2027",
       "event": "Western Partnerships Conference on Human Services",
       "host": "Western Partnerships Conference",
-      "topics": ["Health and human services"],
+      "topics": [
+        "Health and human services",
+        "Caregiving"
+      ],
       "place": "Boise, Idaho",
       "when": "July 28 to 30, 2027",
       "deadline": "2027-03-29",
@@ -111,7 +242,10 @@
       "id": "seramount-emerge-2027",
       "event": "EmERGe 2027",
       "host": "Seramount",
-      "topics": ["Leadership", "Workforce"],
+      "topics": [
+        "Leadership",
+        "Workforce"
+      ],
       "place": "Jersey City, New Jersey, and virtual",
       "when": "May 11 to 12, 2027",
       "deadline": "2027-04-01",
@@ -119,6 +253,134 @@
       "payNote": "Pay is decided case by case. Paid speakers get necessary travel covered. Speakers receive a free conference pass.",
       "who": "Workplace talent and inclusion topics. Rolling review, with outreach about 6 to 8 weeks after you submit, so go early.",
       "url": "https://seramount.com/events-conferences/call-for-speakers-for-seramount-events/"
+    },
+    {
+      "id": "osqe-fredericksburg-2027",
+      "event": "Original Sewing and Quilt Expo, Fredericksburg",
+      "host": "Original Sewing and Quilt Expo",
+      "topics": [
+        "Sewing and crafts"
+      ],
+      "place": "Fredericksburg, Virginia",
+      "when": "September 23 to 25, 2027",
+      "deadline": "2027-04-19",
+      "pay": "unknown",
+      "payNote": "Teacher pay not confirmed. Student material fees are paid back to you after the show.",
+      "who": "Expect hands on classes with something fresh. Each class idea needs at least one photo. Read the teacher terms closely. If you do not show up, they may bill you for 80 percent of expected sales.",
+      "url": "https://www.sewingexpo.com/Teach"
+    },
+    {
+      "id": "wlc-so-2027",
+      "event": "Women's Leadership Conference: Seasons of Her",
+      "host": "Women's Leadership Connection",
+      "topics": [
+        "Coaching and wellness",
+        "Women's events",
+        "Leadership"
+      ],
+      "place": "Southern Oregon",
+      "when": "April 30, 2027",
+      "deadlineNote": "Applications are open and no closing date is listed.",
+      "hideAfter": "2027-04-29",
+      "pay": "unknown",
+      "payNote": "A listing on another site mentions a modest payment for keynotes. Confirm it with the organizer.",
+      "who": "You need a 2 to 3 minute video, a short session description tied to the theme, and a brief bio.",
+      "url": "https://womensleadership.co/conference-2027/"
+    },
+    {
+      "id": "wpw-2027",
+      "event": "Women Professionals Wellness Conference",
+      "host": "Women Professionals Wellness",
+      "topics": [
+        "Coaching and wellness",
+        "Women's events"
+      ],
+      "place": "They assign the location",
+      "when": "2027, date assigned by topic",
+      "deadline": "2027-05-15",
+      "pay": "unknown",
+      "payNote": "Pay and travel not confirmed. Ask before you accept.",
+      "who": "The audience is women physicians and professionals. You need a CV and headshot, a 5 to 10 minute video of you teaching, and a title with 4 to 5 specific strategies.",
+      "url": "https://www.womenprofessionalswellness.com/call-for-speakers"
+    },
+    {
+      "id": "osqe-novi-2027",
+      "event": "Original Sewing and Quilt Expo, Novi",
+      "host": "Original Sewing and Quilt Expo",
+      "topics": [
+        "Sewing and crafts"
+      ],
+      "place": "Novi, Michigan",
+      "when": "November 4 to 6, 2027",
+      "deadline": "2027-06-14",
+      "pay": "unknown",
+      "payNote": "Teacher pay not confirmed. Student material fees are paid back to you after the show.",
+      "who": "Expect hands on classes with something fresh. Each class idea needs at least one photo. Read the teacher terms closely. If you do not show up, they may bill you for 80 percent of expected sales.",
+      "url": "https://www.sewingexpo.com/Teach"
+    },
+    {
+      "id": "reno-2028",
+      "event": "Sew and Quilt Expo Reno 2028",
+      "host": "Sew and Quilt Expo Reno",
+      "topics": [
+        "Sewing and crafts"
+      ],
+      "place": "Reno, Nevada",
+      "when": "June 6 to 10, 2028",
+      "deadline": "2027-08-01",
+      "pay": "paid",
+      "payNote": "Teachers get 50 percent of their class sales and collect kit fees directly. Travel help not confirmed.",
+      "who": "Workshop, lecture, and demo teachers.",
+      "url": "https://quiltshowreno.com/teacher-application.html"
+    },
+    {
+      "id": "ohio-realtors-2027",
+      "event": "Ohio REALTORS 2027 events",
+      "host": "Ohio REALTORS",
+      "topics": [
+        "Real estate"
+      ],
+      "place": "Ohio",
+      "when": "2027, event not specified",
+      "deadlineNote": "The page is taking 2027 proposals and does not list a closing date.",
+      "hideAfter": "2027-09-12",
+      "pay": "unknown",
+      "payNote": "Pay not confirmed.",
+      "who": "They are taking keynote proposals for 2027. Ask which event yours would be considered for.",
+      "url": "https://www.ohiorealtors.org/meetings-events-calendar/"
+    },
+    {
+      "id": "fincon-2027",
+      "event": "FinCon 2027",
+      "host": "FinCon",
+      "topics": [
+        "Finance",
+        "Digital products and content"
+      ],
+      "place": "Dallas and Allen, Texas",
+      "when": "October 18 to 20, 2027",
+      "deadlineNote": "Applications are expected to open in early 2027. The closing date on the page looks left over from last year, so watch for the new one.",
+      "hideAfter": "2027-10-17",
+      "pay": "unknown",
+      "payNote": "Speaker pay and passes not confirmed.",
+      "who": "For people who teach or create content about money. Sessions run intermediate to advanced, solo or with a partner. Picks are made as applications come in, so go early.",
+      "url": "https://finconexpo.com/speaker-contract/"
+    },
+    {
+      "id": "southwest-quilt-2027",
+      "event": "Southwest Quilt and Fiber Art Festival",
+      "host": "Southwest Quilt and Fiber Art Festival",
+      "topics": [
+        "Sewing and crafts"
+      ],
+      "place": "St. George, Utah",
+      "when": "November 12 to 13, 2027",
+      "deadlineNote": "No closing date is listed.",
+      "hideAfter": "2027-11-11",
+      "pay": "unknown",
+      "payNote": "Teacher pay not confirmed.",
+      "who": "A newer show still building its teacher list. They want sewing, garment construction, embroidery, and quilting teachers.",
+      "url": "https://www.southwestquilt.com/teach"
     }
   ]
 }

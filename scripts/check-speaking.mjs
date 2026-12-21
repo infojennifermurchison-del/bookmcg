@@ -10,12 +10,13 @@ for (const l of d.listings) {
   for (const k of ["id", "event", "host", "place", "when", "payNote", "who"]) if (!l[k] || typeof l[k] !== "string") errs.push(`${at}: missing ${k}`);
   if (seen.has(l.id)) errs.push(`${at}: duplicate id`);
   seen.add(l.id);
-  if (!isDate(l.deadline)) errs.push(`${at}: bad deadline`);
-  if (l.opens && (!isDate(l.opens) || l.opens > l.deadline)) errs.push(`${at}: bad opens date`);
+  if (l.deadline ? !isDate(l.deadline) : !isDate(l.hideAfter) || !l.deadlineNote) errs.push(`${at}: needs a deadline, or hideAfter plus deadlineNote`);
+  if (l.deadline && l.hideAfter) errs.push(`${at}: use deadline or hideAfter, not both`);
+  if (l.opens && (!isDate(l.opens) || l.opens > (l.deadline || l.hideAfter))) errs.push(`${at}: bad opens date`);
   if (!["paid", "possible", "costs", "unpaid", "unknown"].includes(l.pay)) errs.push(`${at}: bad pay value`);
   if (!Array.isArray(l.topics) || !l.topics.length) errs.push(`${at}: needs a topic`);
   if (!/^https:\/\//.test(l.url || "")) errs.push(`${at}: needs an https link`);
 }
-const open = d.listings.filter((l) => l.deadline >= today).length;
-console.log(`${d.listings.length} listings, ${open} not past deadline, last checked ${d.lastChecked}`);
+const open = d.listings.filter((l) => (l.deadline || l.hideAfter) >= today).length;
+console.log(`${d.listings.length} listings, ${open} still showing, last checked ${d.lastChecked}`);
 if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
