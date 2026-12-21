@@ -211,11 +211,15 @@ three weeks, the page says so.
 
 **Updating the list**
 
-1. Search for new calls in the United States (education, early childhood,
-   leadership, workforce, health and human services, small business, women and
-   faith events).
-2. Confirm each one on the organizer's own page, never a roundup. Skip it if the
-   deadline cannot be confirmed. Say "not confirmed" for any other gap.
+1. Search for new calls in the United States. Start with the fields members work
+   in: personal finance, real estate, life coaching, digital products, sewing and
+   crafts, and family caregiving. Then education, early childhood, leadership,
+   workforce, health and human services, small business, women and faith events.
+2. Confirm each one on the organizer's own page, never a roundup. If the call is
+   clearly open but no closing date is posted, leave out `deadline` and set
+   `deadlineNote` plus `hideAfter` (the day before the event). Skip it if you
+   cannot tell that it is open, or if it charges people to speak. Say "not
+   confirmed" for any other gap.
 3. Recheck listings already on the board, remove closed ones, and add new ones.
    `pay` is `paid`, `possible`, `costs`, `unpaid`, or `unknown`.
 4. Set `lastChecked` only when the whole list was rechecked, run the check

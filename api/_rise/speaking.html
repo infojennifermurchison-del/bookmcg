@@ -129,30 +129,32 @@ var n = new Date(), today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())
 function days(s){ return Math.round((utc(s)-today)/864e5); }
 function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
 
-var open = data.listings.filter(function(l){ return days(l.deadline) >= 0; }).sort(function(a,b){ return utc(a.deadline)-utc(b.deadline); });
+// A call with no posted deadline carries hideAfter instead, the last day it should show.
+function ends(l){ return l.deadline || l.hideAfter; }
+var open = data.listings.filter(function(l){ return days(ends(l)) >= 0; }).sort(function(a,b){ return utc(ends(a))-utc(ends(b)); });
 $("checked").textContent = "Last checked " + nice(data.lastChecked) + "." + (days(data.lastChecked) < -21 ? " This list is due for an update, so double check every date." : "");
 var topics = {}; open.forEach(function(l){ l.topics.forEach(function(t){ topics[t] = 1; }); });
 Object.keys(topics).sort().forEach(function(t){ var o = el("option","",t); o.value = t; $("topic").appendChild(o); });
 
 function prompt(l){
   return "Help me write a speaker proposal.\n\nEvent: " + l.event + "\nHost: " + l.host + "\nWhere and when: " + l.place + ", " + l.when +
-    "\nDeadline: " + nice(l.deadline) + "\nWho can apply and what they want: " + l.who + "\nCall page: " + l.url +
+    "\nDeadline: " + (l.deadline ? nice(l.deadline) : "Not posted. " + l.deadlineNote) + "\nWho can apply and what they want: " + l.who + "\nCall page: " + l.url +
     "\n\nFirst, ask me one question at a time about my topic, who I serve, a real result I have helped someone get, and what I want the audience to do next. " +
     "Then ask me to paste the submission questions from the call page. Write a session title, a 100 word description, three learning objectives, and a short bio. " +
     "Use only facts I give you. Never make up results, credentials, or numbers. Plain, warm language.";
 }
 function card(l){
-  var c = el("article","op"), d = days(l.deadline), notYet = l.opens && days(l.opens) > 0;
+  var c = el("article","op"), d = days(ends(l)), notYet = l.opens && days(l.opens) > 0;
   c.appendChild(el("h2","",l.event));
   c.appendChild(el("p","meta",l.host + ". " + l.place + ". " + l.when + "."));
   var b = el("div","badges");
-  b.appendChild(el("span","badge" + (d <= 14 ? " soon2" : ""), d === 0 ? "Closes today" : d === 1 ? "Closes tomorrow" : d <= 30 ? "Closes in " + d + " days" : "Closes " + nice(l.deadline)));
+  b.appendChild(el("span","badge" + (l.deadline && d <= 14 ? " soon2" : ""), !l.deadline ? "No deadline posted" : d === 0 ? "Closes today" : d === 1 ? "Closes tomorrow" : d <= 30 ? "Closes in " + d + " days" : "Closes " + nice(l.deadline)));
   if(notYet) b.appendChild(el("span","badge","Opens " + nice(l.opens)));
   b.appendChild(el("span","badge" + (l.pay === "paid" || l.pay === "possible" ? " pay" : ""), PAY[l.pay]));
   l.topics.forEach(function(t){ b.appendChild(el("span","badge",t)); });
   c.appendChild(b);
   function line(k,v){ var p = el("p"); p.appendChild(el("b","",k + " ")); p.appendChild(document.createTextNode(v)); c.appendChild(p); }
-  line("Deadline:", nice(l.deadline) + (l.deadlineNote ? ". " + l.deadlineNote : "") + ".");
+  line("Deadline:", l.deadline ? nice(l.deadline) + "." + (l.deadlineNote ? " " + l.deadlineNote + "." : "") : l.deadlineNote);
   line("Who can apply:", l.who);
   line("Money:", l.payNote);
   var a = el("div","acts"), go = el("a","cta", notYet ? "See the details" : "See the call");
