@@ -1,5 +1,5 @@
 // RISEhigHER CEO Capacity Check: receives a member's finished result from
-// /rise/capacity and forwards it to the GoHighLevel Inbound Webhook.
+// /members/capacity and forwards it to the GoHighLevel Inbound Webhook.
 // The webhook address lives only in the Vercel environment variable
 // CAPACITY_CHECK_WEBHOOK_URL, so it never shows in the page source.
 // GoHighLevel does the rest: contact match, custom fields, note, tags, email.

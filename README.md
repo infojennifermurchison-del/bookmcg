@@ -106,14 +106,14 @@ To update a skill, replace `api/_lib/skill-g#.md` with the new `SKILL.md`.
 
 ## RISEhigHER member tools portal
 
-`/rise` (short link `/members`) is the members only home page, `api/_rise/home.html`.
+`/members` is the members only home page (old `/rise` links redirect here), `api/_rise/home.html`.
 It lists each tool with what it is and when to use it. Add a card there for
 every new member tool, and add its pages to `PAGES` in `api/rise.js`.
 
 ## RISEhigHER CEO Capacity Check (member tool)
 
-Lives at `/rise/capacity` (short link `/capacity`). Members only: every page and
-PDF under `/rise` is served by `api/rise.js`, which shows a sign in screen until
+Lives at `/members/capacity` (short link `/capacity`). Members only: every page and
+PDF under `/members` is served by `api/rise.js`, which shows a sign in screen until
 the member enters the code in `CAPACITY_REVIEW_CODE`. The real files live in
 `api/_rise/`, which is never served directly. Members stay signed in for 30 days
 on that device; changing the code signs everyone out. If the variable is not
@@ -143,11 +143,11 @@ uses the browser's print dialog, so it needs no server.
 
 | File | Purpose |
 |------|---------|
-| `api/_rise/capacity.html` | The tool, served at `/rise/capacity` |
-| `api/_rise/capacity-worksheet.html` | Last Month Worksheet at `/rise/capacity-worksheet`, printable landscape |
-| `api/_rise/capacity-worksheet.pdf` | The worksheet as a PDF, at `/rise/capacity-worksheet.pdf` |
-| `api/_rise/capacity-guide.html` | Member instruction sheet at `/rise/capacity-guide`, linked from the tool |
-| `api/_rise/capacity-guide.pdf` | The same sheet as a PDF, at `/rise/capacity-guide.pdf` |
+| `api/_rise/capacity.html` | The tool, served at `/members/capacity` |
+| `api/_rise/capacity-worksheet.html` | Last Month Worksheet at `/members/capacity-worksheet`, printable landscape |
+| `api/_rise/capacity-worksheet.pdf` | The worksheet as a PDF, at `/members/capacity-worksheet.pdf` |
+| `api/_rise/capacity-guide.html` | Member instruction sheet at `/members/capacity-guide`, linked from the tool |
+| `api/_rise/capacity-guide.pdf` | The same sheet as a PDF, at `/members/capacity-guide.pdf` |
 | `api/rise.js`, `api/_lib/member.js` | The member lock |
 | `api/capacity-check.js` | Checks the result, blocks bots, forwards it to GoHighLevel |
 | `api/capacity-review.js` | The CEO review (Claude) |
@@ -157,7 +157,7 @@ uses the browser's print dialog, so it needs no server.
 | Name | Value |
 |------|-------|
 | `CAPACITY_CHECK_WEBHOOK_URL` | The GoHighLevel Inbound Webhook URL for the workflow below. Until it is set, the Send button tells members sending is not set up yet, and Save as PDF still works. |
-| `CAPACITY_REVIEW_CODE` | The RISEhigHER member code that unlocks everything under `/rise`, shared in the Skool classroom. Separate several codes with commas. Until it is set, the tools stay locked. |
+| `CAPACITY_REVIEW_CODE` | The RISEhigHER member code that unlocks everything under `/members`, shared in the Skool classroom. Separate several codes with commas. Until it is set, the tools stay locked. |
 | `CAPACITY_REVIEW_MODEL` | Optional. Defaults to `claude-opus-5-5`. |
 | `CAPACITY_REVIEW_EFFORT` | Optional. `low`, `medium`, or `high` (default). Lower is faster and cheaper. |
 | `ANTHROPIC_API_KEY` | Already set for the Exit Ticket Builder; the review reuses it. |
@@ -197,7 +197,7 @@ source.
 
 ## Speaker Opportunity Board (member tool)
 
-Lives at `/rise/speaking` (short link `/speaking`), behind the member code.
+Lives at `/members/speaking` (short link `/speaking`), behind the member code.
 Shows open calls for speakers by deadline, with filters, a pitch prompt to copy,
 and Saved or Applied marks kept in the member's browser. Closed calls disappear
 on their own the day after the deadline. If the list has not been checked in
@@ -239,8 +239,8 @@ script lives inside each member's copy of the sheet and runs under her account.
 | `api/_rise/crm/Code.gs` | The Apps Script: builds the tabs, writes the W.A.R.N. prompt, reads pasted messages, runs the daily send, checks replies, handles STOP, sends the morning text cards |
 | `api/_rise/crm/appsscript.json` | The script manifest: this spreadsheet only, send mail, Gmail read only for reply checks, triggers, dialogs |
 | `text.html` | Public tap to text page at `/text`. The number and text ride after `#`, so they never reach the server |
-| `api/_rise/crm-setup.html` | Member setup guide at `/rise/crm-setup` (members only) |
-| `api/_rise/crm-setup.pdf` | The same guide as a PDF at `/rise/crm-setup.pdf` |
+| `api/_rise/crm-setup.html` | Member setup guide at `/members/crm-setup` (members only) |
+| `api/_rise/crm-setup.pdf` | The same guide as a PDF at `/members/crm-setup.pdf` |
 
 **Vercel environment variable:** `CRM_TEMPLATE_URL` is the template's "make a copy"
 link (it ends in `/copy`). Until it is set, the guide's button says the link is

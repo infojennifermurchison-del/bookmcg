@@ -5,7 +5,7 @@
 //
 // Server environment variables (set in Vercel, never in this repository):
 //   ANTHROPIC_API_KEY        Claude API key (already set for the Exit Ticket Builder)
-//   CAPACITY_REVIEW_CODE     the RISEhigHER member code that unlocks /rise (see
+//   CAPACITY_REVIEW_CODE     the RISEhigHER member code that unlocks /members (see
 //                            api/_lib/member.js). Requests need the member cookie.
 //   CAPACITY_REVIEW_MODEL    optional, defaults to claude-opus-5-5
 //   CAPACITY_REVIEW_EFFORT   optional, low | medium | high (default high)

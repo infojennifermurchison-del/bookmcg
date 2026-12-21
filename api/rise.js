@@ -1,7 +1,7 @@
 // Serves the RISEhigHER member tools only to signed in members.
-// vercel.json rewrites /rise/<page> here. The real files live in api/_rise,
+// vercel.json rewrites /members/<page> here. The real files live in api/_rise,
 // which the public site never serves directly.
-//   GET  /rise/<page>        the page or PDF, or the sign in screen
+//   GET  /members/<page>        the page or PDF, or the sign in screen
 //   POST /api/rise           {code} signs in, {signout:true} signs out
 
 import fs from "node:fs";
@@ -93,11 +93,11 @@ export default async function handler(req, res) {
   if (page[0] === "crm-setup.html" || page[0] === "home.html") {
     // The Make a copy link for the CRM template lives in Vercel, so it can change without a code change.
     const ready = /^https:\/\/docs\.google\.com\//.test(process.env.CRM_TEMPLATE_URL || "");
-    const url = ready ? process.env.CRM_TEMPLATE_URL.replace(/"/g, "%22") : "/rise/crm-setup";
+    const url = ready ? process.env.CRM_TEMPLATE_URL.replace(/"/g, "%22") : "/members/crm-setup";
     body = body.toString("utf8").replaceAll("{{CRM_TEMPLATE_URL}}", url);
     if (!ready) {
       body = body.replace("Make my copy of the CRM</a>", "Make my copy of the CRM</a><span class=\"muted\"> Your coach will turn this link on soon.</span>");
-      body = body.replace(/<a href="\/rise\/crm-setup" target="_blank" rel="noopener" data-copy>Make my copy<\/a>/, "");
+      body = body.replace(/<a href="\/members\/crm-setup" target="_blank" rel="noopener" data-copy>Make my copy<\/a>/, "");
     }
   }
   if (page[0] === "speaking.html") {
