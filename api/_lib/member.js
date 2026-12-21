@@ -1,4 +1,4 @@
-// Member lock for the RISEhigHER tools under /rise.
+// Member lock for the RISEhigHER tools under /members.
 //
 // The member code lives only in the Vercel environment variable
 // CAPACITY_REVIEW_CODE (separate several codes with commas). Entering it sets

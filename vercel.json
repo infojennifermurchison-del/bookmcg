@@ -55,27 +55,32 @@
     },
     {
       "source": "/capacity",
-      "destination": "/rise/capacity",
+      "destination": "/members/capacity",
       "permanent": false
     },
     {
       "source": "/assets/capacity-worksheet.pdf",
-      "destination": "/rise/capacity-worksheet.pdf",
+      "destination": "/members/capacity-worksheet.pdf",
       "permanent": false
     },
     {
       "source": "/assets/capacity-check-instructions.pdf",
-      "destination": "/rise/capacity-guide.pdf",
+      "destination": "/members/capacity-guide.pdf",
       "permanent": false
     },
     {
       "source": "/speaking",
-      "destination": "/rise/speaking",
+      "destination": "/members/speaking",
       "permanent": false
     },
     {
-      "source": "/members",
-      "destination": "/rise",
+      "source": "/rise",
+      "destination": "/members",
+      "permanent": false
+    },
+    {
+      "source": "/rise/:page",
+      "destination": "/members/:page",
       "permanent": false
     }
   ],
@@ -113,7 +118,16 @@
       ]
     },
     {
-      "source": "/rise/(.*)",
+      "source": "/members",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/members/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -137,11 +151,11 @@
   ],
   "rewrites": [
     {
-      "source": "/rise",
+      "source": "/members",
       "destination": "/api/rise?p=home"
     },
     {
-      "source": "/rise/:page",
+      "source": "/members/:page",
       "destination": "/api/rise?p=:page"
     }
   ]
