@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>70/30 Pricing Strategist | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* The 70/30 Pricing Strategist.
+   Sales needed = take home goal grossed up for tax, plus business costs. The community carries its share,
+   clients carry the rest. Price per client is MONTHLY; the program price is that times the months.
+   New people each month: to have N active after T months with monthly loss c, gain N*c/(1-(1-c)^T) a month
+   (N/T when c is 0). Clients leave when the program ends, so they need N/min(T, program months). */
+var m = function(n){ return RISE.money(n, true); }, many = RISE.plural;
+var hasComm = function(v){ return v.comm !== "" && v.comm !== "0"; };
+RISE.tool({
+  key:"service_price", title:"70/30 Pricing Strategist",
+  intro:"Let a community carry most of the money, so your calendar does not have to.",
+  verse:["Those who work deserve their pay.", "Luke 10"],
+  how:["Start with what you need to take home each month.","Tell the tool how many hours you can give to clients.","See your client price, how many members you need, and how many people you have to reach."],
+  button:"Build my pricing plan",
+  steps:[
+    {title:"The money", fields:[
+      {id:"goal", type:"money", label:"What you want to take home each month", hint:"Your pay, after business bills and taxes.", req:"Enter your monthly take home goal.", min:1},
+      {id:"costs", type:"money", label:"What it costs to run the business each month", hint:"Software, ads, helpers, fees.", req:"Enter your monthly costs, or 0.", min:0},
+      {id:"tax", type:"pct", label:"Percent to set aside for taxes", hint:"25 is only a starting guess. Ask your tax person.", def:"25", req:"Enter a percent, or 0.", min:0, max:60},
+      {id:"last", type:"money", label:"Your total sales last year", hint:"Leave it blank if you are just starting.", min:0}]},
+    {title:"The community", hint:"A paid group that does not need you one on one.", fields:[
+      {id:"comm", type:"choice", label:"What will members pay each month?", req:"Pick a price, or pick no community.", own:"A different price", need:true,
+        options:[{t:"No community right now. Clients carry all of it.", v:"0"},{t:"$17 a month", v:"17"},{t:"$27 a month", v:"27"},{t:"$47 a month", v:"47"},{t:"$97 a month", v:"97"}]},
+      {id:"share", type:"pct", label:"How much of your sales should it carry?", def:"70", req:"Enter a percent.", min:1, max:99, show:hasComm}]},
+    {title:"Your time with clients", fields:[
+      {id:"hours", type:"num", label:"Hours a week you can give to clients", hint:"Count calls and the work around them.", req:"Enter your weekly hours.", min:0.5, max:80, unit:"hours"},
+      {id:"len", type:"select", label:"How long is one session?", req:"Pick a session length.", options:[["30","30 minutes"],["45","45 minutes"],["60","60 minutes"],["90","90 minutes"],["120","2 hours"]]},
+      {id:"prep", type:"num", label:"Time before and after each session", hint:"Prep, notes, and follow up.", def:"15", req:"Enter the minutes, or 0.", min:0, max:600, unit:"minutes"},
+      {id:"per", type:"select", label:"How often do you meet with each client?", req:"Pick how often you meet.", options:[["4","4 times a month"],["2","2 times a month"],["1","1 time a month"]]},
+      {id:"months", type:"num", label:"How many months is your program?", req:"Enter the number of months.", min:1, max:36, unit:"months"},
+      {id:"want", type:"num", label:"How many clients do you want at one time?", hint:"Leave it blank to fill all of your hours.", min:1}]},
+    {title:"Your best guesses", hint:"These are starting guesses, not promises. Put your own numbers in as soon as you have them.", fields:[
+      {id:"ramp", type:"num", label:"Months to get there", def:"12", req:"Enter the number of months.", min:1, max:60, unit:"months"},
+      {id:"buy", type:"pct", label:"Out of 100 leads, how many buy?", def:"5", req:"Enter a percent.", min:0.1, max:100},
+      {id:"lead", type:"pct", label:"Out of 100 people who see you, how many become leads?", def:"10", req:"Enter a percent.", min:0.1, max:100},
+      {id:"churn", type:"pct", label:"Out of 100 members, how many leave each month?", def:"5", req:"Enter a percent, or 0.", min:0, max:90, show:hasComm}]}],
+  build:function(v){
+    var fee = String(v.comm).replace(/[$,\s]/g, "").replace(/(a|per)month$|\/month$/i, ""), price = fee === "" ? NaN : Number(fee);
+    if(!(price >= 0)) return {field:"comm", error:"Type the price as a number, like 37."};
+    var sales = v.goal / (1 - v.tax / 100) + v.costs, share = price ? v.share / 100 : 0;
+    var members = price ? Math.ceil(sales * share / price - 1e-9) : 0, fromClients = sales * (1 - share);
+    var hrsEach = v.per * (Number(v.len) + v.prep) / 60, room = Math.floor(v.hours * 52 / 12 / hrsEach + 1e-9);
+    if(room < 1) return {field:"hours", error:"One client takes about " + (Math.round(hrsEach * 12 / 52 * 10) / 10) + " hours a week with these answers, and you only have " + v.hours + ". Add hours, shorten the session, or meet less often."};
+    var n = v.want ? Math.floor(v.want) : room;
+    if(n > room) return {field:"want", error:"You have room for " + many(room, "client") + ", not " + n + ". Lower this, add hours, or meet less often."};
+    var row = function(k){ var a = Math.ceil(fromClients / k - 1e-9); return {k:k, mo:a, all:a * v.months, hr:a / hrsEach}; }, a = row(n);
+    var c = (v.churn || 0) / 100, gainM = members ? (c ? members * c / (1 - Math.pow(1 - c, v.ramp)) : members / v.ramp) : 0, gainC = n / Math.min(v.ramp, v.months);
+    var leads = Math.ceil((gainM + gainC) / (v.buy / 100) * 12 / 52 - 1e-9), reach = Math.ceil(leads / (v.lead / 100) - 1e-9);
+    var notes = [], year = sales * 12;
+    if(v.last > 0 && year >= v.last * 3) notes.push("This plan is " + (Math.round(year / v.last * 10) / 10) + " times what you sold last year. It can be a goal, but do not budget on it. Try a smaller first step and run this again.");
+    if(!v.last) notes.push("You are starting fresh, so treat this as the goal line, not month one.");
+    if(members > 100) notes.push("You need " + many(members, "member") + ". That is a lot of people to find and keep. A higher member price or a smaller community share brings it down.");
+    if(leads > 50) notes.push(leads.toLocaleString("en-US") + " leads a week is more than most one person businesses can follow up with. Give it more months, or change the price.");
+    var picks = [n, Math.ceil(n * 0.75), Math.ceil(n * 0.5)].filter(function(k, i, all){ return all.indexOf(k) === i; }).map(row);
+    var plan = [["Take home goal", m(v.goal) + " a month"], ["Sales you need to get there", m(sales) + " a month"]];
+    if(price) plan.push(["Members you need", many(members, "member") + " at $" + price.toLocaleString("en-US") + " a month, which covers " + m(members * price)]);
+    plan.push(["Clients", many(n, "client") + " at one time. You have room for " + room + "."]);
+    return {sections:[
+      {step:"Your plan", title:"What to charge", blocks:[["big", "Each client pays", m(a.mo) + " a month"], ["p", "That is " + m(a.all) + " for the full " + (v.months === 1 ? "1 month" : v.months + " month") + " program, or " + m(a.hr) + " for each hour you really work."], ["kv", plan]]},
+      {title:"Fewer clients, higher price", blocks:[["p", "Same money, more margin in your week. Choose the row you can say out loud without whispering."], ["table", ["Clients", "Each month", "Whole program", "Per real hour"], picks.map(function(r){ return [String(r.k), m(r.mo), m(r.all), m(r.hr)]; })]]},
+      {title:"The people you need to reach", blocks:[["kv", [["New leads each week", many(leads, "lead")], ["People who need to see you each week", many(reach, "person", "people")]]], ["p", "This gets you to the full plan in " + many(v.ramp, "month") + " and replaces people who leave or finish. A lead is someone who has the problem you solve and gave you a way to follow up."], notes.length ? ["note", "Read this before you commit", notes] : null, ["p", "Bring this to your next coaching session."]]}]};
+  }
+});
+</script>
+</body>
+</html>

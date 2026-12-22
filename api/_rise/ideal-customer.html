@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal Customer Finder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+var AGES = ["18 to 24","25 to 34","35 to 44","45 to 54","55 to 64","65 and older","Age does not matter for this"];
+/* The snapshot, the reality check, and the prompt are the same for clients and customers. */
+function profile(kind, line, rows, tips){
+  var kv = rows.filter(function(r){ return r[1]; });
+  var text = "Help me understand my ideal " + kind + ".\n\n" + line + "\n" + kv.map(function(r){ return r[0] + ": " + r[1]; }).join("\n") + "\n\nWrite a one page profile I can keep next to me when I write posts and offers. Include:\n1. A made up first name and a normal day in this person's life. Label it as made up.\n2. The problem in the words they would use, not mine.\n3. What they have probably tried, and why it did not work.\n4. What would make them trust me, and what would make them walk away.\n5. Five places to find them, online and in person. Start with the places I listed.\n6. Five things I could post that they would stop and read.\n\n" + RISE.RULES;
+  return {sections:[
+    {step:"Your ideal " + kind, title:line, blocks:[["kv", kv], tips.length ? ["note", "What this tells you", tips] : null]},
+    {title:"Now make sure it is true", blocks:[["p", "Right now this is a good guess. Ask three real people before you build anything on it."], ["list", ["What is the hardest part of this for you right now?", "What have you already tried?", kind === "client" ? "If this were fixed, what would be different next month?" : "What made you buy the last one, and what would make you switch?"], "ol"], ["p", "Write down their exact words. Then come back and change your answers to match."]]},
+    {title:"Go deeper with your AI", screen:true, blocks:[["p", "Paste this into your AI for a full profile. Anything it marks (check this) is a guess."], ["prompt", text]]}]};
+}
+RISE.tool({
+  key:"ideal_customer", title:"Ideal Customer Finder",
+  intro:"For people who sell products, physical or digital. Get clear on who buys and why.",
+  verse:["Go after the one.", "Luke 15"],
+  how:["Think of the customer who buys and comes back. Answer for them.","Pick the closest answer, or type your own.","Get one clear sentence, a snapshot, and three questions to ask real buyers."],
+  button:"Show my ideal customer",
+  steps:[
+    {title:"Your product", fields:[
+      {id:"sell", type:"text", label:"What do you sell?", ph:"For example, hand poured candles", req:"Name your product.", len:160},
+      {id:"kind", type:"select", label:"What kind of product is it?", req:"Pick one.", options:[["Everyday item","Something they use, like home goods or clothes"],["Used up and bought again","Something they use up, like food or skin care"],["Handmade or one of a kind","Something handmade or one of a kind"],["Digital","Something digital, like a template or course"]]},
+      {id:"who", type:"text", label:"Who buys it?", ph:"For example, women decorating their first home", req:"Say who buys it. One group, not everybody.", len:160},
+      {id:"age", type:"select", label:"About how old are they?", options:AGES}]},
+    {title:"Why they buy", hint:"People do not always buy because something hurts. Often they buy how it makes them feel.", fields:[
+      {id:"want", type:"choice", label:"What are they really buying? They want to...", need:true, req:"Pick what they are really buying.", own:"Type it in your own words", options:["feel more confident","have what everyone is talking about","live more like the life they picture","rest and treat themselves","show who they are","make something in their day easier","learn something or get more done"]},
+      {id:"gift", type:"select", label:"Who is it for?", req:"Pick one.", options:["Themselves","Their children or family","A gift for someone else","Their business or job"]},
+      {id:"bug", type:"text", label:"What bothers them about what they buy now?", hint:"Their words. Check your reviews and comments.", ph:"For example, it burns out in two days"},
+      {id:"life", type:"select", label:"What do they care about most?", options:["Saving time","Good ingredients and health","Style and being different","Learning and getting ahead","Family and home","Faith and community"]}]},
+    {title:"How they shop", fields:[
+      {id:"where", type:"checks", label:"Where do they find things to buy?", hint:"Pick up to three you could really sell in.", need:true, req:"Pick at least one place.", own:"Somewhere else", options:["TikTok Shop or LIVE","Instagram or Pinterest","Facebook","Amazon","Etsy","Google search","Markets and craft fairs","Local stores","A friend told them"]},
+      {id:"spend", type:"select", label:"How do they decide what to pay?", req:"Pick one.", options:[["low","They look for the best deal"],["last","They pay more for something that lasts"],["joy","They pay for something they enjoy again and again"],["rare","They pay more for something nobody else has"]]}]}],
+  build:function(v){
+    var line = "I sell " + RISE.bare(v.sell) + " to " + RISE.bare(v.who) + " who want to " + RISE.bare(v.want) + ".", tips = [];
+    if(v.spend === "low") tips.push("They shop for deals. Competing on price is hard for a small shop, so try bundles before you cut your price.");
+    if(v.spend === "last") tips.push("They pay for things that last. Show how it is made and how it holds up.");
+    if(v.spend === "joy") tips.push("They come back when they enjoy it. Make buying again easy, with a refill, a set, or a reminder.");
+    if(v.spend === "rare") tips.push("They want what nobody else has. Show your hands, your process, and how few there are, as long as it is true.");
+    if(v.gift === "A gift for someone else") tips.push("They are buying a gift. Show it wrapped, say who it is perfect for, and post before the holiday, not during it.");
+    if(v.where.length > 3) tips.push("You picked " + v.where.length + " places. Choose one for this month and learn it well.");
+    if(!v.bug) tips.push("You do not know what bothers them yet. Read the three star reviews on products like yours. That is where people tell the truth.");
+    return profile("customer", line, [["Kind of product", v.kind], ["Age", v.age], ["Buying for", v.gift], ["What bothers them now", v.bug], ["What they care about", v.life], ["Where they shop", v.where.join(", ")], ["How they decide what to pay", {low:"They look for the best deal", last:"They pay more for something that lasts", joy:"They pay for something they enjoy again and again", rare:"They pay more for something nobody else has"}[v.spend]]], tips);
+  }
+});
+</script>
+</body>
+</html>

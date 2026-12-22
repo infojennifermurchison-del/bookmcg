@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit Checkup | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Profit Checkup. The health call uses what is left after EVERY cost, never gross margin alone. */
+var m = RISE.money, pct = RISE.pct;
+RISE.tool({
+  key:"profit", title:"Profit Checkup",
+  intro:"Find out what your business kept, not just what it made.",
+  verse:["Know the state of your flocks.", "Proverbs 27"],
+  how:["Pick one month and pull up your sales and your bank statement.","Enter four numbers. Use 0 if you had none.","See what you kept, what it means, and what would move it most."],
+  button:"Check my profit",
+  steps:[
+    {title:"What came in", fields:[
+      {id:"period", type:"text", label:"Which month is this?", ph:"For example, November 2026", len:60},
+      {id:"rev", type:"money", label:"Total sales", hint:"Everything customers paid you, before any costs. Leave out sales tax you collected and refunds you gave back.", req:"Enter your total sales.", min:0.01, low:"Sales need to be more than 0 to check a profit. If you had no sales this month, pick the last month you did."}]},
+    {title:"What went out", hint:"Count each cost once.", fields:[
+      {id:"cogs", type:"money", label:"Cost to make or deliver what you sold", hint:"Materials, inventory, packaging, shipping, and anyone you paid to do the client work.", req:"Enter this cost, or 0 if you had none.", min:0},
+      {id:"ops", type:"money", label:"Cost to keep the doors open", hint:"Software, ads, phone, rent, insurance, payment fees. Do not count your own pay here.", req:"Enter this cost, or 0 if you had none.", min:0},
+      {id:"pay", type:"money", label:"What you paid yourself", hint:"Be honest. 0 is an answer.", req:"Enter what you paid yourself, or 0.", min:0}]}],
+  build:function(v){
+    var gross = v.rev - v.cogs, op = gross - v.ops, left = op - v.pay, gm = gross / v.rev * 100, margin = left / v.rev * 100;
+    var amt = function(n){ return n < 0 ? "Short " + m(n) : m(n); }, share = function(n){ return n < 0 ? "Below 0" : pct(n); };
+    var name, why;
+    if(gross < 0){ name = "Every sale is losing money"; why = "It costs more to make or deliver what you sell than customers pay for it. Selling more will make this worse. Fix the price or the cost first."; }
+    else if(op < 0){ name = "The business is losing money"; why = "Your sales covered what you sold, but not the cost of keeping the doors open. You were short " + m(op) + " before you paid yourself a dime."; }
+    else if(left < 0){ name = "The business cannot cover your pay yet"; why = "The bills got paid, but your own pay was " + m(left) + " more than the business had left. That gap is coming out of savings, a card, or a prayer."; }
+    else if(left < 0.005){ name = "You broke even"; why = "Every dollar that came in went back out. Nothing is left for taxes, slow months, or growth."; }
+    else if(margin < 5){ name = "Thin"; why = "You kept less than 5 cents of every dollar. One slow week or one surprise bill could wipe it out."; }
+    else if(margin < 10){ name = "Getting there"; why = "You kept between 5 and 10 cents of every dollar. The business is holding, but there is not much cushion."; }
+    else if(margin < 20){ name = "Healthy"; why = "You kept between 10 and 20 cents of every dollar after every cost, your pay included."; }
+    else { name = "Strong"; why = "You kept 20 cents or more of every dollar after every cost, your pay included."; }
+    var notes = [];
+    if(v.pay === 0 && left > 0) notes.push("You did not pay yourself this month, so this looks better than it is. Run it again with the pay you need to take home and see if it still holds.");
+    if(left > 0) notes.push("This is before income tax. Ask your tax person how much of it to set aside.");
+    if(gm > 0 && left < 0) notes.push("At this pace, you need about " + m(Math.ceil((v.ops + v.pay) / (gross / v.rev)), true) + " in sales a month to cover everything, your pay included.");
+    var moves = [["Raise prices 5% and sell the same amount", v.rev * 0.05], ["Cut the cost of what you sell 5%", v.cogs * 0.05], ["Cut the cost of keeping the doors open 5%", v.ops * 0.05]].sort(function(a, b){ return b[1] - a[1]; });
+    return {sections:[
+      {step:"Your answer" + (v.period ? " for " + v.period : ""), title:name, blocks:[
+        ["big", left < 0 ? "You were short" : "What the business kept", m(left)], ["p", why], notes.length ? ["note", "Before you celebrate or panic", notes] : null]},
+      {title:"The math", blocks:[
+        ["table", ["", "Amount", "Of sales"], [["Total sales", m(v.rev), "100%"], ["Cost of what you sold", m(v.cogs), pct(v.cogs / v.rev * 100)], ["Left after that (gross profit)", amt(gross), share(gm)], ["Cost to keep the doors open", m(v.ops), pct(v.ops / v.rev * 100)], ["Your pay", m(v.pay), pct(v.pay / v.rev * 100)], ["What is left (net profit)", amt(left), share(margin)]], {total:true}],
+        ["p", "The 5, 10, and 20 percent lines are a common rule of thumb, not a law. What is normal changes by industry."]]},
+      {title:"What would move it most", blocks:[["table", ["One change", "Adds each month"], moves.map(function(x){ return [x[0], m(x[1])]; })],
+        ["p", "Pick one for next month. Then run this again and compare."]]}]};
+  }
+});
+</script>
+</body>
+</html>

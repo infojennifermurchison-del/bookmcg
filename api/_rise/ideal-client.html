@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal Client Finder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+var AGES = ["18 to 24","25 to 34","35 to 44","45 to 54","55 to 64","65 and older","Age does not matter for this"];
+/* The snapshot, the reality check, and the prompt are the same for clients and customers. */
+function profile(kind, line, rows, tips){
+  var kv = rows.filter(function(r){ return r[1]; });
+  var text = "Help me understand my ideal " + kind + ".\n\n" + line + "\n" + kv.map(function(r){ return r[0] + ": " + r[1]; }).join("\n") + "\n\nWrite a one page profile I can keep next to me when I write posts and offers. Include:\n1. A made up first name and a normal day in this person's life. Label it as made up.\n2. The problem in the words they would use, not mine.\n3. What they have probably tried, and why it did not work.\n4. What would make them trust me, and what would make them walk away.\n5. Five places to find them, online and in person. Start with the places I listed.\n6. Five things I could post that they would stop and read.\n\n" + RISE.RULES;
+  return {sections:[
+    {step:"Your ideal " + kind, title:line, blocks:[["kv", kv], tips.length ? ["note", "What this tells you", tips] : null]},
+    {title:"Now make sure it is true", blocks:[["p", "Right now this is a good guess. Ask three real people before you build anything on it."], ["list", ["What is the hardest part of this for you right now?", "What have you already tried?", kind === "client" ? "If this were fixed, what would be different next month?" : "What made you buy the last one, and what would make you switch?"], "ol"], ["p", "Write down their exact words. Then come back and change your answers to match."]]},
+    {title:"Go deeper with your AI", screen:true, blocks:[["p", "Paste this into your AI for a full profile. Anything it marks (check this) is a guess."], ["prompt", text]]}]};
+}
+RISE.tool({
+  key:"ideal_client", title:"Ideal Client Finder",
+  intro:"For services, coaching, classes, and real estate. Get clear on who you serve best.",
+  verse:["He calls his own sheep by name.", "John 10"],
+  how:["Think of one real person you loved helping. Answer for them.","Pick the closest answer, or type your own.","Get one clear sentence, a snapshot, and three questions to ask real people."],
+  button:"Show my ideal client",
+  steps:[
+    {title:"You and your client", fields:[
+      {id:"sell", type:"text", label:"What do you do for people?", ph:"For example, I coach new managers", req:"Say what you do."},
+      {id:"who", type:"text", label:"Who is it for?", ph:"For example, first time managers", req:"Say who it is for. One group, not everybody.", len:160},
+      {id:"age", type:"select", label:"About how old are they?", options:AGES}]},
+    {title:"What is going on with them", fields:[
+      {id:"prob", type:"choice", label:"What is the one problem you help with? They...", need:true, req:"Pick the one problem you help with.", own:"Type it in your own words", options:["are worn out and running on empty","work hard but the money stays the same","feel alone or keep having the same argument","feel stuck and do not know what to do next","have a big decision to make and do not want to get it wrong"]},
+      {id:"say", type:"text", label:"What do they say about it?", hint:"Their words, not yours. If you have never heard one say it, leave this blank and go ask.", ph:"For example, I am tired of repeating myself"},
+      {id:"feel", type:"select", label:"How do they feel right now?", options:["Overwhelmed","Frustrated","Worried","Lonely","Confused","Ready for a change"]},
+      {id:"want", type:"choice", label:"What do they want most? So they can...", need:true, req:"Pick what they want most.", own:"Type it in your own words", options:["feel healthy and have energy again","count on steady money coming in","feel close to the people they love","know their next step and take it","move forward and feel good about the choice"]},
+      {id:"tried", type:"text", label:"What have they already tried?"}]},
+    {title:"How they find and buy help", fields:[
+      {id:"where", type:"checks", label:"Where do they look for help?", hint:"Pick up to three you could really show up in.", need:true, req:"Pick at least one place.", own:"Somewhere else", options:["TikTok","Facebook groups","Instagram","LinkedIn","YouTube or podcasts","Google search","Church or community groups","Events and conferences","They ask a friend"]},
+      {id:"spend", type:"select", label:"How do they feel about paying for help?", req:"Pick one.", options:[["low","They watch every dollar and try it on their own first"],["value","They will pay if they can see it is worth it"],["time","They will pay to save time"],["high","They will invest in long term help"]]}]}],
+  build:function(v){
+    var line = "I help " + RISE.bare(v.who) + " who " + RISE.bare(v.prob) + " so they can " + RISE.bare(v.want) + ".", tips = [];
+    if(v.spend === "low") tips.push("They watch every dollar. Start them with something small they can finish, and let the result sell the next step.");
+    if(v.spend === "value") tips.push("They need to see that it is worth it. Show what changes, what is included, and what waiting costs them.");
+    if(v.spend === "time") tips.push("They buy time. Lead with how much you take off their plate.");
+    if(v.spend === "high") tips.push("They want a guide for the long road. A single session may feel too small to them.");
+    if(v.where.length > 3) tips.push("You picked " + v.where.length + " places. Choose one for this month. Being everywhere is how you end up nowhere.");
+    if(!v.say) tips.push("You do not have their words yet. That is your homework, and it is worth more than anything an AI can tell you.");
+    return profile("client", line, [["What I do", v.sell], ["Age", v.age], ["What they say", v.say], ["How they feel", v.feel], ["What they have tried", v.tried], ["Where they look", v.where.join(", ")], ["How they feel about paying", {low:"They watch every dollar", value:"They pay when they can see it is worth it", time:"They pay to save time", high:"They will invest in long term help"}[v.spend]]], tips);
+  }
+});
+</script>
+</body>
+</html>

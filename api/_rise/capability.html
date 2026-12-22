@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capability Statement Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Capability Statement Builder (was GovContractSync). It only prints what the owner typed. It never fills a gap
+   with a claim, because a capability statement goes to a government buyer.
+   NAICS titles: 2022 edition, checked Dec 2026 against the Florida Department of Revenue 2025 NAICS list.
+   NIGP class names: checked Dec 2026 against the Suffolk County, NY vendor portal list. The third value is search words.
+   Recheck both when Census publishes the final 2027 NAICS. */
+var NAICS = [
+["236220","Commercial and Institutional Building Construction","builder general contractor remodel renovation school office"],
+["237310","Highway, Street, and Bridge Construction","road paving"],
+["238210","Electrical Contractors and Other Wiring Installation Contractors","electrician lighting cable"],
+["238220","Plumbing, Heating, and Air Conditioning Contractors","plumber hvac"],
+["238320","Painting and Wall Covering Contractors","painter"],
+["323111","Commercial Printing (except Screen and Books)","printer flyers banners"],
+["339950","Sign Manufacturing","signs signage"],
+["423430","Computer and Computer Peripheral Equipment and Software Merchant Wholesalers","laptops hardware reseller supplier"],
+["424120","Stationery and Office Supplies Merchant Wholesalers","paper reseller supplier"],
+["484110","General Freight Trucking, Local","truck hauling delivery"],
+["485999","All Other Transit and Ground Passenger Transportation","shuttle medical rides driver"],
+["488510","Freight Transportation Arrangement","freight broker logistics"],
+["492110","Couriers and Express Delivery Services","courier package"],
+["513210","Software Publishers","app saas platform"],
+["516210","Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers","online publishing podcast video"],
+["517111","Wired Telecommunications Carriers","internet broadband telecom"],
+["518210","Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services","cloud hosting data"],
+["541211","Offices of Certified Public Accountants","cpa audit accounting"],
+["541213","Tax Preparation Services","taxes"],
+["541219","Other Accounting Services","bookkeeping bookkeeper payroll billing"],
+["541330","Engineering Services","engineer"],
+["541350","Building Inspection Services","inspector home"],
+["541410","Interior Design Services","decorator space planning"],
+["541430","Graphic Design Services","logo designer brand"],
+["541511","Custom Computer Programming Services","software developer web website app coding"],
+["541512","Computer Systems Design Services","it network integration cybersecurity"],
+["541513","Computer Facilities Management Services","data center managed it"],
+["541519","Other Computer Related Services","it support tech setup recovery"],
+["541611","Administrative Management and General Management Consulting Services","business consultant strategy planning operations leadership grant"],
+["541612","Human Resources Consulting Services","hr hiring benefits workforce"],
+["541613","Marketing Consulting Services","social media marketing outreach"],
+["541614","Process, Physical Distribution, and Logistics Consulting Services","supply chain"],
+["541618","Other Management Consulting Services","consultant"],
+["541620","Environmental Consulting Services","sustainability"],
+["541690","Other Scientific and Technical Consulting Services","security safety energy agriculture consultant"],
+["541714","Research and Development in Biotechnology (except Nanobiotechnology)","lab science"],
+["541715","Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)","science lab"],
+["541720","Research and Development in the Social Sciences and Humanities","education research study evaluation"],
+["541810","Advertising Agencies","ads campaign"],
+["541820","Public Relations Agencies","pr media communications"],
+["541910","Marketing Research and Public Opinion Polling","survey focus group"],
+["541921","Photography Studios, Portrait","photographer photos"],
+["541930","Translation and Interpretation Services","translator interpreter language spanish sign"],
+["541990","All Other Professional, Scientific, and Technical Services","other professional"],
+["561110","Office Administrative Services","virtual assistant admin"],
+["561210","Facilities Support Services","building operations"],
+["561311","Employment Placement Agencies","recruiter hiring job"],
+["561320","Temporary Help Services","staffing temp workers"],
+["561410","Document Preparation Services","technical writing writer editing proofreading resume"],
+["561421","Telephone Answering Services","call center answering"],
+["561499","All Other Business Support Services","business support"],
+["561612","Security Guards and Patrol Services","guard officer"],
+["561710","Exterminating and Pest Control Services","bugs"],
+["561720","Janitorial Services","cleaning cleaner custodial commercial"],
+["561730","Landscaping Services","lawn mowing grounds tree"],
+["561740","Carpet and Upholstery Cleaning Services","rug"],
+["561920","Convention and Trade Show Organizers","event planner conference planning"],
+["561990","All Other Support Services","other support"],
+["611420","Computer Training","technology classes software training"],
+["611430","Professional and Management Development Training","professional development leadership workshop trainer coaching teacher pd"],
+["611691","Exam Preparation and Tutoring","tutor test prep reading math"],
+["611699","All Other Miscellaneous Schools and Instruction","classes speaking instruction"],
+["611710","Educational Support Services","school consultant curriculum testing education"],
+["621340","Offices of Physical, Occupational and Speech Therapists, and Audiologists","therapy therapist"],
+["621610","Home Health Care Services","nurse aide caregiver"],
+["621999","All Other Miscellaneous Ambulatory Health Care Services","health screening"],
+["624110","Child and Youth Services","mentoring after youth"],
+["624120","Services for the Elderly and Persons with Disabilities","senior caregiving companion adult day"],
+["624190","Other Individual and Family Services","family support community counseling"],
+["624230","Emergency and Other Relief Services","disaster shelter"],
+["624310","Vocational Rehabilitation Services","job training workforce"],
+["624410","Child Care Services","daycare preschool early childhood"],
+["711320","Promoters of Performing Arts, Sports, and Similar Events without Facilities","event promoter"],
+["711510","Independent Artists, Writers, and Performers","author speaker artist writer"],
+["722310","Food Service Contractors","cafeteria meals food"],
+["722320","Caterers","catering food bakery events"],
+["812320","Drycleaning and Laundry Services (except Coin Operated)","laundry uniforms"],
+["812990","All Other Personal Services","personal"]];
+var NIGP = [
+["204","Computer hardware and peripherals for microcomputers","laptops printers technology"],
+["207","Computer accessories and supplies","ink cables"],
+["208","Preprogrammed software for microcomputers","app saas license"],
+["906","Professional architectural services","architect design"],
+["909","New building construction services","builder contractor"],
+["910","Building maintenance, installation, and repair services","janitorial cleaning custodial hvac plumbing painting pest repair"],
+["912","General construction services","contractor remodel"],
+["913","Heavy construction services","road paving bridge"],
+["914","Trade construction services, new construction","electrical plumbing carpentry"],
+["915","Communications and media related services","advertising marketing public relations video photography telecom internet"],
+["918","Consulting services","consultant business management marketing education training strategy"],
+["920","Data processing, computer, and software services","programming web website it hosting developer support"],
+["924","Educational services","training tutoring curriculum workshop professional development teacher school"],
+["925","Professional engineering services","engineer"],
+["926","Environmental and ecological services","waste recycling"],
+["939","Maintenance and repair of office, photographic, and radio or television equipment","computer copier repair"],
+["946","Financial services","accounting bookkeeping audit payroll tax"],
+["948","Health related services","nursing medical therapy home health screening"],
+["952","Human services","youth family senior childcare counseling mentoring workforce"],
+["953","Insurance, all types","insurance agent"],
+["954","Laundry and dry cleaning services","linen uniforms"],
+["956","Library services","research subscription"],
+["958","Management services","project management property operations"],
+["961","Miscellaneous services, No. 1","catering food event translation interpreter"],
+["962","Miscellaneous services, No. 2","courier moving transportation staffing"],
+["964","Temporary personnel (employment agency services)","staffing temp hiring recruiter"],
+["966","Printing and related services","printer flyers copies banners"],
+["968","Public works and related services","street trees"],
+["971","Real property rental or lease","real estate office space"],
+["988","Roadside, grounds, recreational, and park area services","landscaping lawn mowing tree"],
+["990","Security, fire, safety, and emergency services","guard alarm patrol disaster"],
+["992","Testing and calibration services","testing lab"]];
+RISE.tool({
+  key:"capability", title:"Capability Statement Builder",
+  intro:"One honest page that tells a government buyer what you do and how to reach you.",
+  verse:["Skilled workers will serve kings.", "Proverbs 22"],
+  how:["Have your SAM.gov details and your resume close by.","Fill in what is true today. Anything you leave blank stays off the page.","Read the coach's check at the end, then save it as a PDF."],
+  button:"Build my statement",
+  steps:[
+    {title:"Your business", fields:[
+      {id:"biz", type:"text", label:"Legal business name", hint:"Exactly as it is registered.", req:"Enter your business name.", len:140},
+      {id:"tag", type:"text", label:"What you do, in one line", ph:"For example, reading tutoring for school districts", req:"Say what you do in one line.", len:140},
+      {id:"about", type:"area", label:"About the business", hint:"Two or three sentences. Who you serve, what you do for them, and how long you have done it.", req:"Write two or three sentences.", len:700},
+      {id:"person", type:"text", label:"Contact person", req:"Enter a contact name.", len:120},
+      {id:"email", type:"text", label:"Email", req:"Enter an email.", len:140},
+      {id:"phone", type:"text", label:"Phone", len:40},
+      {id:"web", type:"text", label:"Website", len:140},
+      {id:"area", type:"text", label:"Where you can work", ph:"For example, Greater Houston, and online anywhere in Texas", len:200}]},
+    {title:"What you can do", fields:[
+      {id:"core", type:"rows", each:"Skill", start:3, max:8, least:3, req:"List at least three things you can deliver.", label:"Core competencies", hint:"The services you could start on if they called tomorrow.", cols:[{id:"t", type:"text", label:"What you deliver", need:true, len:160}]},
+      {id:"diff", type:"rows", each:"Difference", max:5, label:"What makes you different", hint:"A fact, not a feeling. Hard working is a feeling. Bilingual staff is a fact.", cols:[{id:"t", type:"text", label:"The fact", need:true, len:200}]}]},
+    {title:"What you have done", fields:[
+      {id:"past", type:"rows", each:"Job", max:5, label:"Work your business was paid to do", hint:"Private clients count. Ask before you name one.", cols:[
+        {id:"who", type:"text", label:"Client", req:"Name the client, or describe them.", len:140},
+        {id:"what", type:"text", label:"What you did", req:"Say what you did.", len:240},
+        {id:"when", type:"text", label:"When", ph:"For example, 2025 to 2026", len:60},
+        {id:"res", type:"text", label:"What happened because of it", hint:"Only a result you could prove if they asked.", len:240}]},
+      {id:"exp", type:"rows", each:"Role", max:4, label:"Experience from your jobs", hint:"Work you did for an employer is your experience, not your business's past work. It goes in its own section so nobody is misled.", cols:[
+        {id:"role", type:"text", label:"Role and employer", req:"Enter the role.", len:160},
+        {id:"what", type:"text", label:"What you did there that fits this work", req:"Say what you did.", len:300}]}]},
+    {title:"Your codes", hint:"These lists are short on purpose. The full lists are at census.gov/naics for NAICS, and the Texas Comptroller's NIGP Commodity Book for NIGP.", fields:[
+      {id:"naics", type:"codes", label:"NAICS codes, for federal work", ph:"Type a word, like training or cleaning", list:NAICS},
+      {id:"naics2", type:"text", label:"Other NAICS codes", ph:"Six digits each, with a comma between", len:120},
+      {id:"nigp", type:"codes", label:"NIGP class codes, for Texas and many local governments", ph:"Type a word, like consulting or printing", list:NIGP},
+      {id:"nigp2", type:"text", label:"Other NIGP codes", ph:"For example, 924 41", len:120}]},
+    {title:"Numbers and certifications", fields:[
+      {id:"uei", type:"text", label:"UEI from SAM.gov", hint:"12 letters and numbers.", len:20},
+      {id:"cage", type:"text", label:"CAGE code", hint:"5 letters and numbers.", len:10},
+      {id:"cert", type:"area", label:"Certifications you hold right now", hint:"One on each line. Rules change, and Texas changed who can be HUB certified in December 2025, so check that each one is still active.", ph:"Leave it blank if you are still waiting on one"},
+      {id:"ins", type:"text", label:"Insurance and bonding", ph:"For example, general liability, 1 million dollars", len:160},
+      {id:"veh", type:"text", label:"Contracts or co ops you can be bought through", hint:"Only the ones you have been awarded.", len:200}]}],
+  build:function(v){
+    var uei = v.uei.toUpperCase().replace(/\s/g, ""), cage = v.cage.toUpperCase().replace(/\s/g, "");
+    if(v.email.indexOf("@") < 1) return {field:"email", error:"That does not look like an email address."};
+    if(uei && !/^[A-Z0-9]{12}$/.test(uei)) return {field:"uei", error:"A UEI has 12 letters and numbers. This one has " + uei.length + "."};
+    if(cage && !/^[A-Z0-9]{5}$/.test(cage)) return {field:"cage", error:"A CAGE code has 5 letters and numbers. This one has " + cage.length + "."};
+    var more = v.naics2.split(/[,;\s]+/).filter(Boolean), wrong = more.filter(function(c){ return !/^\d{6}$/.test(c); });
+    if(wrong.length) return {field:"naics2", error:"NAICS codes have 6 digits. Check " + wrong[0] + "."};
+    var gone = {"511210":"513210", "517311":"517111", "541711":"541714"}, old = more.filter(function(c){ return gone[c]; });
+    if(old.length) return {field:"naics2", error:old[0] + " is retired. Look at " + gone[old[0]] + " instead."};
+    more = more.filter(function(c, i){ return more.indexOf(c) === i && !v.naics.some(function(n){ return n[0] === c; }); });
+    var code = function(c){ return c[0] + " " + c[1]; }, certs = RISE.lines(v.cert);
+    var naics = v.naics.map(code).concat(more), nigp = v.nigp.map(code).concat(v.nigp2.split(/[,;]+/).map(function(s){ return s.trim(); }).filter(Boolean));
+    var B = [["p", v.tag], ["p", v.about], ["h", "Core competencies"], ["list", v.core.map(function(c){ return c.t; })]];
+    if(v.diff.length) B.push(["h", "What makes us different"], ["list", v.diff.map(function(c){ return c.t; })]);
+    if(v.past.length) B.push(["h", "Past performance"], ["list", v.past.map(function(p){ return RISE.bare(p.who) + (p.when ? ", " + p.when : "") + "\n" + RISE.dot(p.what) + (p.res ? " " + RISE.dot(p.res) : ""); })]);
+    if(v.exp.length) B.push(["h", "Key personnel experience"], ["list", v.exp.map(function(p){ return RISE.bare(p.role) + "\n" + RISE.dot(p.what); })]);
+    B.push(["h", "Company data"], ["kv", [["UEI", uei], ["CAGE", cage], ["NAICS", naics.join("\n")], ["NIGP", nigp.join("\n")], ["Certifications", certs.join("\n")], ["Insurance and bonding", v.ins], ["Contract vehicles", v.veh], ["Service area", v.area]]]);
+    B.push(["h", "Contact"], ["p", [v.person, v.email, v.phone, v.web].filter(Boolean).join("\n")]);
+    var N = [];
+    if(!v.past.length) N.push("You have no past work listed. That is honest, and it is fixable. A small paid job for a private client or a subcontract with a bigger company would count.");
+    if(v.past.some(function(p){ return !p.res; })) N.push("At least one job does not say what happened because of it. Add a result you can prove.");
+    if(!v.diff.length) N.push("Say what makes you different. Without it, a buyer has no reason to pick you over the next page in the stack.");
+    if(!naics.length && !nigp.length) N.push("Add at least one code. Buyers search by code before they ever read your name.");
+    if(naics.length > 5 || nigp.length > 5) N.push("You have a lot of codes. Put your best three to five on the page so you look focused.");
+    if(!uei) N.push("There is no UEI. You need one from SAM.gov to bid on federal contracts. It is free, so do not pay anybody for it.");
+    if(naics.length) N.push("Confirm each NAICS code at census.gov/naics before you send this. A 2027 update has been proposed, and it would fold 611430 into a new code.");
+    if(nigp.length) N.push("Your NIGP codes are the 3 digit class. Texas also uses a 2 digit item number after it. Look yours up in the Comptroller's NIGP Commodity Book before you register.");
+    if(JSON.stringify(B).length > 4200) N.push("This may run past one page. Cut anything a buyer for this kind of work would not need.");
+    N.push("Read every line and ask, could I prove this if they called? If not, take it out.");
+    return {sections:[{title:v.biz, doc:true, blocks:[["h", "Capability Statement"]].concat(B)}, {title:"Your coach's check", screen:true, blocks:[["note", "Before you send it", N]]}]};
+  }
+});
+</script>
+</body>
+</html>

@@ -21,6 +21,19 @@ const PAGES = {
   "funnel": ["funnel.html", "text/html; charset=utf-8"],
   "crm-setup": ["crm-setup.html", "text/html; charset=utf-8"],
   "crm-setup.pdf": ["crm-setup.pdf", "application/pdf"],
+  // These ten run on the shared kit and never call a server.
+  "kit.css": ["kit.css", "text/css; charset=utf-8"],
+  "kit.js": ["kit.js", "text/javascript; charset=utf-8"],
+  "profit": ["profit.html", "text/html; charset=utf-8"],
+  "product-price": ["product-price.html", "text/html; charset=utf-8"],
+  "service-price": ["service-price.html", "text/html; charset=utf-8"],
+  "quote": ["quote.html", "text/html; charset=utf-8"],
+  "signature-offer": ["signature-offer.html", "text/html; charset=utf-8"],
+  "ideal-client": ["ideal-client.html", "text/html; charset=utf-8"],
+  "ideal-customer": ["ideal-customer.html", "text/html; charset=utf-8"],
+  "ebook": ["ebook.html", "text/html; charset=utf-8"],
+  "sop": ["sop.html", "text/html; charset=utf-8"],
+  "capability": ["capability.html", "text/html; charset=utf-8"],
 };
 
 const LOCK = (configured) => `<!DOCTYPE html>
