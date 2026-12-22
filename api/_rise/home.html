@@ -44,9 +44,32 @@ li{margin:0 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px}
 .links a{color:var(--blue);font-weight:600}
 .soon{font-size:14px;color:var(--muted);margin:10px 0 0}
-.jump{display:flex;flex-wrap:wrap;gap:8px}
-.jump a{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:600;font-size:15.5px;color:var(--blue);text-decoration:none}
-.jump a:hover{border-color:var(--teal)}
+.filter{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.filter .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter .row+.row{margin-top:14px}
+.filter .lab{flex:0 0 100%;font-family:var(--display);font-weight:600;font-size:14px;color:var(--navy)}
+.filter button{background:var(--white);border:1px solid #B9C5D0;border-radius:999px;padding:9px 15px;min-height:44px;font:600 15.5px var(--body);color:var(--blue);cursor:pointer}
+.filter button:hover{border-color:var(--teal)}
+.filter button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.filter button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.filter button span{font-weight:400;opacity:.8;margin-left:5px}
+.showing{margin:14px 0 0;color:var(--muted)}
+.none{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+.none h2{font-size:21px;color:var(--navy)}
+.none p{margin:6px 0 12px;max-width:640px}
+.none a{color:var(--blue);font-weight:600}
+.none:not([hidden])+#tools{display:none}
+.none[hidden],.filter [hidden],.tool[hidden]{display:none}
+#tools.on{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+#tools.on .grid{display:contents}
+#tools.on .group{display:none}
+@media (max-width:760px){#tools.on{grid-template-columns:1fr}}
+.room{margin:auto 0 16px;font-size:15px;line-height:1.4;border-top:1px solid var(--line);padding-top:12px}
+.room b,.room a,.room span{display:block}
+.room b{font-size:13.5px;color:var(--muted)}
+.room a{color:var(--blue);font-weight:600}
+.room span{color:var(--muted)}
+.room+.cta{margin-top:0}
 .group{font-size:22px;color:var(--navy);margin:32px 0 14px;scroll-margin-top:14px}
 .how{margin-top:24px;background:var(--white);border:1px solid var(--line);border-top:5px solid var(--lemon);border-radius:16px;padding:18px 20px}
 .how h3{color:var(--navy);font-size:17px;margin:0 0 6px}
@@ -56,9 +79,15 @@ li{margin:0 0 6px}
 .foot .v{font-family:var(--display);font-weight:600;color:var(--navy)}
 @media (prefers-color-scheme:dark){
   body{background:#0F1A24;color:#E6EDF3}
-  .tool,.how,.jump a{background:#16222E;border-color:#243443}
+  .tool,.how,.none,.filter,.filter button{background:#16222E;border-color:#243443}
   .group{color:#E6EDF3}
-  .jump a{color:var(--sky)}
+  .filter .lab,.none h2{color:#E6EDF3}
+  .none a{color:var(--sky)}
+  .filter button{color:var(--sky);border-color:#4A6075}
+  .filter button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--navy-deep)}
+  .room{border-top-color:#243443}
+  .room a{color:var(--sky)}
+  .room b,.room span,.showing{color:#9FB0C0}
   .how{border-top-color:var(--lemon)}
   .tool h2,.tool h3,.how h3,.foot .v{color:#E6EDF3}
   .links a,.foot a{color:var(--sky)}
@@ -75,11 +104,30 @@ li{margin:0 0 6px}
 <div class="lemon"></div>
 
 <main class="wrap">
-  <nav class="jump" aria-label="Find a tool"><a href="#run">Run the business</a><a href="#people">Know your people</a><a href="#prices">Price it and know your numbers</a><a href="#build">Build it and hand it off</a><a href="#contracts">Win government work</a></nav>
+  <!-- To add a filter, add a button here and its line in FILTERS below. If it has no tools yet, add a line in EMPTY too. -->
+  <div class="filter" id="filter" hidden>
+    <div class="row" role="group" aria-labelledby="fStage"><span class="lab" id="fStage">What stage is your business in?</span>
+      <button type="button" data-f="all">All tools</button>
+      <button type="button" data-f="foundation">Foundation</button>
+      <button type="button" data-f="reach">Reach</button>
+      <button type="button" data-f="impact">Impact</button>
+      <button type="button" data-f="scale">Scale</button>
+      <button type="button" data-f="expand">Expand</button>
+      <button type="button" data-f="exit">Exit</button>
+    </div>
+    <div class="row" role="group" aria-labelledby="fTopic"><span class="lab" id="fTopic">Or pick a topic</span>
+      <button type="button" data-f="faith">Faith</button>
+      <button type="button" data-f="finances">Finances</button>
+      <button type="button" data-f="contracts">Government contracts</button>
+    </div>
+    <p class="showing" id="showing" role="status"></p>
+  </div>
+  <div class="none" id="none" hidden></div>
+  <div id="tools">
   <h2 class="group" id="run">Run the business</h2>
   <div class="grid">
 
-    <section class="tool">
+    <section class="tool" data-for="scale faith">
       <div class="bar" style="background:var(--navy)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Protect your time</div>
@@ -92,6 +140,7 @@ li{margin:0 0 6px}
           <li>You feel busy all the time but the money does not show it.</li>
           <li>You are wondering if it is time to hire a part time helper.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/e691b2c0?md=a1d380c459fe451f8d26773797710058" target="_blank" rel="noopener">Measure Your Margin Before You Say Yes</a><span>Automate, Add Income Streams &amp; Work Smarter</span></p>
         <a class="cta" href="/members/capacity">Open the Capacity Check</a>
         <div class="links">
           <a href="/members/capacity-worksheet">Last Month Worksheet</a>
@@ -101,7 +150,7 @@ li{margin:0 0 6px}
       </div>
     </section>
 
-    <section class="tool">
+    <section class="tool" data-for="reach">
       <div class="bar" style="background:var(--teal-door)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Follow up without forgetting</div>
@@ -114,6 +163,7 @@ li{margin:0 0 6px}
           <li>You want people warmed up while you are busy serving clients.</li>
           <li>You want to stop losing good leads to "I meant to reach out."</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/94fa0f95?md=b59435abaef3404b9a52e6666e3ad2d4" target="_blank" rel="noopener">The Art of Follow Up</a><span>Reach Your Target Audience, Module 5</span></p>
         <a class="cta" href="/members/crm-setup">Set up my CRM</a>
         <div class="links">
           <a href="{{CRM_TEMPLATE_URL}}" target="_blank" rel="noopener" data-copy>Make my copy</a>
@@ -122,7 +172,7 @@ li{margin:0 0 6px}
       </div>
     </section>
 
-    <section class="tool">
+    <section class="tool" data-for="reach">
       <div class="bar" style="background:var(--blue)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Get in the room</div>
@@ -134,11 +184,12 @@ li{margin:0 0 6px}
           <li>You have an hour this week to send one good pitch.</li>
           <li>You want to know what a stage will cost you before you say yes.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/94fa0f95?md=dbd38fd3aef24776985aef33d37ba470" target="_blank" rel="noopener">Reach Your Audience Through Conference Speaking</a><span>Reach Your Target Audience, Module 6</span></p>
         <a class="cta" href="/members/speaking">Find a stage</a>
       </div>
     </section>
 
-    <section class="tool">
+    <section class="tool" data-for="foundation">
       <div class="bar" style="background:#A85618"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Get people to your offer</div>
@@ -151,6 +202,7 @@ li{margin:0 0 6px}
           <li>People like your posts, but nobody is buying.</li>
           <li>Happy customers never send a friend because you never asked.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/c88ff25f?md=b3e9eaa257c845cebc4773400c342425" target="_blank" rel="noopener">Design a Sales Funnel After You Have an MVO</a><span>Build Your Foundation, Module 2</span></p>
         <a class="cta" href="/members/funnel">Build my funnel</a>
       </div>
     </section>
@@ -159,7 +211,7 @@ li{margin:0 0 6px}
 
   <h2 class="group" id="people">Know your people</h2>
   <div class="grid">
-    <section class="tool">
+    <section class="tool" data-for="foundation">
       <div class="bar" style="background:var(--teal-door)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">For services and coaching</div>
@@ -170,10 +222,11 @@ li{margin:0 0 6px}
           <li>You say you help everybody.</li>
           <li>Your posts get likes but no messages.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/c88ff25f?md=7dd8c5a4cae8410abe479cee078cd173" target="_blank" rel="noopener">Identifying the One Person You Help</a><span>Build Your Foundation, Module 1</span></p>
         <a class="cta" href="/members/ideal-client">Find my client</a>
       </div>
     </section>
-    <section class="tool">
+    <section class="tool" data-for="foundation">
       <div class="bar" style="background:var(--blue)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">For products</div>
@@ -184,6 +237,7 @@ li{margin:0 0 6px}
           <li>You are not sure who to film for.</li>
           <li>People look but do not buy.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/c88ff25f?md=7dd8c5a4cae8410abe479cee078cd173" target="_blank" rel="noopener">Identifying the One Person You Help</a><span>Build Your Foundation, Module 1</span></p>
         <a class="cta" href="/members/ideal-customer">Find my customer</a>
       </div>
     </section>
@@ -191,7 +245,7 @@ li{margin:0 0 6px}
 
   <h2 class="group" id="prices">Price it and know your numbers</h2>
   <div class="grid">
-    <section class="tool">
+    <section class="tool" data-for="finances">
       <div class="bar" style="background:var(--navy)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Know what you kept</div>
@@ -202,10 +256,11 @@ li{margin:0 0 6px}
           <li>The month just ended.</li>
           <li>Sales look good but the bank account does not.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/b5c93de7?md=d59be60701ad4560aff004178b488afc" target="_blank" rel="noopener">Monthly Metrics Dashboard</a><span>Done-For-You Resource Vault</span></p>
         <a class="cta" href="/members/profit">Check my profit</a>
       </div>
     </section>
-    <section class="tool">
+    <section class="tool" data-for="foundation finances">
       <div class="bar" style="background:var(--teal-door)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">For products</div>
@@ -216,10 +271,11 @@ li{margin:0 0 6px}
           <li>You are launching a product or raising a price.</li>
           <li>A store asks for your wholesale price.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/c88ff25f?md=c2207d941245477f95e3f21f2dd0e774" target="_blank" rel="noopener">Pricing Psychology</a><span>Build Your Foundation, Module 2</span></p>
         <a class="cta" href="/members/product-price">Price my product</a>
       </div>
     </section>
-    <section class="tool">
+    <section class="tool" data-for="foundation finances">
       <div class="bar" style="background:var(--blue)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">For services and communities</div>
@@ -230,10 +286,11 @@ li{margin:0 0 6px}
           <li>You are setting a program price.</li>
           <li>Your calendar is full but your goal is not met.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/b5c93de7?md=b3261e7d7fbf4758beb6bb194d1aa7f5" target="_blank" rel="noopener">Service Based Business Pricing Calculator</a><span>Done-For-You Resource Vault</span></p>
         <a class="cta" href="/members/service-price">Plan my pricing</a>
       </div>
     </section>
-    <section class="tool">
+    <section class="tool" data-for="impact">
       <div class="bar" style="background:#A85618"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Say the number</div>
@@ -244,6 +301,7 @@ li{margin:0 0 6px}
           <li>Someone asks what you charge.</li>
           <li>You want the deposit and the terms in writing.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/c5e1d33f" target="_blank" rel="noopener">Create Your Signature Offer &amp; Content That Convert, Module 9: Sales</a></p>
         <a class="cta" href="/members/quote">Make a quote</a>
       </div>
     </section>
@@ -251,7 +309,7 @@ li{margin:0 0 6px}
 
   <h2 class="group" id="build">Build it and hand it off</h2>
   <div class="grid">
-    <section class="tool">
+    <section class="tool" data-for="impact">
       <div class="bar" style="background:var(--navy)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Package what you know</div>
@@ -262,10 +320,11 @@ li{margin:0 0 6px}
           <li>You sell something different to every person.</li>
           <li>You are ready to charge for the whole result.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/c5e1d33f" target="_blank" rel="noopener">Create Your Signature Offer &amp; Content That Convert</a></p>
         <a class="cta" href="/members/signature-offer">Build my offer</a>
       </div>
     </section>
-    <section class="tool">
+    <section class="tool" data-for="scale">
       <div class="bar" style="background:var(--teal-door)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Write your book</div>
@@ -276,10 +335,11 @@ li{margin:0 0 6px}
           <li>You want a digital product or a free guide.</li>
           <li>You have the knowledge but not the pages.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/e691b2c0" target="_blank" rel="noopener">Automate, Add Income Streams &amp; Work Smarter</a></p>
         <a class="cta" href="/members/ebook">Plan my book</a>
       </div>
     </section>
-    <section class="tool">
+    <section class="tool" data-for="scale">
       <div class="bar" style="background:var(--blue)"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Get it out of your head</div>
@@ -290,6 +350,7 @@ li{margin:0 0 6px}
           <li>You are about to hire or hand something off.</li>
           <li>You are the only one who knows how it is done.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/e691b2c0" target="_blank" rel="noopener">Automate, Add Income Streams &amp; Work Smarter, Module 11: Delegation</a></p>
         <a class="cta" href="/members/sop">Write my SOP</a>
       </div>
     </section>
@@ -297,7 +358,7 @@ li{margin:0 0 6px}
 
   <h2 class="group" id="contracts">Win government work</h2>
   <div class="grid">
-    <section class="tool">
+    <section class="tool" data-for="contracts">
       <div class="bar" style="background:#A85618"></div>
       <div class="body">
         <div class="tag" style="color:var(--teal)">Get in front of buyers</div>
@@ -308,9 +369,12 @@ li{margin:0 0 6px}
           <li>You are registering as a vendor.</li>
           <li>A buyer or prime contractor asks for your statement.</li>
         </ul>
+        <p class="room"><b>In the classroom</b><a href="https://www.skool.com/the-risehigher-network-3707/classroom/9c82122b?md=5acae0c8c2b241adbe93c6c1ff30d22f" target="_blank" rel="noopener">Module 4: Build Your SLED Capability Statement</a><span>SLED Seed Capital: Your First Gov Contract</span></p>
         <a class="cta" href="/members/capability">Build my statement</a>
       </div>
     </section>
+  </div>
+
   </div>
 
   <section class="how">
@@ -324,6 +388,47 @@ li{margin:0 0 6px}
   </p>
 </main>
 <script>
+// What each button says once it is picked. Each card lists its filters in data-for.
+var FILTERS={
+  all:"Showing all {n}, grouped by the job they do.",
+  foundation:"{n} for getting clear on who you serve, what you sell, and what it costs.",
+  reach:"{n} for getting seen and following up.",
+  impact:"{n} for packaging your offer and making the sale.",
+  scale:"{n} for protecting your time, handing work off, and adding income.",
+  expand:"{n} for growing past where you are now.",
+  exit:"{n} for getting the business ready to run or sell without you.",
+  faith:"{n} for leading the business with your faith in front.",
+  finances:"{n} for your prices and your numbers.",
+  contracts:"{n} for winning government work."
+};
+// What a member sees while a filter has no tools. It goes away by itself once a card uses that filter.
+var EMPTY={
+  expand:'<h2>Expand tools are on the way</h2><p>For now, work through the Expand lessons in the classroom.</p><a href="https://www.skool.com/the-risehigher-network-3707/classroom/a17c6fe4" target="_blank" rel="noopener">Open Increase Visibility, Community &amp; Long-Term Success</a>',
+  exit:'<h2>Exit tools are on the way</h2><p>A good first step is a business that can run without you, so start by writing down how you do things.</p><a href="/members/sop">Open the SOP Builder</a>'
+};
+(function(){
+  var box=document.getElementById("tools"),cards=[].slice.call(box.querySelectorAll(".tool")),btns=[].slice.call(document.querySelectorAll("#filter button"));
+  function has(c,f){return f==="all"||(" "+c.getAttribute("data-for")+" ").indexOf(" "+f+" ")>-1;}
+  function count(f){return cards.filter(function(c){return has(c,f);}).length;}
+  function show(f){
+    if(!Object.prototype.hasOwnProperty.call(FILTERS,f)||!(count(f)||EMPTY[f]))f="all";
+    cards.forEach(function(c){c.hidden=!has(c,f);});
+    btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.f===f));});
+    box.classList.toggle("on",f!=="all");
+    var n=count(f),none=document.getElementById("none");
+    none.hidden=n>0;none.innerHTML=n?"":EMPTY[f];
+    document.getElementById("showing").textContent=!n?"No tools here yet.":FILTERS[f].replace("{n}",n+(n===1?" tool":" tools"));
+    return f;
+  }
+  btns.forEach(function(b){
+    var n=count(b.dataset.f),s=document.createElement("span");
+    b.hidden=!n&&!EMPTY[b.dataset.f];if(n){s.textContent=n;b.appendChild(s);}
+    b.addEventListener("click",function(){var f=show(b.dataset.f);history.replaceState(null,"",f==="all"?location.pathname:"?stage="+f);});
+  });
+  document.getElementById("filter").hidden=false;
+  // A lesson can link straight to a stage, such as /members?stage=reach
+  show(new URLSearchParams(location.search).get("stage")||"all");
+})();
 document.getElementById("signOut").addEventListener("click",function(e){e.preventDefault();fetch("/api/rise",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"signout":true}'}).then(function(){location.reload();});});
 </script>
 </body>

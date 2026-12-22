@@ -254,6 +254,20 @@ visitor. Each run is billed to the account behind `ANTHROPIC_API_KEY`.
 `claude-opus-5-5`) and `FUNNEL_ARCHITECT_EFFORT` (`low`, `medium` by default, or
 `high`).
 
+## The stage filter on /members
+
+Members filter the cards in `api/_rise/home.html` by stage (Foundation, Reach,
+Impact, Scale, Expand, Exit) or topic (Faith, Finances, Government contracts).
+A tool's filters follow the Skool classroom it is used in, and each card names
+that lesson. To add a tool, copy a card, then set `data-for` (one or more filter
+names with a space between) and its "In the classroom" line. Expand and
+Exit have no tools yet, so they show a short note from `EMPTY` in that file; the
+note goes away by itself when a card uses that filter. To link to one
+filter, add it to the address: `/members?stage=reach`.
+
+`node scripts/check-tools.mjs` also checks that every card has a real filter,
+a classroom link, and a page that exists.
+
 ## The ten kit tools (member tools)
 
 Rebuilt from Jennifer's Canva versions in December 2026. All of them live behind

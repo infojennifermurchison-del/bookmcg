@@ -54,4 +54,20 @@ check("capability: bad codes are refused", () => { assert.equal(cap({ ...C, uei:
 check("capability: code lists are well formed", () => load("capability").steps.flatMap((s) => s.fields).filter((f) => f.list).forEach((f) => { const c = f.list.map((x) => x[0]); assert.equal(new Set(c).size, c.length); c.forEach((x) => assert.match(x, f.id === "naics" ? /^\d{6}$/ : /^\d{3}$/)); }));
 
 check("every page is in PAGES and has a card", () => { const api = fs.readFileSync(new URL("../api/rise.js", import.meta.url), "utf8"), home = read("home.html"); for (const p of ["profit", "product-price", "service-price", "quote", "signature-offer", "ideal-client", "ideal-customer", "ebook", "sop", "capability"]) { assert.ok(api.includes(`"${p}": ["${p}.html"`), p); assert.ok(home.includes(`href="/members/${p}"`), p); } });
+check("every card on the tools page has a real filter, a classroom link, and a page", () => {
+  const api = fs.readFileSync(new URL("../api/rise.js", import.meta.url), "utf8"), home = read("home.html");
+  const buttons = [...home.matchAll(/data-f="([\w-]+)"/g)].map((m) => m[1]);
+  let words; new Function("set", home.match(/var FILTERS=\{[\s\S]*?\};/)[0] + "set(FILTERS)")((f) => { words = f; });
+  assert.deepEqual([...buttons].sort(), Object.keys(words).sort());
+  const empty = home.match(/var EMPTY=\{[\s\S]*?\n\};/)[0];
+  buttons.filter((b) => b !== "all" && !new RegExp(`data-for="[^"]*\\b${b}\\b`).test(home)).forEach((b) => assert.ok(empty.includes(`  ${b}:`), b + " has no tools and no note"));
+  const cards = home.match(/<section class="tool"[\s\S]*?<\/section>/g);
+  assert.equal(cards.length, (home.match(/class="cta"/g) || []).length);
+  for (const c of cards) {
+    const page = c.match(/class="cta" href="\/members\/([\w-]+)"/)[1], tags = (c.match(/data-for="([^"]+)"/) || ["", ""])[1].split(" ");
+    assert.ok(api.includes(`"${page}": [`), page);
+    tags.forEach((t) => assert.ok(t !== "all" && buttons.includes(t), page + " has an unknown filter: " + t));
+    assert.match(c, /class="room"[\s\S]*skool\.com\/the-risehigher-network-3707\/classroom\/\w+/, page + " has no classroom link");
+  }
+});
 console.log(n + " checks passed");
