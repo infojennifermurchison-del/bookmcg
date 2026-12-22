@@ -42,10 +42,9 @@ RISE.tool({
       {id:"prob", type:"text", label:"who", ph:"For example, keep doing their team's work for them", req:"Name their main problem.", len:200},
       {id:"want", type:"text", label:"so they can", ph:"For example, go home on time", req:"Say what they want.", len:200}]},
     {title:"What you stand for", fields:[
-      {id:"field", type:"text", label:"What do people in your field call themselves?", ph:"For example, leadership coaches", req:"Name your field.", len:100},
-      {id:"most", type:"text", label:"What do most of them focus on?", ph:"For example, confidence", req:"Say what most of them focus on.", len:160},
-      {id:"mine", type:"text", label:"What do you focus on instead?", ph:"For example, the ten minute talk that gets work handed back", req:"Say what you focus on.", len:160},
-      {id:"why", type:"text", label:"Why does that matter to your people?", ph:"For example, nobody feels confident while doing three jobs", req:"Say why it matters.", len:240}]},
+      {id:"most", type:"text", label:"What do people think they need when they come to you?", ph:"For example, more confidence", req:"Say what they think they need.", len:160},
+      {id:"mine", type:"text", label:"What do they really need?", ph:"For example, a ten minute talk that gets work handed back", req:"Say what they really need.", len:160},
+      {id:"why", type:"text", label:"Why? Because...", ph:"For example, nobody feels confident while doing three jobs", req:"Say why.", len:240}]},
     {title:"Your pillars", hint:"Three to five. If people never ask you about it, it is not a pillar.", fields:[
       {id:"pil", type:"rows", each:"Pillar", start:3, max:5, least:3, req:"Add at least three pillars.", label:"What do people bring you?", cols:[
         {id:"n", type:"text", label:"Short name", ph:"For example, Handing off work", req:"Give it a short name.", len:60},
@@ -60,7 +59,7 @@ RISE.tool({
   build:function(v){
     var per = Number(v.per), total = per * 4, L = v.pil, notes = [], cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
     var line = "I help " + RISE.bare(v.who) + " who " + RISE.bare(v.prob) + " so they can " + RISE.bare(v.want) + ".";
-    var anchor = "Most " + RISE.bare(v.field) + " focus on " + RISE.bare(v.most) + ". I focus on " + RISE.bare(v.mine) + ", because " + RISE.bare(v.why) + ".";
+    var anchor = "People come to me thinking they need " + RISE.bare(v.most) + ". What they really need is " + RISE.bare(v.mine) + ", because " + RISE.bare(v.why) + ".";
     var invite = (v.inv ? "If you want help with this, I have something for you: " + RISE.bare(v.inv) + ". " : "[ADD: what you are inviting them to] ") + (v.do ? cap(RISE.dot(v.do)) : "[ADD: how they get it]");
     var k = {talk:0, learn:0, invite:0}, posts = [];
     for(var i = 0; i < total; i++){
