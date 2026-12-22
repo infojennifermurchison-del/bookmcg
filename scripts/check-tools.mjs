@@ -1,4 +1,4 @@
-// Runs the build() rules of the twelve kit tools with made up answers.
+// Runs the build() rules of the ten kit tools with made up answers.
 //   node scripts/check-tools.mjs
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -44,14 +44,6 @@ const offer = load("signature-offer").build, O = { who: "a", from: "b", to: "c",
 check("offer: catches prices and hourly pay going the wrong way", () => { const t = flat(offer(O)); assert.match(t, /prices should climb/); assert.match(t, /earn less an hour/); assert.match(t, /at least \$1,500/); });
 check("offer: never promises a guarantee", () => assert.ok(!/guarantee/i.test(flat(offer(O)).replace(/Do not promise or guarantee results/g, ""))));
 
-const founder = load("founder").build, F = (a) => founder({ q1: a[0], q2: a[1], q3: a[2], q4: a[3], q5: a[4], q6: a[5], who: "" }).sections[0];
-check("founder: a tie is settled by question six, not by order", () => assert.equal(F(["Everyman", "Everyman", "Sage", "Sage", "Hero", "Everyman"]).title, "The Everyman"));
-check("founder: a tie question six cannot settle is a blend", () => assert.equal(F(["Everyman", "Everyman", "Sage", "Sage", "Hero", "Magician"]).title, "The Sage and The Everyman"));
-check("founder: no second style when there is none", () => assert.match(flat(F(Array(6).fill("Hero"))), /Nothing\. You were The Hero/));
-
-const niche = load("niche").build, idea = (who, d, a, p, r, j) => ({ who, prob: "x", done: d, ask: a, pay: p, reach: r, joy: j });
-check("niche: proof of payment breaks a tie", () => assert.match(niche({ work: "", life: "", skill: "", love: "", thanks: "", ideas: [idea("fun", "2", "2", "0", "2", "2"), idea("paid", "0", "2", "2", "2", "2")] }).sections[0].title, /I help paid/));
-check("niche: no ideas gives a prompt, not a score", () => assert.equal(niche({ ideas: [] }).sections.length, 1));
 
 const ebook = load("ebook").build, E = { kind: "ebook", title: "", topic: "t", who: "w", win: "x", ch: [1, 2, 3, 4, 5].map(() => ({ p: "p", s: "s" })), len: "600", tone: [], you: "" };
 check("ebook: word counts add up", () => assert.match(flat(ebook(E)), /about 3,400 words: 5 chapters of about 600/));
@@ -61,5 +53,5 @@ check("capability: nothing is claimed that was not typed", () => { const doc = f
 check("capability: bad codes are refused", () => { assert.equal(cap({ ...C, uei: "ABC" }).field, "uei"); assert.equal(cap({ ...C, cage: "12" }).field, "cage"); assert.equal(cap({ ...C, naics2: "5416" }).field, "naics2"); assert.match(cap({ ...C, naics2: "517311" }).error, /517111/); });
 check("capability: code lists are well formed", () => load("capability").steps.flatMap((s) => s.fields).filter((f) => f.list).forEach((f) => { const c = f.list.map((x) => x[0]); assert.equal(new Set(c).size, c.length); c.forEach((x) => assert.match(x, f.id === "naics" ? /^\d{6}$/ : /^\d{3}$/)); }));
 
-check("every page is in PAGES and has a card", () => { const api = fs.readFileSync(new URL("../api/rise.js", import.meta.url), "utf8"), home = read("home.html"); for (const p of ["profit", "product-price", "service-price", "quote", "signature-offer", "niche", "founder", "ideal-client", "ideal-customer", "ebook", "sop", "capability"]) { assert.ok(api.includes(`"${p}": ["${p}.html"`), p); assert.ok(home.includes(`href="/members/${p}"`), p); } });
+check("every page is in PAGES and has a card", () => { const api = fs.readFileSync(new URL("../api/rise.js", import.meta.url), "utf8"), home = read("home.html"); for (const p of ["profit", "product-price", "service-price", "quote", "signature-offer", "ideal-client", "ideal-customer", "ebook", "sop", "capability"]) { assert.ok(api.includes(`"${p}": ["${p}.html"`), p); assert.ok(home.includes(`href="/members/${p}"`), p); } });
 console.log(n + " checks passed");

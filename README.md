@@ -254,12 +254,15 @@ visitor. Each run is billed to the account behind `ANTHROPIC_API_KEY`.
 `claude-opus-5-5`) and `FUNNEL_ARCHITECT_EFFORT` (`low`, `medium` by default, or
 `high`).
 
-## The twelve kit tools (member tools)
+## The ten kit tools (member tools)
 
 Rebuilt from Jennifer's Canva versions in December 2026. All of them live behind
 the member code and run in the member's browser. They never call a server or an
 AI, so they cost nothing to run. Some end with a prompt the member can paste into
 an AI of their own.
+
+The Canva niche and founder identity quizzes were left out on purpose. The network
+serves people who already have a niche or business and are stuck.
 
 | Page | Tool | Replaces |
 |------|------|----------|
@@ -268,8 +271,6 @@ an AI of their own.
 | `/members/service-price` | 70/30 Pricing Strategist | 70/30 Transformation Pricing Calculator |
 | `/members/quote` | Quote Builder | Universal Pricing Calculator |
 | `/members/signature-offer` | Signature Offer Builder | Signature Offer Blueprint Builder |
-| `/members/niche` | Niche Finder | Business Niche Discovery Quiz |
-| `/members/founder` | Founder Identity Quiz | Founder Identity Discovery Quiz |
 | `/members/ideal-client` | Ideal Client Finder | Find Your Ideal Client Quiz |
 | `/members/ideal-customer` | Ideal Customer Finder | Find Your Ideal Customer Quiz |
 | `/members/ebook` | Ebook Prompt Builder | ChatGPT Prompt Generator for Ebooks |
@@ -283,7 +284,7 @@ handles copy and PDF. `kit.css` is the shared look. The comment at the top of
 such as `profit.html`, then add it to `PAGES` in `api/rise.js` and give it a card.
 
 **Checks:** `node scripts/check-tools.mjs` runs the math and the rules with made up
-answers. Run it before publishing a change to any of the twelve.
+answers. Run it before publishing a change to any of the ten.
 
 **Codes in the Capability Statement Builder:** the NAICS and NIGP lists are in
 `capability.html`. A 2027 NAICS revision was proposed in July 2026. When it is
