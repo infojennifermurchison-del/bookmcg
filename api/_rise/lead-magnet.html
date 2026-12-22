@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Lead Magnet Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Interactive Lead Magnet Builder. A finished checkup or calculator: questions, scoring, results, email ask, follow up.
+   The only numbers in it come from the member or from the visitor. */
+var quiz = function(v){ return v.kind === "quiz"; }, calc = function(v){ return v.kind === "calc"; };
+RISE.tool({
+  key:"lead_magnet", title:"Interactive Lead Magnet Builder",
+  intro:"Build a short checkup or calculator that gives people a real win and shows them where they need help.",
+  verse:["A person with understanding will draw it out.", "Proverbs 20"],
+  how:["Pick one problem and one small win. Under three minutes, start to finish.","Write the questions, or name the numbers to multiply.","Get the whole thing: questions, scoring, results, the email ask, and the follow up."],
+  button:"Build my lead magnet",
+  steps:[
+    {title:"One person, one problem, one win", fields:[
+      {id:"who", type:"text", label:"Who is it for?", ph:"For example, salon owners", req:"Say who it is for.", len:160},
+      {id:"prob", type:"text", label:"What one problem does it look at?", ph:"For example, empty chairs from missed appointments", req:"Name one problem.", len:200},
+      {id:"win", type:"text", label:"What small win will they walk away with, even if they never buy?", hint:"Finish the sentence: In three minutes you will know...", ph:"For example, which part of your booking process to fix first", req:"Name the small win. If there is no win, it is just a form.", len:200},
+      {id:"name", type:"text", label:"What will you call it?", ph:"For example, The Empty Chair Checkup", len:100},
+      {id:"kind", type:"select", label:"What are you building?", req:"Pick one.", options:[["quiz","A checkup. They answer questions and get a score."],["calc","A calculator. They enter two numbers and see a total."]]}]},
+    {title:"The questions", hint:"Ask about things they do, so the answer is easy. They pick Yes, Sometimes, or Not yet.", fields:[
+      {id:"qs", type:"rows", each:"Question", start:5, max:10, least:5, req:"Write at least five questions. Ten is the most people will finish.", label:"Your questions", show:quiz, cols:[
+        {id:"q", type:"text", label:"Question", hint:"Yes should always be the healthy answer.", ph:"For example, do you send a reminder the day before?", req:"Write the question.", len:200},
+        {id:"t", type:"text", label:"If the answer is no, what is one thing they can do today?", ph:"For example, text tomorrow's clients before you close tonight", req:"Give them one thing to do. This is the small win.", len:300}]},
+      {id:"n1", type:"text", label:"First number they enter", hint:"Something they can count in a month.", ph:"For example, appointments missed last month", req:"Name the first number.", show:calc, len:120},
+      {id:"n2", type:"text", label:"Second number they enter", hint:"What each one is worth in dollars.", ph:"For example, price of your average appointment", req:"Name the second number.", show:calc, len:120},
+      {id:"e1", type:"num", label:"A sample first number, to test the math", req:"Enter a sample number.", show:calc},
+      {id:"e2", type:"money", label:"A sample second number", req:"Enter a sample number.", show:calc},
+      {id:"tips", type:"area", label:"Three things they can do today to lower that total", hint:"One on each line. This is the small win.", req:"Give them at least one thing to do today.", show:calc}]},
+    {title:"What happens next", fields:[
+      {id:"offer", type:"text", label:"What do you offer that solves the whole problem?", ph:"For example, my Full Book Setup for salons", req:"Name the offer this leads to.", len:200},
+      {id:"next", type:"text", label:"The next step you want them to take", ph:"For example, book a 30 minute call at yoursite.com", req:"Name one next step.", len:300},
+      {id:"me", type:"text", label:"Your name or business name", req:"Enter the name people will see.", len:120}]}],
+  build:function(v){
+    var name = v.name || "The " + v.who.replace(/\b\w/g, function(c){ return c.toUpperCase(); }) + " Checkup", prob = RISE.bare(v.prob), win = RISE.bare(v.win), notes = [], B = [], text;
+    if(v.kind === "calc" && !v.name) name = name.replace(/Checkup$/, "Calculator");
+    var ask = "Want this sent to you? Enter your first name and email and I will send your " + (v.kind === "quiz" ? "score and your full to do list" : "total and your to do list") + ".\nButton: Send me my results\nSmall print: You will also get helpful emails from " + v.me + ". You can stop them anytime.";
+    var open = "For " + v.who + ". In three minutes you will know " + win + ".";
+    var follow = "Subject: Your results from " + name + "\n\nHi [first name],\n\nThank you for taking " + name + ". " + (v.kind === "quiz" ? "Your score was [score]." : "Your total came to [total] a month.") + "\n\nStart with this today: [their first to do from the results].\n\nDo that one before you do anything else. If you want help with the rest, that is what " + RISE.bare(v.offer) + " is for. The next step is simple: " + RISE.dot(v.next) + "\n\n" + v.me + "\n[your business mailing address]\n[your unsubscribe link]";
+    if(v.kind === "quiz"){
+      var n = v.qs.length, top = n * 2, hi = Math.ceil(top * 0.75), mid = Math.ceil(top * 0.4);
+      if(n > 8) notes.push(n + " questions is close to the three minute limit. Time a friend taking it, and cut the question that tells you the least.");
+      v.qs.forEach(function(q, i){ if(/\bnot\b|n't\b|\bnever\b/i.test(q.q)) notes.push("Question " + (i + 1) + " has a \"not\" or \"never\" in it. Make sure Yes is still the healthy answer."); });
+      var bands = [
+        [hi + " to " + top, "You have a good hold on this", "You are already doing most of what it takes. Look at anything you marked Sometimes or Not yet. That is your next step up.", "Keep going with your list. If you want a second set of eyes on the last few pieces, " + RISE.bare(v.offer) + " can help."],
+        [mid + " to " + (hi - 1), "You have a start, and a few gaps", "You are doing some of this well, so this is not starting over. The gaps are where " + prob + " keeps getting back in.", "Do the first thing on your list this week. If you want help closing the rest, that is what " + RISE.bare(v.offer) + " is for."],
+        ["0 to " + (mid - 1), "Now you know where to start", "Nothing here means you failed. Most of these are habits nobody showed you. You just found out which ones are missing.", "Pick one thing from your list and do it today. If you would rather not do this alone, that is what " + RISE.bare(v.offer) + " is for."]];
+      B = [
+        {step:"Your lead magnet", title:name, blocks:[["p", open], ["h", "The questions"], ["p", "Answers for every question: Yes (2 points), Sometimes (1 point), Not yet (0 points)."], ["list", v.qs.map(function(q){ return q.q; }), "ol"]]},
+        {step:"Scoring", title:"What each score means", blocks:[["p", "Add the points. The most anyone can get is " + top + "."]].concat(bands.reduce(function(a, b){ return a.concat([["h", b[0] + " points: " + b[1]], ["p", b[2]], ["p", b[3] + " Next step: " + RISE.dot(v.next)]]); }, []))},
+        {step:"The small win", title:"Their to do list", blocks:[["p", "Show the line for each question they answered Sometimes or Not yet, in this order."], ["table", ["If they did not say Yes to", "Show this"], v.qs.map(function(q){ return [q.q, q.t]; }), {left:true}]]}];
+      text = "The visitor answers " + n + " questions. Each one has three buttons: Yes (2 points), Sometimes (1 point), Not yet (0 points).\n" + v.qs.map(function(q, i){ return (i + 1) + ". " + q.q + "\n   To do if not Yes: " + q.t; }).join("\n") + "\n\nAdd the points and show one result:\n" + bands.map(function(b){ return b[0] + " points. " + b[1] + ": " + b[2] + " " + b[3]; }).join("\n") + "\n\nUnder the result, list the to do for each question they did not answer Yes to.";
+    } else {
+      var tot = v.e1 * v.e2, tips = RISE.lines(v.tips), res = "About [total] a month";
+      B = [
+        {step:"Your lead magnet", title:name, blocks:[["p", open], ["h", "They enter two numbers"], ["list", [v.n1, v.n2 + " (in dollars)"], "ol"], ["h", "The math"], ["p", "First number times second number equals the monthly total. Multiply that by 12 for a year."], ["kv", [["Your sample, not a real result", v.e1.toLocaleString("en-US") + " times " + RISE.money(v.e2) + " is " + RISE.money(tot) + " a month, or " + RISE.money(tot * 12) + " a year"]]]]},
+        {step:"The result", title:"What they see", blocks:[["p", res + ". That is what " + prob + " could be costing you, based on the two numbers you entered. You may not get all of it back, but now you can see it."], ["p", "If the total is zero: Good news. By these numbers, this is not your problem right now."], ["h", "The small win. Do this today"], ["list", tips, "ol"], ["p", "If you want help fixing the whole thing, that is what " + RISE.bare(v.offer) + " is for. Next step: " + RISE.dot(v.next)]]}];
+      notes.push("The total is an estimate from their own numbers. Keep the words \"could be.\" Do not turn it into a promise that they will get it back.");
+      if(tips.length > 3) notes.push("You gave them " + tips.length + " things to do. Three is plenty for one day.");
+      text = "The visitor enters two numbers:\n1. " + v.n1 + "\n2. " + v.n2 + " (dollars)\n\nMultiply them for a monthly total, and multiply that by 12 for a year. Accept only zero or more, and explain any mistake in plain words. Show this result:\nAbout [total] a month. That is what " + prob + " could be costing you, based on the two numbers you entered. You may not get all of it back, but now you can see it.\nIf the total is zero, say: Good news. By these numbers, this is not your problem right now.\n\nThen list these to dos:\n" + tips.join("\n") + "\nThen say: If you want help fixing the whole thing, that is what " + RISE.bare(v.offer) + " is for.\n\nTest it with " + v.e1 + " and " + v.e2 + ". The answer should be " + RISE.money(tot) + " a month.";
+    }
+    var full = "Build me one web page for a short " + (v.kind === "quiz" ? "checkup" : "calculator") + " called \"" + name + "\". Put everything in a single HTML file that works on a phone.\n\nOpening line: " + open + "\n\n" + text + "\n\nThe button at the end of the result: " + v.next + "\n\nAfter the result shows, offer this:\n" + ask + "\n\nRules:\n1. Show the result before asking for an email. Never hide it behind the form.\n2. Do not send or save names and emails anywhere yet. Leave a clear note in the file where I connect my own email service, and tell me how.\n3. Use my words as written. Do not add statistics, testimonials, or promises.\n4. Make the buttons big, the words plain, and the page easy to use with a keyboard.\n5. When you are done, tell me how to test it.";
+    notes.push("Take it yourself on your phone, then ask one person who fits. If they do not learn anything, change the questions, not the colors.");
+    notes.push("Only collect a name and email. If your visitors talk about health or money troubles, do not ask for those details here.");
+    var post = "My tool shows " + RISE.bare(v.who) + " " + (v.kind === "quiz" ? "where they are losing ground because of " + prob : "how much they could be losing each month because of " + prob) + ". Try it and tell me what is confusing: [your link]";
+    return {sections:B.concat([
+      {step:"The email ask", title:"Ask after they see the result", blocks:[["p", "Give first, then ask. People share an email more easily when you have already helped them."], ["prompt", ask, "Copy the email ask", "Copied. Paste it into your form or page."]]},
+      {step:"The follow up", title:"Send this right away", blocks:[["prompt", follow, "Copy the email", "Copied. Fill in the parts in brackets before you send it."], ["p", "Want more emails after this one? Use the W.A.R.N. Email Sequence Builder on your tools page."]]},
+      {title:"Before you share it", screen:true, blocks:[["note", "Check these", notes]]},
+      {title:"Put it online", screen:true, blocks:[["p", "Copy the pieces above into any form or quiz builder you already use, as long as it can " + (v.kind === "quiz" ? "add up points" : "do math") + ". Or paste this into your AI and have it build the page."], ["prompt", full]]},
+      {title:"Share it with the network", screen:true, blocks:[["p", "Post this in the community once it works."], ["prompt", post, "Copy my post", "Copied. Add your link before you post it."]]}])};
+  }
+});
+</script>
+</body>
+</html>

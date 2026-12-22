@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Planner | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Content Planner. An anchor statement, three to five pillars tied to real problems, and four weeks of posts.
+   Seven post types against 3, 4, or 5 pillars never repeats a pair in 20 posts. */
+var say = function(p){ return '"' + RISE.bare(p.p).replace(/^["\u201c]+|["\u201d]+$/g, "") + '"'; };
+var TYPES = [
+  ["Name the moment", function(p){ return "Describe what is going on when someone says, " + say(p) + ". Use words you have really heard."; }],
+  ["Teach one step", function(p){ return "Teach one piece of this, start to finish: " + RISE.dot(p.t); }],
+  ["Fix a mistake", function(p){ return "Show the mistake hiding behind " + say(p) + ", and what to do instead."; }],
+  ["Tell a true story", function(p){ return p.s ? "Tell this true story: " + RISE.dot(p.s) : "[ADD A TRUE STORY about " + say(p) + "]"; }],
+  ["Ask a question", function(p){ return "Ask what they have tried when they catch themselves saying, " + say(p) + ". Answer every comment."; }],
+  ["Show how you work", function(p){ return "Show yourself doing this for real, even if it is messy: " + RISE.dot(p.t); }],
+  ["Answer a real question", function(p){ return "Take a question someone really asked you about " + RISE.bare(p.n).toLowerCase() + ", and answer it in under a minute."; }]];
+/* Out of every ten posts: five start a conversation, three point to something to learn, two invite. */
+var MIX = ["talk","learn","talk","invite","talk","learn","talk","learn","talk","invite"], LABEL = {talk:"Conversation", learn:"Learn", invite:"Invitation"};
+var TALK = ["Does this happen to you too? Tell me about it.","What would you add?","Which part of this is hardest for you?","Tag someone who needs to hear this today.","Tell me yes if you have been there."];
+var LEARN = ["Save this so you have it when you need it.","Try it today and tell me how it went.","Send this to a friend who is working on the same thing."];
+RISE.tool({
+  key:"content_planner", title:"Content Planner",
+  intro:"Say what you stand for, pick three to five things to talk about, and get four weeks of posts.",
+  verse:["Do your planning and prepare your fields.", "Proverbs 24"],
+  how:["Start with the sentence from your Ideal Client Finder or Ideal Customer Finder.","List the problems your people really bring you. Each one becomes a pillar.","Get your anchor statement and a calendar that talks more than it sells."],
+  button:"Plan my content",
+  steps:[
+    {title:"Who you talk to", fields:[
+      {id:"who", type:"text", label:"I help", ph:"For example, first time managers", req:"Say who you help. The Ideal Client Finder can give you this sentence.", len:160},
+      {id:"prob", type:"text", label:"who", ph:"For example, keep doing their team's work for them", req:"Name their main problem.", len:200},
+      {id:"want", type:"text", label:"so they can", ph:"For example, go home on time", req:"Say what they want.", len:200}]},
+    {title:"What you stand for", fields:[
+      {id:"field", type:"text", label:"What do people in your field call themselves?", ph:"For example, leadership coaches", req:"Name your field.", len:100},
+      {id:"most", type:"text", label:"What do most of them focus on?", ph:"For example, confidence", req:"Say what most of them focus on.", len:160},
+      {id:"mine", type:"text", label:"What do you focus on instead?", ph:"For example, the ten minute talk that gets work handed back", req:"Say what you focus on.", len:160},
+      {id:"why", type:"text", label:"Why does that matter to your people?", ph:"For example, nobody feels confident while doing three jobs", req:"Say why it matters.", len:240}]},
+    {title:"Your pillars", hint:"Three to five. If people never ask you about it, it is not a pillar.", fields:[
+      {id:"pil", type:"rows", each:"Pillar", start:3, max:5, least:3, req:"Add at least three pillars.", label:"What do people bring you?", cols:[
+        {id:"n", type:"text", label:"Short name", ph:"For example, Handing off work", req:"Give it a short name.", len:60},
+        {id:"p", type:"text", label:"The problem, in their words", ph:"For example, it is faster if I just do it myself", req:"Write the problem in their words.", len:200},
+        {id:"t", type:"text", label:"What you teach about it", ph:"For example, how to hand off one task with a due date", req:"Say what you teach.", len:200},
+        {id:"s", type:"area", label:"A true story or result you can share", len:600}]}]},
+    {title:"Your calendar", fields:[
+      {id:"per", type:"select", label:"How many posts a week can you really keep up with?", def:"3", req:"Pick one.", options:[["2","2 posts"],["3","3 posts"],["4","4 posts"],["5","5 posts"]]},
+      {id:"where", type:"text", label:"Where will you post?", hint:"One place is enough.", ph:"For example, Facebook", len:100},
+      {id:"inv", type:"text", label:"What will you invite them to?", ph:"For example, my free manager checklist", len:200},
+      {id:"do", type:"text", label:"How do they get it?", ph:"For example, comment CHECKLIST", len:200}]}],
+  build:function(v){
+    var per = Number(v.per), total = per * 4, L = v.pil, notes = [], cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
+    var line = "I help " + RISE.bare(v.who) + " who " + RISE.bare(v.prob) + " so they can " + RISE.bare(v.want) + ".";
+    var anchor = "Most " + RISE.bare(v.field) + " focus on " + RISE.bare(v.most) + ". I focus on " + RISE.bare(v.mine) + ", because " + RISE.bare(v.why) + ".";
+    var invite = (v.inv ? "If you want help with this, I have something for you: " + RISE.bare(v.inv) + ". " : "[ADD: what you are inviting them to] ") + (v.do ? cap(RISE.dot(v.do)) : "[ADD: how they get it]");
+    var k = {talk:0, learn:0, invite:0}, posts = [];
+    for(var i = 0; i < total; i++){
+      var kind = MIX[i % 10], p = L[i % L.length], t = TYPES[i % TYPES.length], c = kind === "invite" ? invite : kind === "talk" ? TALK[k.talk % TALK.length] : LEARN[k.learn % LEARN.length];
+      k[kind]++; posts.push({w:Math.floor(i / per) + 1, p:p, t:t[0], idea:t[1](p), end:c, kind:kind});
+    }
+    if(!v.inv || !v.do) notes.push("Your invitations have a blank marked ADD. Decide what you are inviting people to before you start posting.");
+    if(!L.some(function(p){ return p.s; })) notes.push("You did not add a true story. The calendar leaves a blank where each one goes. Do not let an AI fill it for you.");
+    if(per === 5) notes.push("Five posts a week is a lot to keep up. If week two gets away from you, drop to three. Nobody will send you a letter about it.");
+    notes.push("Post for four weeks before you change the plan. Then keep the pillar that started the most conversations.");
+    var W = [1, 2, 3, 4].map(function(w){ return {step:"Week " + w, title:null, blocks:[["table", ["Pillar and type", "What to post", "How to end it"], posts.filter(function(x){ return x.w === w; }).map(function(x){ return [x.p.n + "\n" + x.t, x.idea, x.end]; }), {left:true}]]}; });
+    var text = "Help me write my posts" + (v.where ? " for " + RISE.bare(v.where) : "") + ". Write week 1 only, then stop and ask me what to change.\n\n" + line + "\nWhat I stand for: " + anchor + "\n\nMy pillars:\n" + L.map(function(p, i){ return (i + 1) + ". " + p.n + "\n   They say: " + p.p + "\n   I teach: " + p.t + "\n   True story: " + (p.s || "none given, so write [ADD MY STORY]"); }).join("\n") + "\n\nThe calendar:\n" + posts.map(function(x, i){ return "Week " + x.w + ", post " + (i % per + 1) + ". " + x.p.n + ". " + x.t + ". " + x.idea + " End with: " + x.end; }).join("\n") + "\n\nFor each post give me a first line that would stop my reader, and a post under 150 words. Leave anything in brackets as it is.\n\n" + RISE.RULES;
+    return {sections:[
+      {step:"Your anchor", title:"What you stand for", blocks:[["say", "Anchor statement", anchor], ["p", line], ["p", "Put the anchor in your bio or pin it. If a post does not fit it, it is a post for somebody else."]]},
+      {step:"Your pillars", title:"What you talk about", blocks:[["table", ["Pillar", "They say", "You teach"], L.map(function(p){ return [p.n, p.p, p.t]; }), {left:true}]]},
+      {step:"Your mix", title:RISE.plural(total, "post") + " in four weeks", blocks:[["kv", [[LABEL.talk, k.talk + " posts that start a conversation"], [LABEL.learn, k.learn + " posts that help and get saved"], [LABEL.invite, RISE.plural(k.invite, "post") + " that " + (k.invite === 1 ? "invites" : "invite") + " people to take a step"]]], ["note", "Keep in mind", notes]]}]
+      .concat(W).concat([{title:"Want help writing them?", screen:true, blocks:[["p", "Paste this into your AI. It writes one week at a time, so you can fix the voice before it writes the rest."], ["prompt", text]]}])};
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly Review | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Quarterly Review. The Box Score first, then Keep, Kill, Grow by rule, then a 90 day plan and a passage to pray over. */
+var m = RISE.money, blank = function(s, what){ return s || "[" + what + "]"; };
+/* Every verse is the NLT. Check the wording on an NLT site before changing one. */
+var WORD = {
+  prune:{read:"John 15", verse:"He cuts off every branch of mine that doesn't produce fruit.", ref:"John 15:2", why:"Cutting something is not failure. A gardener cuts so the good branches get what they need.", pray:["Lord, thank you for what grew this quarter.","Show me what is only taking up room.","Give me courage to cut it, and kindness while I do.","Let what is left bear fruit. In Jesus' name, amen."], ask:"What am I still carrying because I started it, not because it is working?"},
+  steady:{read:"Galatians 6", verse:"So let's not get tired of doing what is good.", ref:"Galatians 6:9", why:"The harvest has its own timing. A slow quarter is not always a wrong one.", pray:["Lord, thank you for carrying me through this quarter.","I am tired, and you already knew that.","Give me strength for the next right thing, not the next ten.","I trust you with the timing. In Jesus' name, amen."], ask:"What good work am I tempted to quit right before it grows?"},
+  fresh:{read:"Isaiah 43", verse:"For I am about to do something new.", ref:"Isaiah 43:19", why:"What people really wanted may be different from what you planned. That can be good news.", pray:["Lord, thank you for what this quarter taught me.","Loosen my grip on the plan I made.","Open my eyes to what is already starting to grow.","Lead me, and I will follow. In Jesus' name, amen."], ask:"What did people keep asking me for that I kept explaining away?"},
+  care:{read:"Proverbs 27", verse:"Know the state of your flocks, and put your heart into caring for your herds.", ref:"Proverbs 27:23", why:"Knowing your numbers is not worldly. It is how you take care of what God trusted you with.", pray:["Lord, thank you for every person and dollar you trusted me with.","Help me look at the truth without fear.","Teach me to take care of what I have before I ask for more.","Make me a good steward. In Jesus' name, amen."], ask:"Which client, customer, or number have I been avoiding?"},
+  plan:{read:"Proverbs 24", verse:"Do your planning and prepare your fields before building your house.", ref:"Proverbs 24:27", why:"Order matters. The field that feeds you comes before the thing you are excited to build.", pray:["Lord, thank you for the ideas you give me.","Help me put them in the right order.","Keep me from building what I have not prepared for.","Order my steps for these 90 days. In Jesus' name, amen."], ask:"What needs to be ready before I build the next thing?"}
+};
+/* Keep, Kill, Grow. The rule looks at what it brought in first and how it felt second. */
+function verdict(r){
+  if(r.got === "none") return ["Kill", "It had a full 90 days and brought in nothing."];
+  if(r.got === "new") return ["Keep for 30 more days", "It has not had a fair try. Pick the number that would prove it works, then decide."];
+  if(r.got === "help") return r.felt === "heavy" ? ["Keep, but make it lighter", "Something that sells needs it. Write the steps down or hand it off."] : ["Keep", "Something that sells needs it."];
+  var w = r.got === "sales" ? "sales" : "leads";
+  if(r.felt === "easy") return ["Grow", "It brings " + w + " and it comes easy. Do more of this first."];
+  if(r.felt === "heavy") return ["Keep, but make it lighter", "It brings " + w + ", but it wears you out. Fix how it gets done before you do more."];
+  return ["Keep", "It brings " + w + "."];
+}
+function score(goal, real, show){
+  if(goal == null) return "No goal was set";
+  if(real >= goal) return goal === 0 ? "No goal to miss" : real === goal ? "Met it" : "Beat it by " + show(real - goal);
+  return "Short by " + show(goal - real);
+}
+RISE.tool({
+  key:"quarterly_review", title:"Quarterly Review",
+  intro:"Look at what really happened in the last 90 days, then choose what gets the next 90.",
+  verse:["Know the state of your flocks.", "Proverbs 27"],
+  how:["Open your bank statement, your calendar, and your ad spending if you have any. Use real numbers, not the ones you remember fondly.","Say what you expected and what really happened.","Get your Keep, Kill, Grow list, a 90 day plan, and a passage to pray over."],
+  button:"Show my review",
+  steps:[
+    {title:"Your Box Score", hint:"Numbers go first, so the rest of the review is about facts.", fields:[
+      {id:"period", type:"text", label:"Which quarter is this?", ph:"For example, October to December", len:60},
+      {id:"stage", type:"select", label:"Where is the business?", req:"Pick one.", options:[["new","New. I am still working on steady sales."],["est","Established. Sales come in most months."]]},
+      {id:"goal", type:"money", label:"Sales goal for the quarter", hint:"Leave it blank if you did not set one. No judgment, but we will set one today."},
+      {id:"rev", type:"money", label:"Sales that really came in", req:"Enter what came in. Zero is an honest answer."},
+      {id:"buyers", type:"num", label:"How many people bought?", req:"Enter how many people bought. Zero is fine."},
+      {id:"leadGoal", type:"num", label:"Leads goal", hint:"A lead is a person who asked, signed up, or booked."},
+      {id:"leads", type:"num", label:"Leads that really came in", req:"Enter how many leads came in. Your best count is fine."},
+      {id:"asks", type:"num", label:"How many people did you personally invite to buy or book?", hint:"While you are new, effort is the number you control.", show:function(v){ return v.stage === "new"; }},
+      {id:"spend", type:"money", label:"What you spent on ads and marketing", show:function(v){ return v.stage === "est"; }}]},
+    {title:"What you expected and what happened", fields:[
+      {id:"who1", type:"text", label:"Who did you think would buy?", ph:"For example, new moms", req:"Say who you expected."},
+      {id:"who2", type:"text", label:"Who really asked or paid?", ph:"For example, grandmothers buying for new moms", req:"Say who really showed up."},
+      {id:"how1", type:"text", label:"How did you think they would find you?", ph:"For example, Instagram", req:"Say where you expected them to come from."},
+      {id:"how2", type:"text", label:"How did they really find you?", ph:"For example, a friend at church told them", req:"Say where they really came from."},
+      {id:"what1", type:"text", label:"What did you think they would want?", ph:"For example, the big package", req:"Say what you expected to sell."},
+      {id:"what2", type:"text", label:"What did they really ask for or buy?", ph:"For example, the one time session", req:"Say what they really wanted."}]},
+    {title:"Where your time went", hint:"List the work that took the most time. Your calendar will tell on you.", fields:[
+      {id:"work", type:"rows", each:"Activity", start:3, max:8, req:"Add at least one activity.", label:"What did you spend time on?", cols:[
+        {id:"t", type:"text", label:"Activity", req:"Name the activity.", ph:"For example, posting on Instagram", len:120},
+        {id:"h", type:"num", label:"Hours a week", req:"Enter the hours. A close guess is fine.", max:100, high:"That is a lot of hours for one activity. Check the number."},
+        {id:"got", type:"select", label:"What did it bring in?", req:"Pick one.", options:[["sales","Sales"],["leads","Leads"],["help","Nothing itself, but something that sells needs it"],["new","Nothing yet. I started it less than 90 days ago"],["none","Nothing, and it had a full 90 days"]]},
+        {id:"felt", type:"select", label:"How did it feel?", req:"Pick one.", options:[["easy","Surprisingly easy"],["fine","Fine"],["heavy","Like pushing a boulder"]]}]}]},
+    {title:"Your next 90 days", hint:"One of each kind at most. If you only finish the first one, that is still a good quarter.", fields:[
+      {id:"start", type:"date", label:"When do your 90 days start?", def:RISE.today, req:"Pick a start date."},
+      {id:"next", type:"money", label:"Sales goal for the next 90 days"},
+      {id:"a", type:"text", label:"Alpha, the Money Maker", hint:"Brings in sales or leads. Start with something from your Grow list.", ph:"For example, ask every happy customer for one referral", req:"Pick one project that brings in sales or leads."},
+      {id:"aDone", type:"text", label:"How will you know Alpha is done?", ph:"For example, 20 people asked and 5 new calls booked", req:"Say what done looks like, with a number if you can."},
+      {id:"b", type:"text", label:"Beta, the Time Saver", hint:"A system or a hand off that gives you hours back.", ph:"For example, write the steps for packing orders"},
+      {id:"bDone", type:"text", label:"How will you know Beta is done?", show:function(v){ return !!String(v.b || "").trim(); }},
+      {id:"g", type:"text", label:"Gamma, the Future Build", hint:"Something that builds your name or an asset you keep.", ph:"For example, speak at one local event"},
+      {id:"gDone", type:"text", label:"How will you know Gamma is done?", show:function(v){ return !!String(v.g || "").trim(); }}]},
+    {title:"You and God", fields:[
+      {id:"need", type:"select", label:"What do you need most right now?", req:"Pick the one that fits today.", options:[["prune","Courage to let something go"],["steady","Strength to keep going"],["fresh","Eyes to see something new"],["care","Help facing my numbers"],["plan","Wisdom to do things in order"]]}]}],
+  build:function(v){
+    var n = function(x){ return x.toLocaleString("en-US"); }, W = WORD[v.need], notes = [];
+    var rows = [["Sales", v.goal == null ? "None set" : m(v.goal, true), m(v.rev, true), score(v.goal, v.rev, function(x){ return m(x, true); })], ["Leads", v.leadGoal == null ? "None set" : n(v.leadGoal), n(v.leads), score(v.leadGoal, v.leads, n)]];
+    var rate = v.leads > 0 && v.buyers > 0 && v.buyers <= v.leads ? v.leads / v.buyers : null, avg = v.buyers > 0 ? v.rev / v.buyers : null, facts = [];
+    if(avg) facts.push(["Average sale", m(avg)]);
+    if(rate) facts.push(["Leads it took to get one buyer", "About " + n(Math.round(rate * 10) / 10)]);
+    if(v.asks != null) facts.push(["People you invited", n(v.asks)]);
+    if(v.spend) facts.push(["Marketing cost for each buyer", v.buyers ? m(v.spend / v.buyers) : "No buyers yet"]);
+    if(v.rev > 0 && !v.buyers) notes.push("You entered sales but no buyers. Fix one of them so the math works.");
+    if(v.buyers > v.leads) notes.push("More people bought than you counted as leads. You may have repeat buyers, or leads you are not writing down. Start writing them down this week.");
+    if(v.leads > 0 && !v.buyers) notes.push("People are asking, but nobody bought. Ask three of them what stopped them before you go find more leads.");
+    if(v.stage === "new" && v.asks != null && v.asks < 12) notes.push("You invited " + (v.asks ? RISE.plural(v.asks, "person", "people") : "nobody") + " in about 12 weeks. That is fewer than one a week. Invite more people before you decide the offer is wrong.");
+    if(v.stage === "est" && v.spend && v.spend > v.rev) notes.push("You spent more on marketing than you brought in. Pause the spending until you know which part worked.");
+    var need = null;
+    if(v.next && avg){ var b = Math.ceil(v.next / avg - 1e-9); need = "To bring in " + m(v.next, true) + " at your average sale, you need about " + RISE.plural(b, "buyer") + (rate ? " and about " + RISE.plural(Math.ceil(b * rate - 1e-9), "lead") : "") + ". That is this quarter's pace, not a promise."; }
+    var V = v.work.map(function(r){ var d = verdict(r); return {t:r.t, h:r.h, d:d[0], why:d[1]}; }), rank = function(x){ return x.d === "Grow" ? 0 : x.d === "Kill" ? 2 : 1; };
+    V.sort(function(a, b){ return rank(a) - rank(b); });
+    var kill = V.filter(function(x){ return x.d === "Kill"; }), grow = V.filter(function(x){ return x.d === "Grow"; }), free = kill.reduce(function(a, x){ return a + x.h; }, 0);
+    var after = [];
+    if(kill.length) after.push("Letting go of " + kill.map(function(x){ return x.t; }).join(", ") + " gives you back about " + n(free) + " hours a week. Give those hours to Alpha before anything else claims them.", "If a client or a contract depends on something you are ending, tell them first and finish what you promised.");
+    if(!grow.length) after.push("Nothing here is both easy and bringing people in. That is worth knowing. Look at what is under Keep and ask what would make it lighter.");
+    if(!v.work.some(function(r){ return r.got === "sales" || r.got === "leads"; })) after.push("None of your listed work brought in sales or leads. Your Alpha project matters more than the other two combined.");
+    var plan = [["Alpha, the Money Maker", v.a, v.aDone], ["Beta, the Time Saver", v.b, v.bDone], ["Gamma, the Future Build", v.g, v.gDone]].filter(function(p){ return p[1]; });
+    var post = "Quarter Review: My New Game Plan\n\nMy biggest lesson: I realized I was focusing on " + RISE.bare(v.what1) + " when the real interest was in " + RISE.bare(v.what2) + ".\n\nClean slate: I am officially KILLING " + (kill.length ? kill.map(function(x){ return RISE.bare(x.t); }).join(" and ") : "[the task or offer you are letting go]") + " to get my time and energy back.\n\nTop priority: For the next 90 days, I'm 100% focused on: " + RISE.dot(v.a);
+    return {sections:[
+      {step:"Your Box Score", title:v.period ? "What happened, " + v.period : "What really happened", blocks:[["table", ["", "Goal", "Real", "Result"], rows], facts.length ? ["kv", facts] : null, notes.length ? ["note", "Look at this first", notes] : null]},
+      {step:"Your new reality", title:"What you learned", blocks:[["table", ["", "You expected", "What happened"], [["Who", v.who1, v.who2], ["How", v.how1, v.how2], ["What", v.what1, v.what2]], {left:true}], ["p", "The last column is your market talking. Next quarter, make your offer and your posts match it."]]},
+      {step:"Keep, Kill, Grow", title:"Where your time goes now", blocks:[["table", ["Activity", "Hours a week", "Decision"], V.map(function(x){ return [x.t, n(x.h), x.d]; }), {left:true}], ["list", V.map(function(x){ return x.t + ": " + x.why; })], after.length ? ["note", "Before you change anything", after] : null]},
+      {step:"Your 90 day plan", title:RISE.day(v.start) + " to " + RISE.day(v.start, 89), blocks:plan.reduce(function(a, p){ return a.concat([["h", p[0]], ["p", RISE.dot(p[1]) + (p[2] ? "\nDone means: " + RISE.dot(p[2]) : "\nDone means: [write what finished looks like]")]]); }, []).concat([need ? ["p", need] : null, ["list", ["Put Alpha on your calendar this week, before anyone else can take the time.", RISE.day(v.start, 29) + ": check Alpha. Is it moving? If not, change how, not what.", RISE.day(v.start, 59) + ": check it again and drop anything that is not helping.", RISE.day(v.start, 89) + ": come back here and do this review again."], "boxes"]])},
+      {step:"You and God", title:"Read " + W.read, blocks:[["p", '"' + W.verse + '" ' + W.ref + " NLT"], ["p", W.why], ["say", "CEO prayer", W.pray.join("\n")], ["say", "Sit with this", W.ask]]},
+      {title:"Share it with the network", screen:true, blocks:[["p", "Post this in the community so we can cheer you on and hold you to it. Leave out anything you would not want everyone to know."], ["prompt", post, "Copy my post", "Copied. Read it once, then paste it into the community."]]}]};
+  }
+});
+</script>
+</body>
+</html>

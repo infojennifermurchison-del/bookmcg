@@ -268,9 +268,10 @@ filter, add it to the address: `/members?stage=reach`.
 `node scripts/check-tools.mjs` also checks that every card has a real filter,
 a classroom link, and a page that exists.
 
-## The ten kit tools (member tools)
+## The fifteen kit tools (member tools)
 
-Rebuilt from Jennifer's Canva versions in December 2026. All of them live behind
+Rebuilt in December 2026, ten from Jennifer's Canva versions and five from her
+Gemini Gems. All of them live behind
 the member code and run in the member's browser. They never call a server or an
 AI, so they cost nothing to run. Some end with a prompt the member can paste into
 an AI of their own.
@@ -290,6 +291,16 @@ serves people who already have a niche or business and are stuck.
 | `/members/ebook` | Ebook Prompt Builder | ChatGPT Prompt Generator for Ebooks |
 | `/members/sop` | SOP Builder | SOP Generator |
 | `/members/capability` | Capability Statement Builder | GovContractSync |
+| `/members/quarterly-review` | Quarterly Review | Quarterly Business Review Strategist (Gem) |
+| `/members/lead-magnet` | Interactive Lead Magnet Builder | Interactive Lead Magnet Specialist (Gem) |
+| `/members/nurture` | W.A.R.N. Email Sequence Builder | Nurture Email Sequence Generator (Gem) |
+| `/members/workshop` | Workshop Architect | Workshop Architect (Gem) |
+| `/members/content-planner` | Content Planner | Anchor Statement & Content Pillar Generator (Gem) |
+
+`nurture` writes to a whole list and does not need the CRM. The CRM's prompt
+(`buildPrompt_` in `api/_rise/crm/Code.gs`) writes to one person. Both use the
+W.A.R.N. method, so change the method in both places. The scripture in
+`quarterly-review.html` is the NLT; check the wording before changing a verse.
 
 Each page in `api/_rise/` is only its questions and a `build()` function.
 `kit.js` draws the form, checks the answers, saves them on the device, and
@@ -298,7 +309,7 @@ handles copy and PDF. `kit.css` is the shared look. The comment at the top of
 such as `profit.html`, then add it to `PAGES` in `api/rise.js` and give it a card.
 
 **Checks:** `node scripts/check-tools.mjs` runs the math and the rules with made up
-answers. Run it before publishing a change to any of the ten.
+answers. Run it before publishing a change to any of them.
 
 **Codes in the Capability Statement Builder:** the NAICS and NIGP lists are in
 `capability.html`. A 2027 NAICS revision was proposed in July 2026. When it is
