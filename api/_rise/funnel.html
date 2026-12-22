@@ -314,7 +314,7 @@ function render(jump){
           '<div><span class="k">What to count</span><p>'+esc(metric(s))+'</p></div></div></section>';
       }).join("")+
       '<section class="card"><h2>Before you launch</h2>'+(r.before_launch.length ? '<div class="note"><ol>'+r.before_launch.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("")+'</ol></div>' : '')+
-      '<p>Count each stage for your first 30 days. That is your number to beat. Fill in anything marked [ADD PRICE], [ADD PROOF], or [ADD LINK] before you post.</p>'+
+      '<p>Count each stage for your first 30 days. That is your number to beat. Fill in anything in brackets, like [ADD PRICE], before you post.</p>'+
       '<div class="btn-row no-print"><button type="button" class="btn-quiet" data-act="copy">Copy my funnel</button><button type="button" class="btn-quiet" data-act="pdf">Save as PDF</button></div>'+
       '<p class="msg no-print" id="copyMsg" role="status" aria-live="polite"></p><p class="small">Written by AI from your answers. Read it in your own voice and bring it to your coach.</p></section>'+
       '<section class="card no-print"><details><summary>What the words mean</summary><dl>'+DEFS.map(function(d){ return '<dt>'+d[0]+'</dt><dd>'+d[1]+'</dd>'; }).join("")+'</dl></details></section>';
