@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W.A.R.N. Email Sequence Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* W.A.R.N. Email Sequence Builder. One email for each warning sign, for a whole list. It works without the CRM.
+   The one person version of this method is buildPrompt_ in crm/Code.gs. Keep the two in step. */
+var FEEL = /\b(overwhelm\w*|stress\w*|frustrat\w*|anxious|burn(ed|t) out|burnout|stuck|confused|unmotivated)\b/i;
+var PROMISE = /\b(guarantee\w*|overnight|instantly|double your|triple your|10x|risk free|never fails?)\b/i;
+RISE.tool({
+  key:"nurture", title:"W.A.R.N. Email Sequence Builder",
+  intro:"Write three to five emails that help people spot trouble early and know what to do. For a whole list or a launch.",
+  verse:["Let your conversation be gracious and attractive.", "Colossians 4"],
+  how:["W, write down the signs. A sign is a moment people can see or hear one to three months before they need you.","A, analyze how they describe it. Use their words, not yours.","R, record one message for each sign. Say what ignoring it costs, true and kind.","N, name the next step: one free fix for today, then one easy way to get help. You get finished drafts, plus a prompt if you want your AI to polish them."],
+  button:"Write my emails",
+  small:"You do not need the CRM for this. Your answers stay on this device, and nothing is sent to anyone.",
+  steps:[
+    {title:"You and your list", fields:[
+      {id:"me", type:"text", label:"Your first name", req:"Enter your first name.", len:60},
+      {id:"biz", type:"text", label:"Your business name", req:"Enter your business name.", len:120},
+      {id:"who", type:"text", label:"Who do you help?", ph:"For example, new bakery owners", req:"Say who you help.", len:160},
+      {id:"help", type:"text", label:"What do you help them do?", ph:"For example, price their cakes so they make money", req:"Say what you help them do.", len:200},
+      {id:"how", type:"text", label:"How did they get on your list? You...", hint:"Finish the sentence. It goes in the first email so nobody wonders who you are.", ph:"For example, downloaded my cake pricing sheet", req:"Say how they got on your list. If they never asked to hear from you, stop here and invite them first.", len:200}]},
+    {title:"Your warning signs", hint:"One sign, one email. Start with the sign that shows up first.", fields:[
+      {id:"signs", type:"rows", each:"Sign", start:3, max:5, least:3, req:"Add at least three signs.", label:"What would you hear them say?", cols:[
+        {id:"s", type:"text", label:"The sign, in their words", hint:"A moment, not a feeling.", ph:"For example, my receipts are in a grocery bag", req:"Write the sign the way they would say it to a friend.", len:200},
+        {id:"c", type:"area", label:"What does it cost them to ignore it?", ph:"For example, by tax time you are guessing, and guessing usually costs you money", len:600},
+        {id:"f", type:"area", label:"One free fix they can do today", ph:"For example, take a picture of every receipt before you leave the store", len:600},
+        {id:"w", type:"area", label:"Why should they trust that fix?", ph:"For example, I have my clients try this in their first week", len:400}]}]},
+    {title:"The next step", hint:"Easy to say yes to, and easy to ignore.", fields:[
+      {id:"kind", type:"select", label:"What is this sequence for?", req:"Pick one.", options:[["warm","Staying in touch and building trust"],["launch","Launching or inviting them to something"]]},
+      {id:"offer", type:"text", label:"What are you inviting them to?", ph:"For example, my cake pricing class on March 3", req:"Say what you are inviting them to.", show:function(v){ return v.kind === "launch"; }, len:200},
+      {id:"last", type:"text", label:"Is there a real last day?", hint:"Leave it blank unless you will really close it that day.", show:function(v){ return v.kind === "launch"; }, ph:"For example, Friday, February 27", len:80},
+      {id:"word", type:"text", label:"A word they can reply with", ph:"For example, PRICING", len:30},
+      {id:"link", type:"text", label:"Your booking or sign up link", len:300}]},
+    {title:"How you send it", fields:[
+      {id:"gap", type:"select", label:"How far apart?", def:"2", req:"Pick one.", options:[["2","Every other day: day 1, 3, 5"],["4","Every four days: day 1, 5, 9"],["7","Once a week"]]},
+      {id:"send", type:"select", label:"How will you send them?", req:"Pick one.", options:[["app","An email service, like the one I use for my newsletter"],["hand","From my own inbox"]]},
+      {id:"addr", type:"text", label:"Business mailing address", hint:"The law requires a mailing address in marketing emails. A P.O. box is fine.", req:"Add a mailing address. A P.O. box is fine.", show:function(v){ return v.send === "hand"; }, len:200},
+      {id:"voice", type:"text", label:"How do you sound?", ph:"For example, warm, plain, and a little funny", len:160}]}],
+  build:function(v){
+    if(v.link && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/.test(v.link)) return {error:"That does not look like a link. Copy it from your browser and paste it here.", field:"link"};
+    if(v.kind === "launch" && !v.link && !v.word) return {error:"Add a link or a reply word, so people have a way to say yes.", field:"link"};
+    var N = v.signs.length, gap = Number(v.gap), foot = v.send === "hand" ? "\n\n" + v.biz + "\n" + v.addr + "\nDo not want these emails? Reply with the word STOP and I will take you off the list." : "", notes = [], word = v.word ? v.word.toUpperCase() : "";
+    var quote = function(s){ return RISE.bare(s).replace(/^["\u201c]+|["\u201d]+$/g, ""); }, cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
+    var steps = [];
+    if(v.kind === "launch"){
+      var see = v.link ? "The details are here: " + v.link : "Reply " + word + " and I will send you the details.";
+      steps = v.signs.map(function(_, i){ return (i === N - 1 && v.last ? "The last day to join " + RISE.bare(v.offer) + " is " + RISE.bare(v.last) + ". " : i ? "If you want help with this, come to " + RISE.bare(v.offer) + ". " : "If you want help with this, I am putting something together for you: " + RISE.bare(v.offer) + ". ") + see + (i === N - 1 ? " If it is not for you, that is fine too." : ""); });
+    } else {
+      var way = ["Does this sound familiar? Hit reply and tell me."];
+      if(word) way.push("If you want help with this, reply " + word + " and I will tell you how it works.");
+      if(v.link) way.push("If you would like to talk it through, you can book a time here: " + v.link);
+      steps = v.signs.map(function(_, i){ return i === N - 1 ? way[way.length - 1] : way[i % way.length]; });
+    }
+    var mail = v.signs.map(function(r, i){
+      var s = quote(r.s);
+      return {day:1 + gap * i, sign:cap(s), sub:'When you hear yourself say, "' + cap(s) + '"', body:"Hi [first name],\n\n" + (i === 0 ? "You are hearing from me because you " + RISE.bare(v.how) + ". I am " + v.me + ", and I help " + RISE.bare(v.who) + " " + RISE.bare(v.help) + ".\n\n" : "") + 'Have you said this lately? "' + cap(s) + '."\n\n' + (r.c ? "It is easy to brush off. Here is what it can cost you. " + RISE.dot(cap(r.c)) : "[ADD: what it costs them to ignore this, true and kind]") + "\n\nHere is one thing to do the next time it happens. " + (r.f ? RISE.dot(cap(r.f)) : "[ADD: one free fix they can do in 10 minutes or less]") + (r.w ? " " + RISE.dot(cap(r.w)) : "") + "\n\n" + steps[i] + "\n\n" + v.me + foot};
+    });
+    v.signs.forEach(function(r, i){
+      if(FEEL.test(r.s)) notes.push("Sign " + (i + 1) + " sounds like a feeling. Ask yourself what is happening in the room when they feel that way, and write that down instead.");
+      if(!r.c || !r.f) notes.push("Email " + (i + 1) + " has a blank marked ADD. Fill it in before you send it.");
+      if(PROMISE.test([r.s, r.c, r.f, r.w].join(" "))) notes.push("Email " + (i + 1) + " sounds like it promises a result. Say what you have seen happen instead.");
+      if(v.signs.some(function(x, k){ return k < i && quote(x.s).toLowerCase() === quote(r.s).toLowerCase(); })) notes.push("Sign " + (i + 1) + " repeats another one. Each email needs its own sign.");
+    });
+    if(!v.signs.some(function(r){ return r.w; })) notes.push("None of your fixes say why people should trust you. Add one true line to at least one email.");
+    if(v.send === "hand") notes.push("Send one at a time, or put addresses in the BCC line so nobody sees anyone else's. When someone replies STOP, take them off the same day. The law gives you 10 business days, but nobody enjoys waiting for that.");
+    else notes.push("Your email service should add your mailing address and an unsubscribe link. Send yourself a test and look for both.");
+    notes.push("Leave out anyone who already booked or asked for a quote. They do not need a warning. They need you to call them back.");
+    notes.push("Change [first name] to your email service's name tag, or type the name in yourself.");
+    var known = v.signs.map(function(r, i){ return (i + 1) + ". Sign, in their words: " + quote(r.s) + "\n   What it costs to ignore: " + (r.c || "(not given, so suggest one and list it under NOTES FOR ME)") + "\n   Free fix: " + (r.f || "(not given, so suggest one and list it under NOTES FOR ME)") + "\n   Why they can trust it: " + (r.w || "(not given, so leave this part out)"); }).join("\n");
+    var text = "Please write " + N + " short emails for my email list" + (v.kind === "launch" ? ", inviting them to " + RISE.bare(v.offer) : "") + ". The same email goes to everyone, so write to one reader but do not pretend to know anything about them.\n\nUse the W.A.R.N. method. Each email teaches ONE warning sign:\nW, Write down the signs: a sign is a moment they could see or hear one to three months before they need help. It is not a feeling.\nA, Analyze how they describe it: open with the sign in their own everyday words.\nR, Record one message per sign: say kindly and truthfully what it costs to keep ignoring it. Never scary.\nN, Name the next step: one free fix they can do today in 10 minutes or less, then one low pressure way to get help.\n\nABOUT ME\nName: " + v.me + "\nBusiness: " + v.biz + "\nI help " + RISE.bare(v.who) + " " + RISE.bare(v.help) + ".\nHow they got on my list: they " + RISE.bare(v.how) + "\nHow I sound: " + (v.voice || "warm, plain, and encouraging") + "\n\nTHE SIGNS, ONE EMAIL EACH, IN THIS ORDER\n" + known + "\n\nTHE WAY TO GET HELP IN EACH EMAIL\n" + steps.map(function(s, i){ return "Email " + (i + 1) + " (day " + mail[i].day + "): " + s; }).join("\n") + "\n\nRULES\n1. Each email is 100 to 180 words, plain text, short paragraphs, signed " + v.me + ".\n2. Start each one with Hi [first name], and leave that tag as it is.\n3. The subject line says what the email is about. No tricks and no false urgency.\n4. Do not make up a story, client, number, study, quote, price, date, or link. Never promise income or results.\n5. Use only the reasons to trust me that I gave you.\n6. No hyphens or dashes. Write in plain, warm words at a fifth grade reading level.\n7. After the last email add NOTES FOR ME and list anything you suggested or are not sure of, so I can check it before I send.\n\nFor each email give me the day, the subject, and the message.";
+    return {sections:[
+      {step:"Your sequence", title:RISE.plural(N, "email") + ", " + RISE.plural(mail[N - 1].day, "day"), screen:true, blocks:[["table", ["Send on", "The sign it teaches"], mail.map(function(e, i){ return ["Day " + e.day, quote(v.signs[i].s)]; }), {left:true}], ["note", "Before you send", notes]]}]
+      .concat(mail.map(function(e, i){ return {step:"Email " + (i + 1) + ", day " + e.day, title:e.sign, blocks:[["prompt", "Subject: " + e.sub + "\n\n" + e.body, "Copy this email", "Copied. Paste it into your email, then read it out loud once."]]}; }))
+      .concat([{title:"Want your AI to polish them?", screen:true, blocks:[["p", "The drafts above are ready to edit and send. If you want them smoother, paste this into your AI. Check everything it lists under NOTES FOR ME."], ["prompt", text]]},
+        {title:"Following up with one person?", screen:true, blocks:[["p", "This tool writes to a whole list. The RISEhigHER CRM on your tools page uses the same W.A.R.N. method for one person at a time and sends the emails on their dates. You can use either one without the other."]]}])};
+  }
+});
+</script>
+</body>
+</html>

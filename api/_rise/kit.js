@@ -12,7 +12,8 @@
 //     doc: the part a client sees. When a tool has one, only it is printed or copied.
 //     screen: never printed or copied.
 //   blocks: ["p",text] ["h",text] ["big",label,value] ["list",items,"ol"|"boxes"]
-//           ["table",head,rows,{total:true}] ["kv",rows] ["note",title,items] ["say",label,text] ["prompt",text]
+//           ["table",head,rows,{total:true}] ["kv",rows] ["note",title,items] ["say",label,text]
+//           ["prompt",text] or ["prompt",text,button label,message after copying] for words that are not for an AI
 (function(){
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
@@ -182,7 +183,7 @@ function tool(T){
         return '<div class="tw"><table'+(forCopy ? ' border="1"' : "")+'>'+(b[1] ? '<thead><tr>'+b[1].map(function(c, i){ return '<th'+right(i)+'>'+esc(c)+'</th>'; }).join("")+'</tr></thead>' : "")+'<tbody>'+b[2].map(function(r, k){ return '<tr'+(n.total && k === b[2].length - 1 ? ' class="total"' : "")+'>'+r.map(function(c, i){ return '<td'+right(i)+'>'+br(c)+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
       case "note": return '<div class="note"><p class="nt">'+esc(b[1])+'</p><ul>'+b[2].map(function(x){ return '<li>'+br(x)+'</li>'; }).join("")+'</ul></div>';
       case "say": return '<p class="say"><b>'+esc(b[1])+'</b>'+br(b[2])+'</p>';
-      case "prompt": return forCopy ? '<p>'+br(b[1])+'</p>' : '<div class="prompt" tabindex="0">'+esc(b[1])+'</div><div class="btn-row no-print"><button type="button" class="btn-quiet" data-act="prompt">Copy the prompt</button></div><p class="msg no-print" role="status" aria-live="polite"></p>';
+      case "prompt": return forCopy ? '<p>'+br(b[1])+'</p>' : '<div class="prompt'+(b[2] ? " full" : "")+'" tabindex="0">'+esc(b[1])+'</div><div class="btn-row no-print"><button type="button" class="btn-quiet" data-act="prompt">'+esc(b[2] || "Copy the prompt")+'</button></div><p class="msg no-print" role="status" aria-live="polite"></p>';
     }
     return "";
   }
@@ -255,7 +256,7 @@ function tool(T){
     var msg = b.closest(".btn-row").nextElementSibling, no = function(){ msg.textContent = "Your browser blocked the copy. Select the words and copy them by hand."; };
     if(b.dataset.act === "prompt"){
       var s = live[+b.closest("[data-s]").dataset.s], p = s.blocks.filter(function(x){ return x && x[0] === "prompt"; }), i = Array.from(b.closest("[data-s]").querySelectorAll('[data-act="prompt"]')).indexOf(b);
-      put(null, p[i][1], function(){ msg.textContent = "Copied. Paste it into ChatGPT, Claude, Gemini, or whichever AI you use."; }, no);
+      put(null, p[i][1], function(){ msg.textContent = p[i][3] || "Copied. Paste it into ChatGPT, Claude, Gemini, or whichever AI you use."; }, no);
     } else {
       var keep = live.filter(function(s){ return s.keep; });
       put(keep.map(function(s){ return (s.title ? '<h2>'+esc(s.title)+'</h2>' : "")+s.blocks.filter(Boolean).map(function(x){ return html(x, true); }).join(""); }).join(""),

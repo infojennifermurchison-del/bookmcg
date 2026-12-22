@@ -21,7 +21,7 @@ const PAGES = {
   "funnel": ["funnel.html", "text/html; charset=utf-8"],
   "crm-setup": ["crm-setup.html", "text/html; charset=utf-8"],
   "crm-setup.pdf": ["crm-setup.pdf", "application/pdf"],
-  // These ten run on the shared kit and never call a server.
+  // These fifteen run on the shared kit and never call a server.
   "kit.css": ["kit.css", "text/css; charset=utf-8"],
   "kit.js": ["kit.js", "text/javascript; charset=utf-8"],
   "profit": ["profit.html", "text/html; charset=utf-8"],
@@ -34,6 +34,11 @@ const PAGES = {
   "ebook": ["ebook.html", "text/html; charset=utf-8"],
   "sop": ["sop.html", "text/html; charset=utf-8"],
   "capability": ["capability.html", "text/html; charset=utf-8"],
+  "quarterly-review": ["quarterly-review.html", "text/html; charset=utf-8"],
+  "nurture": ["nurture.html", "text/html; charset=utf-8"],
+  "lead-magnet": ["lead-magnet.html", "text/html; charset=utf-8"],
+  "workshop": ["workshop.html", "text/html; charset=utf-8"],
+  "content-planner": ["content-planner.html", "text/html; charset=utf-8"],
 };
 
 const LOCK = (configured) => `<!DOCTYPE html>

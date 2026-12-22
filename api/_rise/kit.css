@@ -171,3 +171,4 @@ tr.total td{font-weight:700;border-bottom:0;border-top:2px solid var(--navy)}
   .big .n{font-size:26px}
   .facts div{padding:4px 0}
 }
+.prompt.full{max-height:none}

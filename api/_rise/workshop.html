@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop Architect | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Workshop Architect. A timed run of show for a workshop or webinar that sells one offer.
+   Shares add up to 100. Floors add up to 40. A break and the online cushions come off the top, so the clock always matches. */
+var PH = [["Hook",8,3],["The real problem",12,5],["True story",15,7],["Teach",20,8],["Practice",20,8],["Reflection",10,4],["Invitation",15,5]];
+/* Gives every part its share, never under its floor, and lands exactly on the total. */
+function split(total){
+  var t = PH.map(function(p){ return Math.max(p[2], Math.floor(total * p[1] / 100)); }), gap = function(i){ return total * PH[i][1] / 100 - t[i]; }, left = total - t.reduce(function(a, b){ return a + b; }, 0);
+  while(left){ var best = -1; for(var i = 0; i < t.length; i++) if((left > 0 || t[i] > PH[i][2]) && (best < 0 || (left > 0 ? gap(i) > gap(best) : gap(i) < gap(best)))) best = i; t[best] += left > 0 ? 1 : -1; left += left > 0 ? -1 : 1; }
+  return t;
+}
+RISE.tool({
+  key:"workshop", title:"Workshop Architect",
+  intro:"Plan a workshop or webinar that teaches something real and ends with a clear invitation.",
+  verse:["The words of the wise are persuasive.", "Proverbs 16"],
+  how:["Bring one audience, one problem, and one offer.","Name the three beliefs that are holding people back, and what is true instead.","Get a timed plan with what to say and do in each part. The minutes always add up."],
+  button:"Build my workshop",
+  steps:[
+    {title:"The room", fields:[
+      {id:"title", type:"text", label:"Working title", ph:"You can leave this blank for now", len:160},
+      {id:"who", type:"text", label:"Who is it for?", ph:"For example, new bakery owners", req:"Say who it is for.", len:160},
+      {id:"prob", type:"text", label:"What one problem brings them in?", ph:"For example, they sell out and still have no money", req:"Name one problem.", len:240},
+      {id:"at", type:"select", label:"Where are they right now?", req:"Pick one.", options:[["start","They just noticed the problem"],["tried","They have tried to fix it, and it did not work"],["ready","They know what they need and want help doing it"]]},
+      {id:"leave", type:"text", label:"What will they have in their hands when it ends?", ph:"For example, one cake priced the right way", req:"Name one thing they will finish in the room.", len:240},
+      {id:"min", type:"num", label:"Total minutes", unit:"minutes", min:40, low:"Give yourself at least 40 minutes, so there is time to practice.", max:180, high:"Keep it to 180 minutes. If you need more, make it two workshops.", req:"Enter the total minutes."},
+      {id:"place", type:"select", label:"Where is it?", req:"Pick one.", options:[["person","In person"],["online","Online"]]}]},
+    {title:"The three beliefs", hint:"People do not buy when one of these is in the way. Teach the truth and it moves.", fields:[
+      {id:"v1", type:"text", label:"What do they believe about the method?", ph:"For example, pricing is just copying the bakery down the street", req:"Write what they believe about the method.", len:240},
+      {id:"v2", type:"text", label:"What is true instead?", ph:"For example, your price starts with your own costs", req:"Write what is true.", len:240},
+      {id:"i1", type:"text", label:"What do they believe about themselves?", ph:"For example, I am not good at math", req:"Write what they believe about themselves.", len:240},
+      {id:"i2", type:"text", label:"What is true instead?", ph:"For example, it is four numbers and a calculator", req:"Write what is true.", len:240},
+      {id:"x1", type:"text", label:"What outside thing do they think will stop them?", ph:"For example, nobody around here will pay that", req:"Write what they think will stop them.", len:240},
+      {id:"x2", type:"text", label:"What is true instead?", ph:"For example, some people will not, and they were never paying your bills", req:"Write what is true.", len:240}]},
+    {title:"A true story", hint:"One real person, with their permission. If you do not have one yet, leave this blank. The tool will not make one up.", fields:[
+      {id:"s1", type:"area", label:"Before: what was going wrong?"},
+      {id:"s2", type:"area", label:"The turn: what did they see or do differently?"},
+      {id:"s3", type:"area", label:"After: what really changed?"},
+      {id:"ok", type:"select", label:"Do you have permission to share it?", show:function(v){ return !!String((v.s1 || "") + (v.s2 || "") + (v.s3 || "")).trim(); }, req:"Pick one.", options:[["yes","Yes, or it is my own story"],["no","Not yet"]]}]},
+    {title:"Your invitation", fields:[
+      {id:"core", type:"text", label:"The core offer", ph:"For example, my 6 week Priced Right program", req:"Name the offer.", len:200},
+      {id:"price", type:"money", label:"Price", hint:"Leave it blank if you share the price on a call.", min:1},
+      {id:"acc", type:"text", label:"What helps them go faster?", ph:"For example, my pricing spreadsheet", len:200},
+      {id:"net", type:"text", label:"What support keeps them from getting stuck?", ph:"For example, a weekly question call", len:200},
+      {id:"cta", type:"text", label:"The one thing you want them to do", ph:"For example, book a call at the link on the screen", req:"Name one action. Two is a menu.", len:240}]}],
+  build:function(v){
+    var online = v.place === "online", rest = v.min >= 90 ? 5 : 0, cushion = online ? 4 : 0;
+    if(v.min % 1) return {error:"Use whole minutes, like 60.", field:"min"};
+    if(v.min - cushion < 40) return {error:"Online workshops need at least 44 minutes, because people join late and screens freeze.", field:"min"};
+    var T = split(v.min - rest - cushion), notes = [], who = RISE.bare(v.who), prob = RISE.bare(v.prob), out = RISE.bare(v.leave), core = RISE.bare(v.core);
+    var hasStory = v.s1 && v.s2 && v.s3, D = function(s){ s = RISE.dot(s); return s.charAt(0).toUpperCase() + s.slice(1); };
+    var line = []; PH.forEach(function(p, i){
+      if(i === 0 && online) line.push(["Settle in", 2, -1]);
+      if(i === 4 && rest) line.push(["Break", rest, -1]);
+      if(i === 4 && online) line.push(["Set up the activity", 2, -1]);
+      line.push([p[0], T[i], i]);
+    });
+    var clock = function(x){ return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }, at = 0, when = {};
+    var rows = line.map(function(l){ var a = at; at += l[1]; var r = clock(a) + " to " + clock(at); if(l[2] > -1) when[l[2]] = r + ", " + l[1] + " minutes"; return [r, l[0], String(l[1])]; });
+    rows.push([clock(at), "Total", String(at)]);
+    var meet = {start:"They just noticed this, so spend time helping them name it. Skip the fancy words.", tried:"They have tried things. Say so out loud, so they know you are not about to hand them the same advice.", ready:"They already know the problem. Keep this short and get to the work."}[v.at];
+    var story = hasStory ? [["say", "Before", D(v.s1)], ["say", "The turn", D(v.s2)], ["say", "After", D(v.s3)]] : [["p", "[ADD YOUR TRUE STORY: what was going wrong, what they saw or did differently, and what really changed]"], ["p", "No client story yet? Tell your own, or show your method on a real example in front of them. Do not borrow one, and do not make one up."]];
+    var P = [
+      [["p", "Goal: they know in the first minute that they are in the right room."], ["say", "Say", "If you are one of the " + who + " dealing with this, you are in the right place: " + RISE.dot(prob) + " Before we finish today, you will have this in your hands: " + RISE.dot(out)], ["p", "Do: ask one question they can answer with a raised hand" + (online ? " or one word in the chat" : "") + "."], ["p", "It worked if: most of the room answers."]],
+      [["p", "Goal: they see what this is costing them, without shame. " + meet], ["say", "Ask", "When did this last happen to you? What did it cost you in time, money, or sleep?"], ["p", "Do: give them one quiet minute to write it down, then hear from two people."], ["p", "It worked if: someone says it better than you did."]],
+      [["p", "Goal: they see that change is possible for somebody like them."]].concat(story, [["p", "It worked if: people nod at the before, not just the after."]]),
+      [["p", "Goal: three old beliefs, three better truths. Teach one point for each and stop there."], ["table", ["They walk in believing", "They walk out knowing"], [[D(v.v1), D(v.v2)], [D(v.i1), D(v.i2)], [D(v.x1), D(v.x2)]], {left:true}], ["p", "Do: after each one, ask what they would add. About " + RISE.plural(Math.max(2, Math.floor(T[3] / 3)), "minute") + " each."], ["p", "It worked if: they can repeat one of the truths in their own words."]],
+      [["p", "Goal: they finish something real: " + RISE.dot(out)], ["p", "Do: show one example, then let them work on their own. " + (online ? "Keep the steps on the screen, and stay in the chat to help." : "Walk the room and help.") + " Do not talk through the whole thing."], ["p", "It worked if: at least half of them finish. If they do not, give two more minutes and take it from the reflection."]],
+      [["p", "Goal: they hear themselves say what changed."], ["say", "Ask", "What do you know now that you did not know when you sat down? What will you do with it by tomorrow night?"], ["p", "Do: have them share with one person" + (online ? " or type it in the chat" : "") + "."], ["p", "It worked if: they name an action, not a compliment."]],
+      [["p", "Goal: a clear yes or a clear no. Both are fine."], ["say", "Ask permission", "You can take what you finished today and keep going on your own. Would it be okay if I told you how I help people do the rest?"], ["kv", [["The core offer", v.core], ["What helps them go faster", v.acc], ["What keeps them from getting stuck", v.net], ["Price", v.price ? RISE.money(v.price, v.price % 1 === 0) : ""]]], ["say", "Give two choices", "Choice one: use what you made today and do this on your own. You really can. Choice two: let me walk with you in " + core + ". If that is you, here is the next step: " + RISE.dot(v.cta)], ["p", "Then stop talking and take questions. The silence feels longer to you than it does to them."], ["p", "It worked if: people ask about the next step, not just the price."]]];
+    if(!hasStory && (v.s1 || v.s2 || v.s3)) notes.push("Your story is missing a piece. It needs a before, a turn, and an after, so the plan left a blank for it.");
+    else if(!hasStory) notes.push("There is a blank where your true story goes. Fill it before you teach this.");
+    if(v.ok === "no") notes.push("Get permission in writing before you tell this story, or change it to your own.");
+    if(!v.acc || !v.net) notes.push("Your offer is missing " + (!v.acc && !v.net ? "something to help them go faster and support for when they get stuck" : !v.acc ? "something to help them go faster" : "support for when they get stuck") + ". You can sell without it, but people will ask.");
+    if(v.price == null) notes.push("You left the price off. Know what you will say when someone asks, because someone will.");
+    notes.push("Only offer a bonus or a deadline if it is real.");
+    notes.push("Practice it out loud once with a timer. The Teach part is the one that runs long.");
+    var prompt = "Help me make simple slides for a " + v.min + " minute " + (online ? "online" : "in person") + " workshop" + (v.title ? ' called "' + v.title + '"' : "") + ".\n\nFor: " + v.who + "\nProblem: " + v.prob + "\nThey leave with: " + v.leave + "\n\nParts and minutes:\n" + line.map(function(l){ return l[0] + ", " + l[1]; }).join("\n") + "\n\nThree beliefs to teach:\n1. " + v.v1 + " / True instead: " + v.v2 + "\n2. " + v.i1 + " / True instead: " + v.i2 + "\n3. " + v.x1 + " / True instead: " + v.x2 + "\n\nMy true story: " + (hasStory ? v.s1 + " / " + v.s2 + " / " + v.s3 : "I do not have one yet. Leave a slide that says [ADD MY TRUE STORY].") + "\n\nOffer: " + v.core + (v.price ? ", " + RISE.money(v.price, v.price % 1 === 0) : "") + (v.acc ? "\nHelps them go faster: " + v.acc : "") + (v.net ? "\nSupport: " + v.net : "") + "\nThe one next step: " + v.cta + "\n\nGive me no more than 12 slides. For each one: a title, no more than 15 words on the slide, a picture idea, and what I should say.\n\n" + RISE.RULES;
+    return {sections:[
+      {step:"Your run of show", title:v.title || "Workshop for " + who, blocks:[["table", ["Clock", "Part", "Minutes"], rows, {total:true, left:true}], online ? ["p", "Two minutes at the start and two before the activity are there for late arrivals and frozen screens. They are already counted."] : null, ["note", "Before you teach it", notes]]}]
+      .concat(PH.map(function(p, i){ return {step:when[i], title:p[0], blocks:P[i]}; }))
+      .concat([{title:"Need slides?", screen:true, blocks:[["p", "Paste this into your AI. Keep the slides plain. You are the workshop, not the slides."], ["prompt", prompt]]}])};
+  }
+});
+</script>
+</body>
+</html>
