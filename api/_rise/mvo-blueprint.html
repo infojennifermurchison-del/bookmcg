@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVO Blueprint Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* MVO Blueprint Builder. One person, one problem, one win, five things at most. The Success Path Builder and Funnel Architect read these answers, so keep the field ids. */
+var FORMS = {one:"Service: one on one", group:"Service: group or workshop", done:"Service: done for you", course:"Digital product: mini course", file:"Digital product: template, guide, or toolkit", item:"Physical product", other:"Something else"};
+var up = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
+var two = function(s){ return /\band\b|\bor\b|[;&\/]/i.test(s); };
+var PROMISE = /guarante|100 ?%|\bpromise|\bnever again\b|\binstant/i, LICENSED = /counsel|therap|diagnos|\bcures?\b|legal advice|tax advice|investment advice/i;
+RISE.tool({
+  key:"mvo_blueprint", title:"MVO Blueprint Builder",
+  intro:"Your MVO is your minimum viable offer: the smallest thing you can sell that solves one real problem. Small on purpose, not small by accident.",
+  verse:["Do not despise these small beginnings.", "Zechariah 4"],
+  how:["Have your niche statement and your Identity Map close by.","Name one person, one problem, and one win. Then list only what gets them there.","Get your blueprint, plus a list of what to leave out. The Success Path Builder and Funnel Architect can pick it up from here."],
+  button:"Build my blueprint",
+  steps:[
+    {title:"One person, one problem", hint:"You can help more people later. Your first offer needs one.", fields:[
+      {id:"who", type:"text", label:"I help", ph:"For example, first time managers", req:"Say who you help."},
+      {id:"problem", type:"text", label:"who are struggling with", ph:"For example, a team that will not follow through", req:"Name the one problem."},
+      {id:"heard", type:"area", label:"How do they say it, in their own words?", hint:"Use words real people have said to you. Leave out names.", ph:"For example, I have to ask three times before anything gets done", len:600}]},
+    {title:"One win", fields:[
+      {id:"win", type:"text", label:"so they can", ph:"For example, run a weekly meeting where every task has an owner", req:"Name the one win."},
+      {id:"metric", type:"text", label:"What will you count or check?", ph:"For example, tasks finished on time each week", req:"Name one thing you can count or check."},
+      {id:"done", type:"text", label:"What will be true when they have the win?", hint:"Something you could both look at and agree on.", ph:"For example, they have run 4 meetings with the new agenda", req:"Say what finished looks like."}]},
+    {title:"How you will deliver it", fields:[
+      {id:"kind", type:"select", label:"What form does it take?", req:"Pick one. You can change it later.", options:Object.keys(FORMS).map(function(k){ return [k, FORMS[k]]; })},
+      {id:"detail", type:"text", label:"What does that look like?", ph:"For example, four 60 minute calls", req:"Describe it in a few words."},
+      {id:"skills", type:"area", label:"Which of your skills make this easy for you to deliver?", hint:"One on each line. Three is plenty. Your Identity Map has these.", ph:"For example, running meetings", len:500},
+      {id:"n", type:"num", label:"How long from start to win?", req:"Enter a number.", min:1, max:365, ph:"For example, 4"},
+      {id:"unit", type:"select", label:"Counted in", def:"weeks", req:"Pick one.", options:[["days","Days"],["weeks","Weeks"]]}]},
+    {title:"What they get", hint:"Five things at most. If it would still work without something, mark it, and we will move it to your later list.", fields:[
+      {id:"items", type:"rows", each:"Thing", start:3, max:8, req:"List at least one thing they get.", label:"What do they get?", cols:[
+        {id:"t", type:"text", label:"What is it?", req:"Name it.", ph:"For example, a one page meeting agenda", len:200},
+        {id:"why", type:"text", label:"How does it move them toward the win?", req:"Say why it is here. If you cannot, it may not belong.", ph:"For example, everybody leaves knowing who does what", len:300},
+        {id:"must", type:"select", label:"Could they get the win without it?", req:"Pick one.", options:[["need","No, they need it"],["nice","Yes, it is a nice extra"]]}]}]},
+    {title:"Name it and draw the line", fields:[
+      {id:"offer", type:"text", label:"What do you call it?", hint:"A plain working title is fine.", ph:"For example, The Follow Through Fix", len:120},
+      {id:"skip", type:"area", label:"What are you leaving out on purpose?", hint:"One on each line. This keeps the offer small when a buyer asks for just one more thing.", ph:"For example, six months of follow up coaching", len:800}]}],
+  build:function(v){
+    var keep = v.items.filter(function(x){ return x.must === "need"; }), later = v.items.filter(function(x){ return x.must === "nice"; });
+    if(!keep.length) return {error:"You marked everything as a nice extra. Mark at least one thing they really need.", field:"items"};
+    if(keep.length > 5) return {error:"You have " + keep.length + " things they need. Five is the most a first offer should carry. Combine two, or mark one as a nice extra.", field:"items"};
+    var seen = {}, twice = keep.some(function(x){ var k = RISE.bare(x.t).toLowerCase(); if(seen[k]) return true; seen[k] = 1; });
+    if(twice) return {error:"The same thing is on your list twice. Remove one.", field:"items"};
+    var days = v.n * (v.unit === "days" ? 1 : 7), time = RISE.plural(v.n, v.unit === "days" ? "day" : "week"), B = RISE.bare, name = v.offer || "My first offer";
+    var niche = "I help " + B(v.who) + " who are struggling with " + B(v.problem) + " so they can " + B(v.win) + ".";
+    var fix = [], all = [v.offer, v.win, v.metric, v.done, v.detail].concat(keep.map(function(x){ return x.t + " " + x.why; })).join(" ");
+    if(two(v.who)) fix.push('"' + B(v.who) + '" may be two groups of people. If they would not answer to the same name, pick one.');
+    if(two(v.problem)) fix.push('"' + B(v.problem) + '" may be two problems. Pick the one they would pay to fix first.');
+    if(two(v.win)) fix.push('"' + B(v.win) + '" may be two wins. Keep the one that would make them glad they paid.');
+    if(PROMISE.test(all)) fix.push("One of your answers sounds like a guarantee. You control the work you do. You do not control what they do with it. Say what they will have or be able to do instead.");
+    if(LICENSED.test(all)) fix.push("Some of your words describe work that can require a license, such as counseling or legal advice. If you hold that license, keep going. If not, change the words and the work.");
+    if(!/\d/.test(v.metric + v.done) && !/\b(one|two|three|four|five|six|seven|eight|nine|ten|every|each|all)\b/i.test(v.metric + " " + v.done)) fix.push("Nothing in your win can be counted yet. Add a number or a finished item, so you both know when you are done.");
+    if(days > 42) fix.push(up(time) + " is long for a first offer. What is the first win they could have in six weeks or less?");
+    if(v.kind === "item") fix.push("You are selling an item, so count the time from the day they order it. Include making it and shipping it.");
+    var out = later.map(function(x){ return x.t; }).concat(RISE.lines(v.skip));
+    var prompt = "Help me tighten my first small offer. Do not make it bigger.\n\n" + niche + "\nName: " + name + "\nForm: " + FORMS[v.kind] + ", " + v.detail + "\nTime: " + time + "\nHow we will know: " + v.done + (v.heard ? "\nWhat they say: " + v.heard : "") + (RISE.lines(v.skills).length ? "\nMy skills: " + RISE.lines(v.skills).join(", ") : "") + "\nWhat they get:\n" + keep.map(function(x){ return x.t + ": " + x.why; }).join("\n") + "\n\nGive me:\n1. Three names that say what it does.\n2. Anything on the list I could cut and still reach the win.\n3. The one part a buyer would find confusing.\n4. Five questions to ask real people before I build it.\n\n" + RISE.RULES;
+    return {sections:[
+      {step:"Your MVO Blueprint", title:name, blocks:[["p", niche],
+        ["h", "1. Core problem"], ["kv", [["Ideal client", up(v.who)], ["The problem", up(v.problem)], ["In their words", up(v.heard)]]],
+        ["h", "2. The single win"], ["kv", [["The win you are working toward", up(v.win)], ["What you will count or check", up(v.metric)], ["Done means", up(v.done)]]],
+        ["h", "3. Format"], ["kv", [["Type", FORMS[v.kind]], ["Details", up(v.detail)], ["What you bring", up(RISE.lines(v.skills).join(", "))]]],
+        ["h", "4. What they get"], ["table", ["", "They get", "Why it is here"], keep.map(function(x, i){ return [String(i + 1), up(x.t), up(x.why)]; }), {left:true}],
+        ["h", "5. Time to the win"], ["p", time + " from start to finish."],
+        out.length ? ["h", "Left out on purpose"] : null, out.length ? ["list", out.map(up)] : null]},
+      {title:fix.length ? "Look at this before you build" : "It is small enough to sell", screen:true, blocks:[fix.length ? ["note", "Worth a second look", fix] : ["p", "One person, one problem, one win, and " + RISE.plural(keep.length, "thing") + " to deliver. Now find out if real people want it."],
+        later.length ? ["p", "You marked " + RISE.plural(later.length, "nice extra") + ", so " + (later.length === 1 ? "it is" : "they are") + " under Left out on purpose. Save " + (later.length === 1 ? "it" : "them") + " for your Signature Offer."] : null]},
+      {title:"Before you make anything", screen:true, blocks:[["list", ["Read your blueprint out loud to one person who fits. Ask them to tell you what they think they would get.","Ask five people who fit how they handle this problem now, and what they have already spent on it.","Ask one of them to buy it before you build every piece."], "boxes"]]},
+      {title:"Your next step", screen:true, blocks:[["p", "Put these in order in the Success Path Builder. It will bring your blueprint with it on this device."], ["link", "Build my success path", "/members/success-path"], ["p", "Ready to plan how people will find it? If you have not started in Funnel Architect yet, it will bring your blueprint too."], ["link", "Plan my funnel", "/members/funnel"]]},
+      {title:"Want a second opinion?", screen:true, blocks:[["p", "Paste this into your AI. Leave out anything private."], ["prompt", prompt]]}]};
+  }
+});
+</script>
+</body>
+</html>

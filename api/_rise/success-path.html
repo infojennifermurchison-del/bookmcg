@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success Path Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Success Path Builder. Puts the MVO Blueprint in order, then checks it against the Success Path rubric. */
+var bp = function(k){ return function(){ var s = RISE.saved("mvo_blueprint"); return s && s[k] || ""; }; };
+var need = function(){ var s = RISE.saved("mvo_blueprint"); return (s && Array.isArray(s.items) ? s.items : []).filter(function(x){ return x.must !== "nice" && String(x.t || "").trim(); }).map(function(x){ return x.t.trim(); }); };
+var PROMISE = /guarante|100 ?%|\bpromise|\bnever again\b|\binstant/i;
+var up = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
+var same = function(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+RISE.tool({
+  key:"success_path", title:"Success Path Builder",
+  intro:"Turn the pieces of your offer into three to five steps a client can follow without calling you to ask what comes next.",
+  verse:["Mark out a straight path for your feet.", "Proverbs 4"],
+  how:["If you used the MVO Blueprint Builder on this device, your answers are already here. If you change your blueprint later, press Start over at the bottom to bring in the new one.","Put your pieces in order. Give every step a quick win.","Get a path you can hand to a client, plus a check against the lesson rubric."],
+  button:"Build my success path",
+  steps:[
+    {title:"Where they start and where they end", fields:[
+      {id:"who", type:"text", label:"I help", ph:"For example, first time managers", def:bp("who"), req:"Say who you help."},
+      {id:"problem", type:"text", label:"who are struggling with", ph:"For example, a team that will not follow through", def:bp("problem"), req:"Name the one problem."},
+      {id:"win", type:"text", label:"so they can", ph:"For example, run a weekly meeting where every task has an owner", def:bp("win"), req:"Name the one win."},
+      {id:"time", type:"text", label:"How long does the whole path take?", ph:"For example, 4 weeks", len:80, req:"Say how long it takes.", def:function(){ var s = RISE.saved("mvo_blueprint"); return s && s.n ? s.n + " " + (String(s.n) === "1" ? String(s.unit || "weeks").replace(/s$/, "") : s.unit || "weeks") : ""; }}]},
+    {title:"Why your way", hint:"Your Pricing Psychology worksheet has this. Do not name another business here. Name the gap.", fields:[
+      {id:"gap", type:"text", label:"What do people say is missing from other options?", ph:"For example, they get a workbook and no help using it", req:"Name one gap you have really heard or seen."},
+      {id:"diff", type:"text", label:"What do you do about it?", ph:"For example, I sit in on the first meeting and give notes", req:"Say what you do differently."}]},
+    {title:"Your steps, in order", hint:"Three to five. Start with the one that would help them most in the first few days. Your client may read this, so write to them. Say you, not they.", fields:[
+      {id:"steps", type:"rows", each:"Step", start:3, max:5, least:3, req:"A path needs at least three steps.", label:"What happens at each step?", def:function(){ var a = need().map(function(t){ return {gets:t}; }); if(!a.length) return null; while(a.length < 3) a.push({}); return a.slice(0, 5); }, cols:[
+        {id:"t", type:"text", label:"Name this step", ph:"For example, Clear the Fog", req:"Give this step a short name.", len:60},
+        {id:"gets", type:"text", label:"What do they get from you?", ph:"For example, a one page meeting agenda", req:"Say what you give them here.", len:300},
+        {id:"act", type:"text", label:"What do they do?", ph:"For example, fill in the agenda and send it to your team", req:"Give them one action.", len:300},
+        {id:"quick", type:"text", label:"What quick win will they feel?", ph:"For example, your team knows the plan before Monday", req:"Every step needs a win, even a small one.", len:300},
+        {id:"sign", type:"text", label:"How will you both know?", ph:"For example, 1 agenda sent and 3 replies back", req:"Name something you can count or see.", len:200},
+        {id:"gap", type:"select", label:"Does this step fix what is missing elsewhere?", req:"Pick one.", options:[["yes","Yes"],["no","No"]]}]}]},
+    {title:"Name your method", fields:[
+      {id:"name", type:"text", label:"What do you call it?", hint:"If you do not have a name yet, leave this blank and answer the next one.", ph:"For example, The Follow Through Method", len:100},
+      {id:"word", type:"text", label:"In two or three words, what do they walk away with?", ph:"For example, Follow Through", len:40, show:function(v){ return !String(v.name || "").trim(); }}]}],
+  build:function(v){
+    var B = RISE.bare, S = v.steps, k = S.length, cap = function(s){ return B(s).replace(/(^|\s)([a-z])/g, function(m, a, b){ return a + b.toUpperCase(); }); };
+    if(!v.name && !v.word) return {error:"Give it a name, or tell us what they walk away with and we will suggest three.", field:"word"};
+    var ideas = v.name ? [] : ["The " + cap(v.word) + " Path", "The " + cap(v.word) + " Method", "The " + ["Three", "Four", "Five"][k - 3] + " Step " + cap(v.word) + " Plan"];
+    var name = v.name || ideas[0], line = "I help " + B(v.who) + " who are struggling with " + B(v.problem) + " so they can " + B(v.win) + ".";
+    var names = S.map(function(s){ return same(s.t); }), dup = names.some(function(x, i){ return names.indexOf(x) !== i; });
+    if(dup) return {error:"Two steps have the same name. Rename one so a client can tell them apart.", field:"steps"};
+    var gave = S.map(function(s){ return same(s.gets); }), rep = S.filter(function(s, i){ return gave.indexOf(gave[i]) !== i; }), miss = need().filter(function(t){ return !gave.some(function(g){ return g.indexOf(same(t)) > -1; }); });
+    var counted = S.filter(function(s){ return /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|every|each|all)\b/i.test(s.sign); }), gaps = S.filter(function(s){ return s.gap === "yes"; }).length;
+    var vague = S.filter(function(s){ return counted.indexOf(s) < 0; }).map(function(s){ return s.t; });
+    var pr = PROMISE.test([name, v.win, v.diff].concat(S.map(function(s){ return s.t + " " + s.quick + " " + s.sign; })).join(" "));
+    var rub = [
+      ["Quick win in every step", "Ready", ""],
+      ["A sign you can count", vague.length ? "Look again" : "Ready", vague.length ? "Add a number to: " + vague.join(", ") + "." : ""],
+      ["Fixes a gap others leave", gaps >= 2 ? "Ready" : "Look again", gaps >= 2 ? "" : "Your rubric asks for at least two steps that do this. You have " + (gaps || "none") + "."],
+      ["Each piece used once", rep.length || miss.length ? "Look again" : "Ready", (rep.length ? "Listed twice: " + rep.map(function(s){ return s.gets; }).join(", ") + ". " : "") + (miss.length ? "In your blueprint but not here: " + miss.join(", ") + "." : "")],
+      ["No guarantees", pr ? "Look again" : "Ready", pr ? "One answer sounds like a promise about their results. Say what they will do or have instead." : ""],
+      ["Steps in the right order", "You decide", "Read them out loud. Could step 2 happen before step 1? Then switch them."],
+      ["Kind words for a hard moment", "You decide", "Would this sound caring to someone having a bad week?"]
+    ];
+    var list = rub.filter(function(r){ return r[1] === "Look again"; }).length;
+    var blocks = [["kv", [["Made for", up(v.who)], ["Where you are now", "Struggling with " + v.problem], ["Where we are going", "You will work toward being able to " + B(v.win)], ["How long it takes", "About " + v.time]]]];
+    S.forEach(function(s, i){ blocks.push(["h", "Step " + (i + 1) + ". " + s.t], ["kv", [["You get", up(s.gets)], ["You do", up(s.act)], ["Your quick win", up(s.quick)], ["How we will know", up(s.sign)]]]); });
+    blocks.push(["h", "What makes this different"], ["p", RISE.dot(v.diff)]);
+    var script = "If you are struggling with " + B(v.problem) + ", you may have noticed something about the help that is out there. Here is what I keep hearing: " + RISE.dot(v.gap) + " So here is what I do: " + RISE.dot(v.diff) + " I call it " + B(name) + ". It has " + ["three", "four", "five"][k - 3] + " steps: " + S.map(function(s){ return B(s.t); }).join(", ").replace(/, ([^,]*)$/, ", and $1") + ". Want to see if it fits you? Send me the word PATH.";
+    var prompt = "Help me sharpen the steps in my method. Keep my order unless something is truly in the wrong place.\n\n" + line + "\nName: " + name + "\nTime: " + v.time + "\nWhat is missing from other options: " + v.gap + "\nWhat I do about it: " + v.diff + "\n\n" + S.map(function(s, i){ return "Step " + (i + 1) + ": " + s.t + "\nThey get: " + s.gets + "\nThey do: " + s.act + "\nQuick win: " + s.quick + "\nHow we know: " + s.sign; }).join("\n\n") + "\n\nGive me:\n1. Three names for the method, each one clear about what it does.\n2. Any step that is out of order, and why.\n3. The weakest quick win, and a better one.\n4. Any sign that is hard to count, rewritten so it is easy.\n\n" + RISE.RULES;
+    return {sections:[
+      {step:"Your success path", title:name, doc:true, blocks:blocks},
+      ideas.length ? {title:"Three names to try", screen:true, blocks:[["list", ideas], ["p", "Say each one out loud. Then search it online to see if someone in your field already uses it. Type your favorite above and press the button again."]]} : null,
+      {title:"Checked against your rubric", screen:true, blocks:[["p", list ? "Fix " + RISE.plural(list, "item") + ", then press the button again." : "The parts we can check look ready. The last two need your eyes."], ["table", ["What we looked for", "Result", "What to do"], rub, {left:true}]]},
+      {title:"Say it out loud", screen:true, blocks:[["say", "Your short script", script], ["p", "Change any word you would never say to a friend."]]},
+      {title:"Your next step", screen:true, blocks:[["p", "Save your path as a PDF and keep it with your business notes. You will use it when you write your message and plan your funnel."], ["link", "Plan my funnel", "/members/funnel"]]},
+      {title:"Want a second opinion?", screen:true, blocks:[["p", "Paste this into your AI. Leave out client names."], ["prompt", prompt]]}].filter(Boolean)};
+  }
+});
+</script>
+</body>
+</html>

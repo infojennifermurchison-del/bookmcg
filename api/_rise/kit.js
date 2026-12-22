@@ -5,6 +5,7 @@
 // Field types: text, area, money, num, pct, date, select, choice, checks, rows, codes
 //   req        message shown when it is empty       show(v)  hide the field unless true
 //   min, max   limits for numbers                   def      starting value (or a function)
+//              rows: def may return a list of rows
 //   own        choice/checks: label for a "my own words" option
 // build(v, x) gets clean values (numbers as numbers, blank numbers as null) and returns
 //   {error, field}                       stop and point at a field, or
@@ -14,6 +15,7 @@
 //   blocks: ["p",text] ["h",text] ["big",label,value] ["list",items,"ol"|"boxes"]
 //           ["table",head,rows,{total:true}] ["kv",rows] ["note",title,items] ["say",label,text]
 //           ["prompt",text] or ["prompt",text,button label,message after copying] for words that are not for an AI
+//           ["link",label,href]  a button to another tool. It is never printed or copied.
 (function(){
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
@@ -35,13 +37,16 @@ function plural(n, one, many){ return n.toLocaleString("en-US") + " " + (n === 1
 function today(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function day(s, add){ var p = String(s || "").split("-").map(Number); if(p.length !== 3 || !p[0]) return ""; var d = new Date(p[0], p[1] - 1, p[2] + (add || 0)); return d.toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"}); }
 
+/* What the member already typed in another tool on this device, or null. Read only. Use it inside def. */
+function saved(key){ try { var s = JSON.parse(localStorage.getItem("rise_" + key + "_v1")); return s && s.v || null; } catch(e){ return null; } }
+
 /* Goes at the end of every prompt, so the member's AI does not make things up. */
 var RULES = "Rules:\n1. Use only what I gave you. Do not make up statistics, testimonials, results, prices, credentials, or stories.\n2. Mark every guess with (check this) so I know to confirm it with real people.\n3. If something is missing, ask me up to three questions before you start.\n4. Do not promise or guarantee results.\n5. Write in plain, warm words at a fifth grade reading level.";
 
 function tool(T){
   var KEY = "rise_" + T.key + "_v1", fields = [], byId = {}, shown = null;
   T.steps.forEach(function(s){ s.fields.forEach(function(f){ fields.push(f); byId[f.id] = f; }); });
-  function start(f){ var d = typeof f.def === "function" ? f.def() : f.def; return f.type === "rows" ? Array.from({length:f.start || 1}, function(){ return {}; }) : f.type === "checks" || f.type === "codes" ? [] : d == null ? "" : String(d); }
+  function start(f){ var d = typeof f.def === "function" ? f.def() : f.def; return f.type === "rows" ? (Array.isArray(d) && d.length ? d : Array.from({length:f.start || 1}, function(){ return {}; })) : f.type === "checks" || f.type === "codes" ? [] : d == null ? "" : String(d); }
   function blank(){ var s = {v:{}, out:false}; fields.forEach(function(f){ s.v[f.id] = start(f); }); return s; }
   var state = blank();
   try {
@@ -182,6 +187,7 @@ function tool(T){
       case "table": var n = b[3] || {}, right = function(i){ return i && !n.left ? ' class="r"' : ""; };
         return '<div class="tw"><table'+(forCopy ? ' border="1"' : "")+'>'+(b[1] ? '<thead><tr>'+b[1].map(function(c, i){ return '<th'+right(i)+'>'+esc(c)+'</th>'; }).join("")+'</tr></thead>' : "")+'<tbody>'+b[2].map(function(r, k){ return '<tr'+(n.total && k === b[2].length - 1 ? ' class="total"' : "")+'>'+r.map(function(c, i){ return '<td'+right(i)+'>'+br(c)+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
       case "note": return '<div class="note"><p class="nt">'+esc(b[1])+'</p><ul>'+b[2].map(function(x){ return '<li>'+br(x)+'</li>'; }).join("")+'</ul></div>';
+      case "link": return forCopy ? "" : '<div class="btn-row no-print"><a class="btn-quiet" style="text-align:center;text-decoration:none" href="'+esc(b[2])+'">'+esc(b[1])+'</a></div>';
       case "say": return '<p class="say"><b>'+esc(b[1])+'</b>'+br(b[2])+'</p>';
       case "prompt": return forCopy ? '<p>'+br(b[1])+'</p>' : '<div class="prompt'+(b[2] ? " full" : "")+'" tabindex="0">'+esc(b[1])+'</div><div class="btn-row no-print"><button type="button" class="btn-quiet" data-act="prompt">'+esc(b[2] || "Copy the prompt")+'</button></div><p class="msg no-print" role="status" aria-live="polite"></p>';
     }
@@ -189,6 +195,7 @@ function tool(T){
   }
   function plain(b){
     switch(b[0]){
+      case "link": return "";
       case "h": return "\n"+b[1].toUpperCase();
       case "big": return b[1]+": "+b[2];
       case "list": return b[1].map(function(x, i){ return (b[2] === "ol" ? (i + 1)+". " : b[2] === "boxes" ? "☐ " : "• ")+x; }).join("\n");
@@ -273,5 +280,5 @@ function tool(T){
   $("signOut").addEventListener("click", function(e){ e.preventDefault(); fetch("/api/rise", {method:"POST", headers:{"Content-Type":"application/json"}, body:'{"signout":true}'}).then(function(){ location.reload(); }); });
   paintForm(); if(state.out) run(false);
 }
-window.RISE = {tool:tool, money:money, pct:pct, cents:cents, lines:lines, dot:dot, bare:bare, plural:plural, today:today, day:day, RULES:RULES};
+window.RISE = {tool:tool, money:money, pct:pct, cents:cents, lines:lines, dot:dot, bare:bare, plural:plural, today:today, day:day, RULES:RULES, saved:saved};
 })();
