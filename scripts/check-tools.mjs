@@ -59,6 +59,8 @@ check("every card on the tools page has a real filter, a classroom link, and a p
   const buttons = [...home.matchAll(/data-f="([\w-]+)"/g)].map((m) => m[1]);
   let words; new Function("set", home.match(/var FILTERS=\{[\s\S]*?\};/)[0] + "set(FILTERS)")((f) => { words = f; });
   assert.deepEqual([...buttons].sort(), Object.keys(words).sort());
+  const empty = home.match(/var EMPTY=\{[\s\S]*?\n\};/)[0];
+  buttons.filter((b) => b !== "all" && !new RegExp(`data-for="[^"]*\\b${b}\\b`).test(home)).forEach((b) => assert.ok(empty.includes(`  ${b}:`), b + " has no tools and no note"));
   const cards = home.match(/<section class="tool"[\s\S]*?<\/section>/g);
   assert.equal(cards.length, (home.match(/class="cta"/g) || []).length);
   for (const c of cards) {

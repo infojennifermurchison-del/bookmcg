@@ -54,7 +54,12 @@ li{margin:0 0 6px}
 .filter button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .filter button span{font-weight:400;opacity:.8;margin-left:5px}
 .showing{margin:14px 0 0;color:var(--muted)}
-.filter [hidden],.tool[hidden]{display:none}
+.none{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+.none h2{font-size:21px;color:var(--navy)}
+.none p{margin:6px 0 12px;max-width:640px}
+.none a{color:var(--blue);font-weight:600}
+.none:not([hidden])+#tools{display:none}
+.none[hidden],.filter [hidden],.tool[hidden]{display:none}
 #tools.on{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
 #tools.on .grid{display:contents}
 #tools.on .group{display:none}
@@ -74,9 +79,10 @@ li{margin:0 0 6px}
 .foot .v{font-family:var(--display);font-weight:600;color:var(--navy)}
 @media (prefers-color-scheme:dark){
   body{background:#0F1A24;color:#E6EDF3}
-  .tool,.how,.filter,.filter button{background:#16222E;border-color:#243443}
+  .tool,.how,.none,.filter,.filter button{background:#16222E;border-color:#243443}
   .group{color:#E6EDF3}
-  .filter .lab{color:#E6EDF3}
+  .filter .lab,.none h2{color:#E6EDF3}
+  .none a{color:var(--sky)}
   .filter button{color:var(--sky);border-color:#4A6075}
   .filter button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--navy-deep)}
   .room{border-top-color:#243443}
@@ -98,7 +104,7 @@ li{margin:0 0 6px}
 <div class="lemon"></div>
 
 <main class="wrap">
-  <!-- To add a filter, add a button here and its line in FILTERS below. A button with no tools stays hidden. -->
+  <!-- To add a filter, add a button here and its line in FILTERS below. If it has no tools yet, add a line in EMPTY too. -->
   <div class="filter" id="filter" hidden>
     <div class="row" role="group" aria-labelledby="fStage"><span class="lab" id="fStage">What stage is your business in?</span>
       <button type="button" data-f="all">All tools</button>
@@ -116,6 +122,7 @@ li{margin:0 0 6px}
     </div>
     <p class="showing" id="showing" role="status"></p>
   </div>
+  <div class="none" id="none" hidden></div>
   <div id="tools">
   <h2 class="group" id="run">Run the business</h2>
   <div class="grid">
@@ -394,22 +401,28 @@ var FILTERS={
   finances:"{n} for your prices and your numbers.",
   contracts:"{n} for winning government work."
 };
+// What a member sees while a filter has no tools. It goes away by itself once a card uses that filter.
+var EMPTY={
+  expand:'<h2>Expand tools are on the way</h2><p>For now, work through the Expand lessons in the classroom.</p><a href="https://www.skool.com/the-risehigher-network-3707/classroom/a17c6fe4" target="_blank" rel="noopener">Open Increase Visibility, Community &amp; Long-Term Success</a>',
+  exit:'<h2>Exit tools are on the way</h2><p>A good first step is a business that can run without you, so start by writing down how you do things.</p><a href="/members/sop">Open the SOP Builder</a>'
+};
 (function(){
   var box=document.getElementById("tools"),cards=[].slice.call(box.querySelectorAll(".tool")),btns=[].slice.call(document.querySelectorAll("#filter button"));
   function has(c,f){return f==="all"||(" "+c.getAttribute("data-for")+" ").indexOf(" "+f+" ")>-1;}
   function count(f){return cards.filter(function(c){return has(c,f);}).length;}
   function show(f){
-    if(!Object.prototype.hasOwnProperty.call(FILTERS,f)||!count(f))f="all";
+    if(!Object.prototype.hasOwnProperty.call(FILTERS,f)||!(count(f)||EMPTY[f]))f="all";
     cards.forEach(function(c){c.hidden=!has(c,f);});
     btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.f===f));});
     box.classList.toggle("on",f!=="all");
-    var n=count(f);
-    document.getElementById("showing").textContent=FILTERS[f].replace("{n}",n+(n===1?" tool":" tools"));
+    var n=count(f),none=document.getElementById("none");
+    none.hidden=n>0;none.innerHTML=n?"":EMPTY[f];
+    document.getElementById("showing").textContent=!n?"No tools here yet.":FILTERS[f].replace("{n}",n+(n===1?" tool":" tools"));
     return f;
   }
   btns.forEach(function(b){
     var n=count(b.dataset.f),s=document.createElement("span");
-    b.hidden=!n;s.textContent=n;b.appendChild(s);
+    b.hidden=!n&&!EMPTY[b.dataset.f];if(n){s.textContent=n;b.appendChild(s);}
     b.addEventListener("click",function(){var f=show(b.dataset.f);history.replaceState(null,"",f==="all"?location.pathname:"?stage="+f);});
   });
   document.getElementById("filter").hidden=false;

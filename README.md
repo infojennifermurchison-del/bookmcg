@@ -260,8 +260,9 @@ Members filter the cards in `api/_rise/home.html` by stage (Foundation, Reach,
 Impact, Scale, Expand, Exit) or topic (Faith, Finances, Government contracts).
 A tool's filters follow the Skool classroom it is used in, and each card names
 that lesson. To add a tool, copy a card, then set `data-for` (one or more filter
-names with a space between) and its "In the classroom" line. A filter with no
-tools stays hidden and appears by itself when a card uses it. To link to one
+names with a space between) and its "In the classroom" line. Expand and
+Exit have no tools yet, so they show a short note from `EMPTY` in that file; the
+note goes away by itself when a card uses that filter. To link to one
 filter, add it to the address: `/members?stage=reach`.
 
 `node scripts/check-tools.mjs` also checks that every card has a real filter,
