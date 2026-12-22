@@ -210,6 +210,14 @@ var $ = function(id){ return document.getElementById(id); };
 var blank = function(){ return {client:"", problem:"", win:"", offer:"", proof:"", time:"", form:"", type:"", items:[{name:"", why:""}], out:null}; };
 var state = blank();
 try { var saved = JSON.parse(localStorage.getItem(KEY)); if(saved && Array.isArray(saved.items)) state = Object.assign(blank(), saved); } catch(e){}
+/* Nothing typed here yet: start from the member's MVO Blueprint if it is on this device. */
+if(!saved) try {
+  var bp = JSON.parse(localStorage.getItem("rise_mvo_blueprint_v1")).v, FORM = {one:["service","One on one"], group:["service","Group or workshop"], done:["service","Done for you"], course:["digital","Mini course"], file:["digital","Template, guide, or toolkit"], item:["physical",""], other:["",""]}[bp.kind] || ["",""];
+  state.client = bp.who || ""; state.problem = bp.problem || ""; state.win = bp.win || ""; state.offer = bp.offer || ""; state.proof = bp.done || "";
+  state.time = bp.n ? bp.n + " " + (String(bp.n) === "1" ? String(bp.unit || "weeks").replace(/s$/, "") : bp.unit || "weeks") : "";
+  state.type = FORM[0]; state.form = [FORM[1], bp.detail].filter(Boolean).join(", ").slice(0, 200);
+  state.items = (bp.items || []).filter(function(x){ return x.must !== "nice" && String(x.t || "").trim(); }).slice(0, 5).map(function(x){ return {name:x.t, why:x.why || ""}; });
+} catch(e){}
 if(!state.items.length) state.items = [{name:"", why:""}];
 var busy = false;
 

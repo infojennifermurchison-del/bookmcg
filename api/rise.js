@@ -21,7 +21,7 @@ const PAGES = {
   "funnel": ["funnel.html", "text/html; charset=utf-8"],
   "crm-setup": ["crm-setup.html", "text/html; charset=utf-8"],
   "crm-setup.pdf": ["crm-setup.pdf", "application/pdf"],
-  // These fifteen run on the shared kit and never call a server.
+  // These seventeen run on the shared kit and never call a server.
   "kit.css": ["kit.css", "text/css; charset=utf-8"],
   "kit.js": ["kit.js", "text/javascript; charset=utf-8"],
   "profit": ["profit.html", "text/html; charset=utf-8"],
@@ -38,6 +38,8 @@ const PAGES = {
   "nurture": ["nurture.html", "text/html; charset=utf-8"],
   "lead-magnet": ["lead-magnet.html", "text/html; charset=utf-8"],
   "workshop": ["workshop.html", "text/html; charset=utf-8"],
+  "mvo-blueprint": ["mvo-blueprint.html", "text/html; charset=utf-8"],
+  "success-path": ["success-path.html", "text/html; charset=utf-8"],
   "content-planner": ["content-planner.html", "text/html; charset=utf-8"],
 };
 
