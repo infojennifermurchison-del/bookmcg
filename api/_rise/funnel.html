@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funnel Architect | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Turn one problem, one audience, and one offer into a full sales funnel.">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Funnel Architect. MCG brand: navy leads, teal accents, orange is the only call to action. */
+:root{
+  --navy:#0D3B66; --teal:#00A0A8; --blue:#1D64A6; --lemon:#FFD83D;
+  --ink:#22303C; --muted:#586573; --line:#E4E9EE; --tint:#F6F8FA; --panel:#FFFFFF; --ground:#EEF2F6;
+  --display:"Poppins",-apple-system,Segoe UI,Roboto,sans-serif;
+  --body:"Source Sans 3",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  color-scheme:dark;
+  --navy:#CFE1F2; --teal:#3FC6CE; --blue:#7DB6EA;
+  --ink:#E7EDF3; --muted:#9FB0BF; --line:#2A3A49; --tint:#17222C; --panel:#1B2730; --ground:#111A22;
+}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);line-height:1.5;font-size:17px;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+
+/* masthead */
+.masthead{padding:4px 0 2px}
+.brand{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+.masthead h1{font-size:28px;color:var(--navy);margin:6px 0 4px}
+.masthead p{margin:0;color:var(--muted);font-size:15.5px}
+.howto{margin:12px 0 0;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:10px 12px;font-size:14.5px;color:var(--muted)}
+.howto b{color:var(--ink);font-family:var(--display)}
+.howto ol{margin:4px 0 4px;padding-left:20px}
+.howto li{margin:0 0 2px}
+.howto a{display:inline-block;margin-top:2px;font-weight:600}
+.lemon{height:4px;background:var(--lemon);border:0;border-radius:2px;margin:14px 0 0}
+
+/* cards and fields */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.step{font-family:var(--display);font-weight:700;color:var(--teal);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.card h2{font-size:19px;color:var(--navy);margin-bottom:4px}
+.hint{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.f{margin-top:12px}
+label,.lab{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],textarea{width:100%;font-family:var(--body);font-size:16px;line-height:1.45;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+textarea{resize:vertical;min-height:70px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.item{display:grid;grid-template-columns:1fr 1fr 32px;gap:8px;align-items:end;margin-bottom:10px}
+.item label{font-size:13px;color:var(--muted);margin-bottom:3px}
+.x{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;height:44px;padding:0}
+@media (max-width:520px){.item{grid-template-columns:1fr 32px;border-bottom:1px solid var(--line);padding-bottom:12px}.item>div:nth-child(2){grid-column:1;grid-row:2}.item .x{grid-column:2;grid-row:1}}
+.ghost-btn{font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px dashed var(--line);border-radius:10px;padding:11px 14px;width:100%;cursor:pointer}
+.ghost-btn:hover{border-color:var(--teal);color:var(--teal)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.types{grid-template-columns:1fr}}
+.types button{text-align:left;font-family:var(--body);font-size:14px;line-height:1.4;color:var(--muted);background:var(--tint);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
+.types button b{display:block;font-family:var(--display);font-size:15px;color:var(--navy)}
+.types button.on{background:#1D64A6;border-color:#1D64A6;color:#fff}
+.types button.on b{color:#fff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-primary{flex:1;min-width:200px;font-family:var(--display);font-weight:700;font-size:16px;color:#fff;background:#FF8A3D;border:0;border-radius:10px;padding:13px 16px;cursor:pointer}
+.btn-primary:hover{background:#F0731F}
+.btn-primary[disabled]{opacity:.6;cursor:wait}
+.btn-quiet{flex:1;min-width:140px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--navy);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.btn-quiet:hover{border-color:var(--teal);color:var(--teal)}
+.btn-quiet[disabled]{opacity:.6;cursor:wait}
+.msg{margin:12px 0 0;font-size:15px;font-weight:600}
+.msg:empty{display:none}
+.small{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.note{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--lemon);border-radius:10px;padding:12px 14px;margin:12px 0}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+.note ul,.note ol{margin:0;padding-left:20px}
+.note li{margin:0 0 6px}
+
+/* the answer */
+#out:focus{outline:none}
+.optn{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.optn.best{border:2px solid var(--teal)}
+.optn h3{font-size:16px;color:var(--navy)}
+.optn p{margin:6px 0 0;font-size:15.5px}
+.fit{font-size:14px;color:var(--muted)}
+.facts{margin:10px 0 0}
+.facts div{padding:8px 0;border-top:1px solid var(--line)}
+.facts dt,.k{font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--teal)}
+.facts dd{margin:0}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
+.stage header{background:#0D3B66;color:#fff;padding:11px 16px}
+.stage header .s{font-size:14px;color:#55C4E0;font-weight:600}
+.stage header h3{font-size:18px}
+.stage .in{padding:4px 16px 14px}
+.stage .in>div{padding-top:10px}
+.stage .in p{margin:1px 0 0}
+.say{background:var(--tint);border-left:4px solid var(--teal);border-radius:8px;padding:9px 12px;margin-top:4px!important}
+.say b{display:block;font-size:14px}
+.path{margin:6px 0 0;padding-left:22px}
+.path li{margin:0 0 4px}
+details{font-size:15px}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details dl{margin:8px 0 0}
+details dt{font-weight:600}
+details dd{margin:0 0 8px;color:var(--muted)}
+.foot-note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:22px;line-height:1.6}
+.foot-note .v{font-family:var(--display);color:var(--navy);font-weight:600}
+.hide{display:none!important}
+.print-only{display:none}
+@media print{
+  :root{color-scheme:light;--navy:#0D3B66;--teal:#00A0A8;--ink:#22303C;--muted:#586573;--line:#E4E9EE;--tint:#F6F8FA;--panel:#FFFFFF;--ground:#FFFFFF}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:13px}
+  .wrap{max-width:none;padding:0}
+  .no-print{display:none!important}
+  .print-only{display:block}
+  .card,.stage,.note{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="no-print" style="margin:0 0 8px;font-size:15px"><a href="/members" style="color:var(--blue);font-weight:600">Back to my tools</a></p>
+  <div class="brand">RISEhigHER Network</div>
+  <h1>Funnel Architect</h1>
+  <p>One problem, one audience, one offer. Now let's get people to it.</p>
+  <p class="print-only" id="printDate"></p>
+  <div class="howto no-print">
+    <b>How this works</b>
+    <ol>
+      <li>Have your MVO Blueprint in front of you. These are the same answers.</li>
+      <li>Choose your offer type, or let the tool help you decide.</li>
+      <li>Get all five stages: how people find you, show interest, say a small yes, buy, and send their friends.</li>
+    </ol>
+  </div>
+  <hr class="lemon">
+</header>
+
+<main>
+<form id="form" class="no-print" novalidate>
+<section class="card">
+  <div class="step">Step 1</div>
+  <h2>Who you help and with what</h2>
+  <p class="hint">One of each. If you help everybody with everything, pick the one you could talk about all day.</p>
+  <div class="f"><label for="client">Who is it for?</label><textarea id="client" maxlength="600" placeholder="For example, new moms who went back to work this year"></textarea></div>
+  <div class="f"><label for="problem">What one problem do they have?</label><textarea id="problem" maxlength="800" placeholder="For example, dinner is a scramble every night and they end up buying fast food"></textarea></div>
+</section>
+
+<section class="card">
+  <div class="step">Step 2</div>
+  <h2>Your minimum viable offer</h2>
+  <p class="hint">The smallest thing you can sell that gets them one real win.</p>
+  <div class="f"><label for="win">What single win will they get?</label><textarea id="win" maxlength="600" placeholder="For example, five dinners planned, shopped, and prepped by Sunday night"></textarea></div>
+  <div class="f"><label for="offer">What do you call it? <span class="opt">Optional</span></label><input type="text" id="offer" maxlength="400" placeholder="For example, Sunday Reset"></div>
+  <div class="f"><span class="lab">What do they get? List at least one thing.</span><div id="items"></div><button type="button" id="addItem" class="ghost-btn">Add another</button></div>
+  <div class="f"><label for="proof">How will they know it worked? <span class="opt">Optional</span></label><input type="text" id="proof" maxlength="400" placeholder="For example, no fast food for one week"></div>
+  <div class="f"><label for="time">How long until they get the win? <span class="opt">Optional</span></label><input type="text" id="time" maxlength="200" placeholder="For example, one weekend"></div>
+</section>
+
+<section class="card">
+  <div class="step">Step 3</div>
+  <h2 id="typeHead">What type of offer is it?</h2>
+  <p class="hint">This changes the funnel. Nobody needs a discovery call to buy a candle.</p>
+  <div class="types" id="types" role="group" aria-labelledby="typeHead">
+    <button type="button" data-t="service"><b>Service</b>You do it with them or for them</button>
+    <button type="button" data-t="digital"><b>Digital product</b>They use it without you there</button>
+    <button type="button" data-t="physical"><b>Physical product</b>You ship it or hand it over</button>
+    <button type="button" data-t="unsure"><b>Not sure yet</b>Compare all three for me</button>
+  </div>
+  <div class="f" id="formWrap"><label for="formIn">What form does it take? <span class="opt">Optional</span></label><input type="text" id="formIn" maxlength="200" placeholder="For example, group workshop, mini course, or gift box"></div>
+  <div class="btn-row"><button type="submit" id="go" class="btn-primary">Build my funnel</button></div>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <p class="small">When you press the button, these answers are sent to Claude, an AI from Anthropic, to write your plan. Leave out client names. AI can be wrong, so read it before you use it and bring it to your coach.</p>
+</section>
+</form>
+
+<div id="out" tabindex="-1"></div>
+</main>
+
+<p class="foot-note">
+  <span class="v">Sit down first and count the cost.</span> Luke 14<br>
+  <span class="no-print">Your answers and your funnel save on this device as you go. <a href="#" id="clear">Start over</a><br>
+  <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="#" id="signOut">Sign out</a> &nbsp;·&nbsp; </span>RISEhigHER Network by <a href="/">Murchison Consulting Group</a>
+</p>
+
+</div>
+<script>
+(function(){
+"use strict";
+var KEY = "rise_funnel_architect_v1";
+var TYPES = {service:"Service", digital:"Digital product", physical:"Physical product"};
+var STAGES = {
+  "Awareness":{sub:"Awareness (TOFU)", q:"How people find you"},
+  "Interest":{sub:"Interest (MOFU)", q:"How they show interest"},
+  "Conversion":{sub:"Conversion (Decision)", q:"How they say a small yes"},
+  "Core Offer":{sub:"Core Offer (BOFU)", q:"How they buy"},
+  "Community":{sub:"Community (Retention)", q:"How they stay and send friends"}
+};
+var TEXT = {client:"client", problem:"problem", win:"win", offer:"offer", proof:"proof", time:"time", form:"formIn"};
+var $ = function(id){ return document.getElementById(id); };
+var blank = function(){ return {client:"", problem:"", win:"", offer:"", proof:"", time:"", form:"", type:"", items:[{name:"", why:""}], out:null}; };
+var state = blank();
+try { var saved = JSON.parse(localStorage.getItem(KEY)); if(saved && Array.isArray(saved.items)) state = Object.assign(blank(), saved); } catch(e){}
+if(!state.items.length) state.items = [{name:"", why:""}];
+var busy = false;
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function answers(){
+  var a = {deliverables: state.items.filter(function(i){ return i.name.trim(); })};
+  Object.keys(TEXT).forEach(function(k){ a[k] = state[k].trim(); });
+  return a;
+}
+/* What the answer on screen was built from, so we can say when it is out of date. */
+function stamp(){ return JSON.stringify([answers(), state.type]); }
+
+function renderItems(){
+  $("items").innerHTML = state.items.map(function(it, i){
+    return '<div class="item"><div><label for="n'+i+'">Thing '+(i+1)+'</label><input type="text" id="n'+i+'" data-i="'+i+'" data-f="name" maxlength="200" value="'+esc(it.name)+'"'+(i ? '' : ' placeholder="For example, 5 recipe cards"')+'></div>'+
+      '<div><label for="w'+i+'">Why it helps, optional</label><input type="text" id="w'+i+'" data-i="'+i+'" data-f="why" maxlength="300" value="'+esc(it.why)+'"></div>'+
+      (state.items.length > 1 ? '<button type="button" class="x" data-x="'+i+'" aria-label="Remove thing '+(i+1)+'">&times;</button>' : '<span></span>')+'</div>';
+  }).join("");
+  $("addItem").classList.toggle("hide", state.items.length >= 5);
+}
+function paintType(){
+  document.querySelectorAll("#types button").forEach(function(b){ var on = b.dataset.t === state.type; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  $("formWrap").classList.toggle("hide", state.type === "unsure");
+  if(!busy) $("go").textContent = state.type === "unsure" ? "Help me choose" : "Build my funnel";
+}
+function paintStale(){ var s = $("stale"); if(s) s.classList.toggle("hide", !state.out || state.out.stamp === stamp()); }
+function changed(){ save(); paintStale(); }
+function bindForm(){
+  Object.keys(TEXT).forEach(function(k){ $(TEXT[k]).value = state[k]; });
+  renderItems(); paintType();
+}
+
+Object.keys(TEXT).forEach(function(k){ $(TEXT[k]).addEventListener("input", function(e){ state[k] = e.target.value; changed(); }); });
+$("items").addEventListener("input", function(e){ var d = e.target.dataset; if(d.f){ state.items[+d.i][d.f] = e.target.value; changed(); } });
+$("items").addEventListener("click", function(e){ var x = e.target.dataset.x; if(x != null){ state.items.splice(+x, 1); renderItems(); changed(); $("addItem").focus(); } });
+$("addItem").addEventListener("click", function(){ state.items.push({name:"", why:""}); renderItems(); save(); $("n"+(state.items.length-1)).focus(); });
+$("types").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b){ state.type = b.dataset.t; paintType(); changed(); } });
+$("form").addEventListener("submit", function(e){ e.preventDefault(); run(false); });
+
+function say(t){ $("msg").textContent = t; }
+function run(confirmed){
+  if(busy) return;
+  say("");
+  var a = answers(), need = [["client","Say who it is for."],["problem","Name the one problem."],["win","Name the single win."]];
+  for(var i = 0; i < need.length; i++) if(!a[need[i][0]]){ say(need[i][1]); $(need[i][0]).focus(); return; }
+  if(!a.deliverables.length){ say("List at least one thing they get."); $("n0").focus(); return; }
+  if(!state.type){ say("Choose an offer type, or choose Not sure yet."); document.querySelector("#types button").focus(); return; }
+  var mode = state.type === "unsure" ? "compare" : "build", mark = stamp(), type = state.type, go = $("go");
+  busy = true; go.disabled = true;
+  document.querySelectorAll("#out button").forEach(function(b){ b.disabled = true; });
+  go.textContent = mode === "compare" ? "Comparing all three..." : "Building your funnel...";
+  say(mode === "compare" ? "This can take up to a minute." : "This can take a minute or two. Keep this page open.");
+  fetch("/api/funnel-architect", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(Object.assign({mode:mode, type:type, confirmed:confirmed}, a))})
+    .then(function(r){ return r.json().catch(function(){ return {}; }); })
+    .then(function(r){
+      if(!r.ok || !r.result){ say(r.error || "Something went wrong. Your answers are saved. Try again in a minute."); return; }
+      state.out = {mode:mode, type:type, stamp:mark, result:r.result}; save(); say(""); render(true);
+    })
+    .catch(function(){ say("We could not reach the tool. Check your connection. Your answers are saved."); })
+    .then(function(){
+      busy = false; go.disabled = false; paintType();
+      document.querySelectorAll("#out button").forEach(function(b){ b.disabled = false; });
+    });
+}
+
+function metric(s){ var m = s.metric_count + (s.metric_out_of ? " out of " + s.metric_out_of : ""); return m.charAt(0).toUpperCase() + m.slice(1); }
+var STALE = '<div class="note hide no-print" id="stale"><p>You changed your answers after this was written. Press the button above to update it.</p></div>';
+
+function render(jump){
+  var o = state.out, box = $("out");
+  if(!o){ box.innerHTML = ""; return; }
+  var r = o.result, h = "";
+  if(r.fix){
+    h = '<section class="card no-print">'+STALE+'<h2>One thing before we build</h2><p class="hint">Settle this now and the whole funnel gets stronger.</p><div class="note"><ul>'+
+      r.fix.map(function(q){ return '<li>'+esc(q)+'</li>'; }).join("")+'</ul></div><p>Update your answers above and press the button again.</p>'+
+      '<div class="btn-row"><button type="button" class="btn-quiet" data-act="confirm">My answers are right, keep going</button></div></section>';
+  } else if(o.mode === "compare"){
+    h = '<section class="card no-print">'+STALE+'<h2>Your three options</h2><p>'+esc(r.why)+'</p>'+
+      r.options.map(function(p){
+        var best = p.type === r.recommended;
+        return '<div class="optn'+(best ? ' best' : '')+'"><h3>'+TYPES[p.type]+'</h3><div class="fit">Fit: '+esc(p.fit)+(best ? '. This is our pick.' : '')+'</div>'+
+          '<p><span class="k">How it delivers the win</span><br>'+esc(p.how)+'</p><p><span class="k">What it takes from you</span><br>'+esc(p.takes)+'</p>'+
+          '<div class="btn-row"><button type="button" class="btn-quiet" data-pick="'+p.type+'">Build it as a '+TYPES[p.type].toLowerCase()+'</button></div></div>';
+      }).join("")+'<p class="small">You know your life and your customers better than any tool. The choice is yours.</p></section>';
+  } else {
+    var c = r.community_scripts;
+    h = '<section class="card">'+STALE+'<div class="step">Phase 1</div><h2>What you are building on</h2><dl class="facts">'+
+      [["Core problem",r.problem],["Single win",r.win],["MVO format",r.format],["Ideal client",r.client],["Offer type",TYPES[o.type]+". "+r.type_note]].map(function(f){ return '<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>'; }).join("")+'</dl></section>'+
+      '<section class="card"><div class="step">Phase 2</div><h2>Your funnel in one look</h2><p class="hint">Each action leads to the next one.</p><ol class="path">'+
+      r.stages.map(function(s){ return '<li><b>'+esc(s.stage)+':</b> '+esc(s.next_action)+'</li>'; }).join("")+'</ol></section>'+
+      r.stages.map(function(s){
+        var m = STAGES[s.stage];
+        var words = s.stage === "Community"
+          ? '<p class="say"><b>The invite</b>'+esc(c.invite)+'</p><p class="say"><b>The review request</b>'+esc(c.review)+'</p><p class="say"><b>The referral request</b>'+esc(c.referral)+'</p>'
+          : '<p class="say">'+esc(s.say)+'</p>';
+        return '<section class="stage"><header><div class="s">'+m.sub+'. '+m.q+'</div><h3>'+esc(s.name)+'</h3></header><div class="in">'+
+          '<div><span class="k">The tool or service</span><p>'+esc(s.tool)+'</p></div>'+
+          '<div><span class="k">What they are thinking</span><p>'+esc(s.psychology)+'</p></div>'+
+          '<div><span class="k">What you say</span>'+words+'</div>'+
+          '<div><span class="k">Next action</span><p>'+esc(s.next_action)+'</p></div>'+
+          '<div><span class="k">What to count</span><p>'+esc(metric(s))+'</p></div></div></section>';
+      }).join("")+
+      '<section class="card"><h2>Before you launch</h2>'+(r.before_launch.length ? '<div class="note"><ol>'+r.before_launch.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("")+'</ol></div>' : '')+
+      '<p>Count each stage for your first 30 days. That is your number to beat. Fill in anything marked [ADD PRICE], [ADD PROOF], or [ADD LINK] before you post.</p>'+
+      '<div class="btn-row no-print"><button type="button" class="btn-quiet" data-act="copy">Copy my funnel</button><button type="button" class="btn-quiet" data-act="pdf">Save as PDF</button></div>'+
+      '<p class="msg no-print" id="copyMsg" role="status" aria-live="polite"></p><p class="small">Written by AI from your answers. Read it in your own voice and bring it to your coach.</p></section>'+
+      '<section class="card no-print"><details><summary>What the words mean</summary><dl>'+DEFS.map(function(d){ return '<dt>'+d[0]+'</dt><dd>'+d[1]+'</dd>'; }).join("")+'</dl></details></section>';
+  }
+  box.innerHTML = h; paintStale();
+  if(jump){ box.focus({preventScroll:true}); box.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); }
+}
+var DEFS = [
+  ["Funnel stage","Where the person is on the way from stranger to fan."],
+  ["Strategy name","The angle used to grab attention."],
+  ["The tool or service","The real thing you provide at that stage."],
+  ["What they are thinking","Also called sales psychology. It is why your help matters to them right now."],
+  ["What you say","The words that move them to the next step."],
+  ["What to count","The number that shows if the stage is working or needs repair."]
+];
+
+/* Copies as real tables, so it pastes cleanly into the Google Doc worksheet. */
+function copyParts(){
+  var o = state.out, r = o.result, c = r.community_scripts;
+  var p1 = [["Core Problem","Single Win","MVO Format"],[r.problem, r.win, r.format]];
+  var p2 = [["Funnel Stage","Strategy Name","The Tool / Service","Sales Psychology","The Communication","The Metric (Your Success)"]].concat(r.stages.map(function(s){
+    return [STAGES[s.stage].sub, s.name, s.tool, s.psychology, s.stage === "Community" ? "Invite: "+c.invite+"\nReview: "+c.review+"\nReferral: "+c.referral : s.say, metric(s)];
+  }));
+  var table = function(rows){ return '<table border="1">'+rows.map(function(row, i){ return '<tr>'+row.map(function(x){ var t = esc(x).replace(/\n/g,"<br>"); return i ? '<td>'+t+'</td>' : '<th>'+t+'</th>'; }).join("")+'</tr>'; }).join("")+'</table>'; };
+  var about = ["Ideal Client: "+r.client, "Offer Type: "+TYPES[o.type]], path = "The path: "+r.stages.map(function(s){ return s.next_action; }).join(" > ");
+  var html = '<h2>Phase 1</h2>'+table(p1)+about.map(function(x){ return '<p>'+esc(x)+'</p>'; }).join("")+'<h2>Phase 2: Sales Funnel Strategy Board</h2>'+table(p2)+'<p>'+esc(path)+'</p>'+
+    (r.before_launch.length ? '<h2>Before You Launch</h2><ol>'+r.before_launch.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("")+'</ol>' : '');
+  var plain = ["PHASE 1"].concat(p1[0].map(function(k, i){ return k+": "+p1[1][i]; }), about, ["", "PHASE 2: SALES FUNNEL STRATEGY BOARD"]);
+  p2.slice(1).forEach(function(row){ plain.push(""); row.forEach(function(x, i){ plain.push(p2[0][i]+": "+x); }); });
+  plain.push("", path);
+  if(r.before_launch.length) plain = plain.concat(["", "BEFORE YOU LAUNCH"], r.before_launch.map(function(b, i){ return (i+1)+". "+b; }));
+  return {html:html, plain:plain.join("\n")};
+}
+function copy(){
+  var p = copyParts(), done = function(){ $("copyMsg").textContent = "Copied. Paste it into your worksheet or a new Google Doc."; };
+  var plain = function(){ return navigator.clipboard.writeText(p.plain); };
+  var go;
+  try { go = navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([p.html],{type:"text/html"}), "text/plain":new Blob([p.plain],{type:"text/plain"})})]).catch(plain); }
+  catch(e){ go = navigator.clipboard ? plain() : Promise.reject(); }
+  go.then(done, function(){ $("copyMsg").textContent = "Your browser blocked the copy. Use Save as PDF instead."; });
+}
+
+$("out").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b || busy) return;
+  if(b.dataset.pick){ state.type = b.dataset.pick; paintType(); save(); $("go").scrollIntoView({block:"center"}); run(false); }
+  else if(b.dataset.act === "confirm"){ $("go").scrollIntoView({block:"center"}); run(true); }
+  else if(b.dataset.act === "copy") copy();
+  else if(b.dataset.act === "pdf"){ $("printDate").textContent = new Date().toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"}); window.print(); }
+});
+/* Two taps to start over, so a stray thumb does not erase the work. */
+$("clear").addEventListener("click", function(e){
+  e.preventDefault(); var l = $("clear");
+  if(l.dataset.sure){ delete l.dataset.sure; l.textContent = "Start over"; state = blank(); save(); say(""); bindForm(); render(); window.scrollTo(0, 0); }
+  else { l.dataset.sure = "1"; l.textContent = "Tap again to erase everything here"; setTimeout(function(){ if(l.dataset.sure){ delete l.dataset.sure; l.textContent = "Start over"; } }, 5000); }
+});
+$("signOut").addEventListener("click", function(e){ e.preventDefault(); fetch("/api/rise", {method:"POST", headers:{"Content-Type":"application/json"}, body:'{"signout":true}'}).then(function(){ location.reload(); }); });
+bindForm(); render();
+})();
+</script>
+</body>
+</html>

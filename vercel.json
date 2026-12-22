@@ -74,6 +74,11 @@
       "permanent": false
     },
     {
+      "source": "/funnel",
+      "destination": "/members/funnel",
+      "permanent": false
+    },
+    {
       "source": "/rise",
       "destination": "/members",
       "permanent": false
@@ -97,6 +102,9 @@
     },
     "api/capacity-review.js": {
       "maxDuration": 120
+    },
+    "api/funnel-architect.js": {
+      "maxDuration": 180
     },
     "api/rise.js": {
       "maxDuration": 10,
