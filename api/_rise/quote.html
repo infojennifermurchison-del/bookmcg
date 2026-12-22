@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Quote Builder. For the owner to fill out and send. Prices are never something the client can slide. */
+var m = RISE.money;
+RISE.tool({
+  key:"quote", title:"Quote Builder",
+  intro:"Send a clean quote the same day they ask.",
+  verse:["Let your yes be yes.", "Matthew 5"],
+  how:["Fill in your business and your client.","Add each thing you will do, with your price.","Save it as a PDF or copy it into an email. Your client only sees the quote."],
+  button:"Make my quote", small:"Your answers stay on this device. Sending the quote is up to you.",
+  steps:[
+    {title:"Who it is from", fields:[
+      {id:"biz", type:"text", label:"Your business name", req:"Enter your business name.", len:120},
+      {id:"contact", type:"text", label:"How they can reach you", ph:"Email or phone", req:"Enter an email or phone number.", len:160}]},
+    {title:"Who it is for", fields:[
+      {id:"client", type:"text", label:"Client name", req:"Enter the client's name.", len:120},
+      {id:"job", type:"text", label:"What is the project?", ph:"For example, spring open house photos", len:160},
+      {id:"date", type:"date", label:"Quote date", def:RISE.today, req:"Pick a date."},
+      {id:"good", type:"num", label:"Good for how many days?", def:"14", req:"Enter the number of days.", min:1, max:365, unit:"days"}]},
+    {title:"What they are paying for", fields:[
+      {id:"items", type:"rows", each:"Item", max:12, req:"Add at least one item.", label:"Items", cols:[
+        {id:"name", type:"text", label:"What is it?", req:"Name this item.", len:160},
+        {id:"unit", type:"select", label:"How do you charge?", req:"Pick how you charge.", options:[["flat","One flat price"],["hour","By the hour"],["each","For each one"]]},
+        {id:"price", type:"money", label:"Your price", req:"Enter a price. We never guess one for you.", min:0},
+        {id:"qty", type:"num", label:"How many hours or how many? Blank counts as 1", min:0.01}]},
+      {id:"tax", type:"pct", label:"Sales tax", hint:"Only if you collect it on this. Ask your tax person if you are not sure.", min:0, max:20}]},
+    {title:"The terms", fields:[
+      {id:"dep", type:"pct", label:"Deposit to get started", min:0, max:100},
+      {id:"incl", type:"area", label:"What is not included", hint:"One on each line. This is where hard feelings come from later.", ph:"For example, travel over 30 miles"},
+      {id:"terms", type:"area", label:"Anything else they need to know", ph:"For example, balance is due the day of the event"},
+      {id:"yes", type:"text", label:"How do they say yes?", ph:"For example, reply YES and I will send the invoice", len:200}]}],
+  build:function(v){
+    var sub = 0, rows = v.items.map(function(i){
+      var q = i.unit === "flat" ? 1 : i.qty || 1, t = RISE.cents(i.price * q); sub = RISE.cents(sub + t);
+      return [i.name, i.unit === "flat" ? "Flat price" : i.unit === "hour" ? RISE.plural(q, "hour") + " at " + m(i.price) : q.toLocaleString("en-US") + " at " + m(i.price), m(t)];
+    });
+    if(sub <= 0) return {field:"items", error:"The total is 0. Add a price to at least one item."};
+    var tax = RISE.cents(sub * (v.tax || 0) / 100), total = RISE.cents(sub + tax);
+    if(tax) rows.push(["Subtotal", "", m(sub)], ["Sales tax", v.tax + "%", m(tax)]);
+    rows.push(["Total", "", m(total)]);
+    var dep = v.dep ? RISE.cents(total * v.dep / 100) : 0, out = RISE.lines(v.incl);
+    return {sections:[{title:"Quote from " + v.biz, doc:true, blocks:[
+      ["kv", [["For", v.client], ["Project", v.job], ["Date", RISE.day(v.date)], ["Good through", RISE.day(v.date, Math.round(v.good))]]],
+      ["table", ["What you get", "How it adds up", "Amount"], rows, {total:true}],
+      dep ? ["kv", [["Deposit to get started", m(dep)], ["Balance after that", m(RISE.cents(total - dep))]]] : null,
+      out.length ? ["h", "Not included"] : null, out.length ? ["list", out] : null,
+      v.terms ? ["h", "Good to know"] : null, v.terms ? ["p", v.terms] : null,
+      ["h", "Next step"], ["p", (v.yes ? RISE.dot(v.yes) + "\n" : "") + "Questions? " + v.contact]]}]};
+  }
+});
+</script>
+</body>
+</html>

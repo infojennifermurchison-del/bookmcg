@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebook Prompt Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Ebook Prompt Builder. One chapter for each problem, and the word counts always add up. */
+var many = RISE.plural;
+RISE.tool({
+  key:"ebook", title:"Ebook Prompt Builder",
+  intro:"Get the prompts that help your AI write your book, with your knowledge in it.",
+  verse:["Write it plainly.", "Habakkuk 2"],
+  how:["Say who the book is for and what it helps them do.","List each problem and how you would solve it. Each one becomes a chapter.","Copy two prompts: one for the outline, and one to write each chapter."],
+  button:"Build my prompts",
+  steps:[
+    {title:"The book", fields:[
+      {id:"kind", type:"select", label:"What are you making?", req:"Pick one.", options:[["ebook","Ebook. It teaches, with stories and examples."],["guide","Guide. It is mostly steps and checklists."]]},
+      {id:"title", type:"text", label:"Working title", ph:"You can leave this blank and ask for ideas", len:200},
+      {id:"topic", type:"area", label:"What is it about?", ph:"For example, planning a first family reunion", req:"Say what it is about."},
+      {id:"who", type:"area", label:"Who is it for?", ph:"For example, the cousin who always ends up in charge", req:"Say who it is for."},
+      {id:"win", type:"area", label:"What will they be able to do when they finish?", req:"Name the one thing they will be able to do."}]},
+    {title:"The chapters", hint:"Three to seven is a book people finish.", fields:[
+      {id:"ch", type:"rows", each:"Chapter", start:3, max:10, least:3, req:"Add at least three problems.", label:"Problems you solve", cols:[
+        {id:"p", type:"text", label:"The problem", req:"Name the problem.", len:300},
+        {id:"s", type:"area", label:"How you solve it", req:"Say how you solve it. A few words is fine.", len:800}]},
+      {id:"len", type:"select", label:"How long should each chapter be?", def:"600", req:"Pick a length.", options:[["400","Short, about 400 words"],["600","Medium, about 600 words"],["1000","Long, about 1,000 words"]]}]},
+    {title:"Your voice", fields:[
+      {id:"tone", type:"checks", label:"How should it sound?", options:["Practical","Funny","Like a teacher","Like a friend talking","Encouraging","Rooted in faith"], own:"Something else"},
+      {id:"you", type:"area", label:"Your true stories and experience with this", hint:"This is what makes it yours. Without it, it will read like everybody else's.", len:3000}]}],
+  build:function(v){
+    var n = v.ch.length, w = Number(v.len), total = n * w + 400, it = v.kind === "guide" ? "guide" : "ebook", part = v.kind === "guide" ? "section" : "chapter", tone = v.tone.length ? v.tone.join(", ").toLowerCase() : "warm and practical";
+    var about = "Topic: " + v.topic + "\nReader: " + v.who + "\nWhen they finish, they can: " + v.win + "\nTone: " + tone + (v.you ? "\n\nMy real experience, the only personal stories you may use:\n" + v.you : "\n\nI did not give you a personal story. Where one would help, write [ADD MY STORY] and tell me what kind.");
+    var one = "Help me plan a short " + it + (v.title ? ' called "' + v.title + '"' : "") + ".\n\n" + about + "\n\nThe " + n + " " + part + "s, in this order unless you can tell me why another order is better:\n" + v.ch.map(function(c, i){ return (i + 1) + ". Problem: " + c.p + "\n   Solution: " + c.s; }).join("\n") +
+      "\n\nWrite the outline only. Do not write the " + it + " yet. Give me:\n1. " + (v.title ? "Two other title ideas, in case one is clearer." : "Five title ideas that say what the reader will get.") + "\n2. A one paragraph opening that says who this is for and what they will be able to do.\n3. For each " + part + ": a title, the one point it makes, " + (it === "guide" ? "the steps in order, and a checklist" : "an example, and one thing to do before moving on") + ".\n4. A one page worksheet that goes with it.\n\nThe finished " + it + " should be about " + total.toLocaleString("en-US") + " words: " + n + " " + part + "s of about " + w.toLocaleString("en-US") + " words each, plus about 400 words for the opening and closing.\n\n" + RISE.RULES + "\n6. If the topic touches health, money, or the law, keep it general, tell me which facts to check, and remind the reader to talk to a professional.";
+    var two = "The outline is approved. Write " + part + " 1 now, about " + w.toLocaleString("en-US") + " words. Follow the outline and the rules I gave you. Stop when it is done and ask me what to change. Do not start " + part + " 2 until I say go.";
+    var notes = [];
+    if(n > 7) notes.push("You have " + n + " " + part + "s. That may be two books. Ask yourself which ones the reader needs first.");
+    if(!v.you) notes.push("You did not add a true story. Add one or two before you publish, or it will sound like everyone else's.");
+    notes.push("Read every word before you sell it. Your name is on the cover, not the AI's.");
+    return {sections:[{step:"Prompt 1", title:"Get the outline", blocks:[["p", "This makes a plan for about " + total.toLocaleString("en-US") + " words in " + many(n, part) + ". Fix the outline before you write anything."], ["prompt", one]]},
+      {step:"Prompt 2", title:"Write it one " + part + " at a time", blocks:[["p", "Use this in the same chat, after you approve the outline. Change the number each time."], ["prompt", two], ["note", "Before you publish", notes]]}]};
+  }
+});
+</script>
+</body>
+</html>

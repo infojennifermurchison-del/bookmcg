@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Price Calculator | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Product Price Calculator. price = (costs + flat fee) / (1 - fees - margin), rounded up to the cent. */
+var m = RISE.money, pct = RISE.pct, up = function(n){ return Math.ceil(n * 100 - 1e-6) / 100; };
+RISE.tool({
+  key:"product_price", title:"Product Price Calculator",
+  intro:"Set a price that pays for the product, the shipping, the fees, and you.",
+  verse:["Honest scales and accurate weights.", "Proverbs 11"],
+  how:["Have your receipts for materials and shipping close by.","Enter what one unit really costs you, your time included.","Get your price, your lowest safe price, and a check on what you charge now."],
+  button:"Find my price",
+  steps:[
+    {title:"What one unit costs you", fields:[
+      {id:"name", type:"text", label:"What is the product?", ph:"For example, 8 oz candle", len:80},
+      {id:"mat", type:"money", label:"Materials and packaging for one", req:"Enter your cost for one unit.", min:0},
+      {id:"rate", type:"money", label:"What an hour of work is worth", hint:"What you pay a helper, or what you would have to pay someone to do your part.", req:"Enter an hourly amount. If you buy it ready to sell, enter 0.", min:0},
+      {id:"uph", type:"num", label:"How many you finish in one hour", hint:"Count making, packing, and labeling.", req:"Enter how many you finish in an hour. If you buy it ready to sell, enter 1.", min:0.01, low:"This needs to be more than 0. If one takes you two hours, enter 0.5."},
+      {id:"over", type:"money", label:"Share of your other bills for one unit", hint:"Monthly bills like software, booth fees, and ads, divided by how many you sell in a month.", min:0},
+      {id:"ship", type:"money", label:"Shipping you pay for one order", hint:"Postage, box, and tape. Enter 0 if the customer pays for shipping or picks it up.", req:"Enter your shipping cost, or 0.", min:0}]},
+    {title:"Fees and profit", hint:"The fees change by company. Check yours and change these if they are different.", fields:[
+      {id:"fee", type:"pct", label:"Card fee, percent", def:"2.9", req:"Enter your card fee, or 0.", min:0, max:50},
+      {id:"flat", type:"money", label:"Card fee, flat amount per sale", def:"0.30", req:"Enter the flat fee, or 0.", min:0},
+      {id:"mkt", type:"pct", label:"Marketplace fee, percent", hint:"What a site like Etsy, Amazon, or TikTok Shop takes from each sale. If their fee already includes the card fee, set the card fees above to 0.", def:"0", req:"Enter the marketplace fee, or 0.", min:0, max:90},
+      {id:"margin", type:"pct", label:"Profit you want to keep from each sale", def:"40", req:"Enter the profit percent you want.", min:0, max:95}]},
+    {title:"Check yourself", fields:[
+      {id:"now", type:"money", label:"What you charge now", min:0.01, low:"Leave this blank if you do not have a price yet."},
+      {id:"batch", type:"num", label:"How many are in your next batch", min:1},
+      {id:"disc", type:"pct", label:"Discount stores ask for, if you sell wholesale", hint:"Ask the store what they expect. Leave it blank if you do not sell to stores.", min:0, max:95}]}],
+  build:function(v){
+    var labor = v.rate / v.uph, unit = v.mat + labor + (v.over || 0), cost = unit + v.ship, f = (v.fee + v.mkt) / 100, keep = v.margin / 100;
+    if(cost <= 0) return {field:"mat", error:"All of your costs are 0. Enter at least one real cost so we have something to price."};
+    if(1 - f - keep < 0.02) return {field:"margin", error:"Fees and profit together take up the whole price, so no price can work. Lower the profit percent to " + Math.max(0, Math.floor(95 - f * 100)) + " or less."};
+    var price = up((cost + v.flat) / (1 - f - keep)), floor = up((cost + v.flat) / (1 - f));
+    var profit = function(p){ return p - p * f - v.flat - cost; }, got = profit(price), S = [], notes = [];
+    if(got <= 0.005) notes.push("At 0 percent profit, this price only breaks even.");
+    S.push({step:"Your price", title:v.name || "Your product", blocks:[["big", "Charge at least", m(price)],
+      ["p", "You keep " + m(got) + " from each sale after every cost and fee. That is " + pct(got / price * 100) + " of the price."],
+      ["kv", [["Lowest price before you lose money", m(floor) + ". Any sale or coupon that goes under this costs you."]]], notes.length ? ["note", "Watch this", notes] : null]});
+    var rows = [["Materials and packaging", m(v.mat)], ["Time (" + m(v.rate) + " an hour, " + v.uph + " an hour)", m(labor)]];
+    if(v.over) rows.push(["Share of other bills", m(v.over)]);
+    rows.push(["Shipping you pay", m(v.ship)], ["Card and marketplace fees", m(price * f + v.flat)], ["Your profit", m(got)], ["Price", m(price)]);
+    S.push({title:"Where the money goes", blocks:[["table", ["One sale", "Amount"], rows, {total:true}]]});
+    if(v.now){
+      var n = profit(v.now), d = price - v.now;
+      S.push({title:"What you charge now", blocks:[["p", n < -0.005 ? "At " + m(v.now) + " you lose " + m(n) + " on every sale. The more you sell, the more it costs you." : "At " + m(v.now) + " you keep " + m(n) + " a sale, or " + pct(Math.max(0, n) / v.now * 100) + "."],
+        ["p", d > 0.005 ? "To keep the profit you asked for, your price would go up " + m(d) + "." : "Your price already gives you the profit you asked for. Leave it alone."]]});
+    }
+    if(v.batch) S.push({title:"Your next batch of " + v.batch.toLocaleString("en-US"), blocks:[["table", ["If you sell all of them", "Total"], [["Hours of work", RISE.plural(Math.round(v.batch / v.uph * 10) / 10, "hour")], ["Money you need for materials", m(v.mat * v.batch)], ["Sales", m(price * v.batch)], ["Profit", m(got * v.batch)]]]]});
+    if(v.disc != null){
+      var w = RISE.cents(price * (1 - v.disc / 100)), wp = w - unit;
+      S.push({title:"Selling to stores", blocks:[["kv", [["Your store price", m(w) + " at " + pct(v.disc) + " off"], ["What you keep on each one", wp < -0.005 ? "Nothing. You lose " + m(wp) + "." : m(wp) + ", or " + pct(w ? Math.max(0, wp) / w * 100 : 0)]]],
+        ["p", "This counts materials, your time, and your share of other bills. It assumes the store pays the shipping and pays you by check or bank transfer, so there is no card fee."],
+        wp / (w || 1) < 0.1 ? ["note", "Think before you say yes", ["Stores are not worth it at this price. You would need a store price above " + m(up(unit)) + " just to break even.", "You can lower your cost to make it, raise your regular price, or stay out of stores for now."]] : null]});
+    }
+    return {sections:S};
+  }
+});
+</script>
+</body>
+</html>

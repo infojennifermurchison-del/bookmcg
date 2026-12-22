@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOP Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* SOP Builder. Writes the finished document here. The AI prompt is an optional second look. */
+RISE.tool({
+  key:"sop", title:"SOP Builder",
+  intro:"Write it down once, so you can stop being the only one who knows how.",
+  verse:["Done properly and in order.", "1 Corinthians 14"],
+  how:["Pick one thing you do over and over.","Write the steps the way you would tell a new helper on day one.","Save the finished SOP as a PDF, or copy it into a Google Doc. SOP means standard operating procedure."],
+  button:"Write my SOP",
+  steps:[
+    {title:"The basics", fields:[
+      {id:"biz", type:"text", label:"Your business name", req:"Enter your business name.", len:120},
+      {id:"title", type:"text", label:"What process is this?", ph:"For example, welcoming a new client", req:"Name the process.", len:140},
+      {id:"why", type:"area", label:"Why does it matter?", hint:"What goes right when this is done well?", req:"Say why this process matters."},
+      {id:"who", type:"text", label:"Who does it?", ph:"For example, me, my assistant", req:"Say who does it.", len:160},
+      {id:"when", type:"text", label:"What tells them to start?", ph:"For example, a new client pays the invoice", req:"Say what kicks it off.", len:200},
+      {id:"time", type:"text", label:"How long should it take?", ph:"For example, 20 minutes, within one day of payment", len:160}]},
+    {title:"The steps", hint:"One action in each step. If a step has the word and in it, it may be two steps.", fields:[
+      {id:"steps", type:"rows", each:"Step", start:3, max:25, least:2, req:"Add at least two steps.", label:"Steps", cols:[
+        {id:"do", type:"text", label:"Do this", req:"Say what to do in this step.", len:300},
+        {id:"how", type:"text", label:"Where, how, or a link", len:400}]}]},
+    {title:"So it gets done right", fields:[
+      {id:"tools", type:"area", label:"Tools, logins, and templates they need", hint:"One on each line. Name the login, but never write a password here.", ph:"For example, Google Calendar"},
+      {id:"done", type:"area", label:"How do they know it is done right?", hint:"One check on each line.", req:"Give at least one way to check the work.", ph:"For example, the client has a date on the calendar"},
+      {id:"risk", type:"area", label:"What usually goes wrong, and what to do", hint:"One on each line."},
+      {id:"stuck", type:"text", label:"Who do they ask when they are stuck?", len:160}]},
+    {title:"Keep it current", fields:[
+      {id:"store", type:"text", label:"Where will this live?", ph:"For example, Google Drive, SOP folder", len:200},
+      {id:"ver", type:"text", label:"Version", def:"1", len:20},
+      {id:"date", type:"date", label:"Date", def:RISE.today, req:"Pick a date."}]}],
+  build:function(v){
+    var tools = RISE.lines(v.tools), risk = RISE.lines(v.risk), step = v.steps.map(function(s){ return RISE.dot(s.do) + (s.how ? "\n" + s.how : ""); }), blocks = [
+      ["p", v.biz], ["kv", [["Why we do this", v.why], ["Who does it", v.who], ["Start when", v.when], ["Time", v.time], ["If you get stuck, ask", v.stuck]]]];
+    if(tools.length) blocks.push(["h", "What you need"], ["list", tools]);
+    blocks.push(["h", "Steps"], ["list", step, "ol"], ["h", "Check before you call it done"], ["list", RISE.lines(v.done), "boxes"]);
+    if(risk.length) blocks.push(["h", "What can go wrong"], ["list", risk]);
+    blocks.push(["kv", [["Kept in", v.store], ["Version", [v.ver, RISE.day(v.date)].filter(Boolean).join(", ")], ["Look at this again by", RISE.day(v.date, 180)]]]);
+    var text = "Here is a standard operating procedure for my small business. Read it like a new helper on the first day.\n\nProcess: " + v.title + "\nWhy it matters: " + v.why + "\nWho does it: " + v.who + "\nStarts when: " + v.when + "\n\nSteps:\n" + v.steps.map(function(s, i){ return (i + 1) + ". " + s.do + (s.how ? " (" + s.how + ")" : ""); }).join("\n") + "\n\nDone right means:\n" + v.done + (v.risk ? "\n\nWhat goes wrong:\n" + v.risk : "") + "\n\nTell me:\n1. Any step where you would have to stop and ask a question.\n2. Any step that is missing or out of order.\n3. Any step a tool could do for us.\nThen rewrite only the steps that need it.\n\n" + RISE.RULES;
+    return {sections:[{title:v.title, doc:true, blocks:blocks},
+      {title:"Test it before you trust it", screen:true, blocks:[["p", "Hand it to someone and watch without talking. Wherever they stop, fix that step. If nobody is around, paste this into your AI and let it play the new helper."], ["prompt", text]]}]};
+  }
+});
+</script>
+</body>
+</html>

@@ -44,6 +44,10 @@ li{margin:0 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px}
 .links a{color:var(--blue);font-weight:600}
 .soon{font-size:14px;color:var(--muted);margin:10px 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:600;font-size:15.5px;color:var(--blue);text-decoration:none}
+.jump a:hover{border-color:var(--teal)}
+.group{font-size:22px;color:var(--navy);margin:32px 0 14px;scroll-margin-top:14px}
 .how{margin-top:24px;background:var(--white);border:1px solid var(--line);border-top:5px solid var(--lemon);border-radius:16px;padding:18px 20px}
 .how h3{color:var(--navy);font-size:17px;margin:0 0 6px}
 .how p{margin:0}
@@ -52,7 +56,9 @@ li{margin:0 0 6px}
 .foot .v{font-family:var(--display);font-weight:600;color:var(--navy)}
 @media (prefers-color-scheme:dark){
   body{background:#0F1A24;color:#E6EDF3}
-  .tool,.how{background:#16222E;border-color:#243443}
+  .tool,.how,.jump a{background:#16222E;border-color:#243443}
+  .group{color:#E6EDF3}
+  .jump a{color:var(--sky)}
   .how{border-top-color:var(--lemon)}
   .tool h2,.tool h3,.how h3,.foot .v{color:#E6EDF3}
   .links a,.foot a{color:var(--sky)}
@@ -69,6 +75,8 @@ li{margin:0 0 6px}
 <div class="lemon"></div>
 
 <main class="wrap">
+  <nav class="jump" aria-label="Find a tool"><a href="#run">Run the business</a><a href="#people">Know your people</a><a href="#prices">Price it and know your numbers</a><a href="#build">Build it and hand it off</a><a href="#contracts">Win government work</a></nav>
+  <h2 class="group" id="run">Run the business</h2>
   <div class="grid">
 
     <section class="tool">
@@ -147,6 +155,190 @@ li{margin:0 0 6px}
       </div>
     </section>
 
+  </div>
+
+  <h2 class="group" id="people">Know your people</h2>
+  <div class="grid">
+    <section class="tool">
+      <div class="bar" style="background:var(--navy)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Pick your lane</div>
+        <h2>Niche Finder</h2>
+        <p class="what">Look back at what you have lived, learned, and been thanked for. Score up to three ideas on real proof, then follow a four week plan to test the best one.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You have too many ideas, or none.</li>
+          <li>You keep changing who you help.</li>
+        </ul>
+        <a class="cta" href="/members/niche">Find my niche</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:var(--teal-door)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">For services and coaching</div>
+        <h2>Ideal Client Finder</h2>
+        <p class="what">Get one clear sentence about who you serve, a snapshot of what they want, and three questions to ask real people.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You say you help everybody.</li>
+          <li>Your posts get likes but no messages.</li>
+        </ul>
+        <a class="cta" href="/members/ideal-client">Find my client</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:var(--blue)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">For products</div>
+        <h2>Ideal Customer Finder</h2>
+        <p class="what">Find out who buys what you sell and why. It covers handmade, digital, and everyday products.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You are not sure who to film for.</li>
+          <li>People look but do not buy.</li>
+        </ul>
+        <a class="cta" href="/members/ideal-customer">Find my customer</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:#A85618"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Sound like yourself</div>
+        <h2>Founder Identity Quiz</h2>
+        <p class="what">Six quick questions show how you naturally lead, what to post this week, and which offers tend to fit you.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>Your brand sounds like somebody else.</li>
+          <li>You do not know what to post.</li>
+        </ul>
+        <a class="cta" href="/members/founder">Take the quiz</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="group" id="prices">Price it and know your numbers</h2>
+  <div class="grid">
+    <section class="tool">
+      <div class="bar" style="background:var(--navy)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Know what you kept</div>
+        <h2>Profit Checkup</h2>
+        <p class="what">Enter four numbers from last month. See what the business really kept after every cost, your pay included, and what would move it most.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>The month just ended.</li>
+          <li>Sales look good but the bank account does not.</li>
+        </ul>
+        <a class="cta" href="/members/profit">Check my profit</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:var(--teal-door)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">For products</div>
+        <h2>Product Price Calculator</h2>
+        <p class="what">Price one unit so it covers materials, your time, shipping, and fees. It also checks what you charge now and what a store would pay.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You are launching a product or raising a price.</li>
+          <li>A store asks for your wholesale price.</li>
+        </ul>
+        <a class="cta" href="/members/product-price">Price my product</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:var(--blue)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">For services and communities</div>
+        <h2>70/30 Pricing Strategist</h2>
+        <p class="what">Start with what you want to take home. See what each client pays, how many members you need, and how many people have to see you.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You are setting a program price.</li>
+          <li>Your calendar is full but your goal is not met.</li>
+        </ul>
+        <a class="cta" href="/members/service-price">Plan my pricing</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:#A85618"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Say the number</div>
+        <h2>Quote Builder</h2>
+        <p class="what">List what you will do and what it costs. Get a clean quote you can send as a PDF or paste into an email.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>Someone asks what you charge.</li>
+          <li>You want the deposit and the terms in writing.</li>
+        </ul>
+        <a class="cta" href="/members/quote">Make a quote</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="group" id="build">Build it and hand it off</h2>
+  <div class="grid">
+    <section class="tool">
+      <div class="bar" style="background:var(--navy)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Package what you know</div>
+        <h2>Signature Offer Builder</h2>
+        <p class="what">Build one offer with three levels. See it on one page, plus what each level really pays you an hour.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You sell something different to every person.</li>
+          <li>You are ready to charge for the whole result.</li>
+        </ul>
+        <a class="cta" href="/members/signature-offer">Build my offer</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:var(--teal-door)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Write your book</div>
+        <h2>Ebook Prompt Builder</h2>
+        <p class="what">Turn the problems you solve into chapters. Get two prompts that help your own AI write it, with your stories in it.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You want a digital product or a free guide.</li>
+          <li>You have the knowledge but not the pages.</li>
+        </ul>
+        <a class="cta" href="/members/ebook">Plan my book</a>
+      </div>
+    </section>
+    <section class="tool">
+      <div class="bar" style="background:var(--blue)"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Get it out of your head</div>
+        <h2>SOP Builder</h2>
+        <p class="what">Write down how you do something, step by step. Get a finished page you can hand to a helper.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You are about to hire or hand something off.</li>
+          <li>You are the only one who knows how it is done.</li>
+        </ul>
+        <a class="cta" href="/members/sop">Write my SOP</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="group" id="contracts">Win government work</h2>
+  <div class="grid">
+    <section class="tool">
+      <div class="bar" style="background:#A85618"></div>
+      <div class="body">
+        <div class="tag" style="color:var(--teal)">Get in front of buyers</div>
+        <h2>Capability Statement Builder</h2>
+        <p class="what">Make the one page government buyers ask for, with a word search for NAICS and NIGP codes. It only says what you tell it.</p>
+        <h3>Use it when</h3>
+        <ul>
+          <li>You are registering as a vendor.</li>
+          <li>A buyer or prime contractor asks for your statement.</li>
+        </ul>
+        <a class="cta" href="/members/capability">Build my statement</a>
+      </div>
+    </section>
   </div>
 
   <section class="how">

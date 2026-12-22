@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature Offer Builder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Signature Offer Builder. Three levels, priced by the owner, checked against the hours each one takes. */
+var m = RISE.money;
+var level = function(id, label, hint, ph){ return [
+  {id:id, type:"area", label:label, hint:hint, ph:ph, req:"List at least one thing for this level."},
+  {id:id+"P", type:"money", label:"Price", req:"Enter a price. A guess is fine for now.", min:1},
+  {id:id+"H", type:"num", label:"Hours it takes you for one client", hint:"Calls, prep, and the work in between.", req:"Enter your hours.", min:0.1, unit:"hours"}]; };
+RISE.tool({
+  key:"signature_offer", title:"Signature Offer Builder",
+  intro:"Turn what you know into one offer with three clear ways to say yes.",
+  verse:["Work willingly at whatever you do.", "Colossians 3"],
+  how:["Say who you help, what is wrong, and what changes.","Fill three levels: start small, then the full path, then the one with the most of you in it.","See the whole offer on one page, plus what each level really pays you an hour."],
+  button:"Build my offer",
+  steps:[
+    {title:"The change you help make", fields:[
+      {id:"who", type:"text", label:"I help", ph:"For example, first time managers", req:"Say who you help."},
+      {id:"from", type:"text", label:"who are struggling with", ph:"For example, a team that will not follow through", req:"Name the one problem."},
+      {id:"to", type:"text", label:"so they can", ph:"For example, run a weekly meeting people respect", req:"Name the change they want."},
+      {id:"time", type:"text", label:"How long does it usually take?", hint:"Only put a time you have really seen it happen in.", ph:"For example, 8 weeks", len:80},
+      {id:"pains", type:"rows", each:"Pain", start:3, max:3, req:"Add at least one thing they complain about.", label:"What do they complain about, in their words?", cols:[{id:"t", type:"text", label:"They say", need:true, len:200}]}]},
+    {title:"The name", fields:[
+      {id:"name", type:"text", label:"What do you call the offer?", ph:"For example, The Steady Team Method", len:100},
+      {id:"call", type:"money", label:"Price of a paid first call", hint:"A paid first call respects your time and shows who is serious. Leave it blank if you do not use one.", min:1}]},
+    {title:"Level 1. A good start", fields:level("a", "What do they get?", "One on each line. Three is plenty.", "For example, one 60 minute planning call")},
+    {title:"Level 2. The full path", hint:"This is the one you want most people to choose. It solves the whole problem.", fields:level("b", "What do they get on top of Level 1?", "One on each line. Do not repeat Level 1.", "For example, 6 weekly coaching calls")},
+    {title:"Level 3. The most support", hint:"For the person who wants it done with you right beside them.", fields:level("c", "What do they get on top of Level 2?", "One on each line. Do not repeat Level 2.", "For example, you sit in on two team meetings")},
+    {title:"Check your worth", fields:[{id:"min", type:"money", label:"The least you want to make for an hour of work", min:1}]}],
+  build:function(v){
+    var L = [["Level 1. A good start", v.a, v.aP, v.aH], ["Level 2. The full path", v.b, v.bP, v.bH], ["Level 3. The most support", v.c, v.cP, v.cH]], notes = [];
+    if(!(v.aP < v.bP && v.bP < v.cP)) notes.push("The prices should climb. Right now a bigger level does not cost more than the one under it.");
+    if(v.bH < v.aH || v.cH < v.bH) notes.push("A bigger level includes everything under it, so its hours should not be lower. Check your hours.");
+    var hr = L.map(function(x){ return x[2] / x[3]; });
+    if(hr[1] < hr[0] || hr[2] < hr[1]) notes.push("You earn less an hour as people buy more. That means your best clients cost you the most. Raise the price or take something out.");
+    if(v.min) hr.forEach(function(h, i){ if(h < v.min) notes.push("Level " + (i + 1) + " pays " + m(h) + " an hour. To make " + m(v.min) + " an hour, charge at least " + m(Math.ceil(v.min * L[i][3]), true) + "."); });
+    var name = v.name || "My signature offer", promise = "I help " + RISE.bare(v.who) + " who are struggling with " + RISE.bare(v.from) + " so they can " + RISE.bare(v.to) + ".";
+    var B = [["p", promise + (v.time ? " Most of the work happens in " + RISE.bare(v.time) + "." : "")]];
+    L.forEach(function(x, i){ B.push(["h", x[0] + ", " + m(x[2], x[2] % 1 === 0)], ["list", (i ? ["Everything in Level " + i] : []).concat(RISE.lines(x[1]))]); });
+    if(v.call) B.push(["h", "Where we start"], ["p", "A paid first call for " + m(v.call, v.call % 1 === 0) + ", so we both know this is the right fit."]);
+    var pains = v.pains.map(function(p){ return RISE.dot(p.t); });
+    var script = "Does this sound like you? " + pains.join(" ") + " " + promise + " It is called " + RISE.bare(name) + ". Send me the word READY and I will tell you how it works.";
+    var text = "Help me sharpen my signature offer. Do not add a new service. Make this one clearer.\n\n" + promise + "\nName: " + name + (v.time ? "\nUsual time: " + v.time : "") + "\nWhat they say now:\n" + pains.join("\n") + "\n\n" + L.map(function(x, i){ return x[0] + ", " + m(x[2]) + "\n" + (i ? "Everything in Level " + i + "\n" : "") + RISE.lines(x[1]).join("\n"); }).join("\n\n") + "\n\nGive me:\n1. Three better names, each one clear about what it is.\n2. One sentence for each level that says who it is for.\n3. Anything I listed that does not help them get the result, so I can cut it.\n4. A 15 second script for a short video that ends by asking them to send me a message.\n\n" + RISE.RULES;
+    return {sections:[
+      {step:"Your offer", title:name, blocks:B},
+      {title:"What it really pays you", screen:true, blocks:[["table", ["Level", "Price", "Hours", "Per hour"], L.map(function(x, i){ return ["Level " + (i + 1), m(x[2]), String(x[3]), m(hr[i])]; })], notes.length ? ["note", "Fix this before you sell it", notes] : ["p", "The prices climb, and your time is worth more as people buy more. That is how it should look."]]},
+      {title:"Say it on video", screen:true, blocks:[["say", "Your short script", script], ["p", "Read it out loud once. Change any word you would never say."]]},
+      {title:"Want a second opinion?", screen:true, blocks:[["p", "Paste this into your AI to polish the names and the wording."], ["prompt", text]]}]};
+  }
+});
+</script>
+</body>
+</html>

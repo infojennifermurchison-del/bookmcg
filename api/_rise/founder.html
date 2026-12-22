@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founder Identity Quiz | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Founder Identity Quiz. Five questions score. The sixth only breaks a tie. Order of the answers never decides. */
+var N = ["Sage","Hero","Magician","Everyman"];
+var o = function(a){ return a.map(function(t, i){ return {t:t, v:N[i]}; }); };
+var D = {
+  Sage:{d:"You are the truth seeker. People trust you because you do the homework and make hard things clear.", fit:"Teaching, audits, guides, courses, and consulting where people pay for a clear answer.", post:"Explain one thing step by step. Show where the facts came from.", watch:"You can bury people in information. Give one point and one next step.", bug:"People who make claims they cannot back up.", line:"I make hard things simple, and I back up what I say."},
+  Hero:{d:"You are the one who gets it done. People trust you because you have done the hard thing yourself.", fit:"Coaching with accountability, challenges, and hands on programs with clear milestones.", post:"Show the work. Share what you did today, what was hard, and what you did anyway.", watch:"Not everyone moves at your speed. Leave room for people who are tired.", bug:"Excuses, and settling for average.", line:"I would rather show you the work than talk about it."},
+  Magician:{d:"You are the one who sees it differently. People trust you because you show them a way they had missed.", fit:"Strategy sessions, workshops, and your own method or framework.", post:"Take something everyone believes about your topic and show another way to look at it.", watch:"New ideas can sound like a mystery. Say the plain version first.", bug:"Old rules that nobody can explain.", line:"There is another way to look at this, and I will show it to you."},
+  Everyman:{d:"You are the friend who gets it. People trust you because you are one of them and you do not pretend.", fit:"Memberships, groups, classes, and offers people can start with easily.", post:"Tell a true story from your week and ask people if it happens to them too.", watch:"Being relatable is not the same as being free. Say what you sell and what it costs.", bug:"Experts who look down on people.", line:"I am right here with you, and there is room for you too."}};
+RISE.tool({
+  key:"founder", title:"Founder Identity Quiz",
+  intro:"Find out how you naturally lead, so your brand sounds like you.",
+  verse:["You are wonderfully made.", "Psalm 139"],
+  how:["Answer six quick questions. Go with your first thought.","See your main style and the one that shows up behind it.","Use it to choose what to post and what to offer."],
+  button:"Show my style",
+  steps:[
+    {title:"How you show up", fields:[
+      {id:"q1", type:"choice", label:"How do you want people to see you?", req:"Pick one.", options:o(["The person who really knows the facts","The person who has won some hard battles","The person who sees a path others miss","The person who is one of them and gets it"])},
+      {id:"q2", type:"choice", label:"A client is stuck. What do you do first?", req:"Pick one.", options:o(["Find the mistake and fix the system","Get them moving today","Help them see the problem in a new way","Sit with them and remind them they are not alone"])},
+      {id:"q3", type:"choice", label:"What do your posts feel like?", req:"Pick one.", options:o(["Clear and full of facts","Bold and high energy","Surprising and a little different","Honest, like a talk with a friend"])}]},
+    {title:"What drives you", fields:[
+      {id:"q4", type:"choice", label:"What bothers you the most?", req:"Pick one.", options:o(["Fluff and made up facts","Excuses and settling for average","Old rules that make no sense","Experts who look down on people"])},
+      {id:"q5", type:"choice", label:"Why are you building this?", req:"Pick one.", options:o(["To be the one people trust for the truth","To show what is possible through hard work","To help people change how they see things","To build a place where everyone belongs"])},
+      {id:"q6", type:"choice", label:"What would you most like a client to say about you?", req:"Pick one.", options:o(["Now I finally understand it","You would not let me quit","I never thought of it that way","I felt like you got me"])}]},
+    {title:"Make it yours", fields:[{id:"who", type:"text", label:"Who do you help?", ph:"For example, new real estate agents", len:140}]}],
+  build:function(v){
+    var c = {}; N.forEach(function(n){ c[n] = 0; }); ["q1","q2","q3","q4","q5"].forEach(function(q){ c[v[q]]++; });
+    var max = Math.max.apply(null, N.map(function(n){ return c[n]; })), top = N.filter(function(n){ return c[n] === max; }), main = top.length === 1 ? top : top.indexOf(v.q6) > -1 ? [v.q6] : top;
+    var rest = N.filter(function(n){ return main.indexOf(n) < 0 && c[n] > 0; }), r = Math.max.apply(null, rest.map(function(n){ return c[n]; }).concat(0)), second = rest.filter(function(n){ return c[n] === r; });
+    var the = function(a){ return a.map(function(n){ return "The " + n; }).join(" and "); };
+    var S = [{step:"Your style", title:the(main), blocks:[["p", main.length > 1 ? "You are an even blend, and even the last question did not pick a side. Read both and use what sounds like you." : D[main[0]].d], ["kv", [["What shows up behind it", second.length ? the(second) + ". " + second.map(function(n){ return D[n].d.split(". ")[0]; }).join(". ") + "." : "Nothing. You were " + the(main) + " all the way through."]]]]}];
+    main.forEach(function(n){ var d = D[n]; S.push({title:main.length > 1 ? "The " + n : "How to use it", blocks:[main.length > 1 ? ["p", d.d] : null, ["kv", [["Offers that tend to fit", d.fit], ["What to post this week", d.post], ["What to watch", d.watch], ["What gets under your skin", d.bug]]]]}); });
+    S.push({title:"Say it to your people", blocks:[["say", "Share this in the community", (v.who ? "I help " + RISE.bare(v.who) + ". " : "") + D[main[0]].line], ["p", "This is a starting point, not a box. Five questions cannot tell you who you are. You already know who does."],
+      ["table", ["Style", "Your answers"], N.slice().sort(function(a, b){ return c[b] - c[a]; }).map(function(n){ return ["The " + n, c[n] + " of 5"]; })]]});
+    return {sections:S};
+  }
+});
+</script>
+</body>
+</html>

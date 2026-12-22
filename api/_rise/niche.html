@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niche Finder | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Niche Finder. Scores the owner's own ideas on proof, not passion alone. A niche here is something to
+   research for four weeks, which is how the RISEhigHER pathway settles the one problem. */
+var YES = [["2","Yes"],["1","A little"],["0","Not yet"]], Q = [
+  {id:"done", label:"Have you done this for real, for yourself or someone else?", fix:"Help one person with this for practice before you charge for it."},
+  {id:"ask", label:"Do people already ask you about it?", fix:"Post about this problem three times and see who answers."},
+  {id:"pay", label:"Do people already pay someone to fix this?", fix:"Find three people or businesses that sell help with this, and write down what they charge."},
+  {id:"reach", label:"Could you talk to ten of these people this month?", fix:"List ten names or places before you go any further. If you cannot find them, you cannot sell to them."},
+  {id:"joy", label:"Would you still want to do this a year from now?", fix:"Be honest about this one. Money will not make you love it."}];
+RISE.tool({
+  key:"niche", title:"Niche Finder",
+  intro:"Find the problem you are ready to solve, for people you can really reach.",
+  verse:["Use your gifts to serve one another.", "1 Peter 4"],
+  how:["Look back at what you have lived, learned, and been thanked for.","Write down one to three ideas. If you have none, leave that part blank and the tool will help you get some.","See which idea has the most proof, and what to do for the next four weeks."],
+  button:"Find my niche",
+  steps:[
+    {title:"What you bring", hint:"Short answers are fine.", fields:[
+      {id:"work", type:"area", label:"What work have you done?", ph:"Jobs, roles, training", req:"List some of the work you have done."},
+      {id:"life", type:"area", label:"What have you lived through or figured out?", ph:"For example, caring for a parent, paying off debt", req:"Share at least one thing you have been through or figured out."},
+      {id:"skill", type:"area", label:"What are you good at?", req:"List at least one thing you are good at."},
+      {id:"love", type:"area", label:"What could you talk about all day?", req:"Name at least one thing."},
+      {id:"thanks", type:"area", label:"What do people already thank you, call you, or pay you for?", hint:"This is the most important one on the page.", req:"Name at least one thing people come to you for."}]},
+    {title:"Your ideas", hint:"Finish the sentence for each one. Leave this blank if you are not there yet.", fields:[
+      {id:"ideas", type:"rows", each:"Idea", max:3, label:"Ideas", cols:[
+        {id:"who", type:"text", label:"I help", ph:"For example, adult children caring for a parent", req:"Say who this helps.", len:160},
+        {id:"prob", type:"text", label:"who are struggling with", ph:"For example, keeping track of doctor visits", req:"Name the problem.", len:200}
+      ].concat(Q.map(function(q){ return {id:q.id, type:"select", label:q.label, options:YES, req:"Pick one."}; }))}]}],
+  build:function(v){
+    var bg = "What I have done: " + v.work + "\nWhat I have lived through: " + v.life + "\nWhat I am good at: " + v.skill + "\nWhat I could talk about all day: " + v.love + "\nWhat people already thank me or pay me for: " + v.thanks;
+    var text = "Help me find a business niche. Here is my background.\n\n" + bg + "\n\nGive me three ideas, no more. For each one:\n1. Finish this sentence: I help (who) who are struggling with (one problem).\n2. Tell me which part of my background proves I can help.\n3. Name three places I could find ten of these people this month.\n4. Tell me the biggest reason this idea might not work.\nThen tell me which one you would test first and why. Lean on what people already thank me for.\n\n" + RISE.RULES;
+    if(!v.ideas.length) return {sections:[{step:"Next step", title:"Get three ideas first", screen:true, blocks:[["p", "Paste this into your AI. Pick the ideas that sound like you, then come back and put them in Step 2 so we can score them."], ["prompt", text]]}]};
+    var R = v.ideas.map(function(i){ return {line:"I help " + RISE.bare(i.who) + " who are struggling with " + RISE.bare(i.prob) + ".", n:Q.reduce(function(a, q){ return a + Number(i[q.id]); }, 0), proof:Number(i.pay) * 100 + Number(i.done) * 10 + Number(i.reach), i:i}; }).sort(function(a, b){ return b.n - a.n || b.proof - a.proof; });
+    var top = R[0], tie = R[1] && R[1].n === top.n, gaps = Q.filter(function(q){ return Number(top.i[q.id]) < 2; }).map(function(q){ return q.fix; });
+    var S = [{step:"Test this one first", title:top.line, blocks:[["p", "It scored " + top.n + " out of 10." + (tie ? (R[1].proof === top.proof ? " Another idea has the same score and the same proof, so go with the one you would be glad to work on this Monday." : " Another idea tied with it. This one has stronger proof that people pay, that you can do it, or that you can reach them.") : "")],
+      top.n < 5 ? ["note", "Slow down here", ["This score is low. That does not mean no. It means you do not have enough proof yet, so do not build anything or spend money on it."]] : null, gaps.length ? ["h", "What is still missing"] : null, gaps.length ? ["list", gaps] : null]}];
+    if(R.length > 1) S.push({title:"All of your ideas", blocks:[["table", ["Idea", "Score"], R.map(function(r){ return [r.line, r.n + " of 10"]; })]]});
+    S.push({title:"Your next four weeks", blocks:[["p", "You are not picking forever. You are picking what to research. Do not build a course, a logo, or a website yet."], ["list", [
+      "Week 1. Talk to three of these people. Ask what the hardest part is right now. Write down their exact words.",
+      "Week 2. Talk to three more. Ask what they have already tried and what it cost them.",
+      "Week 3. Look at who already sells help with this. Write down what they offer, what they charge, and what their reviews complain about.",
+      "Week 4. Talk to four more. Then name the one problem you heard the most."]]]});
+    S.push({title:"Want more ideas?", screen:true, blocks:[["p", "Paste this into your AI, then bring the best ones back to Step 2."], ["prompt", text]]});
+    return {sections:S};
+  }
+});
+</script>
+</body>
+</html>
