@@ -18,6 +18,7 @@ const PAGES = {
   "capacity-worksheet.pdf": ["capacity-worksheet.pdf", "application/pdf"],
   "capacity-guide.pdf": ["capacity-guide.pdf", "application/pdf"],
   "speaking": ["speaking.html", "text/html; charset=utf-8"],
+  "funnel": ["funnel.html", "text/html; charset=utf-8"],
   "crm-setup": ["crm-setup.html", "text/html; charset=utf-8"],
   "crm-setup.pdf": ["crm-setup.pdf", "application/pdf"],
 };

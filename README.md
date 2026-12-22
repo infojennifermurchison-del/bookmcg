@@ -227,6 +227,33 @@ three weeks, the page says so.
 4. Set `lastChecked` only when the whole list was rechecked, run the check
    script, and publish.
 
+## Funnel Architect (member tool)
+
+Lives at `/members/funnel` (short link `/funnel`), behind the member code. It
+replaces the retired Gemini Gem of the same name. The member enters the answers
+from their MVO Blueprint (one audience, one problem, the single win, what the
+customer gets), then picks an offer type. **Not sure yet** compares service,
+digital, and physical first and lets them choose. The result is all five stages
+(Awareness, Interest, Conversion, Core Offer, Community) with a script, the next
+action, and what to count for each, plus the review and referral requests.
+
+If the answers hold two audiences or do not match each other, it asks before it
+builds. The member can fix the answer or press **My answers are right, keep going**.
+
+Answers save in their browser. They leave the device only when the member presses
+the button, which sends them to Claude. **Copy my funnel** copies real tables, so
+it pastes into the Google Doc worksheet. Limited to 10 runs per 10 minutes per
+visitor. Each run is billed to the account behind `ANTHROPIC_API_KEY`.
+
+| File | Purpose |
+|------|---------|
+| `api/_rise/funnel.html` | The page |
+| `api/funnel-architect.js` | The coaching rules (`SYSTEM`), the answer format, and the Claude call |
+
+**Optional Vercel environment variables:** `FUNNEL_ARCHITECT_MODEL` (defaults to
+`claude-opus-5-5`) and `FUNNEL_ARCHITECT_EFFORT` (`low`, `medium` by default, or
+`high`).
+
 ## RISEhigHER CRM (member tool)
 
 A Google Sheet CRM with a personal nurture series that sends from each member's
