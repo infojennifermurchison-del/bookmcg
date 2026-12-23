@@ -2,7 +2,7 @@
 
 A four-doors homepage. Each door opens to a service page that ends in a
 45-minute call booking button (payment collected by the booking calendar,
-credited toward the service chosen). The price is not displayed on the site;
+credited toward the service chosen). The $77.77 price is shown on the site and
 it is set in each LeadConnector booking calendar. Built to the Murchison
 Consulting Group Brand Guidelines v1.0.
 
@@ -56,7 +56,7 @@ Consulting Group Brand Guidelines v1.0.
 | Business Consulting | `.../widget/booking/7NNQY5gtIhHaTiPs9yjq` |
 
 To change a link, open the matching `*.html` file and edit the `href` on the
-`.btn-book` anchor. The price is not shown on the pages; it is configured in each booking calendar.
+`.btn-book` anchor. The price is shown on the pages, so update them if a calendar price changes.
 
 ## Editing
 
