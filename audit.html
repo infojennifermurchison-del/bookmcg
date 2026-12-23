@@ -680,6 +680,12 @@
       .roadmap-item { gap: 14px; padding: 20px 0; }
       .metrics-prep { padding: 20px 22px; }
     }
+  
+    /* Centered section titles, matching the rest of the site */
+    .audit-section::before { display: none; }
+    #email-modal { text-align: center; }
+    .stage-num { display: block; width: 100%; justify-content: center; }
+    .stage-num, .audit-section h2, .stage-description { text-align: center; margin-left: auto; margin-right: auto; }
   </style>
 </head>
 <body>
@@ -719,7 +725,7 @@
               <div class="field-group">
                 <label class="field-label" for="monthly-revenue-target">Needed Monthly Revenue</label>
                 <div class="field-help">What does your business need to make each month?</div>
-                <input class="field-input" type="number" id="monthly-revenue-target" name="monthly-revenue-target" min="0" step="100" required placeholder="$10,000">
+                <input class="field-input" type="number" id="monthly-revenue-target" name="monthly-revenue-target" min="0" step="1" required placeholder="$10,000">
               </div>
               <div class="field-group">
                 <label class="field-label" for="primary-platform">Primary Platform</label>
@@ -741,9 +747,9 @@
               <div class="field-help">This changes how we measure your Stage 3 and Stage 4 conversion data.</div>
               <select class="field-select" id="business-type" name="business-type" required>
                 <option value="">Select one...</option>
-                <option value="service">Service-based — I sell my time, expertise, coaching, or done-for-you services</option>
-                <option value="product">Product-based — I sell physical or digital products people buy</option>
-                <option value="both">Both — I sell services AND products (we'll audit your primary revenue stream)</option>
+                <option value="service">Service-based, I sell my time, expertise, coaching, or done-for-you services</option>
+                <option value="product">Product-based, I sell physical or digital products people buy</option>
+                <option value="both">Both, I sell services AND products (we'll audit your primary revenue stream)</option>
               </select>
             </div>
 
@@ -765,7 +771,7 @@
             </div>
             <div class="stage-num">Stage 1 · Awareness</div>
             <h2 class="stage-title">Are enough of the right people seeing you?</h2>
-            <p class="stage-description">This is the top of your funnel. If Awareness is broken, nothing else matters — nobody will ever see the rest.</p>
+            <p class="stage-description">This is the top of your funnel. If Awareness is broken, nothing else matters, nobody will ever see the rest.</p>
 
             <div class="field-group">
               <label class="field-label" for="monthly-views">Monthly Views / Impressions</label>
@@ -789,7 +795,7 @@
             </div>
             <div class="stage-num">Stage 2 · Interest</div>
             <h2 class="stage-title">Is your content making them want more?</h2>
-            <p class="stage-description">People see you — but do they click through, download, or take a next step? This is where most content creators lose 90% of their audience without knowing it.</p>
+            <p class="stage-description">People see you, but do they click through, download, or take a next step? This is where most content creators lose 90% of their audience without knowing it.</p>
 
             <div class="field-group">
               <label class="field-label" for="ctr">Click-Through Rate to Link-in-Bio (%)</label>
@@ -850,7 +856,7 @@
 
             <div class="field-group">
               <label class="field-label" for="monthly-revenue-actual">Current Monthly Revenue ($)</label>
-              <div class="field-help">Your actual revenue from the last 30 days — everything combined (products, services, coaching, etc.).</div>
+              <div class="field-help">Your actual revenue from the last 30 days, everything combined (products, services, coaching, etc.).</div>
               <input class="field-input" type="number" id="monthly-revenue-actual" name="monthly-revenue-actual" min="0" step="1" placeholder="e.g., 3500">
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="monthly-revenue-actual"> I don't know this yet</label>
             </div>
@@ -866,7 +872,7 @@
             <!-- PRODUCT VARIANT -->
             <div class="field-group product-variant" style="display:none;">
               <label class="field-label" for="checkout-rate">Checkout Completion Rate (%)</label>
-              <div class="field-help">Of the people who add to cart, what percent actually complete checkout and pay? (Completed orders ÷ add-to-carts × 100) The inverse of cart abandonment — available in Shopify or your payment processor.</div>
+              <div class="field-help">Of the people who add to cart, what percent actually complete checkout and pay? (Completed orders ÷ add-to-carts × 100) The inverse of cart abandonment, available in Shopify or your payment processor.</div>
               <input class="field-input" type="number" id="checkout-rate" name="checkout-rate" min="0" max="100" step="0.1" placeholder="e.g., 55">
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="checkout-rate"> I don't know this yet</label>
             </div>
@@ -964,14 +970,14 @@
         <!-- METRICS PREP (shown only when REACH due to unknowns) -->
         <div class="metrics-prep" id="metrics-prep" style="display:none;">
           <div class="metrics-prep-title">⚠ Important Preparation for Your Clarity Call</div>
-          <p style="font-size: 14px; color: var(--color-ink-soft); line-height: 1.55; margin: 0;">You indicated you don't know several of your key metrics yet. That's actually the single most important finding from this audit — you cannot fix what you cannot measure. On our call, <strong>please be at a computer (not a phone)</strong> with access to:</p>
+          <p style="font-size: 14px; color: var(--color-ink-soft); line-height: 1.55; margin: 0;">You indicated you don't know several of your key metrics yet. That's actually the single most important finding from this audit, you cannot fix what you cannot measure. On our call, <strong>please be at a computer (not a phone)</strong> with access to:</p>
           <ul>
             <li>Your social media analytics (TikTok Studio, Instagram Insights, etc.)</li>
             <li>Your website analytics (Google Analytics, Webador stats, Shopify, etc.)</li>
             <li>Your email platform (open rates, click rates)</li>
             <li>Your sales platform (Stripe, Shopify, PayPal, etc.)</li>
           </ul>
-          <p style="font-size: 14px; color: var(--color-ink-soft); line-height: 1.55; margin: 12px 0 0;">I'll walk you through how to pull each number in real time. You'll leave the call knowing your actual baseline — and we can't diagnose your business deeper until we see those numbers together.</p>
+          <p style="font-size: 14px; color: var(--color-ink-soft); line-height: 1.55; margin: 12px 0 0;">I'll walk you through how to pull each number in real time. You'll leave the call knowing your actual baseline, and we can't diagnose your business deeper until we see those numbers together.</p>
         </div>
 
         <!-- GAPS -->
@@ -984,7 +990,7 @@
         <!-- ROADMAP -->
         <div class="results-section">
           <h2>Your Prioritized Roadmap</h2>
-          <p>Don't try to fix everything at once. Work these in order — each builds on the last.</p>
+          <p>Don't try to fix everything at once. Work these in order, each builds on the last.</p>
           <div id="roadmap-list"></div>
         </div>
 
@@ -998,7 +1004,7 @@
           </a>
         </div>
 
-        <p class="footer-note">These benchmarks are universal 2026 industry averages drawn from Socialinsider, Buffer, and coaching-industry data. Your specific niche may vary — book a Clarity Call to get benchmarks specific to your industry.</p>
+        <p class="footer-note">These benchmarks are universal 2026 industry averages drawn from Socialinsider, Buffer, and coaching-industry data. Your specific niche may vary, book a Clarity Call to get benchmarks specific to your industry.</p>
 
       </div>
     </section>
@@ -1040,10 +1046,10 @@
 
     const PHASE_INFO = {
       REACH: {
-        tag: "You have the expertise and the offer — but not enough of the right people know you exist yet, or you can't measure whether they do."
+        tag: "You have the expertise and the offer, but not enough of the right people know you exist yet, or you can't measure whether they do."
       },
       IMPACT: {
-        tag: "People see you and click through — but the conversion gap between engagement and income is where your revenue is leaking."
+        tag: "People see you and click through, but the conversion gap between engagement and income is where your revenue is leaking."
       },
       SCALE: {
         tag: "Your funnel works, but you're the bottleneck. Without systems, your growth is capped by your own energy."
@@ -1258,10 +1264,10 @@
       // Awareness
       if (sc.awareness.views === 'unknown') {
         gaps.push({ stage: 'Awareness', level: 'unknown', title: "You don't know your monthly views yet.",
-          body: "This is a Stage 1 problem — you cannot grow what you cannot measure. Step one is instrumenting your content platform so you see your views in real time." });
+          body: "This is a Stage 1 problem, you cannot grow what you cannot measure. Step one is instrumenting your content platform so you see your views in real time." });
       } else if (sc.awareness.views === 'broken') {
         gaps.push({ stage: 'Awareness', level: 'broken', title: "Your reach is critically low.",
-          body: `You're getting ${d.views.toLocaleString()} monthly views — below the 2,000 threshold where consistent visibility compounds. You're invisible before you're even in the game. Visibility has to be your #1 priority before anything downstream can work.` });
+          body: `You're getting ${d.views.toLocaleString()} monthly views, below the 2,000 threshold where consistent visibility compounds. You're invisible before you're even in the game. Visibility has to be your #1 priority before anything downstream can work.` });
       } else if (sc.awareness.views === 'developing') {
         gaps.push({ stage: 'Awareness', level: 'developing', title: "Your reach is growing but not compounding yet.",
           body: `At ${d.views.toLocaleString()} monthly views, you're in the messy middle. You're visible but not yet achieving the consistent algorithmic boost that comes after you cross 10K views/month.` });
@@ -1269,10 +1275,10 @@
 
       if (sc.awareness.engagement === 'unknown') {
         gaps.push({ stage: 'Awareness', level: 'unknown', title: "Your engagement rate is unmeasured.",
-          body: "You can't tell whether content is resonating. Start tracking this weekly — it's the single best signal for content-market fit." });
+          body: "You can't tell whether content is resonating. Start tracking this weekly, it's the single best signal for content-market fit." });
       } else if (sc.awareness.engagement === 'broken' || sc.awareness.engagement === 'developing') {
         gaps.push({ stage: 'Awareness', level: sc.awareness.engagement, title: `Your engagement rate is ${sc.awareness.engagement === 'broken' ? 'below industry floor' : 'underperforming'}.`,
-          body: `At ${d.engagement}%, you're posting to an algorithm that isn't rewarding your content. This usually means your hook, your first 3 seconds, or your target audience are misaligned — not that you need to post more.` });
+          body: `At ${d.engagement}%, you're posting to an algorithm that isn't rewarding your content. This usually means your hook, your first 3 seconds, or your target audience are misaligned, not that you need to post more.` });
       }
 
       // Interest
@@ -1281,7 +1287,7 @@
           body: "People may love your content and still never click. Without CTR data, you can't tell whether your CTAs are working." });
       } else if (sc.interest.ctr === 'broken' || sc.interest.ctr === 'developing') {
         gaps.push({ stage: 'Interest', level: sc.interest.ctr, title: `Your click-through rate is ${sc.interest.ctr === 'broken' ? 'critically low' : 'underperforming'}.`,
-          body: `A ${d.ctr}% CTR means your content is ${sc.interest.ctr === 'broken' ? 'not directing people to action at all' : 'interesting but not actionable'}. The fix is almost always a clearer, more specific CTA — "link in bio" is not a CTA.` });
+          body: `A ${d.ctr}% CTR means your content is ${sc.interest.ctr === 'broken' ? 'not directing people to action at all' : 'interesting but not actionable'}. The fix is almost always a clearer, more specific CTA, "link in bio" is not a CTA.` });
       }
 
       if (sc.interest.downloads === 'unknown') {
@@ -1296,7 +1302,7 @@
       if (result.data.effectiveType === 'product') {
         if (sc.decision.atcRate === 'unknown') {
           gaps.push({ stage: 'Decision', level: 'unknown', title: "Your add-to-cart rate is unmeasured.",
-            body: "Store visitors without ATC data tells you nothing. Shopify, WooCommerce, and most e-commerce platforms track this by default — go turn it on." });
+            body: "Store visitors without ATC data tells you nothing. Shopify, WooCommerce, and most e-commerce platforms track this by default, go turn it on." });
         } else if (sc.decision.atcRate === 'broken' || sc.decision.atcRate === 'developing') {
           gaps.push({ stage: 'Decision', level: sc.decision.atcRate, title: `Your add-to-cart rate is ${sc.decision.atcRate === 'broken' ? 'critically low' : 'underperforming'}.`,
             body: `A ${d.atcRate}% ATC rate means visitors land on your product pages but don't commit. This is almost always a product-page problem: weak photography, unclear benefits, missing social proof, or prices that don't match what the visitor expected.` });
@@ -1315,7 +1321,7 @@
       if (result.data.effectiveType === 'product') {
         if (sc.action.checkoutRate === 'unknown') {
           gaps.push({ stage: 'Action', level: 'unknown', title: "You don't track your checkout completion rate.",
-            body: "If you don't know how many add-to-carts become paid orders, you can't fix cart abandonment — which is where product businesses leak the most revenue." });
+            body: "If you don't know how many add-to-carts become paid orders, you can't fix cart abandonment, which is where product businesses leak the most revenue." });
         } else if (sc.action.checkoutRate === 'broken' || sc.action.checkoutRate === 'developing') {
           gaps.push({ stage: 'Action', level: sc.action.checkoutRate, title: `Your checkout completion rate is ${sc.action.checkoutRate === 'broken' ? 'critically low' : 'underperforming'}.`,
             body: `A ${d.checkoutRate}% completion rate means ${100 - d.checkoutRate}% of your add-to-carts are abandoning at checkout. That's revenue you already earned and are losing. Usually the fix is: unexpected shipping costs, a required account creation step, or checkout friction that can be removed.` });
@@ -1326,14 +1332,14 @@
             body: "Discovery calls without close-rate data means you're guessing at whether your sales process works. Start tracking: call count, closed count, reason for not closing." });
         } else if (sc.action.closeRate === 'broken' || sc.action.closeRate === 'developing') {
           gaps.push({ stage: 'Action', level: sc.action.closeRate, title: `Your discovery call close rate is ${sc.action.closeRate === 'broken' ? 'below industry' : 'underperforming'}.`,
-            body: `A ${d.closeRate}% close rate means either you're attracting unqualified prospects, your pricing isn't right for your audience, or your sales conversation needs restructuring. All fixable — but diagnostic precision matters here.` });
+            body: `A ${d.closeRate}% close rate means either you're attracting unqualified prospects, your pricing isn't right for your audience, or your sales conversation needs restructuring. All fixable, but diagnostic precision matters here.` });
         }
       }
 
       if (sc.action.revenueGap === 'broken') {
         const gap = (d.revenueTarget || 0) - (d.revenueActual || 0);
         gaps.push({ stage: 'Action', level: 'broken', title: "You're significantly below your revenue target.",
-          body: `You need $${d.revenueTarget?.toLocaleString() || '—'}/month to sustain the business and you're currently at $${d.revenueActual?.toLocaleString() || '—'}. That's a $${gap.toLocaleString()} monthly gap. Fixing this requires more than more hustle — it requires funnel math.` });
+          body: `You need $${d.revenueTarget?.toLocaleString() || '—'}/month to sustain the business and you're currently at $${d.revenueActual?.toLocaleString() || '—'}. That's a $${gap.toLocaleString()} monthly gap. Fixing this requires more than more hustle, it requires funnel math.` });
       }
 
       // Advocacy
@@ -1342,7 +1348,7 @@
           body: "You may have happy customers, but you can't tell because you're not measuring. Stage 5 is where most solopreneurs leave 30–50% of potential revenue on the table." });
       } else {
         if (sc.advocacy.repeatRate === 'broken') gaps.push({ stage: 'Advocacy', level: 'broken', title: "Low repeat purchase rate.",
-          body: `${d.repeatRate}% of customers coming back means your offer may deliver value once — but you have no value ladder for ongoing work.` });
+          body: `${d.repeatRate}% of customers coming back means your offer may deliver value once, but you have no value ladder for ongoing work.` });
         if (sc.advocacy.reviews === 'broken') gaps.push({ stage: 'Advocacy', level: 'broken', title: "Not enough recent reviews.",
           body: `${d.reviews} reviews in 90 days suggests you're not systematically asking clients for them. Reviews are the highest-converting social proof you can have.` });
         if (sc.advocacy.referrals === 'broken') gaps.push({ stage: 'Advocacy', level: 'broken', title: "Zero or near-zero referrals.",
@@ -1363,14 +1369,14 @@
         return [
           { title: "Instrument your entire funnel this week.", body: "Set up analytics on every platform you use. Bookmark each dashboard. Block 30 minutes every Friday to review. You cannot build a business on invisible data." },
           { title: "Track the 5 most important numbers weekly.", body: "Monthly views, CTR, email signups, discovery calls booked, discovery calls closed. Write them in the same place every Friday. Patterns will emerge within 4 weeks." },
-          { title: "Book a RISE Clarity Call.", body: "Come prepared — at a computer, with your analytics open. We'll establish your real baseline together and build your measurement system in 30 minutes." }
+          { title: "Book a RISE Clarity Call.", body: "Come prepared, at a computer, with your analytics open. We'll establish your real baseline together and build your measurement system in 30 minutes." }
         ];
       }
 
       if (phase === 'REACH') {
         return [
           { title: "Niche harder, post more intentionally.", body: "Pick ONE audience and ONE problem. Rewrite your bio and your next 10 pieces of content to address only that one audience and only that one problem." },
-          { title: "Build a magnetic lead magnet.", body: "A resource that solves one painful problem in under 10 minutes. Lead-magnet downloads are your #1 top-of-funnel KPI — not followers." },
+          { title: "Build a magnetic lead magnet.", body: "A resource that solves one painful problem in under 10 minutes. Lead-magnet downloads are your #1 top-of-funnel KPI, not followers." },
           { title: "Pitch to appear on 3 podcasts or collaborations.", body: "You need borrowed audiences to compound organic growth. Make a shortlist of 20 podcasts/accounts in your adjacent niche. Pitch 5 per week." }
         ];
       }
@@ -1378,9 +1384,9 @@
       if (phase === 'IMPACT') {
         if (result.data.effectiveType === 'product') {
           return [
-            { title: "Audit your product page for checkout friction.", body: "Remove required account creation. Display shipping costs BEFORE checkout starts. Add trust badges and return policies above the fold. Abandoned carts usually die at surprise moments — remove every surprise." },
+            { title: "Audit your product page for checkout friction.", body: "Remove required account creation. Display shipping costs BEFORE checkout starts. Add trust badges and return policies above the fold. Abandoned carts usually die at surprise moments, remove every surprise." },
             { title: "Set up an abandoned cart email sequence.", body: "A 3-email sequence triggered 1 hour, 24 hours, and 72 hours after cart abandonment recovers 10–15% of lost revenue on average. If you don't have this, you're leaving money on the table daily." },
-            { title: "Rewrite your product descriptions to sell, not describe.", body: "Every product page should name the customer, their pain, and the transformation — not just list features. A bundle drop without a transformation story is just a product dump." }
+            { title: "Rewrite your product descriptions to sell, not describe.", body: "Every product page should name the customer, their pain, and the transformation, not just list features. A bundle drop without a transformation story is just a product dump." }
           ];
         }
         return [
@@ -1401,8 +1407,8 @@
       // EXPAND
       return [
         { title: "Map your value ladder end-to-end.", body: "Identify the entry point, mid-tier offer, premium offer, and recurring revenue stream. Gaps in the ladder = left-on-the-table revenue." },
-        { title: "Validate your second revenue stream.", body: "Don't launch — validate. Pre-sell a beta version to 5 existing clients before you build anything. If they won't pay today, you don't have a product; you have an idea." },
-        { title: "Build a 3-year strategic blueprint.", body: "At Expansion, the risk isn't doing nothing — it's doing too many things poorly. A blueprint filters opportunities and prevents strategic drift." }
+        { title: "Validate your second revenue stream.", body: "Don't launch, validate. Pre-sell a beta version to 5 existing clients before you build anything. If they won't pay today, you don't have a product; you have an idea." },
+        { title: "Build a 3-year strategic blueprint.", body: "At Expansion, the risk isn't doing nothing, it's doing too many things poorly. A blueprint filters opportunities and prevents strategic drift." }
       ];
     }
 
@@ -1449,7 +1455,7 @@
             <p>${gap.body}</p>
           </div>
         </div>`;
-      }).join('') : '<p>Nothing broken found. You\'re in rare territory — this is what Phase Expansion looks like.</p>';
+      }).join('') : '<p>Nothing broken found. You\'re in rare territory, this is what Phase Expansion looks like.</p>';
       document.getElementById('gaps-list').innerHTML = gapsHtml;
 
       // Roadmap
