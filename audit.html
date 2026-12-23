@@ -1014,7 +1014,7 @@
     // ============================================================
     //  CONFIGURATION
     // ============================================================
-    const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/09cc6316-0013-4b83-9729-d1bcd5c87994";
+    const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/AZbz5pY7DMvMEPgTFr5p";
     const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call";
 
     // ============================================================
@@ -1500,6 +1500,15 @@
       document.getElementById('email-modal').classList.add('active');
     });
 
+    // Picks which results email Go High Level sends. The names match the branches in its workflow.
+    function emailVersion(result) {
+      if (result.phase === 'REACH' && result.hasAnyUnknown) return 'REACH_NUMBERS';
+      if (result.phase === 'IMPACT') {
+        return result.data.effectiveType === 'product' ? 'IMPACT_PRODUCT' : 'IMPACT_SERVICE';
+      }
+      return result.phase;
+    }
+
     document.getElementById('email-gate-form').addEventListener('submit', async e => {
       e.preventDefault();
       const firstName = document.getElementById('first-name').value.trim();
@@ -1515,6 +1524,7 @@
               first_name: firstName,
               email: email,
               phase: currentResult.phase,
+              email_version: emailVersion(currentResult),
               has_unknowns: currentResult.hasAnyUnknown,
               icp: currentResult.data.icp,
               platform: currentResult.data.platform,
