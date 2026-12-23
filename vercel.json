@@ -87,6 +87,16 @@
       "source": "/rise/:page",
       "destination": "/members/:page",
       "permanent": false
+    },
+    {
+      "source": "/technical-writing",
+      "destination": "/small-business-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/business-consulting",
+      "destination": "/grant-compliance",
+      "permanent": true
     }
   ],
   "functions": {
