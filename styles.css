@@ -507,3 +507,17 @@ body {
 .band.charcoal .section-head .eyebrow { color: var(--mauve-light); }
 .site-footer .foot-tag, .site-footer .copy { color: var(--light-gray); }
 @media (max-width: 600px) { .section-head h2, .doors-heading h2 { font-size: 27px; } }
+
+/* ---------- Service pages: questions, and the homepage booking list ---------- */
+.service-hero .btn-hero { margin-top: 22px; }
+.faq details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+.faq summary { font-family: var(--serif); font-size: 17.5px; font-weight: 600; cursor: pointer; }
+.faq summary:focus-visible { outline: 3px solid var(--mauve); outline-offset: 4px; }
+.faq p { font-size: 16.5px; line-height: 1.6; margin: 10px 0 4px; }
+.faq a { color: var(--mauve-deep); font-weight: 700; }
+.book-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+.book-list a { display: flex; flex-direction: column; gap: 3px; background: var(--orange); color: var(--charcoal); border-radius: 6px; padding: 16px 20px; text-decoration: none; transition: background 0.18s; }
+.book-list a:hover, .book-list a:focus-visible { background: var(--orange-d); }
+.book-list strong { font-family: var(--serif); font-size: 16.5px; line-height: 1.3; }
+.book-list span { font-size: 15px; }
+@media (max-width: 600px) { .book-list { grid-template-columns: 1fr; } }

@@ -24,8 +24,8 @@ Consulting Group Brand Guidelines v1.0.
 | `index.html` | Homepage — the four doors + environmental hero photo |
 | `grant-govcon.html` | Door 01 — Grant & Government Contracting Consulting |
 | `training.html` | Door 02 — Training |
-| `technical-writing.html` | Door 03 — Technical Writing (Licensing & Credentialing) |
-| `business-consulting.html` | Door 04 — Business Consulting |
+| `small-business-consulting.html` | Door 03, small business consulting |
+| `grant-compliance.html` | Door 04, grant compliance |
 | `about.html` | About the firm / Jennifer Murchison bio |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms & Conditions |
