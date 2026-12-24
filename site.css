@@ -263,8 +263,6 @@
 .pick-mid { position: relative; align-self: stretch; display: grid; place-items: center; margin: 0; text-align: center; }
 .pick-mid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: #FFD83D; }
 .pick-mid span { position: relative; background: #fff; padding: 8px 4px; font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; color: #0D3B66; }
-.pick-three { grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.pick-three .pick-door { padding: 38px 38px 34px; }
 .pick-many:hover { background: var(--door); }
 .pick-many ul { margin-bottom: 0; }
 .pick-many li { padding: 0; }
@@ -274,7 +272,7 @@
 .joins a { color: #1D64A6; font-weight: 700; }
 @media (max-width: 860px) {
   .home .doors { grid-template-columns: 1fr; max-width: 360px; }
-  .pick, .pick-two, .pick-three { grid-template-columns: 1fr; }
+  .pick, .pick-two { grid-template-columns: 1fr; }
   .pick-door { padding: 34px 40px 30px; }
   .pick-mid { height: 84px; }
   .pick-mid::before { left: 50%; right: auto; top: 0; bottom: 0; width: 3px; height: auto; margin: 0 0 0 -1.5px; }

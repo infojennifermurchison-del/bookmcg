@@ -31,7 +31,7 @@ Consulting Group Brand Guidelines v1.0.
 | `trainings-early-childhood.html` | Door 02, child care and TECPDS training |
 | `trainings-leaders.html` | Door 02, school and district leaders |
 | `charter-school-transformation.html` | Door 02, charter school transformation |
-| `community.html` | Door 03, Community: skills training, reading tutoring, parent training |
+| `community.html` | Door 03, Community: City of Houston student support, skills training, reading tutoring, parent training |
 | `about.html` | About the firm / Jennifer Murchison bio |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms & Conditions |
