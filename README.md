@@ -21,17 +21,17 @@ Consulting Group Brand Guidelines v1.0.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Homepage — the three doors + environmental hero photo |
+| `index.html` | Homepage — the four doors + environmental hero photo |
 | `compliance.html` | Door 01, Compliance: choose preaward or post award |
 | `grant-govcon.html` | Door 01, preaward: grant writing and government contracting |
 | `grant-compliance.html` | Door 01, post award: compliance and reporting |
-| `consulting.html` | Door 02, Consulting: choose business development or education |
-| `small-business-consulting.html` | Door 02, business development |
-| `training.html` | Door 02, staff training and curriculum |
-| `trainings-early-childhood.html` | Door 02, child care and TECPDS training |
-| `trainings-leaders.html` | Door 02, school and district leaders |
-| `charter-school-transformation.html` | Door 02, charter school transformation |
-| `community.html` | Door 03, Community: City of Houston student support, skills training, reading tutoring, parent training |
+| `small-business-consulting.html` | Door 02, Business Consulting (business development) |
+| `education-consulting.html` | Door 03, Education Consulting: choose training, leaders or charter schools |
+| `training.html` | Door 03, staff training and curriculum |
+| `trainings-early-childhood.html` | Door 03, child care and TECPDS training |
+| `trainings-leaders.html` | Door 03, school and district leaders |
+| `charter-school-transformation.html` | Door 03, charter school transformation |
+| `community.html` | Door 04, Community: student support, skills training, reading tutoring, parent training |
 | `about.html` | About the firm / Jennifer Murchison bio |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms & Conditions |
