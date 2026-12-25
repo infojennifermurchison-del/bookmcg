@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/tutorials",
+      "destination": "/community",
+      "permanent": false
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": false
