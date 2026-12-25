@@ -22,10 +22,16 @@ Consulting Group Brand Guidelines v1.0.
 | File | Purpose |
 |------|---------|
 | `index.html` | Homepage — the four doors + environmental hero photo |
-| `grant-govcon.html` | Door 01 — Grant & Government Contracting Consulting |
-| `training.html` | Door 02 — Training |
-| `small-business-consulting.html` | Door 03, small business consulting |
-| `grant-compliance.html` | Door 04, grant compliance |
+| `compliance.html` | Door 01, Compliance: choose preaward or post award |
+| `grant-govcon.html` | Door 01, preaward: grant writing and government contracting |
+| `grant-compliance.html` | Door 01, post award: compliance and reporting |
+| `small-business-consulting.html` | Door 02, Business Consulting (business development) |
+| `education-consulting.html` | Door 03, Education Consulting: choose training, leaders or charter schools |
+| `training.html` | Door 03, staff training and curriculum |
+| `trainings-early-childhood.html` | Door 03, child care and TECPDS training |
+| `trainings-leaders.html` | Door 03, school and district leaders |
+| `charter-school-transformation.html` | Door 03, charter school transformation |
+| `community.html` | Door 04, Community: student support, skills training, reading tutoring, parent training |
 | `about.html` | About the firm / Jennifer Murchison bio |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms & Conditions |

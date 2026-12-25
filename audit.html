@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Small Business Funnel Audit | Murchison Consulting Group</title>
 <link rel="canonical" href="https://www.bookmcg.com/audit" />
-  <meta name="description" content="Free 5 minute funnel audit for small business owners. Enter your numbers, see where you are losing customers and get a list of what to fix first." />
+  <meta name="description" content="Free 5 minute funnel audit for small business owners. Describe the problem, enter your numbers and get your RISE level, one focus area and one step to take this week." />
 
   <!-- ============================================================
        CONFIG: GHL webhook + booking link are set in the script below.
@@ -382,288 +382,135 @@
     .results-wrap.active { display: block; }
 
     .results-hero {
-      background: linear-gradient(135deg, var(--color-purple-deep) 0%, var(--color-teal-deep) 100%);
+      background: linear-gradient(135deg, var(--color-purple-deep) 0%, var(--color-purple) 100%);
       color: white;
-      padding: 72px 0;
+      padding: 64px 0 56px;
       text-align: center;
-      margin-bottom: 0;
     }
-    .results-hero-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: 16px;
-    }
-    .results-phase-name {
+    .results-hero h2 {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(48px, 8vw, 84px);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 16px;
+      font-size: clamp(34px, 6vw, 56px);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      outline: none;
     }
     .results-phase-tag {
-      font-family: var(--font-display);
-      font-style: italic;
       font-size: 20px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.9);
+      color: rgba(255,255,255,0.92);
       max-width: 560px;
       margin: 0 auto;
-      line-height: 1.4;
+      line-height: 1.45;
+      text-wrap: balance;
     }
+    .level-track {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 640px;
+      margin: 36px auto 0;
+    }
+    .level-track li {
+      position: relative;
+      padding-top: 30px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+    }
+    .level-track li::before {
+      content: "";
+      position: absolute;
+      top: 9px; left: 0; right: 0;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+    }
+    .level-track li:first-child::before { left: 50%; }
+    .level-track li:last-child::before { right: 50%; }
+    .level-track li::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 50%;
+      width: 14px; height: 14px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--color-purple);
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .level-track li.here { color: #FFD83D; font-weight: 700; }
+    .level-track li.here::after { background: #FFD83D; border-color: #FFD83D; box-shadow: 0 0 0 6px rgba(255,216,61,0.25); }
 
-    .results-body {
-      padding: 64px 0 80px;
-    }
-
-    .results-section {
-      background: white;
-      border: 1px solid var(--color-line);
-      padding: 40px;
-      margin-bottom: 24px;
-      border-radius: var(--radius);
-    }
-    .results-section h2 {
+    .results-body { padding: 56px 0 72px; text-align: center; }
+    .results-body h2 {
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 28px;
+      line-height: 1.25;
       color: var(--color-ink);
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      text-wrap: balance;
     }
-    .results-section p {
-      font-size: 16px;
-      color: var(--color-ink-soft);
-      line-height: 1.65;
-      margin-bottom: 16px;
+    .results-body p { font-size: 18px; color: var(--color-ink-soft); line-height: 1.6; max-width: 620px; margin: 0 auto; }
+    .res-block { padding: 0 0 52px; }
+    .res-block blockquote {
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--color-ink);
+      max-width: 640px;
+      margin: 0 auto 16px;
+      overflow-wrap: anywhere;
     }
-
-    /* SCORECARD */
-    .scorecard {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .score-card {
-      padding: 20px 16px;
-      border-radius: var(--radius);
-      text-align: center;
-      border: 2px solid;
-    }
-    .score-card.healthy {
-      background: rgba(0, 160, 168, 0.10);
-      border-color: var(--color-success);
-      color: var(--color-success);
-    }
-    .score-card.developing {
-      background: rgba(217, 119, 6, 0.08);
-      border-color: var(--color-warning);
-      color: var(--color-warning);
-    }
-    .score-card.broken {
-      background: rgba(220, 38, 38, 0.08);
-      border-color: var(--color-danger);
-      color: var(--color-danger);
-    }
-    .score-card.unknown {
+    .res-focus {
+      border-top: 4px solid #FFD83D;
       background: var(--color-cream);
-      border-color: var(--color-muted);
-      color: var(--color-muted);
+      padding: 40px 32px;
+      border-radius: 0 0 var(--radius) var(--radius);
     }
-    .score-card-stage {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      opacity: 0.85;
-    }
-    .score-card-status {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 20px;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
+    .res-focus h2 { font-size: 32px; }
+    .res-focus h2 span { color: #0A757A; }
+    .res-step { padding: 48px 0 52px; }
+    .res-step h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; color: #0A757A; max-width: 620px; margin: 0 auto 20px; line-height: 1.35; }
+    .res-step ol { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto; }
+    .res-step li { counter-increment: s; font-size: 18px; line-height: 1.55; color: var(--color-ink-soft); padding: 16px 12px; border-top: 1px solid var(--color-line); }
+    .res-step li:first-child { border-top: none; padding-top: 0; }
+    .res-step li::before { content: counter(s); display: block; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #A85618; }
+    .res-step .step-done { margin-top: 16px; font-weight: 600; color: var(--color-ink); }
 
-    /* GAPS LIST */
-    .gap-item {
-      display: flex;
-      gap: 16px;
-      padding: 20px 0;
-      border-top: 1px solid var(--color-line);
-      align-items: flex-start;
-    }
-    .gap-item:first-child { border-top: none; padding-top: 0; }
-    .gap-icon {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .gap-icon.broken {
-      background: rgba(220, 38, 38, 0.12);
-      color: var(--color-danger);
-    }
-    .gap-icon.developing {
-      background: rgba(217, 119, 6, 0.12);
-      color: var(--color-warning);
-    }
-    .gap-icon.unknown {
-      background: var(--color-cream);
-      color: var(--color-muted);
-    }
-    .gap-content h4 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 17px;
-      color: var(--color-ink);
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-    .gap-content p {
-      font-size: 15px !important;
-      color: var(--color-ink-soft);
-      line-height: 1.55;
-      margin-bottom: 0 !important;
-    }
-
-    /* ROADMAP */
-    .roadmap-item {
-      display: flex;
-      gap: 20px;
-      padding: 24px 0;
-      border-top: 1px solid var(--color-line);
-      align-items: flex-start;
-    }
-    .roadmap-item:first-child { border-top: none; padding-top: 0; }
-    .roadmap-num {
-      flex-shrink: 0;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 36px;
-      color: var(--color-gold);
-      line-height: 1;
-      min-width: 48px;
-    }
-    .roadmap-content h4 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 19px;
-      color: var(--color-ink);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-    .roadmap-content p {
-      font-size: 15px !important;
-      margin-bottom: 0 !important;
-    }
-
-    /* METRICS PREP BOX */
-    .metrics-prep {
-      background: var(--color-cream);
-      border-left: 3px solid var(--color-gold);
-      padding: 28px 32px;
-      margin-bottom: 24px;
-      border-radius: var(--radius);
-    }
-    .metrics-prep-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--color-ink);
-      margin-bottom: 10px;
-    }
-    .metrics-prep ul {
-      list-style: none;
-      padding: 0;
-      margin: 12px 0 0;
-    }
-    .metrics-prep li {
-      padding: 6px 0 6px 24px;
-      position: relative;
-      font-size: 14px;
-      color: var(--color-ink-soft);
-    }
-    .metrics-prep li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--color-gold);
-      font-weight: 700;
-    }
-
-    /* FINAL CTA */
-    .results-cta {
-      background: var(--color-ink);
-      color: white;
-      padding: 56px 40px;
-      text-align: center;
-      border-radius: var(--radius);
-    }
-    .results-cta h2 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(28px, 3.5vw, 40px);
-      letter-spacing: -0.01em;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      color: white;
-    }
-    .results-cta h2 em {
-      font-style: italic;
-      color: var(--color-gold);
-      font-weight: 600;
-    }
-    .results-cta p {
-      color: rgba(255,255,255,0.8);
-      font-size: 16px;
-      max-width: 520px;
-      margin: 0 auto 32px;
-    }
+    .results-cta { background: var(--color-ink); color: white; padding: 48px 32px; border-radius: var(--radius); margin-bottom: 56px; }
+    .results-cta h2 { color: white; font-size: clamp(26px, 3.5vw, 34px); }
+    .results-cta p { color: rgba(255,255,255,0.88); }
+    .results-cta h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: #FFD83D; margin: 28px 0 8px; }
+    .results-cta ul { list-style: none; max-width: 520px; margin: 0 auto 32px; }
+    .results-cta li { font-size: 18px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.18); }
+    .results-cta li:last-child { border-bottom: none; }
     .btn-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 20px 40px;
+      display: inline-block;
+      padding: 18px 36px;
       background: var(--color-gold);
       color: var(--color-ink);
-      border: 1px solid var(--color-gold);
       text-decoration: none;
       font-family: var(--font-body);
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 18px;
       border-radius: var(--radius);
       transition: var(--transition);
     }
-    .btn-cta:hover {
-      background: white;
-      color: var(--color-ink);
-    }
+    .hero-call { margin-top: 34px; }
+    .last-call { margin-top: 40px !important; }
+    .btn-cta:hover, .btn-cta:focus-visible { background: white; }
+    .results-cta .cta-terms { font-size: 15px; margin-top: 18px; }
 
-    .footer-note {
-      text-align: center;
-      font-size: 13px;
-      color: var(--color-muted);
-      margin-top: 40px;
-      font-style: italic;
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.5;
-    }
+    .measure { width: 100%; max-width: 720px; margin: 28px auto 20px; border-collapse: collapse; font-size: 16px; }
+    .measure th { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--color-ink); border-bottom: 2px solid var(--color-ink); padding: 8px 6px; }
+    .measure td { border-bottom: 1px solid var(--color-line); padding: 11px 6px; color: var(--color-ink-soft); }
+    .measure tr.focus td { background: #FFFBE3; font-weight: 600; color: var(--color-ink); }
+    .measure .healthy { color: #0B7378; font-weight: 700; }
+    .measure .developing { color: #A85A04; font-weight: 700; }
+    .measure .broken { color: var(--color-danger); font-weight: 700; }
+    .measure .unknown { color: var(--color-muted); font-weight: 700; }
+    .results-body .measure-note { font-size: 15px; }
+    .measure-note a { color: #1D64A6; }
 
     /* MOBILE */
     @media (max-width: 720px) {
@@ -671,14 +518,15 @@
       .audit-section { padding: 28px 20px; }
       .stage-icon { display: none; }
       .field-row { grid-template-columns: 1fr; }
-      .scorecard { grid-template-columns: repeat(2, 1fr); }
       .modal { padding: 32px 24px; }
       .modal-teaser { margin: -32px -24px 20px; padding: 16px 20px; }
-      .results-section { padding: 28px 20px; }
-      .results-cta { padding: 40px 24px; }
-      .roadmap-num { font-size: 28px; min-width: 36px; }
-      .roadmap-item { gap: 14px; padding: 20px 0; }
-      .metrics-prep { padding: 20px 22px; }
+      .results-cta { padding: 40px 20px; }
+      .res-focus { padding: 32px 20px; }
+      .res-focus h2 { font-size: 26px; }
+      .level-track li { font-size: 14px; }
+      .measure { font-size: 14px; }
+      .measure th { font-size: 12px; }
+      .measure td, .measure th { padding-left: 3px; padding-right: 3px; }
     }
   
     /* Centered section titles, matching the rest of the site */
@@ -695,12 +543,11 @@
 
     <header class="audit-header">
       <div class="container">
-        <span class="eyebrow">Murchison Consulting Group · Free Tool</span>
         <h1>The <em>Funnel Auditor</em></h1>
-        <p>Enter your business metrics below. In 5 minutes, you'll know exactly which phase of the RISE Framework you're stuck in, where your funnel is leaking, and the prioritized moves to fix it.</p>
+        <p>Tell us what is going on and put in your numbers. You get your RISE level, one thing to focus on and one step to take this week.</p>
         <div class="time-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          5 minutes · 100% free · No pitch
+          About 5 minutes · Free
         </div>
       </div>
     </header>
@@ -711,9 +558,30 @@
 
           <!-- ===== BUSINESS BASICS ===== -->
           <section class="audit-section">
-            <div class="stage-num">Section 0 · Your Business</div>
-            <h2 class="stage-title">Start with the basics.</h2>
-            <p class="stage-description">Before we audit your funnel, tell us about your business and what you're trying to build.</p>
+            <h2 class="stage-title">What is going on in your business?</h2>
+            <p class="stage-description">Say it the way you would say it to a friend. We will hold it up next to your numbers.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="business-problem">Describe the problem</label>
+              <div class="field-help">Two or three sentences is plenty. (Example: "I am busy all week and there is still nothing left to pay myself.")</div>
+              <textarea class="field-textarea" id="business-problem" name="business-problem" required maxlength="600" placeholder="Lately, I have been dealing with..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="felt-problem">Which one sounds the most like you?</label>
+              <select class="field-select" id="felt-problem" name="felt-problem" required>
+                <option value="">Select one...</option>
+                <option value="REACH">Not enough people know about me</option>
+                <option value="IMPACT">People are interested, but they do not buy</option>
+                <option value="SCALE">I have the work, and all of it runs through me</option>
+                <option value="EXPAND">Things run well, and I am deciding what is next</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="audit-section">
+            <h2 class="stage-title">Now the basics.</h2>
+            <p class="stage-description">Who you serve, what you sell and what you need to make.</p>
 
             <div class="field-group">
               <label class="field-label" for="icp">Ideal Client Profile</label>
@@ -744,7 +612,7 @@
 
             <div class="field-group">
               <label class="field-label" for="business-type">What kind of business do you run?</label>
-              <div class="field-help">This changes how we measure your Stage 3 and Stage 4 conversion data.</div>
+              <div class="field-help">This changes which sales numbers we ask you for.</div>
               <select class="field-select" id="business-type" name="business-type" required>
                 <option value="">Select one...</option>
                 <option value="service">Service-based, I sell my time, expertise, coaching, or done-for-you services</option>
@@ -795,7 +663,7 @@
             </div>
             <div class="stage-num">Stage 2 · Interest</div>
             <h2 class="stage-title">Is your content making them want more?</h2>
-            <p class="stage-description">People see you, but do they click through, download, or take a next step? This is where most content creators lose 90% of their audience without knowing it.</p>
+            <p class="stage-description">People see you, but do they click through, download, or take a next step?</p>
 
             <div class="field-group">
               <label class="field-label" for="ctr">Click-Through Rate to Link-in-Bio (%)</label>
@@ -933,15 +801,14 @@
   <div class="modal-overlay" id="email-modal">
     <div class="modal">
       <div class="modal-teaser">
-        <div class="modal-teaser-label">Your Diagnosis</div>
-        <div class="modal-teaser-text">You're in the <strong id="teaser-phase">—</strong> phase. <span id="teaser-gaps">We found gaps to fix.</span></div>
+        <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
-      <h3>See your full audit.</h3>
-      <p>Enter your email to unlock your detailed scorecard, specific gaps, and prioritized 90-day roadmap. We'll also send you weekly tactical strategies for Black women entrepreneurs scaling past six figures.</p>
+      <h3>Your focus area and your one step are ready.</h3>
+      <p>Enter your email and your results open right here. We will also email you a plan for your level.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
-        <button type="submit">Unlock My Full Audit</button>
+        <button type="submit">Show My Results</button>
       </form>
       <p class="modal-privacy">No spam. Unsubscribe anytime.</p>
     </div>
@@ -951,60 +818,62 @@
   <div class="results-wrap" id="results-view">
     <section class="results-hero">
       <div class="container">
-        <div class="results-hero-label">Your RISE Phase Diagnosis</div>
-        <div class="results-phase-name" id="phase-name">—</div>
-        <div class="results-phase-tag" id="phase-tag">—</div>
+        <h2 id="phase-name" tabindex="-1"></h2>
+        <p class="results-phase-tag" id="phase-tag"></p>
+        <ol class="level-track" id="level-track" aria-label="The four RISE levels"></ol>
+        <p class="hero-call"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a></p>
       </div>
     </section>
 
     <section class="results-body">
       <div class="container">
 
-        <!-- SCORECARD -->
-        <div class="results-section">
-          <h2>Your Funnel Scorecard</h2>
-          <p id="scorecard-intro">Here's how each stage of your funnel is performing against 2026 industry benchmarks.</p>
-          <div class="scorecard" id="scorecard"></div>
+        <div class="res-block" id="told-us">
+          <h2>What you told us</h2>
+          <blockquote id="problem-echo"></blockquote>
+          <p id="problem-read"></p>
         </div>
 
-        <!-- METRICS PREP (shown only when REACH due to unknowns) -->
-        <div class="metrics-prep" id="metrics-prep" style="display:none;">
-          <div class="metrics-prep-title">⚠ Important Preparation for Your Clarity Call</div>
-          <p style="font-size: 14px; color: var(--color-ink-soft); line-height: 1.55; margin: 0;">You indicated you don't know several of your key metrics yet. That's actually the single most important finding from this audit, you cannot fix what you cannot measure. On our call, <strong>please be at a computer (not a phone)</strong> with access to:</p>
-          <ul>
-            <li>Your social media analytics (TikTok Studio, Instagram Insights, etc.)</li>
-            <li>Your website analytics (Google Analytics, Webador stats, Shopify, etc.)</li>
-            <li>Your email platform (open rates, click rates)</li>
-            <li>Your sales platform (Stripe, Shopify, PayPal, etc.)</li>
-          </ul>
-          <p style="font-size: 14px; color: var(--color-ink-soft); line-height: 1.55; margin: 12px 0 0;">I'll walk you through how to pull each number in real time. You'll leave the call knowing your actual baseline, and we can't diagnose your business deeper until we see those numbers together.</p>
+        <div class="res-focus">
+          <h2>Focus on this: <span id="focus-name"></span></h2>
+          <p id="focus-why"></p>
         </div>
 
-        <!-- GAPS -->
-        <div class="results-section">
-          <h2>The Specific Gaps We Found</h2>
-          <p>These are the leaks in your funnel, in order of impact.</p>
-          <div id="gaps-list"></div>
+        <div class="res-step">
+          <h2>Your one step this week</h2>
+          <h3 id="step-title"></h3>
+          <ol id="step-list"></ol>
+          <p class="step-done" id="step-done"></p>
         </div>
 
-        <!-- ROADMAP -->
-        <div class="results-section">
-          <h2>Your Prioritized Roadmap</h2>
-          <p>Don't try to fix everything at once. Work these in order, each builds on the last.</p>
-          <div id="roadmap-list"></div>
+        <div class="res-block">
+          <h2>What will probably trip you up next</h2>
+          <p id="next-struggle"></p>
         </div>
 
-        <!-- FINAL CTA -->
         <div class="results-cta">
-          <h2>Want me to walk you through this <em>on a call?</em></h2>
-          <p>Book a RISE Clarity Call and we'll diagnose your specific gaps together, live. 30 minutes for $98, credited to your first month if you enroll in the 1:1 program.</p>
-          <a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" id="book-call-cta">
-            Book a RISE Clarity Call for $98
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+          <h2>Bring that to a RISE Clarity Call</h2>
+          <p id="call-lead"></p>
+          <h3>You'll leave with</h3>
+          <ul>
+            <li>The one thing holding your business back</li>
+            <li>A written 30 day plan to fix it</li>
+            <li>The number to watch so you know it's working</li>
+          </ul>
+          <a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" id="book-call-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a>
+          <p class="cta-terms">30 minutes with Jennifer for $98, credited to your first month if you enroll in the 1:1 program.</p>
         </div>
 
-        <p class="footer-note">These benchmarks are universal 2026 industry averages drawn from Socialinsider, Buffer, and coaching-industry data. Your specific niche may vary, book a Clarity Call to get benchmarks specific to your industry.</p>
+        <div class="res-block res-measure">
+          <h2>How we measured this</h2>
+          <p id="measure-rule"></p>
+          <table class="measure">
+            <thead><tr><th scope="col">What we checked</th><th scope="col">You</th><th scope="col">Our mark</th><th scope="col">Result</th></tr></thead>
+            <tbody id="measure-rows"></tbody>
+          </table>
+          <p class="measure-note" id="measure-note"></p>
+          <p class="last-call"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a></p>
+        </div>
 
       </div>
     </section>
@@ -1015,48 +884,41 @@
     //  CONFIGURATION
     // ============================================================
     const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/AZbz5pY7DMvMEPgTFr5p";
+    const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
     const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call";
 
     // ============================================================
-    //  BENCHMARKS (2026)
+    //  MARKS
+    //  Engagement is per person reached, the same way the form asks for it (Buffer, 2026).
+    //  Checkout is what is left after the average abandoned cart rate (Baymard).
+    //  Everything else is a working mark set by Murchison Consulting Group.
     // ============================================================
     const BENCHMARKS = {
       engagementRate: {
-        tiktok:    { healthy: 3.7, developing: 1.5 },
-        instagram: { healthy: 0.5, developing: 0.2 },
-        facebook:  { healthy: 0.15, developing: 0.08 },
-        linkedin:  { healthy: 2.0, developing: 1.0 },
+        tiktok:    { healthy: 4.5, developing: 2.2 },
+        instagram: { healthy: 5.4, developing: 2.7 },
+        facebook:  { healthy: 5.6, developing: 2.8 },
+        linkedin:  { healthy: 6.1, developing: 3.0 },
         youtube:   { healthy: 5.0, developing: 2.0 },
-        other:     { healthy: 2.0, developing: 1.0 }
+        other:     { healthy: 5.0, developing: 2.0 }
       },
       monthlyViews:    { healthy: 10000, developing: 2000 },
       ctr:             { healthy: 2.0, developing: 1.0 },
       downloads:       { healthy: 50, developing: 10 },
-      // Service-based
-      bookingRate:     { healthy: 3.0, developing: 1.0 },  // discovery call booking from website
-      closeRate:       { healthy: 30, developing: 15 },     // close rate from discovery calls
-      // Product-based
-      atcRate:         { healthy: 10, developing: 5 },      // add-to-cart rate
-      checkoutRate:    { healthy: 70, developing: 50 },     // % of ATC that complete checkout
-      // Advocacy (same for both)
+      bookingRate:     { healthy: 3.0, developing: 1.0 },
+      closeRate:       { healthy: 30, developing: 15 },
+      atcRate:         { healthy: 10, developing: 5 },
+      checkoutRate:    { healthy: 30, developing: 20 },
       repeatRate:      { healthy: 20, developing: 5 },
       reviews:         { healthy: 10, developing: 3 },
       referrals:       { healthy: 3, developing: 1 }
     };
 
-    const PHASE_INFO = {
-      REACH: {
-        tag: "You have the expertise and the offer, but not enough of the right people know you exist yet, or you can't measure whether they do."
-      },
-      IMPACT: {
-        tag: "People see you and click through, but the conversion gap between engagement and income is where your revenue is leaking."
-      },
-      SCALE: {
-        tag: "Your funnel works, but you're the bottleneck. Without systems, your growth is capped by your own energy."
-      },
-      EXPAND: {
-        tag: "Your core business runs. Now it's time to engineer your second revenue stream and build your legacy ladder."
-      }
+    const LEVELS = {
+      REACH:  { name: 'Reach',  tag: 'First job: get in front of the right people and get them to take a step toward you.' },
+      IMPACT: { name: 'Impact', tag: 'People are finding you. The next job is turning them into paying customers.' },
+      SCALE:  { name: 'Scale',  tag: 'You are getting paid. The next job is good follow up that runs without you.' },
+      EXPAND: { name: 'Expand', tag: 'The business is working. The next job is choosing what to grow.' }
     };
 
     // ============================================================
@@ -1158,6 +1020,8 @@
       if (businessType === 'both') effectiveType = primaryStream || 'service';
 
       const data = {
+        problem: getTextValue('business-problem'),
+        feltProblem: getTextValue('felt-problem'),
         icp: getTextValue('icp'),
         revenueTarget: getFieldValue('monthly-revenue-target'),
         platform: platform,
@@ -1253,230 +1117,331 @@
     }
 
     // ============================================================
-    //  GAP MESSAGES — What to tell them about each issue
+    //  THE NUMBERS WE CHECK, IN THE ORDER CUSTOMERS FIND YOU
     // ============================================================
-    function buildGaps(result) {
-      const gaps = [];
-      const s = result.stageStatus;
-      const sc = result.stageScores;
-      const d = result.data;
+    const pct = v => v + '%';
+    const count = v => v.toLocaleString();
+    const money = v => '$' + v.toLocaleString();
 
-      // Awareness
-      if (sc.awareness.views === 'unknown') {
-        gaps.push({ stage: 'Awareness', level: 'unknown', title: "You don't know your monthly views yet.",
-          body: "This is a Stage 1 problem, you cannot grow what you cannot measure. Step one is instrumenting your content platform so you see your views in real time." });
-      } else if (sc.awareness.views === 'broken') {
-        gaps.push({ stage: 'Awareness', level: 'broken', title: "Your reach is critically low.",
-          body: `You're getting ${d.views.toLocaleString()} monthly views, below the 2,000 threshold where consistent visibility compounds. You're invisible before you're even in the game. Visibility has to be your #1 priority before anything downstream can work.` });
-      } else if (sc.awareness.views === 'developing') {
-        gaps.push({ stage: 'Awareness', level: 'developing', title: "Your reach is growing but not compounding yet.",
-          body: `At ${d.views.toLocaleString()} monthly views, you're in the messy middle. You're visible but not yet achieving the consistent algorithmic boost that comes after you cross 10K views/month.` });
-      }
-
-      if (sc.awareness.engagement === 'unknown') {
-        gaps.push({ stage: 'Awareness', level: 'unknown', title: "Your engagement rate is unmeasured.",
-          body: "You can't tell whether content is resonating. Start tracking this weekly, it's the single best signal for content-market fit." });
-      } else if (sc.awareness.engagement === 'broken' || sc.awareness.engagement === 'developing') {
-        gaps.push({ stage: 'Awareness', level: sc.awareness.engagement, title: `Your engagement rate is ${sc.awareness.engagement === 'broken' ? 'below industry floor' : 'underperforming'}.`,
-          body: `At ${d.engagement}%, you're posting to an algorithm that isn't rewarding your content. This usually means your hook, your first 3 seconds, or your target audience are misaligned, not that you need to post more.` });
-      }
-
-      // Interest
-      if (sc.interest.ctr === 'unknown') {
-        gaps.push({ stage: 'Interest', level: 'unknown', title: "You don't know your CTR.",
-          body: "People may love your content and still never click. Without CTR data, you can't tell whether your CTAs are working." });
-      } else if (sc.interest.ctr === 'broken' || sc.interest.ctr === 'developing') {
-        gaps.push({ stage: 'Interest', level: sc.interest.ctr, title: `Your click-through rate is ${sc.interest.ctr === 'broken' ? 'critically low' : 'underperforming'}.`,
-          body: `A ${d.ctr}% CTR means your content is ${sc.interest.ctr === 'broken' ? 'not directing people to action at all' : 'interesting but not actionable'}. The fix is almost always a clearer, more specific CTA, "link in bio" is not a CTA.` });
-      }
-
-      if (sc.interest.downloads === 'unknown') {
-        gaps.push({ stage: 'Interest', level: 'unknown', title: "Lead magnet downloads unmeasured.",
-          body: "You need to know how many people are opting in each month. This is the single most important top-of-funnel metric." });
-      } else if (sc.interest.downloads === 'broken') {
-        gaps.push({ stage: 'Interest', level: 'broken', title: "Your email list isn't growing.",
-          body: `${d.downloads} downloads/month means you're not building an owned audience. When the algorithm changes, you'll have nothing to fall back on. Either you don't have a lead magnet, or your lead magnet isn't solving a real problem.` });
-      }
-
-      // Decision (service vs product)
-      if (result.data.effectiveType === 'product') {
-        if (sc.decision.atcRate === 'unknown') {
-          gaps.push({ stage: 'Decision', level: 'unknown', title: "Your add-to-cart rate is unmeasured.",
-            body: "Store visitors without ATC data tells you nothing. Shopify, WooCommerce, and most e-commerce platforms track this by default, go turn it on." });
-        } else if (sc.decision.atcRate === 'broken' || sc.decision.atcRate === 'developing') {
-          gaps.push({ stage: 'Decision', level: sc.decision.atcRate, title: `Your add-to-cart rate is ${sc.decision.atcRate === 'broken' ? 'critically low' : 'underperforming'}.`,
-            body: `A ${d.atcRate}% ATC rate means visitors land on your product pages but don't commit. This is almost always a product-page problem: weak photography, unclear benefits, missing social proof, or prices that don't match what the visitor expected.` });
-        }
+    function buildChecks(result) {
+      const d = result.data, s = result.stageScores, B = BENCHMARKS;
+      const eng = B.engagementRate[d.platform] || B.engagementRate.other;
+      const list = [
+        ['views', 'Monthly views', d.views, count(B.monthlyViews.healthy), s.awareness.views, count],
+        ['engagement', 'Engagement rate', d.engagement, pct(eng.healthy), s.awareness.engagement, pct],
+        ['ctr', 'Click through rate', d.ctr, pct(B.ctr.healthy), s.interest.ctr, pct],
+        ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count]
+      ];
+      if (d.effectiveType === 'product') {
+        list.push(['atcRate', 'Visitors who add to cart', d.atcRate, pct(B.atcRate.healthy), s.decision.atcRate, pct],
+                  ['checkoutRate', 'Carts that check out', d.checkoutRate, pct(B.checkoutRate.healthy), s.action.checkoutRate, pct]);
       } else {
-        if (sc.decision.bookingRate === 'unknown') {
-          gaps.push({ stage: 'Decision', level: 'unknown', title: "Your booking rate is unmeasured.",
-            body: "Website traffic without booking-rate data tells you nothing. Install basic analytics or use your booking tool's built-in conversion tracking." });
-        } else if (sc.decision.bookingRate === 'broken' || sc.decision.bookingRate === 'developing') {
-          gaps.push({ stage: 'Decision', level: sc.decision.bookingRate, title: `Your website isn't converting visitors to discovery calls.`,
-            body: `At ${d.bookingRate}%, your website is working against you. This is usually a trust-and-clarity problem: too many options, weak social proof, or a CTA that doesn't match what the visitor came for.` });
+        list.push(['bookingRate', 'Visitors who book a call', d.bookingRate, pct(B.bookingRate.healthy), s.decision.bookingRate, pct],
+                  ['closeRate', 'Calls that become clients', d.closeRate, pct(B.closeRate.healthy), s.action.closeRate, pct]);
+      }
+      list.push(['revenue', 'Monthly revenue', d.revenueActual, d.revenueTarget === null ? 'Your goal' : money(d.revenueTarget), s.action.revenueGap, money],
+                ['repeatRate', 'Customers who come back', d.repeatRate, pct(B.repeatRate.healthy), s.advocacy.repeatRate, pct],
+                ['reviews', 'Reviews in 90 days', d.reviews, count(B.reviews.healthy), s.advocacy.reviews, count],
+                ['referrals', 'Referrals in 90 days', d.referrals, count(B.referrals.healthy), s.advocacy.referrals, count]);
+      return list.map(([key, label, value, mark, status, show]) =>
+        ({ key, label, mark, status, you: value === null ? 'Not known' : show(value) }));
+    }
+
+    // Which numbers can set the focus at each level.
+    const FOCUS_ORDER = {
+      REACH: [['views', 'engagement'], ['ctr', 'downloads']],
+      IMPACT: [['bookingRate', 'atcRate'], ['closeRate', 'checkoutRate', 'revenue']],
+      SCALE: [['repeatRate', 'reviews', 'referrals']]
+    };
+
+    // When numbers are missing, start with the one closest to a sale.
+    const MISSING_ORDER = ['revenue', 'closeRate', 'checkoutRate', 'bookingRate', 'atcRate', 'ctr', 'downloads', 'engagement', 'views', 'repeatRate', 'referrals', 'reviews'];
+
+    function pickFocus(result, checks) {
+      const status = {};
+      checks.forEach(c => { status[c.key] = c.status; });
+      if (result.phase === 'REACH' && result.hasAnyUnknown) {
+        return MISSING_ORDER.find(k => status[k] === 'unknown');
+      }
+      // A stage that is broken comes before one that is only close, the same way the level is set.
+      for (const level of ['broken', 'developing']) {
+        for (const group of FOCUS_ORDER[result.phase] || []) {
+          const hit = group.find(k => status[k] === level);
+          // Views and engagement that are only close do not hold a business at Reach.
+          if (hit && !(result.phase === 'REACH' && level === 'developing' && group.includes('views'))) return hit;
         }
       }
-
-      // Action (service vs product)
-      if (result.data.effectiveType === 'product') {
-        if (sc.action.checkoutRate === 'unknown') {
-          gaps.push({ stage: 'Action', level: 'unknown', title: "You don't track your checkout completion rate.",
-            body: "If you don't know how many add-to-carts become paid orders, you can't fix cart abandonment, which is where product businesses leak the most revenue." });
-        } else if (sc.action.checkoutRate === 'broken' || sc.action.checkoutRate === 'developing') {
-          gaps.push({ stage: 'Action', level: sc.action.checkoutRate, title: `Your checkout completion rate is ${sc.action.checkoutRate === 'broken' ? 'critically low' : 'underperforming'}.`,
-            body: `A ${d.checkoutRate}% completion rate means ${100 - d.checkoutRate}% of your add-to-carts are abandoning at checkout. That's revenue you already earned and are losing. Usually the fix is: unexpected shipping costs, a required account creation step, or checkout friction that can be removed.` });
-        }
-      } else {
-        if (sc.action.closeRate === 'unknown') {
-          gaps.push({ stage: 'Action', level: 'unknown', title: "You don't track your close rate.",
-            body: "Discovery calls without close-rate data means you're guessing at whether your sales process works. Start tracking: call count, closed count, reason for not closing." });
-        } else if (sc.action.closeRate === 'broken' || sc.action.closeRate === 'developing') {
-          gaps.push({ stage: 'Action', level: sc.action.closeRate, title: `Your discovery call close rate is ${sc.action.closeRate === 'broken' ? 'below industry' : 'underperforming'}.`,
-            body: `A ${d.closeRate}% close rate means either you're attracting unqualified prospects, your pricing isn't right for your audience, or your sales conversation needs restructuring. All fixable, but diagnostic precision matters here.` });
-        }
-      }
-
-      if (sc.action.revenueGap === 'broken') {
-        const gap = (d.revenueTarget || 0) - (d.revenueActual || 0);
-        gaps.push({ stage: 'Action', level: 'broken', title: "You're significantly below your revenue target.",
-          body: `You need $${d.revenueTarget?.toLocaleString() || '—'}/month to sustain the business and you're currently at $${d.revenueActual?.toLocaleString() || '—'}. That's a $${gap.toLocaleString()} monthly gap. Fixing this requires more than more hustle, it requires funnel math.` });
-      }
-
-      // Advocacy
-      if (sc.advocacy.repeatRate === 'unknown' && sc.advocacy.reviews === 'unknown' && sc.advocacy.referrals === 'unknown') {
-        gaps.push({ stage: 'Advocacy', level: 'unknown', title: "You have no visibility into client retention.",
-          body: "You may have happy customers, but you can't tell because you're not measuring. Stage 5 is where most solopreneurs leave 30–50% of potential revenue on the table." });
-      } else {
-        if (sc.advocacy.repeatRate === 'broken') gaps.push({ stage: 'Advocacy', level: 'broken', title: "Low repeat purchase rate.",
-          body: `${d.repeatRate}% of customers coming back means your offer may deliver value once, but you have no value ladder for ongoing work.` });
-        if (sc.advocacy.reviews === 'broken') gaps.push({ stage: 'Advocacy', level: 'broken', title: "Not enough recent reviews.",
-          body: `${d.reviews} reviews in 90 days suggests you're not systematically asking clients for them. Reviews are the highest-converting social proof you can have.` });
-        if (sc.advocacy.referrals === 'broken') gaps.push({ stage: 'Advocacy', level: 'broken', title: "Zero or near-zero referrals.",
-          body: `${d.referrals} referrals in 90 days means either clients don't know who to send you OR you don't have a structured referral ask.` });
-      }
-
-      return gaps.slice(0, 6); // Show top 6 gaps
+      return null;
     }
 
     // ============================================================
-    //  ROADMAP — Phase-specific prioritized actions
+    //  ONE FOCUS, ONE STEP, WHAT COMES NEXT
     // ============================================================
-    function buildRoadmap(result) {
-      const phase = result.phase;
-      const hasUnknowns = result.hasAnyUnknown;
+    const FIND_PEOPLE = {
+      step: 'Go find the people before you post again. Today, 10 minutes.',
+      steps: [
+        'Write down one thing that happens in someone\'s life right before they need you. A new baby. A new job. A failed inspection.',
+        'Type that into the search bar on the app you use most. Leave your service out, or you will mostly find your competitors.',
+        'Comment on one real person\'s post: "That is a lot to handle. One thing that helps is [your tip]. What part is hardest right now?"'
+      ],
+      done: 'Do three a day. On Friday, make the sentence you saw most the first line of your next post.'
+    };
 
-      if (hasUnknowns) {
-        return [
-          { title: "Instrument your entire funnel this week.", body: "Set up analytics on every platform you use. Bookmark each dashboard. Block 30 minutes every Friday to review. You cannot build a business on invisible data." },
-          { title: "Track the 5 most important numbers weekly.", body: "Monthly views, CTR, email signups, discovery calls booked, discovery calls closed. Write them in the same place every Friday. Patterns will emerge within 4 weeks." },
-          { title: "Book a RISE Clarity Call.", body: "Come prepared, at a computer, with your analytics open. We'll establish your real baseline together and build your measurement system in 30 minutes." }
-        ];
-      }
+    const PLANS = {
+      views: d => ({
+        focus: 'being seen by the right people',
+        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`,
+        ...FIND_PEOPLE,
+        next: 'People will start to answer you, and you will not be sure how to go from a nice comment to talking about what you sell without feeling pushy.'
+      }),
+      engagement: d => ({
+        focus: 'posts that sound like your customer',
+        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on, so the words need to sound more like them.`,
+        ...FIND_PEOPLE,
+        next: 'You will have a page full of their words and too many ideas. Picking the one message to repeat is the hard part.'
+      }),
+      ctr: d => ({
+        focus: 'getting people to take the next step',
+        why: `Your click through rate is ${pct(d.ctr)}. People see you. They need a clearer reason to click.`,
+        step: 'Rewrite the last line of your next post. Today, 10 minutes.',
+        steps: [
+          'Open your best post from the last 30 days and read the last line. If it says "link in bio," that is the line to fix.',
+          'Write this instead: "If you are [who you help] and you want [one result], tap the link and [the one thing to do]."',
+          'Make sure that link opens the exact page you promised.'
+        ],
+        done: 'Use the same line on your next three posts, then check your clicks.',
+        next: 'More people will land on your page, and then you will wonder why they left. The page has to keep the promise the post made.'
+      }),
+      downloads: d => ({
+        focus: 'giving people a reason to stay in touch',
+        why: `You had ${count(d.downloads)} email sign up${d.downloads === 1 ? '' : 's'} last month. Most people are not ready to buy the day they find you, so you need a way to reach them again.`,
+        step: 'Answer your most asked question on one page. Give it 30 minutes.',
+        steps: [
+          'Write down the question people ask you most.',
+          'Answer it in five short steps on one page. If it takes longer than 10 minutes to use, cut it.',
+          'Ask for an email address before they get it, and put the link where people already find you.'
+        ],
+        done: 'You are finished when one person outside your family has signed up for it.',
+        next: 'People will sign up, and then you will not know what to send them. That is usually where the list goes quiet.'
+      }),
+      bookingRate: d => ({
+        focus: 'turning website visitors into calls',
+        why: `${pct(d.bookingRate)} of your visitors book a call. People are getting to your site and leaving before they talk to you.`,
+        step: 'Fix the first screen of your website. Give it 20 minutes.',
+        steps: [
+          'Open your site on your phone and do not scroll. Can a stranger tell who you help, what you fix and what to tap?',
+          'Rewrite the top line: "I help [who] [get this result]."',
+          'Leave one button on that screen. Name what they get, such as "Book a 20 minute call."'
+        ],
+        done: 'Show it to someone who does not know your business for five seconds. Ask what you do. If they can tell you, you are done.',
+        next: 'Calls will come in, and some of them will be the wrong people. You will need to sort them out before they are on your calendar.'
+      }),
+      atcRate: d => ({
+        focus: 'product pages that make people want it',
+        why: `${pct(d.atcRate)} of your visitors add something to the cart. They are looking, and the page is not giving them enough to decide.`,
+        step: 'Fix one product page, your best seller. Give it 30 minutes.',
+        steps: [
+          'Open the page on your phone. Read only what you see before you scroll.',
+          'Change the first line to say who it is for and what it fixes for them.',
+          'Put the price, the shipping cost and your return policy close to the button.'
+        ],
+        done: 'Leave it alone for two weeks, then check your add to cart rate again.',
+        next: 'More carts will start, and some will be left behind at checkout. That is the next place to look.'
+      }),
+      closeRate: d => ({
+        focus: 'following up until you get an answer',
+        why: `${pct(d.closeRate)} of your calls become clients. Start with the people who already said they were interested.`,
+        step: 'Go back to the people you already met. Today, 10 minutes.',
+        steps: [
+          'List everyone who showed interest in the last 30 days.',
+          'Put a next step and a date beside each name.',
+          'Send the first person this: "Hi [their name], I was thinking about what you told me. Here is one thing that may help: [your tip]. Would you like to talk it through?"'
+        ],
+        done: 'Follow up again on day 2, day 5 and day 9. On Friday, count your replies.',
+        next: 'People will write back with "it is too much" or "let me think about it," and you will feel the pull to drop your price.'
+      }),
+      checkoutRate: d => ({
+        focus: 'getting carts through checkout',
+        why: `${pct(d.checkoutRate)} of your carts turn into orders. These people already picked something out, so this is the closest money to you.`,
+        step: 'Shop your own store. Today, 10 minutes.',
+        steps: [
+          'Buy from your store on your phone like a stranger. Stop right before you pay.',
+          'Write down every surprise, like late shipping costs or being made to open an account.',
+          'Fix one. If you can turn on guest checkout, start there.'
+        ],
+        done: 'On Friday, count carts started and carts finished.',
+        next: 'Some people will still leave. You will want to send a discount right away, and shoppers will learn to wait for it.'
+      }),
+      revenue: d => ({
+        focus: 'closing the gap to your goal',
+        why: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(Math.max(0, d.revenueTarget - d.revenueActual))} to find.`,
+        step: 'Turn the gap into a number of sales. Today, 10 minutes.',
+        steps: [
+          `Divide ${money(Math.max(0, d.revenueTarget - d.revenueActual))} by what a customer usually pays you. That is how many more sales you need each month.`,
+          'List that many people who showed interest in the last 30 days. If you run out of names, that tells you something too.',
+          'Message the first one today with one helpful tip and a question.'
+        ],
+        done: 'Keep the number where you can see it. On Friday, write down how many you have left.',
+        next: 'The number may be more sales than you can handle. Then the answer is your price or your offer, and that is hard to decide alone.'
+      }),
+      repeatRate: d => ({
+        focus: 'bringing customers back',
+        why: `${pct(d.repeatRate)} of your customers come back. Your sales are working, so put a simple routine behind them.`,
+        step: 'Write down what happens after a sale. Give it 20 minutes.',
+        steps: [
+          'Pick your last happy customer. Write down each thing you did after they paid, one action per line.',
+          'Add a check in one week later, and a note about what to buy or book next.',
+          'Do it today for that customer, straight from your page.'
+        ],
+        done: 'You are finished when someone else could follow the page without calling you.',
+        next: 'You will hand it off, they will miss something, and you will want to take it back. It is usually the page that needs fixing.'
+      }),
+      reviews: d => ({
+        focus: 'asking for reviews every time',
+        why: `You had ${count(d.reviews)} review${d.reviews === 1 ? '' : 's'} in the last 90 days. Happy customers often stay quiet until somebody asks.`,
+        step: 'Ask five happy customers this week. Give it 15 minutes.',
+        steps: [
+          'Write a two line ask: "I loved working with you on [what you did]. Would you leave a short review about how it went?"',
+          'Add the link that opens your review page.',
+          'Send it to your last five happy customers, one at a time, with their names.'
+        ],
+        done: 'Then write down which day after a sale the ask goes out, so somebody else can send it.',
+        next: 'It will work, and then you will get busy and stop asking. It has to live somewhere besides your memory.'
+      }),
+      referrals: d => ({
+        focus: 'asking for referrals on purpose',
+        why: `You had ${count(d.referrals)} referral${d.referrals === 1 ? '' : 's'} in the last 90 days. People may like your work and not know who to send you.`,
+        step: 'Ask three happy customers for one name. Give it 15 minutes.',
+        steps: [
+          'Finish this sentence: "I am best for someone who is dealing with [problem]."',
+          'Send it to three happy customers and ask, "Who is one person that sounds like?"',
+          'Write a short message they can forward, so it is easy for them.'
+        ],
+        done: 'Thank everyone who answers, even if the name does not work out.',
+        next: 'Names will come in and sit in your messages because you are busy with the work. Somebody has to own the follow up.'
+      }),
+      expand: () => ({
+        focus: 'choosing what to grow',
+        why: 'Your numbers are holding up at every step. More ideas will not be the problem. Making room for the right one will.',
+        step: 'Look back at your last 90 days. Today, 10 minutes.',
+        steps: [
+          'Open your calendar and bank statement. List the five things that took the most time.',
+          'Beside each one, write what it brought in.',
+          'Mark each one Keep, Kill or Grow. Then stop one Kill this week.'
+        ],
+        done: 'On Friday, put the Grow that brings in the most on your calendar first.',
+        next: 'You will have two good ideas and enough room for one. It is tempting to build both before anyone has paid for either.'
+      })
+    };
 
-      if (phase === 'REACH') {
-        return [
-          { title: "Niche harder, post more intentionally.", body: "Pick ONE audience and ONE problem. Rewrite your bio and your next 10 pieces of content to address only that one audience and only that one problem." },
-          { title: "Build a magnetic lead magnet.", body: "A resource that solves one painful problem in under 10 minutes. Lead-magnet downloads are your #1 top-of-funnel KPI, not followers." },
-          { title: "Pitch to appear on 3 podcasts or collaborations.", body: "You need borrowed audiences to compound organic growth. Make a shortlist of 20 podcasts/accounts in your adjacent niche. Pitch 5 per week." }
-        ];
-      }
+    const FIND_NUMBER = {
+      revenue: ['your monthly revenue', 'Open the app or account where customers pay you. Look at the last 30 days.', 'Add up what came in, before expenses.'],
+      closeRate: ['how many calls become clients', 'Open your calendar and count your sales calls from the last 30 days.', 'Count how many of those people paid. Divide that by the calls and multiply by 100.'],
+      checkoutRate: ['how many carts become orders', 'Open your store reports and find carts started and orders placed for the last 30 days.', 'Divide the orders by the carts and multiply by 100.'],
+      bookingRate: ['how many visitors book a call', 'Find your website visitors for the last 30 days, then count the calls booked on your calendar.', 'Divide the calls by the visitors and multiply by 100.'],
+      atcRate: ['how many visitors add to cart', 'Open your store reports and find visitors and carts started for the last 30 days.', 'Divide the carts by the visitors and multiply by 100.'],
+      ctr: ['how many people click', 'Find link clicks and views for the last 30 days in the app you post on most.', 'Divide the clicks by the views and multiply by 100.'],
+      downloads: ['your email sign ups', 'Open your email service and look at new sign ups for the last 30 days.', 'If you do not collect emails yet, your number is zero. That counts as knowing.'],
+      engagement: ['your engagement rate', 'Find likes, comments, shares and saves for the last 30 days in the app you post on most.', 'Add them up, divide by your views and multiply by 100.'],
+      views: ['your monthly views', 'Open the analytics in the app you post on most.', 'Set it to the last 30 days and write down the views.'],
+      repeatRate: ['how many customers come back', 'List everyone who paid you in the last year.', 'Count the ones who paid you more than once. Divide by the whole list and multiply by 100.'],
+      referrals: ['your referrals', 'List your new customers from the last 90 days.', 'Mark each one who was sent by somebody. Ask them if you are not sure.'],
+      reviews: ['your recent reviews', 'Open the page where customers review you.', 'Count the ones from the last 90 days.']
+    };
 
-      if (phase === 'IMPACT') {
-        if (result.data.effectiveType === 'product') {
-          return [
-            { title: "Audit your product page for checkout friction.", body: "Remove required account creation. Display shipping costs BEFORE checkout starts. Add trust badges and return policies above the fold. Abandoned carts usually die at surprise moments, remove every surprise." },
-            { title: "Set up an abandoned cart email sequence.", body: "A 3-email sequence triggered 1 hour, 24 hours, and 72 hours after cart abandonment recovers 10–15% of lost revenue on average. If you don't have this, you're leaving money on the table daily." },
-            { title: "Rewrite your product descriptions to sell, not describe.", body: "Every product page should name the customer, their pain, and the transformation, not just list features. A bundle drop without a transformation story is just a product dump." }
-          ];
-        }
-        return [
-          { title: "Fix your CTAs across every piece of content.", body: "Replace every generic \"link in bio\" with a specific, directive invitation tied to a specific next step. Every CTA should name one audience and one outcome." },
-          { title: "Rebuild your discovery call script.", body: "Your close rate tells us the sales conversation isn't converting the right prospects. Map objections, rewrite open/close, and roleplay it twice before the next call." },
-          { title: "Set up one automated nurture sequence.", body: "Not 15. One. A 5-email sequence that runs when someone downloads your lead magnet, guides them to the next natural step, and includes one clear ask." }
-        ];
-      }
+    function missingPlan(key, checks) {
+      const [what, look, math] = FIND_NUMBER[key];
+      const missing = checks.filter(c => c.status === 'unknown').length;
+      return {
+        focus: 'knowing your numbers',
+        why: `${missing === 1 ? 'One number is' : missing + ' numbers are'} missing. Fill in the blanks first, so you do not spend money fixing the wrong thing.`,
+        step: `Find ${what}. Today, 10 minutes.`,
+        steps: [look, math, 'Write it on one page with today\'s date. Add the other numbers as you find them.'],
+        done: missing === 1 ? 'Then run this audit again. Your level may change.' : 'Find one more each week, then run this audit again. Your level may change.',
+        next: 'You will find the numbers and not know if they are good or bad, or which one to work on first.',
+        lead: 'Sit at a computer with your accounts open and we will look together.'
+      };
+    }
 
-      if (phase === 'SCALE') {
-        return [
-          { title: "Document your top 3 repeatable tasks as SOPs.", body: "Identify the 3 things you do every week that only you currently know how to do. Write them as SOPs. Record loom videos. Prepare them for delegation." },
-          { title: "Build a referral system.", body: "Create a 2-line ask, a 1-page referral partner kit, and a trigger in your client process that requests a referral at the peak win moment (usually 30 days after a big result)." },
-          { title: "Hire one contractor or AI agent.", body: "The single most leveraged action at this phase. Start with something bounded (social scheduling, email inbox triage, content repurposing) and delegate it completely." }
-        ];
-      }
-
-      // EXPAND
-      return [
-        { title: "Map your value ladder end-to-end.", body: "Identify the entry point, mid-tier offer, premium offer, and recurring revenue stream. Gaps in the ladder = left-on-the-table revenue." },
-        { title: "Validate your second revenue stream.", body: "Don't launch, validate. Pre-sell a beta version to 5 existing clients before you build anything. If they won't pay today, you don't have a product; you have an idea." },
-        { title: "Build a 3-year strategic blueprint.", body: "At Expansion, the risk isn't doing nothing, it's doing too many things poorly. A blueprint filters opportunities and prevents strategic drift." }
-      ];
+    function buildPlan(result) {
+      const checks = buildChecks(result);
+      const key = pickFocus(result, checks);
+      const missing = result.phase === 'REACH' && result.hasAnyUnknown;
+      const plan = missing ? missingPlan(key, checks) : PLANS[key || 'expand'](result.data);
+      return { key, checks, missing, ...plan };
     }
 
     // ============================================================
     //  RENDER RESULTS
     // ============================================================
+    const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing' };
+    const ENGAGEMENT_PUBLISHED = ['tiktok', 'instagram', 'facebook', 'linkedin'];
+
+    function problemRead(result, plan) {
+      const felt = result.data.feltProblem;
+      if (plan.missing) return 'We believe you. We need a few more numbers before we can say where it is coming from.';
+      if (felt === result.phase) return 'Your numbers say the same thing. You already know where it hurts.';
+      const order = Object.keys(LEVELS);
+      return order.indexOf(felt) > order.indexOf(result.phase)
+        ? 'That is real, and your numbers show something that comes before it. Fix this first and the other part gets easier.'
+        : 'That may be how it feels, and your numbers there are holding up. The bigger opening is a little further along.';
+    }
+
     function renderResults(result) {
-      const phase = result.phase;
-      document.getElementById('phase-name').textContent = phase;
-      document.getElementById('phase-tag').textContent = PHASE_INFO[phase].tag;
+      const plan = buildPlan(result);
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      const list = (id, items) => {
+        document.getElementById(id).replaceChildren(...items.map(t => {
+          const li = document.createElement('li'); li.textContent = t; return li;
+        }));
+      };
 
-      // Show metrics prep box if any unknowns
-      if (result.hasAnyUnknown) {
-        document.getElementById('metrics-prep').style.display = 'block';
-      }
+      set('phase-name', `Your RISE level is ${LEVELS[result.phase].name}`);
+      set('phase-tag', plan.missing ? 'Some of your numbers are missing, so we start you here until we can see them.' : LEVELS[result.phase].tag);
+      list('level-track', Object.values(LEVELS).map(l => l.name));
+      const here = document.getElementById('level-track').children[Object.keys(LEVELS).indexOf(result.phase)];
+      here.className = 'here';
+      here.setAttribute('aria-current', 'step');
 
-      // Scorecard
-      const stages = [
-        { key: 'awareness', label: 'Awareness' },
-        { key: 'interest', label: 'Interest' },
-        { key: 'decision', label: 'Decision' },
-        { key: 'action', label: 'Action' },
-        { key: 'advocacy', label: 'Advocacy' }
-      ];
-      const scoreHtml = stages.map(s => {
-        const status = result.stageStatus[s.key];
-        const statusLabel = status === 'healthy' ? 'Healthy' : status === 'developing' ? 'Developing' : status === 'broken' ? 'Broken' : 'Unknown';
-        return `<div class="score-card ${status}">
-          <div class="score-card-stage">${s.label}</div>
-          <div class="score-card-status">${statusLabel}</div>
-        </div>`;
-      }).join('');
-      document.getElementById('scorecard').innerHTML = scoreHtml;
+      set('problem-echo', `\u201C${result.data.problem}\u201D`);
+      set('problem-read', problemRead(result, plan));
+      set('focus-name', plan.focus);
+      set('focus-why', plan.why);
+      set('step-title', plan.step);
+      list('step-list', plan.steps);
+      set('step-done', plan.done);
+      set('next-struggle', plan.next);
+      set('call-lead', plan.lead || 'Take your step first if you can. Then bring what happened and we will work on the next part together.');
 
-      // Gaps
-      const gaps = buildGaps(result);
-      const gapsHtml = gaps.length > 0 ? gaps.map((gap, i) => {
-        const iconClass = gap.level === 'unknown' ? 'unknown' : gap.level;
-        const iconChar = gap.level === 'unknown' ? '?' : gap.level === 'broken' ? '!' : '•';
-        return `<div class="gap-item">
-          <div class="gap-icon ${iconClass}">${iconChar}</div>
-          <div class="gap-content">
-            <h4>${gap.title}</h4>
-            <p>${gap.body}</p>
-          </div>
-        </div>`;
-      }).join('') : '<p>Nothing broken found. You\'re in rare territory, this is what Phase Expansion looks like.</p>';
-      document.getElementById('gaps-list').innerHTML = gapsHtml;
+      set('measure-rule', plan.missing
+        ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. When one is missing, we place you at Reach, because we cannot see past the blank.'
+        : result.phase === 'EXPAND'
+          ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Yours met the mark or came close at every step.'
+          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level is the first step that is holding you back. The highlighted row set your focus.');
+      const rows = plan.checks.map(c => {
+        const tr = document.createElement('tr');
+        if (c.key === plan.key) tr.className = 'focus';
+        [c.label, c.you, c.mark, STATUS_LABEL[c.status]].forEach((text, i) => {
+          const td = document.createElement('td');
+          if (i === 3) { const b = document.createElement('span'); b.className = c.status; b.textContent = text; td.append(b); }
+          else td.textContent = text;
+          tr.append(td);
+        });
+        return tr;
+      });
+      document.getElementById('measure-rows').replaceChildren(...rows);
 
-      // Roadmap
-      const roadmap = buildRoadmap(result);
-      const roadmapHtml = roadmap.map((item, i) => `
-        <div class="roadmap-item">
-          <div class="roadmap-num">${String(i+1).padStart(2,'0')}</div>
-          <div class="roadmap-content">
-            <h4>${item.title}</h4>
-            <p>${item.body}</p>
-          </div>
-        </div>`).join('');
-      document.getElementById('roadmap-list').innerHTML = roadmapHtml;
+      const published = [];
+      if (ENGAGEMENT_PUBLISHED.includes(result.data.platform)) published.push('The engagement mark comes from <a href="https://buffer.com/resources/state-of-social-media-engagement-2026/" target="_blank" rel="noopener">Buffer\'s 2026 report</a>.');
+      if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
+      document.getElementById('measure-note').innerHTML = published.join(' ')
+        + ' The revenue mark is the goal you gave us. The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.';
 
-      // Set booking link
       document.getElementById('book-call-cta').href = CALENDAR_URL;
-
-      // Swap views
       document.getElementById('audit-view').style.display = 'none';
       document.getElementById('results-view').classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
+      document.getElementById('phase-name').focus({ preventScroll: true });
     }
 
     // ============================================================
@@ -1490,11 +1455,7 @@
       currentResult = runAudit();
 
       // Fill in teaser
-      document.getElementById('teaser-phase').textContent = currentResult.phase;
-      const gapCount = buildGaps(currentResult).length;
-      document.getElementById('teaser-gaps').textContent = gapCount > 0
-        ? `We found ${gapCount} specific gap${gapCount === 1 ? '' : 's'} to fix.`
-        : 'Your funnel looks strong.';
+      document.getElementById('teaser-phase').textContent = LEVELS[currentResult.phase].name;
 
       // Show email gate
       document.getElementById('email-modal').classList.add('active');
@@ -1514,8 +1475,9 @@
       const firstName = document.getElementById('first-name').value.trim();
       const email = document.getElementById('email').value.trim();
 
-      // Send to GHL webhook (if configured)
-      if (GHL_WEBHOOK_URL && GHL_WEBHOOK_URL !== "GHL_WEBHOOK_URL_HERE") {
+      // Only the live site talks to Go High Level. Previews and tests show results and send nothing.
+      const plan = buildPlan(currentResult);
+      if (IS_LIVE) {
         try {
           await fetch(GHL_WEBHOOK_URL, {
             method: 'POST',
@@ -1526,6 +1488,10 @@
               phase: currentResult.phase,
               email_version: emailVersion(currentResult),
               has_unknowns: currentResult.hasAnyUnknown,
+              business_problem: currentResult.data.problem,
+              felt_problem: currentResult.data.feltProblem,
+              focus_area: plan.focus,
+              action_step: plan.step,
               icp: currentResult.data.icp,
               platform: currentResult.data.platform,
               business_type: currentResult.data.businessType,
