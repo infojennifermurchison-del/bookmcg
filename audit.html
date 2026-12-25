@@ -387,7 +387,7 @@
       padding: 64px 0 56px;
       text-align: center;
     }
-    .results-hero h1 {
+    .results-hero h2 {
       font-family: var(--font-display);
       font-weight: 800;
       font-size: clamp(34px, 6vw, 56px);
@@ -496,6 +496,8 @@
       border-radius: var(--radius);
       transition: var(--transition);
     }
+    .hero-call { margin-top: 34px; }
+    .last-call { margin-top: 40px !important; }
     .btn-cta:hover, .btn-cta:focus-visible { background: white; }
     .results-cta .cta-terms { font-size: 15px; margin-top: 18px; }
 
@@ -816,9 +818,10 @@
   <div class="results-wrap" id="results-view">
     <section class="results-hero">
       <div class="container">
-        <h1 id="phase-name" tabindex="-1"></h1>
+        <h2 id="phase-name" tabindex="-1"></h2>
         <p class="results-phase-tag" id="phase-tag"></p>
         <ol class="level-track" id="level-track" aria-label="The four RISE levels"></ol>
+        <p class="hero-call"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a></p>
       </div>
     </section>
 
@@ -869,6 +872,7 @@
             <tbody id="measure-rows"></tbody>
           </table>
           <p class="measure-note" id="measure-note"></p>
+          <p class="last-call"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a></p>
         </div>
 
       </div>
