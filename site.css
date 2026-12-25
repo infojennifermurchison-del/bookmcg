@@ -245,35 +245,3 @@
 .trn .trainer { text-align: left; }
 .home .quote-card .q-text { text-wrap: balance; }
 .home .quote-card:last-child { column-span: all; max-width: 640px; margin: 0 auto; padding-bottom: 0; }
-
-/* ---------- Three doors, and the choices behind each one ---------- */
-.home .doors { grid-template-columns: repeat(3, 1fr); max-width: 1000px; margin-left: auto; margin-right: auto; }
-.pick { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; max-width: 1040px; margin: 0 auto; }
-.pick-two { grid-template-columns: 1fr 1fr; gap: 28px; }
-.pick-door { position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; background: var(--door); border-radius: 6px; padding: 44px 48px 38px; text-align: center; text-decoration: none; transition: background .18s; }
-.pick-door:hover, .pick-door:focus-visible { background: var(--door-deep); }
-.pick-door:focus-visible { outline: 3px solid #0D3B66; outline-offset: 4px; }
-.pick-door::after { content: ""; position: absolute; right: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #F2C94C; box-shadow: 0 2px 5px rgba(0,0,0,.35); }
-.pick-door h2, .pick-door p, .pick-door li { color: #fff; }
-.pick-door h2 { margin-bottom: 10px; }
-.pick-door .pick-lead { font-size: 19px; margin: 0 auto 20px; text-wrap: balance; }
-.pick-door ul { list-style: none; margin: 0 0 26px; padding: 0; }
-.pick-door li { font-size: 17px; line-height: 1.5; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.28); }
-.pick-go { margin-top: auto; color: #fff; font-weight: 700; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
-.pick-mid { position: relative; align-self: stretch; display: grid; place-items: center; margin: 0; text-align: center; }
-.pick-mid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: #FFD83D; }
-.pick-mid span { position: relative; background: #fff; padding: 8px 4px; font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; color: #0D3B66; }
-.pick-many:hover { background: var(--door); }
-.pick-many ul { margin-bottom: 0; }
-.pick-many li { padding: 0; }
-.pick-many li a { display: block; padding: 13px 0; color: #fff; font-weight: 700; text-underline-offset: 4px; }
-.pick-many li a:hover, .pick-many li a:focus-visible { background: var(--door-deep); }
-.two-books { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-.joins a { color: #1D64A6; font-weight: 700; }
-@media (max-width: 860px) {
-  .home .doors { grid-template-columns: 1fr; max-width: 360px; }
-  .pick, .pick-two { grid-template-columns: 1fr; }
-  .pick-door { padding: 34px 40px 30px; }
-  .pick-mid { height: 84px; }
-  .pick-mid::before { left: 50%; right: auto; top: 0; bottom: 0; width: 3px; height: auto; margin: 0 0 0 -1.5px; }
-}
