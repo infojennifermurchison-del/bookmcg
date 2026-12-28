@@ -654,6 +654,19 @@
               <input class="field-input" type="number" id="engagement-rate" name="engagement-rate" min="0" max="100" step="0.1" placeholder="e.g., 2.8">
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="engagement-rate"> I don't know this yet</label>
             </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="watch-time">Average Watch Time (seconds), Optional</label>
+                <div class="field-help">For your last few videos, how long do people usually watch? Leave this blank if you do not post videos or cannot find it.</div>
+                <input class="field-input" type="number" id="watch-time" name="watch-time" min="0" step="0.1" placeholder="e.g., 9">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="video-length">Video Length (seconds), Optional</label>
+                <div class="field-help">How long are those videos? A one minute video is 60 seconds.</div>
+                <input class="field-input" type="number" id="video-length" name="video-length" min="0" step="1" placeholder="e.g., 30">
+              </div>
+            </div>
           </section>
 
           <!-- ===== STAGE 2: INTEREST ===== -->
@@ -890,6 +903,9 @@
     // ============================================================
     //  MARKS
     //  Engagement is per person reached, the same way the form asks for it (Buffer, 2026).
+    //  Watch time is the share of the video people watch. 30 is the least to aim for on a short video and half is the goal
+    //  (Digital HEC Montreal, 2024, about TikTok). quso.ai's 2026 study calls 50 and up "doing well" on YouTube Shorts.
+    //  No sourced mark was found for Facebook, LinkedIn or videos over a minute, so those are shown and never judged.
     //  Checkout is what is left after the average abandoned cart rate (Baymard).
     //  Everything else is a working mark set by Murchison Consulting Group.
     // ============================================================
@@ -903,6 +919,7 @@
         other:     { healthy: 5.0, developing: 2.0 }
       },
       monthlyViews:    { healthy: 10000, developing: 2000 },
+      watchShare:      { healthy: 50, developing: 30 },
       ctr:             { healthy: 2.0, developing: 1.0 },
       downloads:       { healthy: 50, developing: 10 },
       bookingRate:     { healthy: 3.0, developing: 1.0 },
@@ -1029,6 +1046,8 @@
         effectiveType: effectiveType,
         views: getFieldValue('monthly-views'),
         engagement: getFieldValue('engagement-rate'),
+        watchTime: getFieldValue('watch-time'),
+        videoLength: getFieldValue('video-length'),
         ctr: getFieldValue('ctr'),
         downloads: getFieldValue('downloads'),
         websiteVisitors: getFieldValue('website-visitors'),
@@ -1123,12 +1142,31 @@
     const count = v => v.toLocaleString();
     const money = v => '$' + v.toLocaleString('en-US', Number.isInteger(v) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+    // Watch time is optional. Without both numbers, or at 0, it is null, and nothing else in the audit changes.
+    const WATCH_MARKED = ['tiktok', 'instagram', 'youtube'];
+    function readWatch(d) {
+      if (!d.watchTime || !d.videoLength) return null;
+      const share = Math.round(d.watchTime / d.videoLength * 100);
+      const judged = WATCH_MARKED.includes(d.platform) && d.videoLength <= 60;
+      return { share, status: judged ? rate(share, BENCHMARKS.watchShare) : 'compare', of: share >= 100 ? 'the whole video' : `${d.watchTime} of ${d.videoLength} seconds` };
+    }
+    const stays = d => {
+      const w = readWatch(d) || {};
+      return w.status === 'healthy' ? `People stay for ${w.of}, so your opening is doing its job. Your ask needs work.`
+        : w.status === 'developing' ? `People stay for ${w.of}, which is close to the mark. Start with your ask, and say it sooner.`
+        : 'People see you. They need a clearer reason to click.';
+    };
+    const leavesEarly = d => (readWatch(d) || {}).status === 'broken';
+    const earlyNote = d => leavesEarly(d) ? ` People also stop watching after ${readWatch(d).of}, so work on the first line of your videos.` : '';
+
     function buildChecks(result) {
       const d = result.data, s = result.stageScores, B = BENCHMARKS;
       const eng = B.engagementRate[d.platform] || B.engagementRate.other;
+      const watch = readWatch(d);
       const list = [
         ['views', 'Monthly views', d.views, count(B.monthlyViews.healthy), s.awareness.views, count],
         ['engagement', 'Engagement rate', d.engagement, pct(eng.healthy), s.awareness.engagement, pct],
+        ...(watch ? [['watch', 'How much of a video people watch', watch.share, watch.status === 'compare' ? 'Your own best 3' : pct(B.watchShare.healthy), watch.status, pct]] : []),
         ['ctr', 'Click through rate', d.ctr, pct(B.ctr.healthy), s.interest.ctr, pct],
         ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count]
       ];
@@ -1168,7 +1206,10 @@
         for (const group of FOCUS_ORDER[result.phase] || []) {
           const hit = group.find(k => status[k] === level);
           // Views and engagement that are only close do not hold a business at Reach.
-          if (hit && !(result.phase === 'REACH' && level === 'developing' && group.includes('views'))) return hit;
+          if (hit && !(result.phase === 'REACH' && level === 'developing' && group.includes('views'))) {
+            // Few clicks and people leaving early: they never reach the ask, so the hook comes first.
+            return hit === 'ctr' && status.watch === 'broken' ? 'watch' : hit;
+          }
         }
       }
       return null;
@@ -1206,19 +1247,31 @@
     const PLANS = {
       views: d => ({
         focus: 'being seen by the right people',
-        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`,
+        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.${earlyNote(d)}`,
         ...findPeople(d),
         next: 'People will start to answer you, and you will not be sure how to get from a nice comment to what you sell without feeling pushy.'
       }),
       engagement: d => ({
         focus: 'posts that sound like your customer',
-        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on, so the words need to sound more like them.`,
+        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on, so the words need to sound more like them.${earlyNote(d)}`,
         ...findPeople(d),
         next: 'You will have a page full of their words and too many ideas. Picking the one message to repeat is the hard part.'
       }),
+      watch: d => ({
+        focus: 'the first line of your videos',
+        why: `People watch ${readWatch(d).of}, then leave. Your click through rate is ${pct(d.ctr)}, and nobody clicks on a video they already left. Fix the opening before you touch the ask.`,
+        step: 'Rewrite the first line of your next video. Today, 10 minutes.',
+        steps: [
+          'Open your three longest watched videos. Write down the first sentence you said in each one.',
+          'Write a new first line that names one problem your customer has, in their words: "If you are so tired of [their problem], stay right here."',
+          'Say it in the first three seconds. Save your name and your hello for later.'
+        ],
+        done: 'Open your next three videos this way, then check your average watch time.',
+        next: 'People will stay longer, and then you will see that some still do not click. That is when you work on the ask at the end.'
+      }),
       ctr: d => ({
         focus: 'getting people to take the next step',
-        why: `Your click through rate is ${pct(d.ctr)}. People see you. They need a clearer reason to click.`,
+        why: `Your click through rate is ${pct(d.ctr)}. ${stays(d)}`,
         step: 'Rewrite the last line of your next post. Today, 10 minutes.',
         steps: [
           'Open your best post from the last 30 days and read the last line. If it says "link in bio," that is the line to fix.',
@@ -1410,7 +1463,7 @@
     // ============================================================
     //  RENDER RESULTS
     // ============================================================
-    const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing' };
+    const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing', compare: 'Compare' };
     const ENGAGEMENT_PUBLISHED = ['tiktok', 'instagram', 'facebook', 'linkedin'];
 
     function problemRead(result, plan) {
@@ -1469,6 +1522,10 @@
 
       const published = [];
       if (ENGAGEMENT_PUBLISHED.includes(result.data.platform)) published.push('The engagement mark comes from <a href="https://buffer.com/resources/state-of-social-media-engagement-2026/" target="_blank" rel="noopener">Buffer\'s 2026 report</a>.');
+      const watch = readWatch(result.data);
+      if (watch) published.push(watch.status === 'compare'
+        ? 'We did not find a watch time mark we trust for your platform or video length, so compare yours to your own three longest watched videos.'
+        : 'The watch time mark comes from <a href="https://digital.hec.ca/en/blog/tiktok-analytics-to-optimize-your-reach/" target="_blank" rel="noopener">HEC Montréal\'s TikTok guide</a>: aim for half of the video, and at least 30% on a short one.');
       if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
       document.getElementById('measure-note').innerHTML = published.join(' ')
         + ' The revenue mark is the goal you gave us. The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.';
@@ -1529,13 +1586,18 @@
       views: d => ({
         subject: `Your funnel audit: ${plural(d.views, 'view')} last month`,
         number: `You had ${plural(d.views, 'view')} on ${platformName(d)} last month. The mark I look for is ${count(BENCHMARKS.monthlyViews.healthy)}.`
-          + (d.ctr && d.views ? ` At your ${pct(d.ctr)} click rate, that sent ${about(d.views * d.ctr / 100, 'person').replace('persons', 'people')} to your link all month.` : ''),
+          + (d.ctr && d.views ? ` At your ${pct(d.ctr)} click rate, that sent ${about(d.views * d.ctr / 100, 'person').replace('persons', 'people')} to your link all month.` : '') + earlyNote(d),
         call: 'On a Clarity Call we can pick the one message you repeat, and what you say after somebody answers.'
       }),
       engagement: d => ({
         subject: `Your funnel audit: ${pct(d.engagement)} engagement`,
-        number: `Your engagement rate on ${platformName(d)} is ${pct(d.engagement)}. ${ENGAGEMENT_PUBLISHED.includes(d.platform) ? 'The usual rate there, from Buffer\'s 2026 report, is about' : 'The mark I look for is'} ${pct((BENCHMARKS.engagementRate[d.platform] || BENCHMARKS.engagementRate.other).healthy)}. People see your posts and keep scrolling. Often the words sound like the business and not like the customer.`,
+        number: `Your engagement rate on ${platformName(d)} is ${pct(d.engagement)}. ${ENGAGEMENT_PUBLISHED.includes(d.platform) ? 'The usual rate there, from Buffer\'s 2026 report, is about' : 'The mark I look for is'} ${pct((BENCHMARKS.engagementRate[d.platform] || BENCHMARKS.engagementRate.other).healthy)}. People see your posts and keep scrolling. Often the words sound like the business and not like the customer.${earlyNote(d)}`,
         call: 'On a Clarity Call we can go through what you collected and choose the one message worth repeating.'
+      }),
+      watch: d => ({
+        subject: `Your funnel audit: people watch ${readWatch(d).of}`,
+        number: `People watch ${readWatch(d).of}. That is ${pct(readWatch(d).share)}. Half is the goal, and 30% is the least I would aim for. Only ${pct(d.ctr)} of viewers click, and nobody clicks on a video they already left.`,
+        call: 'On a Clarity Call we can watch your last three videos together and rewrite the first line of each one.'
       }),
       ctr: d => ({
         subject: `Your funnel audit: ${pct(d.ctr)} of viewers click`,
@@ -1604,6 +1666,7 @@
     const WORKING = {
       views: d => `${plural(d.views, 'view')} a month gives you plenty to work with`,
       engagement: d => `your ${pct(d.engagement)} engagement rate on ${platformName(d)} meets the mark`,
+      watch: d => `people watch ${readWatch(d).of}, so your opening is holding them`,
       ctr: d => `${pct(d.ctr)} of viewers click through to you, which meets the mark`,
       downloads: d => `${plural(d.downloads, 'email sign up')} a month meets the mark`,
       bookingRate: d => `${pct(d.bookingRate)} of your visitors book a call, which meets the mark`,
@@ -1630,7 +1693,7 @@
       return option ? option.textContent : '';
     }
 
-    const WRITING_STEPS = ['ctr', 'bookingRate', 'atcRate'];
+    const WRITING_STEPS = ['watch', 'ctr', 'bookingRate', 'atcRate'];
 
     function buildEmail(result, plan) {
       const d = result.data;
@@ -1711,6 +1774,8 @@
               monthly_views: currentResult.data.views,
               engagement_rate: currentResult.data.engagement,
               ctr: currentResult.data.ctr,
+              watch_time: currentResult.data.watchTime,
+              video_length: currentResult.data.videoLength,
               downloads: currentResult.data.downloads,
               website_visitors: currentResult.data.websiteVisitors,
               booking_rate: currentResult.data.bookingRate,
