@@ -1,7 +1,7 @@
-<!-- Go High Level: Funnel Auditor results email. Subject: {{inboundWebhookRequest.mail_subject}}
+<!-- Go High Level: Funnel Auditor results email. Subject: {{inboundWebhookRequest.email_subject}}
      The words come from buildEmail() in audit.html. This file only places them. -->
 <div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
-<p style="margin:0 0 16px">Hi {{inboundWebhookRequest.first_name}},</p>
+<p style="margin:0 0 16px">Hi {{contact.first_name}},</p>
 <p style="margin:0 0 6px">You told me:</p>
 <p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{inboundWebhookRequest.mail_said}}</p>
 <p style="margin:0 0 16px">{{inboundWebhookRequest.mail_read}}</p>
