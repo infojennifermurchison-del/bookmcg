@@ -546,6 +546,13 @@
       .results-hero, .results-hero * { color: #0D3B66 !important; background: white !important; }
     }
     .measure-note a { color: #1D64A6; }
+    .results-body .sentence-parts { list-style: none; padding: 0; margin: 20px auto; max-width: 620px; text-align: left; }
+    .results-body .sentence-parts li { border-bottom: 1px solid var(--color-line); padding: 12px 0; margin: 0; }
+    .results-body .sentence-parts strong { color: var(--color-ink); }
+    .results-body .sentence-parts span { float: right; font-weight: 700; }
+    .results-body .sentence-parts p { margin: 4px 0 0; text-align: left; font-size: 16px; line-height: 1.5; }
+    .mark-found { color: #0B7378; } .mark-fuzzy { color: #A85A04; } .mark-missing { color: var(--color-danger); }
+    .results-body .sentence-note { font-weight: 600; color: var(--color-ink); }
 
     /* MOBILE */
     @media (max-width: 720px) {
@@ -626,6 +633,7 @@
               <div class="field-help">Finish this sentence: I help [who] with [what] by [how] so they can [promise] in [how long]. (Example: "I help busy working moms with homes buried in clutter by sorting, tossing and setting up their worst room with them so they can walk into a calm space in one Sunday.")</div>
               <div class="field-help">How long: how long does it take your clients to see results?</div>
               <textarea class="field-textarea" id="icp" name="icp" required style="min-height:120px;" placeholder="I help ___ with ___ by ___ so they can ___ in ___."></textarea>
+              <p class="guide-line" id="icp-check" role="status" style="margin:12px 0 0;" hidden></p>
             </div>
 
             <div class="field-group">
@@ -965,6 +973,15 @@
           <h3 id="step-title"></h3>
           <ol id="step-list"></ol>
           <p class="step-done" id="step-done"></p>
+        </div>
+
+        <div class="res-block" id="sentence-check">
+          <h2>Is your sentence clear?</h2>
+          <blockquote id="sentence-echo"></blockquote>
+          <p id="sentence-verdict"></p>
+          <ul class="sentence-parts" id="sentence-parts"></ul>
+          <p class="sentence-note">I help [who] with [what] by [how] so they can [promise] in [how long].</p>
+          <p class="measure-note">This checks for five parts and for words that can mean anything. It cannot tell if your promise is true, and it does not change your level.</p>
         </div>
 
         <div class="results-cta" id="save-spot">
@@ -1883,6 +1900,122 @@
     const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing', compare: 'Compare' };
     const ENGAGEMENT_PUBLISHED = ['tiktok', 'instagram', 'facebook', 'linkedin', 'threads'];
 
+    // ============================================================
+    //  IS THE SENTENCE CLEAR?
+    //  Looks for five parts and for words that can mean anything. It reads words, not meaning,
+    //  and it never changes the level or the focus.
+    // ============================================================
+    const FOGGY = /\b(solutions?|holistic\w*|empower\w*|transform\w*|next[ -]level|level(ing)? up|elevat\w*|optimi[sz]\w*|synerg\w*|unlock\w*|leverag\w*|strategic\w*|strateg(y|ies)|maximi[sz]\w*|potential|thriv\w*|success\w*|succeed\w*|excellence|excel|world[ -]class|cutting[ -]edge|innovativ\w*|bespoke|streamlin\w*|best li(fe|ves)|best sel(f|ves)|journeys?|breakthroughs?|seamless\w*|end[ -]to[ -]end|value|impact\w*|goals?|results?|growth|grow|scal(e|ing)|stuff|things?|services|frameworks?|abundance|fulfill?ed|do better|be better|feel better|improve\w*)\b/i;
+    const ANYBODY = /^(?:(?:all|the|my|your|other|any|more|many)\s+)*(people|everyone|everybody|anyone|anybody|others|folks|clients|customers|individuals|you|them|women|men|humans|businesses|companies|organizations|somebody|someone)$/i;
+    const UNIT = '(?:seconds?|minutes?|mins?|hours?|hrs?|days?|nights?|evenings?|afternoons?|mornings?|weeks?|weekends?|months?|quarters?|years?|sessions?|visits?|appointments?|meetings?|calls?|lessons?|class(?:es)?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)';
+    const AMOUNT = '(?:\\d+(?:\\s*(?:to|or|\\u2013|-)\\s*\\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|fifteen|twenty|thirty|forty[ -]five|sixty|ninety|half an|(?:a )?couple(?: of)?|(?:a )?few)';
+    const NOT_A_WAIT = '(?!\\s*(?:a|an|per|each|every)\\s+(?:day|week|month|year)|\\s*(?:of experience|olds?\\b|in business))';
+    const HOW_LONG = [
+      new RegExp(`\\b(?:in|within|under|after|over|for|takes?|than|by|during|as little as)\\s+(?:(?:the|your|their|our|only|just|about|around|less than|under|as little as|as few as|first|next)\\s+)*${AMOUNT}(?:\\s+(?:short|single|full|business|work|working))?[\\s-]+${UNIT}\\b${NOT_A_WAIT}`, 'i'),
+      new RegExp(`\\b(?:in|within|by|after|during|at)\\s+(?:the end of\\s+)?(?:(?:the|your|their|our|this|next)\\s+)?(?:(?:first|same|next|very first)\\s+)?${UNIT}\\b${NOT_A_WAIT}`, 'i'),
+      new RegExp(`\\b\\d+[\\s-]+${UNIT}\\b${NOT_A_WAIT}`, 'i'),
+      /\b(?:today|tonight|tomorrow|overnight|(?:the )?same[ -](?:day|week|night)|this week(?:end)?|by the (?:weekend|holidays))\b/i
+    ];
+    const SENTENCE_PARTS = {
+      who: { label: 'Who', name: 'who you help', find: 'Name one kind of person. \u201CBusy working moms\u201D is clearer than \u201Cpeople.\u201D' },
+      what: { label: 'What problem', name: 'the problem', find: 'Say what is wrong in the words they would use out loud. Try \u201Cwith homes buried in clutter.\u201D' },
+      how: { label: 'How', name: 'how you do it', find: 'Say what you do with them. Start with \u201Cby.\u201D' },
+      promise: { label: 'The promise', name: 'the promise', find: 'Say what is different for them when you are done. Start with \u201Cso they can.\u201D' },
+      time: { label: 'How long', name: 'how long it takes', find: 'Say how long it takes to see results, such as \u201Cin two weeks.\u201D Promise only what you can really do.' }
+    };
+    const SOON = /\b(fast(?:er)?|quick(?:ly)?|quicker|soon|in no time|right away|eventually|asap|long[ -]term)\b/i;
+    const ACTS = 'get|gets|stop|start|build|find|make|save|sleep|feel|pay|win|book|turn|go|keep|reduce|land|become|fix|learn|create|clear|finish|pass|lose|sell|write|have|grow|scale|increase|improve|recover|open|run|move|heal|buy|launch|organize|manage|transform|unlock|elevate|achieve|reach|walk|raise|plan|prepare|file|avoid|understand|overcome|thrive|succeed|live|be|do|bring|attract|earn|hire|lower|double|cut|end|speak|read|set|take|look|eat|use';
+
+    function readSentence(text) {
+      const s = (text || '').replace(/[\u2018\u2019]/g, "'").replace(/_+|\[\s*(?:who|what|how|promise|how long)?\s*\]/gi, ' | ').replace(/[\[\]]/g, '').replace(/\s+/g, ' ').trim();
+      const tidy = t => (t || '').replace(/^[\s,.;:!?-]+|[\s,.;:!?-]+$/g, '').replace(/^(?:and|to|that)\s+/i, '').trim();
+      const words = t => t ? t.split(/\s+/).length : 0;
+      let time = '', body = s;
+      for (const re of HOW_LONG) {
+        const m = s.match(re);
+        if (m) { time = m[0]; body = s.slice(0, m.index) + ' | ' + s.slice(m.index + m[0].length); break; }
+      }
+      const soon = !time && body.match(SOON);
+      const found = { who: '', what: '', how: '', promise: '', time: tidy(time) || (soon ? soon[0] : '') };
+
+      const soAt = body.search(/\bso\b(?!\s+(?:much|many|far|tired|hard|busy|very|badly|overwhelmed|stressed))/i);
+      const promiseText = soAt < 0 ? '' : body.slice(soAt).replace(/^so\s+(?:that\s+)?/i, '');
+      let before = soAt < 0 ? body : body.slice(0, soAt);
+      const byAt = before.search(/\b(?:by|through|using|via)\s+[a-z]/i);
+      if (byAt >= 0) {
+        const how = tidy(before.slice(byAt).split('|')[0]);
+        if (words(how) >= 2) found.how = how;
+        before = before.slice(0, byAt) + (before.slice(byAt).includes('|') ? before.slice(byAt).slice(before.slice(byAt).indexOf('|')) : '');
+      }
+      const promise = tidy(promiseText.replace(/^(?:they|you|we|she|he|people|clients)\s+(?:can|will|could|may|are able to)?\s*/i, '').split('|')[0].replace(/\b(?:by|through|using)\s+\w+ing\b.*$/i, ''));
+      if (promise) found.promise = promise;
+
+      const start = before.match(/\b(?:help(?:s|ing)?|serv(?:e|es|ing)|work(?:s|ing)? with|teach(?:es|ing)?|train(?:s|ing)?|coach(?:es|ing)?|support(?:s|ing)?|show(?:s|ing)?|empower(?:s|ing)?|guid(?:e|es|ing)|equip(?:s|ping)?|for)\s+/i);
+      if (start) {
+        const rest = before.slice(start.index + start[0].length).split('|')[0];
+        const cut = rest.search(/\b(?:with|who|whose|that|struggling|stuck|dealing|tired of|facing|without)\b/i);
+        const act = rest.search(new RegExp(`(?<=\\w\\s)(?:to\\s+)?(?:${ACTS})\\b\\s+\\w`, 'i'));
+        const ends = [cut, act].filter(i => i > 0);
+        const end = ends.length ? Math.min(...ends) : rest.length;
+        found.who = tidy(rest.slice(0, end).split(/[,.;]/)[0]);
+        if (cut > 0 && cut === end) {
+          const about = rest.slice(cut).split(/[.;]/)[0], toAt = found.promise ? -1 : about.search(new RegExp(`\\bto\\s+(?:${ACTS})\\b\\s+\\w`, 'i'));
+          if (toAt > 0) found.promise = tidy(about.slice(toAt));
+          const what = tidy((toAt > 0 ? about.slice(0, toAt) : about).replace(/^with\s+/i, ''));
+          if (words(what) >= 1) found.what = what;
+        } else if (act > 0 && !found.promise) {
+          const did = tidy(rest.slice(act).split(/[.;]/)[0]);
+          if (words(did) >= 2) found.promise = did;
+        }
+      }
+
+      const parts = Object.keys(SENTENCE_PARTS).map(key => {
+        const words = found[key], foggy = key === 'time' ? null : words.match(FOGGY);
+        if (!words) return { key, status: 'missing', words: '', tip: SENTENCE_PARTS[key].find };
+        if (key === 'who' && ANYBODY.test(words)) return { key, status: 'fuzzy', words, tip: 'That could be almost anybody. Name one kind of person.' };
+        if (key === 'time' && soon) return { key, status: 'fuzzy', words, tip: 'That is not a length of time. Give a number of days or weeks you can really keep.' };
+        if (key === 'how' && words.split(/\s+/).length < 3) return { key, status: 'fuzzy', words, tip: 'Say a little more. What do you do with them, so they can picture it?' };
+        if (foggy) return { key, status: 'fuzzy', words, tip: `\u201C${foggy[0]}\u201D can mean a lot of things. Say what somebody would see or hear instead.` };
+        return { key, status: 'found', words, tip: '' };
+      });
+      const missing = parts.filter(p => p.status === 'missing'), fuzzy = parts.filter(p => p.status === 'fuzzy');
+      return { parts, missing, fuzzy, clear: !missing.length && !fuzzy.length };
+    }
+
+    const nameList = names => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+    const partNames = list => nameList(list.map(p => SENTENCE_PARTS[p.key].name));
+
+    function sentenceVerdict(read) {
+      if (read.clear) return 'We found all five parts. Read it out loud to somebody who does not know your business and ask them what you do.';
+      if (read.missing.length) return `Not clear yet. We could not find ${partNames(read.missing)}. A stranger would have to guess, and most people do not stop to guess.`;
+      return 'Close. All five parts are there, and some of the words could mean almost anything.';
+    }
+
+    function showSentence(text) {
+      const read = readSentence(text);
+      document.getElementById('sentence-echo').textContent = `\u201C${text}\u201D`;
+      document.getElementById('sentence-verdict').textContent = sentenceVerdict(read);
+      document.getElementById('sentence-parts').replaceChildren(...read.parts.map(p => {
+        const li = document.createElement('li'), name = document.createElement('strong'), mark = document.createElement('span');
+        name.textContent = SENTENCE_PARTS[p.key].label;
+        mark.className = 'mark-' + p.status;
+        mark.textContent = { found: 'Found', fuzzy: 'Fuzzy', missing: 'Not found' }[p.status];
+        li.append(name, mark);
+        [p.words && `\u201C${p.words}\u201D`, p.tip].filter(Boolean).forEach(t => { const line = document.createElement('p'); line.textContent = t; li.append(line); });
+        return li;
+      }));
+    }
+
+    // The same check on the form, once they leave the box.
+    document.getElementById('icp').addEventListener('change', e => {
+      const note = document.getElementById('icp-check'), text = e.target.value.trim();
+      note.hidden = !text;
+      if (!text) return;
+      const read = readSentence(text);
+      note.textContent = read.clear ? 'We found all five parts of your sentence.'
+        : [read.missing.length && `We could not find ${partNames(read.missing)}.`, read.fuzzy.length && `Fuzzy: ${partNames(read.fuzzy)}.`, 'You can fix it now or keep going. Your results will show you what to change.'].filter(Boolean).join(' ');
+    });
+
     function problemRead(result, plan) {
       const felt = result.data.feltProblem;
       if (result.data.platform === 'none') return 'We believe you. People cannot buy from a business they cannot find, so this comes first.';
@@ -1917,6 +2050,7 @@
       set('step-title', plan.step);
       list('step-list', plan.steps);
       set('step-done', plan.done);
+      showSentence(result.data.icp);
 
       set('measure-rule', result.data.platform === 'none'
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. You told us there is no place to find you yet, so we stopped at the first one.'
@@ -2110,7 +2244,7 @@
           + ' Filling in the blanks first keeps you from paying to fix the wrong thing.'
       } : EMAIL_LINES[plan.key || 'expand'](d);
 
-      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting ? ownWords(d.icp, 320) : '';
+      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting && readSentence(d.icp).clear ? ownWords(d.icp, 320) : '';
       return {
         mail_subject: lines.subject,
         mail_said: `\u201C${said}\u201D`,
@@ -2165,6 +2299,7 @@
               email_subject: mail.mail_subject,
               email_sign: feltLabel(currentResult.data.feltProblem),
               icp: currentResult.data.icp,
+              icp_check: sentenceVerdict(readSentence(currentResult.data.icp)),
               // The lead notice prints the platform, so how they heard about us and a training sign up are written beside it.
               platform: currentResult.data.platform + (currentResult.data.places.length > 1 ? ` (also: ${currentResult.data.places.filter(v => v !== currentResult.data.platform).join(', ')})` : '') + ` | HEARD FROM: ${heard}` + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
               heard_from: heard,
