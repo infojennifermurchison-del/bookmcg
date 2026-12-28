@@ -245,3 +245,75 @@
 .trn .trainer { text-align: left; }
 .home .quote-card .q-text { text-wrap: balance; }
 .home .quote-card:last-child { column-span: all; max-width: 640px; margin: 0 auto; padding-bottom: 0; }
+
+/* ---------- The choices behind each door ---------- */
+.svc-education { --door: #0D3B66; --door-deep: #0A2F52; }
+.pick { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; max-width: 1040px; margin: 0 auto; }
+.pick-two { grid-template-columns: 1fr 1fr; gap: 28px; }
+.pick-door { position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; background: var(--door); border-radius: 6px; padding: 44px 48px 38px; text-align: center; text-decoration: none; transition: background .18s; }
+.pick-door:hover, .pick-door:focus-visible { background: var(--door-deep); }
+.pick-door:focus-visible { outline: 3px solid #0D3B66; outline-offset: 4px; }
+.pick-door::after { content: ""; position: absolute; right: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #F2C94C; box-shadow: 0 2px 5px rgba(0,0,0,.35); }
+.pick-door h2, .pick-door p, .pick-door li { color: #fff; }
+.pick-door h2 { margin-bottom: 10px; }
+.pick-door .pick-lead { font-size: 19px; margin: 0 auto 20px; text-wrap: balance; }
+.pick-door ul { list-style: none; margin: 0 0 26px; padding: 0; }
+.pick-door li { font-size: 17px; line-height: 1.5; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.28); }
+.pick-go { margin-top: auto; color: #fff; font-weight: 700; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
+.pick-mid { position: relative; align-self: stretch; display: grid; place-items: center; margin: 0; text-align: center; }
+.pick-mid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: #FFD83D; }
+.pick-mid span { position: relative; background: #fff; padding: 8px 4px; font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; color: #0D3B66; }
+.two-books { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.joins a { color: #1D64A6; font-weight: 700; }
+@media (max-width: 860px) {
+  .pick, .pick-two { grid-template-columns: 1fr; }
+  .pick-door { padding: 34px 40px 30px; }
+  .pick-mid { height: 84px; }
+  .pick-mid::before { left: 50%; right: auto; top: 0; bottom: 0; width: 3px; height: auto; margin: 0 0 0 -1.5px; }
+}
+
+/* ---------- Signs, one step for today, and the page's single button ---------- */
+:root { --door: #0D3B66; --door-deep: #0A2F52; }
+.signs { margin: 40px auto 0; display: grid; text-align: center; }
+.signs p { margin: 0; text-wrap: balance; }
+.svc-sec .signs h3 { font-size: 22px; line-height: 1.35; color: var(--door); margin: 0 0 10px; text-wrap: balance; }
+.signs-across { grid-template-columns: repeat(3, 1fr); }
+.signs-across > div { padding: 6px 34px; border-left: 1px solid #C9D5E0; }
+.signs-across > div:first-child { border-left: 0; }
+.signs-lead { grid-template-columns: repeat(6, 1fr); gap: 44px 40px; max-width: 980px; }
+.signs-lead > div { grid-column: span 2; }
+.signs-lead > div:first-child { grid-column: 1 / -1; max-width: 720px; margin: 0 auto; }
+.signs-lead.of-three > div:not(:first-child) { grid-column: span 3; }
+.svc-sec .signs-lead > div:first-child h3 { font-size: 28px; }
+.signs-lead > div:first-child p { font-size: 19px; }
+.signs-stack { max-width: 720px; }
+.signs-stack > div { padding: 26px 0; border-top: 1px solid #C9D5E0; }
+.signs-stack > div:first-child { border-top: 0; padding-top: 0; }
+.today { max-width: 960px; margin: 0 auto; text-align: center; background: #fff; border-top: 7px solid #FFD83D; box-shadow: 0 2px 18px rgba(13,59,102,.10); padding: 48px 44px 46px; }
+.today .lead { max-width: 640px; margin: 0 auto; font-size: 18.5px; text-wrap: balance; }
+.today ol { list-style: none; counter-reset: today; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.today li { counter-increment: today; font-size: 17px; line-height: 1.55; color: #22303C; text-wrap: balance; }
+.today li::before { content: counter(today); display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: var(--door); margin-bottom: 12px; }
+.today .after { max-width: 640px; margin: 32px auto 0; font-weight: 600; text-wrap: balance; }
+.today .btn-hero { margin-top: 24px; }
+.home-book { text-align: center; }
+.home-book .others { font-size: 16px; }
+.home-book .others a { color: #fff; font-weight: 700; }
+@media (max-width: 860px) {
+  .signs-across, .signs-lead { grid-template-columns: 1fr; gap: 0; }
+  .signs-across > div, .signs-lead > div, .signs-lead > div:first-child, .signs-lead.of-three > div:not(:first-child) { grid-column: auto; border-left: 0; border-top: 1px solid #C9D5E0; padding: 26px 0; margin: 0; }
+  .signs-across > div:first-child, .signs-lead > div:first-child { border-top: 0; padding-top: 0; }
+  .svc-sec .signs-lead > div:first-child h3 { font-size: 23px; }
+  .today { padding: 36px 22px 34px; }
+  .today ol { grid-template-columns: 1fr; gap: 26px; }
+}
+.btn-hero, .btn-book { justify-content: center; text-align: center; }
+.today .cta { margin-top: 24px; }
+.svc-sec:has(.signs) + .svc-sec:not(.soft) { padding-top: 24px; }
+/* The training pages load only this file, so their buttons are drawn here */
+.trn .btn-hero, .trn .btn-book { display: inline-flex; margin-top: 24px; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 17px; font-weight: 700; color: #0A2F52; background: #FF8A3D; text-decoration: none; padding: 16px 30px; border-radius: 4px; box-shadow: 0 2px 10px rgba(13,59,102,.18); transition: background .18s; }
+.trn .btn-hero:hover, .trn .btn-book:hover, .trn .btn-hero:focus-visible, .trn .btn-book:focus-visible { background: #F0731F; }
+.trn .btn-hero:focus-visible, .trn .btn-book:focus-visible { outline: 3px solid #FFD83D; outline-offset: 3px; }
+.trn .svc-book .btn-book { margin-top: 0; }
+.trn .thub .tcta { text-align: center; margin: 0 0 34px; }
+.trn .thub .tcta .btn-hero { margin-top: 0; }

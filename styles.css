@@ -444,11 +444,11 @@ body {
   .masthead-cs { font-size: 14px; }
 }
 
-/* Four C's — one color per door (knobs stay brass) */
-.doors .door:nth-child(1) { background: linear-gradient(158deg, #154A82 0%, #0D3B66 58%, #0A2F52 100%); }   /* Capture — navy */
-.doors .door:nth-child(2) { background: linear-gradient(158deg, #0C8A90 0%, #0A757A 58%, #075457 100%); }   /* Curriculum — teal */
-.doors .door:nth-child(3) { background: linear-gradient(158deg, #2A72B4 0%, #1D64A6 58%, #164E80 100%); }   /* Consulting — blue */
-.doors .door:nth-child(4) { background: linear-gradient(158deg, #C86B22 0%, #A85618 58%, #874212 100%); }   /* Compliance — burnt orange */
+/* One color per door (knobs stay brass) */
+.doors .door:nth-child(1) { background: linear-gradient(158deg, #C86B22 0%, #A85618 58%, #874212 100%); }   /* Compliance, burnt orange */
+.doors .door:nth-child(2) { background: linear-gradient(158deg, #2A72B4 0%, #1D64A6 58%, #164E80 100%); }   /* Business consulting, blue */
+.doors .door:nth-child(3) { background: linear-gradient(158deg, #154B80 0%, #0D3B66 58%, #0A2F52 100%); }   /* Education consulting, navy */
+.doors .door:nth-child(4) { background: linear-gradient(158deg, #0C8A90 0%, #0A757A 58%, #075457 100%); }   /* Community, teal */
 
 /* ==========================================================================
    Funnel Audit callout (Consulting page) — added v4
