@@ -883,7 +883,7 @@
     // ============================================================
     //  CONFIGURATION
     // ============================================================
-    const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/AZbz5pY7DMvMEPgTFr5p";
+    const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/p7dDwokaotf2KbB4AHhu";
     const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
     const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call";
 
@@ -1215,19 +1215,19 @@
       downloads: d => ({
         focus: 'giving people a reason to stay in touch',
         why: `You had ${count(d.downloads)} email sign up${d.downloads === 1 ? '' : 's'} last month. Most people are not ready to buy the day they find you, so you need a way to reach them again.`,
-        step: 'Answer your most asked question on one page. Give it 30 minutes.',
+        step: 'Start a one page answer to the question you hear most. Today, 10 minutes.',
         steps: [
           'Write down the question people ask you most.',
-          'Answer it in five short steps on one page. If it takes longer than 10 minutes to use, cut it.',
-          'Ask for an email address before they get it, and put the link where people already find you.'
+          'Answer it in five short steps. Rough is fine today.',
+          'Send it to one person who has asked you. Ask what is missing.'
         ],
-        done: 'You are finished when one person outside your family has signed up for it.',
+        done: 'This week, clean it up and put it where people already find you. Ask for an email address before they get it.',
         next: 'People will sign up, and then you will not know what to send them. That is usually where the list goes quiet.'
       }),
       bookingRate: d => ({
         focus: 'turning website visitors into calls',
         why: `${pct(d.bookingRate)} of your visitors book a call. People are getting to your site and leaving before they talk to you.`,
-        step: 'Fix the first screen of your website. Give it 20 minutes.',
+        step: 'Fix the first line on your website. Today, 10 minutes.',
         steps: [
           'Open your site on your phone and do not scroll. Can a stranger tell who you help, what you fix and what to tap?',
           'Rewrite the top line: "I help [who] [get this result]."',
@@ -1239,13 +1239,13 @@
       atcRate: d => ({
         focus: 'product pages that make people want it',
         why: `${pct(d.atcRate)} of your visitors add something to the cart. They are looking, and the page is not giving them enough to decide.`,
-        step: 'Fix one product page, your best seller. Give it 30 minutes.',
+        step: 'Fix the first line on your best seller\'s page. Today, 10 minutes.',
         steps: [
           'Open the page on your phone. Read only what you see before you scroll.',
           'Change the first line to say who it is for and what it fixes for them.',
-          'Put the price, the shipping cost and your return policy close to the button.'
+          'Look for the price, the shipping cost and your return policy. Write down what is hard to find.'
         ],
-        done: 'Leave it alone for two weeks, then check your add to cart rate again.',
+        done: 'This week, move what was hard to find closer to the button. Give it two weeks, then check your add to cart rate again.',
         next: 'More carts will start, and some will be left behind at checkout. That is the next place to look.'
       }),
       closeRate: d => ({
@@ -1287,7 +1287,7 @@
       repeatRate: d => ({
         focus: 'bringing customers back',
         why: `${pct(d.repeatRate)} of your customers come back. Your sales are working, so put a simple routine behind them.`,
-        step: 'Write down what happens after a sale. Give it 20 minutes.',
+        step: 'Write down what happens after a sale. Today, 10 minutes.',
         steps: [
           'Pick your last happy customer. Write down each thing you did after they paid, one action per line.',
           'Add a check in one week later, and a note about what to buy or book next.',
@@ -1299,25 +1299,25 @@
       reviews: d => ({
         focus: 'asking for reviews every time',
         why: `You had ${count(d.reviews)} review${d.reviews === 1 ? '' : 's'} in the last 90 days. Happy customers often stay quiet until somebody asks.`,
-        step: 'Ask five happy customers this week. Give it 15 minutes.',
+        step: 'Ask one happy customer for a review. Today, 10 minutes.',
         steps: [
           'Write a two line ask: "I loved working with you on [what you did]. Would you leave a short review about how it went?"',
           'Add the link that opens your review page.',
-          'Send it to your last five happy customers, one at a time, with their names.'
+          'Send it to your last happy customer, with their name on it.'
         ],
-        done: 'Then write down which day after a sale the ask goes out, so somebody else can send it.',
+        done: 'Send it to four more this week. Then write down which day after a sale the ask goes out.',
         next: 'It will work, and then you will get busy and stop asking. It has to live somewhere besides your memory.'
       }),
       referrals: d => ({
         focus: 'asking for referrals on purpose',
         why: `You had ${count(d.referrals)} referral${d.referrals === 1 ? '' : 's'} in the last 90 days. People may like your work and not know who to send you.`,
-        step: 'Ask three happy customers for one name. Give it 15 minutes.',
+        step: 'Ask one happy customer for one name. Today, 10 minutes.',
         steps: [
           'Finish this sentence: "I am best for someone who is dealing with [problem]."',
-          'Send it to three happy customers and ask, "Who is one person that sounds like?"',
+          'Send it to one happy customer and ask, "Who is one person that sounds like?"',
           'Write a short message they can forward, so it is easy for them.'
         ],
-        done: 'Thank everyone who answers, even if the name does not work out.',
+        done: 'Ask two more this week. Thank everyone who answers, even if the name does not work out.',
         next: 'Names will come in and sit in your messages because you are busy with the work. Somebody has to own the follow up.'
       }),
       expand: () => ({
@@ -1470,6 +1470,24 @@
       return result.phase;
     }
 
+    // The results email opens with something the reader may have said out loud.
+    const EMAIL_SIGN = {
+      views: 'I post all the time and nobody asks what I sell',
+      engagement: 'People see my posts and nobody says a word',
+      ctr: 'They like my posts, but nobody clicks',
+      downloads: 'People follow me, but I have no way to reach them',
+      bookingRate: 'People visit my website and nobody books',
+      atcRate: 'They look at it and leave',
+      closeRate: 'They said they were interested, and then I never heard back',
+      checkoutRate: 'They put it in the cart and never came back',
+      revenue: 'I work all the time and I still miss my goal',
+      repeatRate: 'They loved it, and I never saw them again',
+      reviews: 'My customers are happy, but nobody leaves a review',
+      referrals: 'Everybody says I am good, but nobody sends anybody',
+      expand: 'I keep adding things and nothing comes off my plate',
+      missing: 'I think that post did pretty well'
+    };
+
     document.getElementById('email-gate-form').addEventListener('submit', async e => {
       e.preventDefault();
       const firstName = document.getElementById('first-name').value.trim();
@@ -1477,6 +1495,7 @@
 
       // Only the live site talks to Go High Level. Previews and tests show results and send nothing.
       const plan = buildPlan(currentResult);
+      const emailSign = EMAIL_SIGN[plan.missing ? 'missing' : plan.key || 'expand'];
       if (IS_LIVE) {
         try {
           await fetch(GHL_WEBHOOK_URL, {
@@ -1492,6 +1511,13 @@
               felt_problem: currentResult.data.feltProblem,
               focus_area: plan.focus,
               action_step: plan.step,
+              step_1: plan.steps[0],
+              step_2: plan.steps[1],
+              step_3: plan.steps[2],
+              step_done: plan.done,
+              next_struggle: plan.next,
+              email_sign: emailSign,
+              email_subject: `When you hear yourself say, "${emailSign}"`,
               icp: currentResult.data.icp,
               platform: currentResult.data.platform,
               business_type: currentResult.data.businessType,
