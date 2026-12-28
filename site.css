@@ -345,6 +345,16 @@
   .wins, .said { grid-template-columns: 1fr; }
   .svc-sec .said-one:first-child .said-text { font-size: 19px; }
 }
+.measure { display: grid; grid-template-columns: 1fr 1fr; max-width: 940px; margin: 40px auto 0; text-align: center; border-top: 5px solid #FFD83D; box-shadow: 0 10px 34px rgba(13,59,102,.12); }
+.hours { background: #0D3B66; color: #fff; padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; }
+.svc-sec .hours p { margin: 0 0 20px; color: #fff; font-size: 18px; text-wrap: balance; }
+.hours b { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 42px; line-height: 1.1; color: #fff; }
+.svc-sec .hours .hours-note { margin: 4px 0 0; font-size: 16.5px; }
+.measure ul { list-style: none; margin: 0; padding: 22px 38px; background: #fff; }
+.measure li { padding: 20px 0; font-size: 17.5px; line-height: 1.5; text-wrap: balance; }
+.measure li + li { border-top: 1px solid #D8E1E9; }
+.measure li b { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 19px; color: #0D3B66; }
+@media (max-width: 860px) { .measure { grid-template-columns: 1fr; } .measure ul { padding: 14px 26px; } }
 /* People reach this page from a card at events, so on a phone the message comes before the menu. */
 @media (max-width: 600px) {
   .svc-consulting .masthead-text, .svc-consulting .header-cta { display: none; }
