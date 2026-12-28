@@ -1057,19 +1057,21 @@
         facebook:  { healthy: 5.6, developing: 2.8 },
         linkedin:  { healthy: 6.1, developing: 3.0 },
         threads:   { healthy: 3.6, developing: 1.8 },
-        youtube:   { healthy: 5.0, developing: 2.0 },
+        youtube:   { healthy: 2.4, developing: 0.9 },
         other:     { healthy: 5.0, developing: 2.0 }
       },
       monthlyViews:    { healthy: 10000, developing: 2000 },
       watchShare:      { healthy: 50, developing: 30 },
-      ctr:             { healthy: 2.0, developing: 1.0 },
-      downloads:       { healthy: 50, developing: 10 },
+      // Facebook and LinkedIn put links in the post. On video apps people leave the video, open the profile and tap from there.
+      ctr:             { post: { healthy: 2.0, developing: 1.0 }, video: { healthy: 0.5, developing: 0.1 } },
+      // Email sign ups out of every 100 visitors. Under enough visitors, one or two people swing it, so it is not graded.
+      signupRate:      { product: { healthy: 2, developing: 1 }, service: { healthy: 5, developing: 2.5 }, enoughVisitors: 100 },
       bookingRate:     { healthy: 3.0, developing: 1.0 },
-      closeRate:       { healthy: 30, developing: 15 },
-      atcRate:         { healthy: 10, developing: 5 },
+      closeRate:       { healthy: 25, developing: 15 },
+      atcRate:         { healthy: 7, developing: 3.5 },
       checkoutRate:    { healthy: 30, developing: 20 },
-      repeatRate:      { healthy: 20, developing: 5 },
-      reviews:         { healthy: 10, developing: 3 },
+      repeatRate:      { product: { healthy: 15, developing: 8 }, service: { healthy: 20, developing: 5 } },
+      reviews:         { healthy: 6, developing: 3 },
       referrals:       { healthy: 3, developing: 1 }
     };
 
@@ -1261,6 +1263,16 @@
       return each.length ? each.reduce((a, b) => a + b, 0) : null;
     }
 
+    const VIDEO_APPS = ['tiktok', 'instagram', 'youtube', 'threads'];
+    const clickMark = d => BENCHMARKS.ctr[VIDEO_APPS.includes(d.platform) ? 'video' : 'post'];
+    const repeatMark = d => BENCHMARKS.repeatRate[d.effectiveType === 'product' ? 'product' : 'service'];
+    const signupMark = d => BENCHMARKS.signupRate[d.effectiveType === 'product' ? 'product' : 'service'];
+    function rateSignups(d) {
+      if (d.downloads === null) return 'unknown';
+      if (d.websiteVisitors === null || d.websiteVisitors < BENCHMARKS.signupRate.enoughVisitors) return 'compare';
+      return rate(d.signupRate, signupMark(d));
+    }
+
     function getTextValue(id) {
       const el = document.getElementById(id);
       return el ? el.value.trim() : '';
@@ -1302,6 +1314,7 @@
         linkClicks: getFieldValue('link-clicks'),
         ctr: share(getFieldValue('link-clicks'), views),
         downloads: getFieldValue('downloads'),
+        signupRate: share(getFieldValue('downloads'), visitors),
         websiteVisitors: visitors,
         mainButton: document.getElementById('main-button').closest('.place-off') ? '' : getTextValue('main-button'),
         pageClicks: getFieldValue('page-clicks'),
@@ -1336,8 +1349,8 @@
           engagement: asked('likes', rate(data.engagement, engagementBenchmark))
         },
         interest: {
-          ctr: asked('link-clicks', listing(data) ? seen(data.ctr) : rate(data.ctr, BENCHMARKS.ctr)),
-          downloads: asked('downloads', rate(data.downloads, BENCHMARKS.downloads))
+          ctr: asked('link-clicks', listing(data) ? seen(data.ctr) : rate(data.ctr, clickMark(data))),
+          downloads: asked('downloads', rateSignups(data))
         },
         decision: effectiveType === 'product' ? {
           atcRate: asked('website-visitors', rate(data.atcRate, BENCHMARKS.atcRate))
@@ -1357,7 +1370,7 @@
              data.revenueActual >= data.revenueTarget * 0.5 ? 'developing' : 'broken') : 'unknown'
         },
         advocacy: {
-          repeatRate: asked('customers', rate(data.repeatRate, BENCHMARKS.repeatRate)),
+          repeatRate: asked('customers', rate(data.repeatRate, repeatMark(data))),
           reviews: asked('reviews', rate(data.reviews, BENCHMARKS.reviews)),
           referrals: asked('referrals', rate(data.referrals, BENCHMARKS.referrals))
         }
@@ -1432,9 +1445,8 @@
       const { key, thing } = CLICK_TWO[d.mainButton || (d.effectiveType === 'product' ? 'product' : 'calendar')];
       const clicks = Math.min(d.pageClicks, d.websiteVisitors);
       const share = Math.round(clicks / d.websiteVisitors * 1000) / 10;
-      const mark = BENCHMARKS[key].healthy;
-      const where = key !== 'downloads' ? (clicks / d.websiteVisitors * 100 < mark ? 'page' : 'after')
-        : d.websiteVisitors < mark ? 'few' : clicks < mark ? 'page' : 'after';
+      const mark = key === 'downloads' ? signupMark(d).healthy : BENCHMARKS[key].healthy;
+      const where = clicks / d.websiteVisitors * 100 < mark ? 'page' : 'after';
       return { key, thing, clicks, share, where, of: `${clicks === 0 ? 'none' : count(clicks)} of your ${plural(d.websiteVisitors, 'visitor')}` };
     }
 
@@ -1447,8 +1459,10 @@
         ['views', place(d).row || 'Monthly views', d.platform === 'none' ? 0 : d.views, d.platform === 'none' ? '1 to start' : listing(d) ? 'Your last month' : count(B.monthlyViews.healthy), s.awareness.views, count],
         ['engagement', 'Engagement rate', d.engagement, pct(eng.healthy), s.awareness.engagement, pct],
         ...(watch ? [['watch', 'How much of a video people watch', watch.share, watch.status === 'compare' ? 'Your own best 3' : pct(B.watchShare.healthy), watch.status, pct]] : []),
-        ['ctr', place(d).ctrRow || 'Click through rate', d.ctr, listing(d) ? 'Your last month' : pct(B.ctr.healthy), s.interest.ctr, pct],
-        ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count],
+        ['ctr', place(d).ctrRow || 'Click through rate', d.ctr, listing(d) ? 'Your last month' : pct(clickMark(d).healthy), s.interest.ctr, pct],
+        s.interest.downloads === 'compare'
+          ? ['downloads', 'Email sign ups a month', d.downloads, 'Your last month', 'compare', count]
+          : ['downloads', 'Visitors who join your email list', d.downloads === null ? null : d.signupRate, pct(signupMark(d).healthy), s.interest.downloads, pct],
         ...(second ? [['clickTwo', `Visitors who click ${second.thing}`, second.share, 'Your last month', 'compare', pct]] : [])
       ];
       if (d.effectiveType === 'product') {
@@ -1459,7 +1473,7 @@
                   ['closeRate', 'Calls that become clients', d.closeRate, pct(B.closeRate.healthy), s.action.closeRate, pct]);
       }
       list.push(['revenue', 'Monthly revenue', d.revenueActual, d.revenueTarget === null ? 'Your goal' : money(d.revenueTarget), s.action.revenueGap, money],
-                ['repeatRate', 'Customers who come back', d.repeatRate, pct(B.repeatRate.healthy), s.advocacy.repeatRate, pct],
+                ['repeatRate', 'Customers who come back', d.repeatRate, pct(repeatMark(d).healthy), s.advocacy.repeatRate, pct],
                 ['reviews', 'Reviews in 90 days', d.reviews, count(B.reviews.healthy), s.advocacy.reviews, count],
                 ['referrals', 'Referrals in 90 days', d.referrals, count(B.referrals.healthy), s.advocacy.referrals, count]);
       return list.filter(c => c[4] !== 'na').map(([key, label, value, mark, status, show]) =>
@@ -1503,6 +1517,7 @@
     const revenueGap = d => Math.max(0, d.revenueTarget - d.revenueActual);
     const ordersNeeded = d => isProduct(d) && d.aov > 0 ? Math.ceil(revenueGap(d) / d.aov) : null;
     const clientsNeeded = d => d.businessType === 'service' && d.newClients > 0 && d.revenueActual > 0 ? Math.ceil(revenueGap(d) / (d.revenueActual / d.newClients)) : null;
+    const signupLine = d => `You had ${plural(d.downloads, 'email sign up')} from ${plural(d.websiteVisitors, 'visitor')} last month. The mark is ${signupMark(d).healthy} out of every 100.`;
     const plural = (n, word) => `${count(n)} ${word}${n === 1 ? '' : 's'}`;
 
     const FIND_PEOPLE = {
@@ -1650,7 +1665,7 @@
       }),
       downloads: d => ({
         focus: 'giving people a reason to stay in touch',
-        why: `You had ${count(d.downloads)} email sign up${d.downloads === 1 ? '' : 's'} last month. Most people are not ready to buy the day they find you, so you need a way to reach them again.`,
+        why: `${signupLine(d)} Most people are not ready to buy the day they find you, so you need a way to reach them again.`,
         step: 'Start a one page answer to the question you hear most. Today, 10 minutes.',
         steps: [
           'Write down the question people ask you most.',
@@ -1833,7 +1848,7 @@
       },
       downloads: {
         page: (d, c) => ({
-          why: `You had ${plural(d.downloads, 'email sign up')} last month. Your page is not giving them a reason to want it.`,
+          why: `${signupLine(d)} Your page is not giving them a reason to want it.`,
           step: 'Rename your freebie in your customer\'s words. Today, 10 minutes.',
           steps: [
             'Write down the question people ask you most.',
@@ -1843,7 +1858,7 @@
           done: 'Write down how many visitors click it now, so you can see it move.'
         }),
         after: (d, c) => ({
-          why: `You had ${plural(d.downloads, 'email sign up')} last month. Your page is doing its job. You are losing them at the form.`,
+          why: `${signupLine(d)} Your page is doing its job. You are losing them at the form.`,
           step: 'Sign up for your own freebie, on your phone. Today, 10 minutes.',
           steps: [
             'Fill out your own form like a customer would. Count every box you have to fill in.',
@@ -2088,6 +2103,11 @@
         ? 'We did not find a watch time mark we trust for your platform or video length, so compare yours to your own three longest watched videos.'
         : 'The watch time mark comes from <a href="https://digital.hec.ca/en/blog/tiktok-analytics-to-optimize-your-reach/" target="_blank" rel="noopener">HEC Montréal\'s TikTok guide</a>: aim for half of the video, and at least 30% on a short one.');
       if (readClickTwo(result.data)) published.push('We did not find a mark we trust for clicks on your page, so compare yours to your own number from last month.');
+      const signups = result.stageScores.interest.downloads;
+      if (signups === 'compare') published.push(`We grade email sign ups once we can see at least ${BENCHMARKS.signupRate.enoughVisitors} visitors. Until then, compare yours to your own number from last month.`);
+      else if (signups !== 'na' && signups !== 'unknown') published.push(result.data.effectiveType === 'product'
+        ? 'The email sign up mark is close to the average for sign up pop ups in <a href="https://omnisend.com/blog/email-popup-statistics/" target="_blank" rel="noopener">Omnisend\'s numbers</a>, which count pop up views and not visitors.'
+        : 'We did not find a trusted average for email sign ups in service businesses. Our mark is a starting point.');
       if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
       document.getElementById('measure-note').innerHTML = published.join(' ')
         + ' The revenue mark is the goal you gave us.' + (result.data.platform === 'none' ? '' : ' The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.');
@@ -2166,12 +2186,12 @@
         number: `${noClicks(d)} They were interested enough to look, so the words on your listing are the place to start.`
       }) : ({
         subject: `Your funnel audit: ${pct(d.ctr)} of viewers click`,
-        number: `${pct(d.ctr)} of the people who see you click through. The mark I look for is ${pct(BENCHMARKS.ctr.healthy)}.`
-          + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * BENCHMARKS.ctr.healthy / 100, 'click')}, with no extra posting.` : '')
+        number: `${pct(d.ctr)} of the people who see you click through. The mark I look for is ${pct(clickMark(d).healthy)}.`
+          + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * clickMark(d).healthy / 100, 'click')}, with no extra posting.` : '')
       }),
       downloads: d => ({
         subject: `Your funnel audit: ${plural(d.downloads, 'email sign up')} last month`,
-        number: `You had ${plural(d.downloads, 'email sign up')} last month. The mark I look for is ${BENCHMARKS.downloads.healthy}. Everyone else saw you, meant to come back, and got distracted by dinner.`
+        number: `You had ${plural(d.downloads, 'email sign up')} from ${plural(d.websiteVisitors, 'visitor')} last month. The mark I look for is ${signupMark(d).healthy} out of every 100 visitors. Everyone else saw you, meant to come back, and got distracted by dinner.`
       }),
       bookingRate: d => ({
         subject: `Your funnel audit: ${pct(d.bookingRate)} of visitors book a call`,
@@ -2198,7 +2218,7 @@
       }),
       repeatRate: d => ({
         subject: `Your funnel audit: ${pct(d.repeatRate)} of customers come back`,
-        number: `${pct(d.repeatRate)} of your customers come back to buy again. The mark I look for is ${pct(BENCHMARKS.repeatRate.healthy)}. They already trust you, and right now nothing reminds them.`
+        number: `${pct(d.repeatRate)} of your customers come back to buy again. The mark I look for is ${pct(repeatMark(d).healthy)}. They already trust you, and right now nothing reminds them.`
       }),
       reviews: d => ({
         subject: `Your funnel audit: ${plural(d.reviews, 'review')} in 90 days`,
@@ -2314,6 +2334,7 @@
               watch_time: currentResult.data.watchTime,
               video_length: currentResult.data.videoLength,
               downloads: currentResult.data.downloads,
+              signup_rate: currentResult.data.signupRate,
               website_visitors: currentResult.data.websiteVisitors,
               main_button: currentResult.data.mainButton,
               page_clicks: currentResult.data.pageClicks,
