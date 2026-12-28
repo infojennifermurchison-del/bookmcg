@@ -350,6 +350,7 @@
 .svc-sec .hours p { margin: 0 0 20px; color: #fff; font-size: 18px; text-wrap: balance; }
 .hours b { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 42px; line-height: 1.1; color: #fff; }
 .svc-sec .hours .hours-note { margin: 4px 0 0; font-size: 16.5px; }
+.svc-sec .renew { max-width: 620px; margin: 32px auto 0; text-align: center; text-wrap: balance; }
 .measure ul { list-style: none; margin: 0; padding: 22px 38px; background: #fff; }
 .measure li { padding: 20px 0; font-size: 17.5px; line-height: 1.5; text-wrap: balance; }
 .measure li + li { border-top: 1px solid #D8E1E9; }
