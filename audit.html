@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Small Business Funnel Audit | Murchison Consulting Group</title>
 <link rel="canonical" href="https://www.bookmcg.com/audit" />
-  <meta name="description" content="Free 5 minute funnel audit for small business owners. Describe the problem, enter your numbers and get your RISE level, one focus area and one step to take this week." />
+  <meta name="description" content="Free 5 minute funnel audit for small business owners. Describe the problem, enter your numbers and find out where your funnel is breaking and the one number to work on first." />
 
   <!-- ============================================================
        CONFIG: GHL webhook + booking link are set in the script below.
@@ -469,15 +469,7 @@
     }
     .res-focus h2 { font-size: 32px; }
     .res-focus h2 span { color: #0A757A; }
-    .res-step { padding: 48px 0 52px; }
-    .res-step h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; color: #0A757A; max-width: 620px; margin: 0 auto 20px; line-height: 1.35; }
-    .res-step ol { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto; }
-    .res-step li { counter-increment: s; font-size: 18px; line-height: 1.55; color: var(--color-ink-soft); padding: 16px 12px; border-top: 1px solid var(--color-line); }
-    .res-step li:first-child { border-top: none; padding-top: 0; }
-    .res-step li::before { content: counter(s); display: block; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #A85618; }
-    .res-step .step-done { margin-top: 16px; font-weight: 600; color: var(--color-ink); }
-
-    .results-cta { background: var(--color-ink); color: white; padding: 48px 32px; border-radius: var(--radius); margin-bottom: 56px; }
+    .results-cta { background: var(--color-ink); color: white; padding: 48px 32px; border-radius: var(--radius); margin: 56px 0; }
     .results-cta h2 { color: white; font-size: clamp(26px, 3.5vw, 34px); }
     .results-cta p { color: rgba(255,255,255,0.88); }
     .results-cta h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: #FFD83D; margin: 28px 0 8px; }
@@ -566,7 +558,7 @@
     <header class="audit-header">
       <div class="container">
         <h1>The <em>Funnel Auditor</em></h1>
-        <p>Tell us what is going on and put in your numbers. You get your RISE level, one thing to focus on and one step to take this week.</p>
+        <p>Tell us what is going on and put in your numbers. You get your RISE level and the one number to work on first.</p>
         <div class="time-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           About 5 minutes · Free
@@ -857,7 +849,7 @@
       <div class="modal-teaser">
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
-      <h3>Your focus area and your one step are ready.</h3>
+      <h3>Your results are ready.</h3>
       <p>Enter your email and your results open right here. We will email them to you too, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
@@ -894,25 +886,13 @@
           <p id="focus-why"></p>
         </div>
 
-        <div class="res-step">
-          <h2>Your one step this week</h2>
-          <h3 id="step-title"></h3>
-          <ol id="step-list"></ol>
-          <p class="step-done" id="step-done"></p>
-        </div>
-
-        <div class="res-block">
-          <h2>What will probably trip you up next</h2>
-          <p id="next-struggle"></p>
-        </div>
-
         <div class="results-cta" id="save-spot">
-          <h2>Sign up for the next free training</h2>
-          <p>I will tell you the first step to take to fix this in the next 30 days. Every Monday at 6 PM Central, live on TikTok.</p>
+          <h2 id="spot-title">Now you know what's broken</h2>
+          <p id="spot-text">Come to the free training and get the four week plan to fix it. Every Monday at 6 PM Central, live on TikTok.</p>
           <h3>You'll leave with</h3>
           <ul>
-            <li>The first step to fix the number holding you back</li>
-            <li>A plan for the next 4 weeks</li>
+            <li>The one number to work on, and why it is stuck</li>
+            <li>Your plan for the next four weeks</li>
             <li>The number to watch so you know it's working</li>
           </ul>
           <button type="button" class="btn-cta" id="spot-btn">Sign me up</button>
@@ -1296,276 +1276,94 @@
     const ordersNeeded = d => isProduct(d) && d.aov > 0 ? Math.ceil(revenueGap(d) / d.aov) : null;
     const plural = (n, word) => `${count(n)} ${word}${n === 1 ? '' : 's'}`;
 
-    const FIND_PEOPLE = {
-      step: 'Go find the people before you post again. Today, 10 minutes.',
-      steps: [
-        'Write down one thing that happens in someone\'s life right before they need you. A new baby. A new job. A failed inspection.',
-        'Type that into the search bar on the app you use most. Leave your service out, or you will mostly find your competitors.',
-        'Comment on one real person\'s post: "That is a lot to handle. One thing that helps is [your tip]. What part is hardest right now?"'
-      ],
-      done: 'Do three a day. On Friday, make the sentence you saw most the first line of your next post.'
-    };
-
-    // The same search, worded for people who sell products.
-    const FIND_BUYERS = {
-      ...FIND_PEOPLE,
-      steps: [
-        'Write down one thing that happens in someone\'s life right before they buy something like yours. A birthday. A first apartment. A trip.',
-        'Type that into the search bar on the app you use most. Leave your product out, or you will mostly find your competitors.',
-        'Comment on one real person\'s post: "Love this. One thing that makes it easier is [your tip]. What are you still looking for?"'
-      ]
-    };
-    const findPeople = d => isProduct(d) ? FIND_BUYERS : FIND_PEOPLE;
-
+    // The audit names what is broken. The four week plan to fix it is taught in the Monday training (Jennifer, 2026-12-28).
     const PLANS = {
       views: d => ({
         focus: 'being seen by the right people',
-        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`,
-        ...findPeople(d),
-        next: 'People will start to answer you, and you will not be sure how to get from a nice comment to what you sell without feeling pushy.'
+        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`
       }),
       engagement: d => ({
-        focus: 'posts that sound like your customer',
-        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on, so the words need to sound more like them.`,
-        ...findPeople(d),
-        next: 'You will have a page full of their words and too many ideas. Picking the one message to repeat is the hard part.'
+        focus: 'getting people to stop and respond',
+        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on.`
       }),
       watch: d => ({
-        focus: 'the first line of your videos',
-        why: `People watch ${readWatch(d).of}, then leave. They are gone before you get to your point, so fix the opening first.`,
-        step: 'Rewrite the first line of your next video. Today, 10 minutes.',
-        steps: [
-          'Open your three longest watched videos. Write down the first sentence you said in each one.',
-          'Write a new first line that names one problem your customer has, in their words: "If you are so tired of [their problem], stay right here."',
-          'Say it in the first three seconds. Save your name and your hello for later.'
-        ],
-        done: 'Open your next three videos this way, then check your average watch time.',
-        next: 'People will stay longer, and then you will see that some still do not click. That is when you work on the ask at the end.'
+        focus: 'keeping people watching your videos',
+        why: `People watch ${readWatch(d).of}, then leave. They are gone before you get to your point.`
       }),
       ctr: d => ({
         focus: 'getting people to take the next step',
-        why: `Your click through rate is ${pct(d.ctr)}. People see you. They need a clearer reason to click.`,
-        step: 'Rewrite the last line of your next post. Today, 10 minutes.',
-        steps: [
-          'Open your best post from the last 30 days and read the last line. If it says "link in bio," that is the line to fix.',
-          'Write this instead: "If you are [who you help] and you want [one result], tap the link and [the one thing to do]."',
-          'Make sure that link opens the exact page you promised.'
-        ],
-        done: 'Use the same line on your next three posts, then check your clicks.',
-        next: 'More people will land on your page, and then you will wonder why they left. The page has to keep the promise the post made.'
+        why: `Your click through rate is ${pct(d.ctr)}. People see you, and very few of them take the next step.`
       }),
       downloads: d => ({
         focus: 'giving people a reason to stay in touch',
-        why: `You had ${count(d.downloads)} email sign up${d.downloads === 1 ? '' : 's'} last month. Most people are not ready to buy the day they find you, so you need a way to reach them again.`,
-        step: 'Start a one page answer to the question you hear most. Today, 10 minutes.',
-        steps: [
-          'Write down the question people ask you most.',
-          'Answer it in five short steps. Rough is fine today.',
-          'Send it to one person who has asked you. Ask what is missing.'
-        ],
-        done: 'This week, clean it up and put it where people already find you. Ask for an email address before they get it.',
-        next: 'People will sign up, and then you will not know what to send them. That is usually where the list goes quiet.'
+        why: `You had ${plural(d.downloads, 'email sign up')} last month. Most people are not ready to buy the day they find you, and most of yours leave with no way for you to reach them again.`
       }),
       bookingRate: d => ({
         focus: 'turning website visitors into calls',
-        why: `${pct(d.bookingRate)} of your visitors book a call. People are getting to your site and leaving before they talk to you.`,
-        step: 'Fix the first line on your website. Today, 10 minutes.',
-        steps: [
-          'Open your site on your phone and do not scroll. Can a stranger tell who you help, what you fix and what to tap?',
-          'Rewrite the top line: "I help [who] [get this result]."',
-          'Leave one button on that screen. Name what they get, such as "Book a 20 minute call."'
-        ],
-        done: 'Show it to someone who does not know your business for five seconds. Ask what you do. If they can tell you, you are done.',
-        next: 'Calls will come in, and some of them will be the wrong people. You will need to sort them out before they are on your calendar.'
+        why: `${pct(d.bookingRate)} of your visitors book a call. People are getting to your site and leaving before they talk to you.`
       }),
       atcRate: d => ({
-        focus: 'product pages that make people want it',
-        why: `${pct(d.atcRate)} of your visitors add something to the cart. They are looking, and the page is not giving them enough to decide.`,
-        step: 'Fix the first line on your best seller\'s page. Today, 10 minutes.',
-        steps: [
-          'Open the page on your phone. Read only what you see before you scroll.',
-          'Change the first line to say who it is for and what it does for them.',
-          'Look for the price, the shipping cost and your return policy. Write down what is hard to find.'
-        ],
-        done: 'This week, move what was hard to find closer to the button. Give it two weeks, then check your add to cart rate again.',
-        next: 'More carts will start, and some will be left behind at checkout. That is the next place to look.'
+        focus: 'getting visitors to add to cart',
+        why: `${pct(d.atcRate)} of your visitors add something to the cart. They are looking, and the page is not giving them enough to decide.`
       }),
       closeRate: d => ({
-        focus: 'following up until you get an answer',
-        why: `${pct(d.closeRate)} of your calls become clients. Start with the people who already said they were interested.`,
-        step: 'Go back to the people you already met. Today, 10 minutes.',
-        steps: [
-          'List everyone who showed interest in the last 30 days.',
-          'Put a next step and a date beside each name.',
-          'Send the first person this: "Hi [their name], I was thinking about what you told me. Here is one thing that may help: [your tip]. Would you like to talk it through?"'
-        ],
-        done: 'Follow up again on day 2, day 5 and day 9. On Friday, count your replies.',
-        next: 'People will write back with "it is too much" or "let me think about it," and you will feel the pull to drop your price.'
+        focus: 'turning calls into clients',
+        why: `${pct(d.closeRate)} of your calls become clients. People are talking to you and leaving without a yes.`
       }),
       checkoutRate: d => ({
         focus: 'getting carts through checkout',
-        why: `${pct(d.checkoutRate)} of your carts turn into orders. These people already picked something out, so this is the closest money to you.`,
-        step: 'Shop your own store. Today, 10 minutes.',
-        steps: [
-          'Buy from your store on your phone like a stranger. Stop right before you pay.',
-          'Write down every surprise, like late shipping costs or being made to open an account.',
-          'Fix one. If you can turn on guest checkout, start there.'
-        ],
-        done: 'On Friday, count carts started and carts finished.',
-        next: 'Some people will still leave. You will want to send a discount right away, and shoppers will learn to wait for it.'
+        why: `${pct(d.checkoutRate)} of your carts turn into orders. These people already picked something out, so this is the closest money to you.`
       }),
       revenue: d => ({
         focus: 'closing the gap to your goal',
-        why: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(Math.max(0, d.revenueTarget - d.revenueActual))} to find.`,
-        ...(isProduct(d) ? {
-          step: 'Turn the gap into a number of orders. Today, 10 minutes.',
-          steps: [
-            ordersNeeded(d)
-              ? `Write this down: ${plural(ordersNeeded(d), 'more order')} a month. That is your gap divided by your ${money(d.aov)} average order.`
-              : `Divide ${money(revenueGap(d))} by your average order. That is how many more orders you need each month.`,
-            'Look at your last 30 orders. Circle the product that shows up most.',
-            'Message one person who bought it. Ask how they like it, and tell them the one thing that goes best with it.'
-          ],
-          done: 'Message four more this week. On Friday, count the orders that came from people who already knew you.'
-        } : {
-          step: 'Turn the gap into a number of sales. Today, 10 minutes.',
-          steps: [
-            `Divide ${money(revenueGap(d))} by what a client usually pays you. That is how many more sales you need each month.`,
-            'List that many people who showed interest in the last 30 days. If you run out of names, that tells you something too.',
-            'Message the first one today with one helpful tip and a question.'
-          ],
-          done: 'Keep the number where you can see it. On Friday, write down how many you have left.'
-        }),
-        next: 'The number may be more sales than you can handle. Then the answer is your price or your offer, and that is hard to decide alone.'
+        why: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(Math.max(0, d.revenueTarget - d.revenueActual))} to find.`
       }),
       repeatRate: d => ({
         focus: 'bringing customers back',
-        why: `${pct(d.repeatRate)} of your customers come back. Your sales are working, so put a simple routine behind them.`,
-        step: 'Write down what happens after a sale. Today, 10 minutes.',
-        steps: isProduct(d) ? [
-          'Pick your last order. Write down every message that customer got after they paid, one per line.',
-          'Add a check in one week after it arrives, and a note about what goes with what they bought.',
-          'Send the next one to that customer yourself, straight from your page.'
-        ] : [
-          'Pick your last happy customer. Write down each thing you did after they paid, one action per line.',
-          'Add a check in one week later, and a note about what to book next.',
-          'Do it today for that customer, straight from your page.'
-        ],
-        done: 'You are finished when someone else could follow the page without calling you.',
-        next: 'You will hand it off, they will miss something, and you will want to take it back. It is usually the page that needs fixing.'
+        why: `${pct(d.repeatRate)} of your customers come back. They buy once, and then you do not hear from them again.`
       }),
       reviews: d => ({
-        focus: 'asking for reviews every time',
-        why: `You had ${count(d.reviews)} review${d.reviews === 1 ? '' : 's'} in the last 90 days. Happy customers often stay quiet until somebody asks.`,
-        step: 'Ask one happy customer for a review. Today, 10 minutes.',
-        steps: [
-          isProduct(d)
-            ? 'Write a two line ask: "How are you liking the [product]? Would you leave a short review about how you use it?"'
-            : 'Write a two line ask: "I loved working with you on [what you did]. Would you leave a short review about how it went?"',
-          'Add the link that opens your review page.',
-          'Send it to your last happy customer, with their name on it.'
-        ],
-        done: 'Send it to four more this week. Then pick the day after a sale when the ask always goes out.',
-        next: 'It will work, and then you will get busy and stop asking. It has to live somewhere besides your memory.'
+        focus: 'getting reviews',
+        why: `You had ${plural(d.reviews, 'review')} in the last 90 days. New people have very little to go on when they look you up.`
       }),
       referrals: d => ({
-        focus: 'asking for referrals on purpose',
-        why: `You had ${count(d.referrals)} referral${d.referrals === 1 ? '' : 's'} in the last 90 days. People may like your work and not know who to send you.`,
-        step: 'Ask one happy customer for one name. Today, 10 minutes.',
-        steps: [
-          isProduct(d)
-            ? 'Finish this sentence: "This is made for someone who [when they would use it]."'
-            : 'Finish this sentence: "I am best for someone who is dealing with [problem]."',
-          'Send it to one happy customer and ask, "Who is one person that sounds like?"',
-          'Write a short message they can forward, so it is easy for them.'
-        ],
-        done: 'Ask two more this week. Thank everyone who answers, even if the name does not work out.',
-        next: 'Names will come in and sit in your messages because you are busy with the work. Somebody has to own the follow up.'
+        focus: 'getting referrals',
+        why: `You had ${count(d.referrals)} referral${d.referrals === 1 ? '' : 's'} in the last 90 days. People may like your work and not know who to send you.`
       }),
       expand: () => ({
         focus: 'choosing what to grow',
-        why: 'Your numbers are holding up at every step. More ideas will not be the problem. Making room for the right one will.',
-        step: 'Look back at your last 90 days. Today, 10 minutes.',
-        steps: [
-          'Open your calendar and bank statement. List the five things that took the most time.',
-          'Beside each one, write what it brought in.',
-          'Mark each one Keep, Kill or Grow. Then stop one Kill this week.'
-        ],
-        done: 'On Friday, put the Grow that brings in the most on your calendar first.',
-        next: 'You will have two good ideas and enough room for one. It is tempting to build both before anyone has paid for either.'
+        why: 'Your numbers are holding up at every step. More ideas will not be the problem. Choosing the right one will.'
       })
     };
 
-    const FIND_NUMBER = {
-      revenue: ['your monthly revenue', 'Open the app or account where customers pay you. Look at the last 30 days.', 'Add up what came in, before expenses.'],
-      closeRate: ['how many calls become clients', 'Open your calendar and count your sales calls from the last 30 days.', 'Count how many of those people paid. Divide that by the calls and multiply by 100.'],
-      checkoutRate: ['how many carts become orders', 'Open your store reports and find carts started and orders placed for the last 30 days.', 'Divide the orders by the carts and multiply by 100.'],
-      bookingRate: ['how many visitors book a call', 'Find your website visitors for the last 30 days, then count the calls booked on your calendar.', 'Divide the calls by the visitors and multiply by 100.'],
-      atcRate: ['how many visitors add to cart', 'Open your store reports and find visitors and carts started for the last 30 days.', 'Divide the carts by the visitors and multiply by 100.'],
-      ctr: ['how many people click', 'Find link clicks and views for the last 30 days in the app you post on most.', 'Divide the clicks by the views and multiply by 100.'],
-      downloads: ['your email sign ups', 'Open your email service and look at new sign ups for the last 30 days.', 'If you do not collect emails yet, your number is zero. That counts as knowing.'],
-      engagement: ['your engagement rate', 'Find likes, comments, shares and saves for the last 30 days in the app you post on most.', 'Add them up, divide by your views and multiply by 100.'],
-      views: ['your monthly views', 'Open the analytics in the app you post on most.', 'Set it to the last 30 days and write down the views.'],
-      repeatRate: ['how many customers come back', 'List everyone who paid you in the last year.', 'Count the ones who paid you more than once. Divide by the whole list and multiply by 100.'],
-      referrals: ['your referrals', 'List your new customers from the last 90 days.', 'Mark each one who was sent by somebody. Ask them if you are not sure.'],
-      reviews: ['your recent reviews', 'Open the page where customers review you.', 'Count the ones from the last 90 days.']
+    const NUMBER_NAME = {
+      revenue: 'your monthly revenue',
+      closeRate: 'how many calls become clients',
+      checkoutRate: 'how many carts become orders',
+      bookingRate: 'how many visitors book a call',
+      atcRate: 'how many visitors add to cart',
+      ctr: 'how many people click',
+      downloads: 'your email sign ups',
+      engagement: 'your engagement rate',
+      views: 'your monthly views',
+      repeatRate: 'how many customers come back',
+      referrals: 'your referrals',
+      reviews: 'your recent reviews'
     };
 
     // What the second click adds to a focus that is already set. It never changes the level or the focus.
     const CLICK_TWO_PLANS = {
       bookingRate: {
-        page: (d, c) => ({
-          why: `${pct(d.bookingRate)} of your visitors book a call. Your page is not giving them enough to take the next step.`
-        }),
-        after: (d, c) => ({
-          why: `${pct(d.bookingRate)} of your visitors book a call. Your page is doing its job. You are losing them at the calendar.`,
-          step: 'Book a call with yourself, on your phone. Today, 10 minutes.',
-          steps: [
-            'Tap your own button and book a time, like a customer would. Count every tap and every question.',
-            'Write down what would stop you: no open times this week, too many questions, or a price they did not expect.',
-            'Take one of those out of the way today.'
-          ],
-          done: 'Ask one person to book a test call while you watch. If they finish without asking you a question, you are done.',
-          noWriting: true
-        })
+        page: d => `${pct(d.bookingRate)} of your visitors book a call. Your page is not giving them enough to take the next step.`,
+        after: d => `${pct(d.bookingRate)} of your visitors book a call. Your page is doing its job. You are losing them at the calendar.`
       },
       atcRate: {
-        page: (d, c) => ({
-          why: `${pct(d.atcRate)} of your visitors add something to the cart. They are leaving before they look at what you sell.`,
-          step: 'Put your best seller where people see it first. Today, 10 minutes.',
-          steps: [
-            'Open your store on your phone and do not scroll. Can you see one product, who it is for and what to tap?',
-            'Move your best seller to the top of that screen. Write one line that says what it does for them.',
-            'Leave one button there. Name what they get, such as "Shop the gift box."'
-          ],
-          done: 'Give it two weeks, then check how many visitors click a product.',
-          next: 'More people will look at the product, and some will leave without adding it. That is when you work on the product page.'
-        }),
-        after: (d, c) => ({
-          why: `${pct(d.atcRate)} of your visitors add something to the cart. They are interested. The product page is not giving them enough to decide.`
-        })
+        page: d => `${pct(d.atcRate)} of your visitors add something to the cart. They are leaving before they look at what you sell.`,
+        after: d => `${pct(d.atcRate)} of your visitors add something to the cart. They are interested. The product page is not giving them enough to decide.`
       },
       downloads: {
-        page: (d, c) => ({
-          why: `You had ${plural(d.downloads, 'email sign up')} last month. Your page is not giving them a reason to want it.`,
-          step: 'Rename your freebie in your customer\'s words. Today, 10 minutes.',
-          steps: [
-            'Write down the question people ask you most.',
-            'Change the name of your freebie so it answers that question, the way they ask it.',
-            'Move it to the top of your page with one button that says what they get.'
-          ],
-          done: 'Give it two weeks, then check how many visitors click it.'
-        }),
-        after: (d, c) => ({
-          why: `You had ${plural(d.downloads, 'email sign up')} last month. Your page is doing its job. You are losing them at the form.`,
-          step: 'Sign up for your own freebie, on your phone. Today, 10 minutes.',
-          steps: [
-            'Fill out your own form like a customer would. Count every box you have to fill in.',
-            'Keep the first name and the email. Take out the rest.',
-            'Check that the freebie shows up in your inbox. Look in spam too.'
-          ],
-          done: 'Ask one person to sign up while you watch. If they get it without asking you a question, you are done.'
-        })
+        page: d => `You had ${plural(d.downloads, 'email sign up')} last month. Your page is not giving them a reason to want it.`,
+        after: d => `You had ${plural(d.downloads, 'email sign up')} last month. Your page is doing its job. You are losing them at the form.`
       }
     };
     const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
@@ -1575,20 +1373,14 @@
       if (!c) return {};
       const make = c.key === key && (CLICK_TWO_PLANS[key] || {})[c.where];
       if (!make) return {};
-      const extra = make(d, c);
-      return { ...extra, why: capital(extra.why) };
+      return { why: capital(make(d)) };
     }
 
     function missingPlan(key, checks) {
-      const [what, look, math] = FIND_NUMBER[key];
       const missing = checks.filter(c => c.status === 'unknown').length;
       return {
         focus: 'knowing your numbers',
-        why: `${missing === 1 ? 'One number is' : missing + ' numbers are'} missing. Fill in the blanks first, so you do not spend money fixing the wrong thing.`,
-        step: `Find ${what}. Today, 10 minutes.`,
-        steps: [look, math, 'Write it on one page with today\'s date. Add the other numbers as you find them.'],
-        done: missing === 1 ? 'Then run this audit again. Your level may change.' : 'Find one more each week, then run this audit again. Your level may change.',
-        next: 'You will find the numbers and not know if they are good or bad, or which one to work on first.'
+        why: `${missing === 1 ? 'One number is' : missing + ' numbers are'} missing, so nobody can tell you where it is breaking yet. The first one to know is ${NUMBER_NAME[key]}.`
       };
     }
 
@@ -1598,31 +1390,6 @@
       const missing = result.phase === 'REACH' && result.hasAnyUnknown;
       const plan = missing ? missingPlan(key, checks) : { ...PLANS[key || 'expand'](result.data), ...clickTwoPlan(key, result.data) };
       return { key, checks, missing, ...plan };
-    }
-
-    // One short fix for each number that needs work. The focus row uses its full step instead.
-    const ROW_FIX = {
-      views: 'Post five days a week about one problem. Open with the words your customers use.',
-      engagement: 'End your next post with one question people can answer in three words.',
-      watch: 'Put the problem in your first line. Save your hello for later.',
-      ctr: 'Make one ask and use one link. Say it at the end of every post.',
-      downloads: 'Offer one freebie that solves the first small problem.',
-      clickTwo: 'Use one page with one button, and put the button where they see it without scrolling.',
-      bookingRate: 'Show your next three open times and say what happens on the call.',
-      closeRate: 'Ask what they want fixed before you give the price.',
-      atcRate: 'Put a photo of it in use, the price, the delivery date and one review beside the button.',
-      checkoutRate: 'Show the shipping cost early, and email the people who left a cart.',
-      revenue: 'Work on the first row above this one that needs work. This number moves when that one does.',
-      repeatRate: 'Check in one week after the sale.',
-      reviews: 'Ask the same day somebody says something nice.',
-      referrals: 'Ask one happy customer for one name.'
-    };
-    function rowFix(c, plan, d) {
-      if (c.key === plan.key) return ['Start here:', plan.step];
-      if (c.status === 'unknown') return ['Find it:', FIND_NUMBER[c.key][1]];
-      if (c.status === 'broken' || c.status === 'developing') return ['Fix:', ROW_FIX[c.key]];
-      if (c.key === 'clickTwo' && readClickTwo(d).where === 'page') return ['Fix:', ROW_FIX.clickTwo];
-      return null;
     }
 
     // ============================================================
@@ -1661,16 +1428,16 @@
       set('problem-read', problemRead(result, plan));
       set('focus-name', plan.focus);
       set('focus-why', plan.why);
-      set('step-title', plan.step);
-      list('step-list', plan.steps);
-      set('step-done', plan.done);
-      set('next-struggle', plan.next);
+      if (plan.missing || result.phase === 'EXPAND') {
+        set('spot-title', plan.missing ? 'Now you know what is missing' : 'Now you know where you stand');
+        set('spot-text', 'Come to the free training and leave with your plan for the next four weeks. Every Monday at 6 PM Central, live on TikTok.');
+      }
 
       set('measure-rule', plan.missing
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. When one is missing, we place you at Reach, because we cannot see past the blank.'
         : result.phase === 'EXPAND'
           ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Yours met the mark or came close at every step.'
-          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level is the first step that is holding you back. Start with the highlighted row. The other fixes will wait for you.');
+          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level is the first step that is holding you back. Start with the highlighted row.');
       const rows = plan.checks.flatMap(c => {
         const tr = document.createElement('tr');
         if (c.key === plan.key) tr.className = 'focus';
@@ -1680,14 +1447,13 @@
           else td.textContent = text;
           tr.append(td);
         });
-        const fix = rowFix(c, plan, result.data);
-        if (!fix) return [tr];
+        if (c.key !== plan.key) return [tr];
         tr.classList.add('has-fix');
         const more = document.createElement('tr'), td = document.createElement('td'), lead = document.createElement('strong');
-        more.className = c.key === plan.key ? 'fix focus' : 'fix';
+        more.className = 'fix focus';
         td.colSpan = 4;
-        lead.textContent = fix[0];
-        td.append(lead, ' ' + fix[1]);
+        lead.textContent = 'Start here';
+        td.append(lead);
         more.append(td);
         return [tr, more];
       });
@@ -1758,79 +1524,63 @@
     const EMAIL_LINES = {
       views: d => ({
         subject: `Your funnel audit: ${plural(d.views, 'view')} last month`,
-        number: `You had ${plural(d.views, 'view')} on ${platformName(d)} last month. The mark I look for is ${count(BENCHMARKS.monthlyViews.healthy)}.`,
-        call: 'On a Clarity Call we can pick the one message you repeat, and what you say after somebody answers.'
+        number: `You had ${plural(d.views, 'view')} on ${platformName(d)} last month. The mark I look for is ${count(BENCHMARKS.monthlyViews.healthy)}.`
       }),
       engagement: d => ({
         subject: `Your funnel audit: ${pct(d.engagement)} engagement`,
-        number: `Your engagement rate on ${platformName(d)} is ${pct(d.engagement)}. ${ENGAGEMENT_PUBLISHED.includes(d.platform) ? 'The usual rate there, from Buffer\'s 2026 report, is about' : 'The mark I look for is'} ${pct((BENCHMARKS.engagementRate[d.platform] || BENCHMARKS.engagementRate.other).healthy)}. People see your posts and keep scrolling. Often the words sound like the business and not like the customer.`,
-        call: 'On a Clarity Call we can go through what you collected and choose the one message worth repeating.'
+        number: `Your engagement rate on ${platformName(d)} is ${pct(d.engagement)}. ${ENGAGEMENT_PUBLISHED.includes(d.platform) ? 'The usual rate there, from Buffer\'s 2026 report, is about' : 'The mark I look for is'} ${pct((BENCHMARKS.engagementRate[d.platform] || BENCHMARKS.engagementRate.other).healthy)}. People see your posts and keep scrolling. Often the words sound like the business and not like the customer.`
       }),
       watch: d => ({
         subject: `Your funnel audit: people watch ${readWatch(d).of}`,
-        number: `People watch ${readWatch(d).of}. That is ${pct(readWatch(d).share)}. Half is the goal, and 30% is the least I would aim for. They are gone before you get to your point.`,
-        call: 'On a Clarity Call we can watch your last three videos together and rewrite the first line of each one.'
+        number: `People watch ${readWatch(d).of}. That is ${pct(readWatch(d).share)}. Half is the goal, and 30% is the least I would aim for. They are gone before you get to your point.`
       }),
       ctr: d => ({
         subject: `Your funnel audit: ${pct(d.ctr)} of viewers click`,
         number: `${pct(d.ctr)} of the people who see you click through. The mark I look for is ${pct(BENCHMARKS.ctr.healthy)}.`
-          + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * BENCHMARKS.ctr.healthy / 100, 'click')}, with no extra posting.` : ''),
-        call: 'On a Clarity Call we can put your post and your page side by side and see where they stop matching.'
+          + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * BENCHMARKS.ctr.healthy / 100, 'click')}, with no extra posting.` : '')
       }),
       downloads: d => ({
         subject: `Your funnel audit: ${plural(d.downloads, 'email sign up')} last month`,
-        number: `You had ${plural(d.downloads, 'email sign up')} last month. The mark I look for is ${BENCHMARKS.downloads.healthy}. Everyone else saw you, meant to come back, and got distracted by dinner.`,
-        call: 'On a Clarity Call we can decide what your first few emails say, and what they lead to.'
+        number: `You had ${plural(d.downloads, 'email sign up')} last month. The mark I look for is ${BENCHMARKS.downloads.healthy}. Everyone else saw you, meant to come back, and got distracted by dinner.`
       }),
       bookingRate: d => ({
         subject: `Your funnel audit: ${pct(d.bookingRate)} of visitors book a call`,
         number: `${pct(d.bookingRate)} of your website visitors book a call. The mark I look for is ${pct(BENCHMARKS.bookingRate.healthy)}.`
-          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.bookingRate / 100, 'call')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.bookingRate.healthy / 100, 'call')}, from the same visitors.` : ''),
-        call: 'On a Clarity Call we can look at your page together and decide who should be able to book, and who should not.'
+          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.bookingRate / 100, 'call')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.bookingRate.healthy / 100, 'call')}, from the same visitors.` : '')
       }),
       atcRate: d => ({
         subject: `Your funnel audit: ${pct(d.atcRate)} of visitors add to cart`,
         number: `${pct(d.atcRate)} of your store visitors add something to the cart. The mark I look for is ${pct(BENCHMARKS.atcRate.healthy)}.`
-          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.atcRate / 100, 'cart')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.atcRate.healthy / 100, 'cart')}, from the same visitors.` : ''),
-        call: 'On a Clarity Call we can shop your best seller together and find what makes people hesitate.'
+          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.atcRate / 100, 'cart')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.atcRate.healthy / 100, 'cart')}, from the same visitors.` : '')
       }),
       closeRate: d => ({
         subject: `Your funnel audit: ${pct(d.closeRate)} of calls become clients`,
-        number: `${pct(d.closeRate)} of your sales calls become clients. The mark I look for is ${pct(BENCHMARKS.closeRate.healthy)}. These people gave you their time already, so they are the closest money you have.`,
-        call: 'On a Clarity Call we can work out what you say when they tell you it is too much, without touching your price.'
+        number: `${pct(d.closeRate)} of your sales calls become clients. The mark I look for is ${pct(BENCHMARKS.closeRate.healthy)}. These people gave you their time already, so they are the closest money you have.`
       }),
       checkoutRate: d => ({
         subject: `Your funnel audit: ${pct(d.checkoutRate)} of carts check out`,
-        number: `${pct(d.checkoutRate)} of your carts turn into orders. The average store finishes about ${pct(BENCHMARKS.checkoutRate.healthy)}, going by Baymard\'s cart research. The rest picked something out, put it in the cart and left it there.`,
-        call: 'On a Clarity Call we can go through your checkout and decide what a customer hears from you after they leave a cart, before a discount is on the table.'
+        number: `${pct(d.checkoutRate)} of your carts turn into orders. The average store finishes about ${pct(BENCHMARKS.checkoutRate.healthy)}, going by Baymard\'s cart research. The rest picked something out, put it in the cart and left it there.`
       }),
       revenue: d => ({
         subject: `Your funnel audit: ${money(revenueGap(d))} a month to find`,
         number: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(revenueGap(d))}.`
-          + (ordersNeeded(d) ? ` At your ${money(d.aov)} average order, that is ${plural(ordersNeeded(d), 'more order')} a month.` : ' A dollar amount is hard to work on. A number of sales is something you can put on a calendar.'),
-        call: isProduct(d)
-          ? 'On a Clarity Call we can look at whether the answer is more orders, bigger orders or a different price.'
-          : 'On a Clarity Call we can look at whether the answer is more clients, a different offer or a different price.'
+          + (ordersNeeded(d) ? ` At your ${money(d.aov)} average order, that is ${plural(ordersNeeded(d), 'more order')} a month.` : ' A dollar amount is hard to work on. A number of sales is something you can put on a calendar.')
       }),
       repeatRate: d => ({
         subject: `Your funnel audit: ${pct(d.repeatRate)} of customers come back`,
-        number: `${pct(d.repeatRate)} of your customers come back to buy again. The mark I look for is ${pct(BENCHMARKS.repeatRate.healthy)}. They already trust you, and right now nothing reminds them.`,
-        call: 'On a Clarity Call we can turn your page into a routine that somebody else can run.'
+        number: `${pct(d.repeatRate)} of your customers come back to buy again. The mark I look for is ${pct(BENCHMARKS.repeatRate.healthy)}. They already trust you, and right now nothing reminds them.`
       }),
       reviews: d => ({
         subject: `Your funnel audit: ${plural(d.reviews, 'review')} in 90 days`,
-        number: `You had ${plural(d.reviews, 'review')} in the last 90 days. The mark I look for is ${BENCHMARKS.reviews.healthy}. Your happy customers are not hiding it from you. They get busy too, and somebody has to ask.`,
-        call: 'On a Clarity Call we can decide where the ask lives, so it goes out on your busiest week too.'
+        number: `You had ${plural(d.reviews, 'review')} in the last 90 days. The mark I look for is ${BENCHMARKS.reviews.healthy}. Your happy customers are not hiding it from you. They get busy too, and somebody has to ask.`
       }),
       referrals: d => ({
         subject: `Your funnel audit: ${plural(d.referrals, 'referral')} in 90 days`,
-        number: `You had ${plural(d.referrals, 'referral')} in the last 90 days. The mark I look for is ${BENCHMARKS.referrals.healthy}. People may like what you do and have no idea who to send you.`,
-        call: 'On a Clarity Call we can decide who follows up on a name, and what happens in the first two days.'
+        number: `You had ${plural(d.referrals, 'referral')} in the last 90 days. The mark I look for is ${BENCHMARKS.referrals.healthy}. People may like what you do and have no idea who to send you.`
       }),
       expand: () => ({
         subject: 'Your funnel audit: your numbers are holding up',
-        number: 'Every number met the mark or came close, which does not happen by accident. What comes next is a choice, and choices are harder than fixes.',
-        call: 'On a Clarity Call we can put your ideas next to your time and your numbers, and pick one.'
+        number: 'Every number met the mark or came close, which does not happen by accident. What comes next is a choice, and choices are harder than fixes.'
       })
     };
 
@@ -1838,8 +1588,6 @@
       const option = [...document.getElementById('felt-problem').options].find(o => o.value && o.value === value);
       return option ? option.textContent : '';
     }
-
-    const WRITING_STEPS = ['watch', 'ctr', 'bookingRate', 'atcRate'];
 
     function buildEmail(result, plan) {
       const d = result.data;
@@ -1856,12 +1604,10 @@
         subject: `Your funnel audit: ${plural(blanks.length, 'number')} to find first`,
         number: (blanks.length === 1 ? `The blank is ${blanks[0]}.`
           : blanks.length <= 4 ? `The blanks are ${blanks.slice(0, -1).join(', ')} and ${blanks[blanks.length - 1]}.`
-          : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : FIND_NUMBER[plan.key][0]}, because it is the closest one to a sale.`)
-          + ' Filling in the blanks first keeps you from paying to fix the wrong thing.',
-        call: 'On a Clarity Call we can read your numbers together and pick the one to work on. Have your accounts open.'
+          : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : NUMBER_NAME[plan.key]}, because it is the closest one to a sale.`)
+          + ' Until they are filled in, you could pay to fix the wrong thing.'
       } : EMAIL_LINES[plan.key || 'expand'](d);
 
-      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting ? ownWords(d.icp, 320) : '';
       return {
         mail_subject: lines.subject,
         mail_said: `\u201C${said}\u201D`,
@@ -1870,14 +1616,15 @@
           ? `For now your RISE level is Reach, the first of four. The ${blanks.length === 1 ? 'blank' : 'blanks'} put you there, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
           : `Your RISE level is ${LEVELS[result.phase].name}. ${LEVELS[result.phase].tag}`,
         mail_number: lines.number,
-        mail_step: plan.step,
-        mail_step_1: plan.steps[0],
-        mail_step_2: plan.steps[1],
-        mail_step_3: plan.steps[2],
-        mail_done: [icp && `Keep your own sentence in front of you while you write: \u201C${icp.replace(/[.!?]*$/, '')}.\u201D`, plan.done].filter(Boolean).join(' '),
-        mail_next: plan.next,
-        mail_call: lines.call,
-        mail_training: 'Join me for the next free training and I will tell you the first step to take to fix this in the next 30 days. Every Monday at 6 PM Central, live on TikTok.'
+        // The email has fixed places for a heading, three numbered lines and what comes next, so they carry the training.
+        mail_step: plan.missing || !plan.key ? 'Get your plan for the next four weeks.' : 'Get your four week plan to fix it.',
+        mail_step_1: 'Come to the free training. Every Monday at 6 PM Central, live on TikTok.',
+        mail_step_2: 'Bring this email with you.',
+        mail_step_3: 'Leave with your four week plan and the one number to watch.',
+        mail_done: 'To sign up, reply to this email with the word TRAINING.',
+        mail_next: 'You will want to work on everything at once. Hold on to this one number until we meet.',
+        mail_call: 'If you would rather talk one on one, you can book a Clarity Call.',
+        mail_training: plan.missing || !plan.key ? 'Come to the free training and leave with your plan for the next four weeks. Every Monday at 6 PM Central, live on TikTok.' : 'Come to the free training and get the four week plan to fix it. Every Monday at 6 PM Central, live on TikTok.'
       };
     }
 
@@ -1905,12 +1652,6 @@
               business_problem: currentResult.data.problem,
               felt_problem: currentResult.data.feltProblem,
               focus_area: plan.focus,
-              action_step: plan.step,
-              step_1: plan.steps[0],
-              step_2: plan.steps[1],
-              step_3: plan.steps[2],
-              step_done: plan.done,
-              next_struggle: plan.next,
               ...mail,
               email_subject: mail.mail_subject,
               email_sign: feltLabel(currentResult.data.feltProblem),
@@ -1976,7 +1717,7 @@
             const reply = await fetch(TRAINING_WEBHOOK_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ first_name: firstName, email, focus_area: plan.focus, action_step: plan.step, source: 'Funnel Audit results page' })
+              body: JSON.stringify({ first_name: firstName, email, focus_area: plan.focus, source: 'Funnel Audit results page' })
             });
             if (reply.ok) return done();
           } catch (err) { /* Falls through to email below. */ }
@@ -2001,10 +1742,8 @@
         `My RISE level: ${LEVELS[result.phase].name}`,
         `Focus on this: ${plan.focus}`,
         row ? `The number to watch: ${row.label}. Mine is ${row.you}. The mark is ${row.mark}.` : '',
-        `My one step this week: ${plan.step}`,
-        plan.steps.map((t, i) => `${i + 1}. ${t}`).join('\n'),
-        plan.done,
-        'Free training every Monday at 6 PM Central, live on TikTok.\nTake the audit again: https://www.bookmcg.com/audit'
+        'Get the four week plan to fix it at the free training. Every Monday at 6 PM Central, live on TikTok.',
+        'Take the audit again: https://www.bookmcg.com/audit'
       ].filter(Boolean).join('\n\n');
     }
 
