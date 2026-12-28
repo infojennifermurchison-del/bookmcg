@@ -1,0 +1,24 @@
+<!-- Go High Level: Funnel Auditor results email. Subject: {{inboundWebhookRequest.mail_subject}}
+     The words come from buildEmail() in audit.html. This file only places them. -->
+<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
+<p style="margin:0 0 16px">Hi {{inboundWebhookRequest.first_name}},</p>
+<p style="margin:0 0 6px">You told me:</p>
+<p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{inboundWebhookRequest.mail_said}}</p>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_read}}</p>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_level}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">What your numbers say</p>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_number}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">{{inboundWebhookRequest.mail_step}}</p>
+<ol style="margin:0 0 16px;padding-left:24px">
+<li style="margin:0 0 8px">{{inboundWebhookRequest.mail_step_1}}</li>
+<li style="margin:0 0 8px">{{inboundWebhookRequest.mail_step_2}}</li>
+<li style="margin:0 0 8px">{{inboundWebhookRequest.mail_step_3}}</li>
+</ol>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_done}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">What will probably trip you up next</p>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_next}}</p>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_call}} It is 30 minutes with me for $98, and you leave with a written 30 day plan and the number to watch.</p>
+<p style="margin:0 0 16px"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" style="color:#1D64A6;font-weight:bold">Book a RISE Clarity Call</a></p>
+<p style="margin:0 0 16px">Jennifer</p>
+<p style="margin:24px 0 0;font-size:13px;color:#586573">Murchison Consulting Group, LLC<br>PO Box 19174, Hockley, TX 77447</p>
+</div>
