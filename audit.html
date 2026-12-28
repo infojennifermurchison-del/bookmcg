@@ -585,8 +585,8 @@
 
             <div class="field-group">
               <label class="field-label" for="icp">Ideal Client Profile</label>
-              <div class="field-help">Describe who you serve in one clear sentence. (Example: "Black women small business owners in their first three years who are posting daily but can't close sales.")</div>
-              <textarea class="field-textarea" id="icp" name="icp" required placeholder="I help ___ who ___ so that they can ___"></textarea>
+              <div class="field-help">Finish this sentence: I help [who] with [problem] by [how], so they can [result] in [how long]. (Example: "I help busy working moms who are buried in clutter by organizing one room at a time, so they can have a calm home in 30 days.")</div>
+              <textarea class="field-textarea" id="icp" name="icp" required placeholder="I help ___ with ___ by ___, so they can ___ in ___."></textarea>
             </div>
 
             <div class="field-row">
@@ -1838,7 +1838,7 @@
         call: 'On a Clarity Call we can read your numbers together and pick the one to work on. Have your accounts open.'
       } : EMAIL_LINES[plan.key || 'expand'](d);
 
-      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting ? ownWords(d.icp, 200) : '';
+      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting ? ownWords(d.icp, 320) : '';
       return {
         mail_subject: lines.subject,
         mail_said: `\u201C${said}\u201D`,
