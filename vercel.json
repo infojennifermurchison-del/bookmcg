@@ -4,11 +4,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/join",
-      "destination": "https://buy.stripe.com/eVqdRb2sLaKl6CEewK5J60f",
-      "permanent": false
-    },
-    {
       "source": "/tutorials",
       "destination": "/community",
       "permanent": false
