@@ -709,6 +709,24 @@
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="website-visitors"> I don't know this yet</label>
             </div>
 
+            <div class="field-row" style="margin-bottom:22px;">
+              <div class="field-group">
+                <label class="field-label" for="main-button">Where Your Main Button Goes, Optional</label>
+                <div class="field-help">When people get to your page, what do you want them to click?</div>
+                <select class="field-select" id="main-button" name="main-button">
+                  <option value="">Choose one</option>
+                  <option value="calendar">My calendar or booking link</option>
+                  <option value="product">A product</option>
+                  <option value="freebie">My freebie or email sign up</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="page-clicks">Clicks on That Button, Optional</label>
+                <div class="field-help">How many of your monthly visitors clicked it? Leave this blank if you cannot find it.</div>
+                <input class="field-input" type="number" id="page-clicks" name="page-clicks" min="0" step="1" placeholder="e.g., 40">
+              </div>
+            </div>
+
             <!-- SERVICE VARIANT (default) -->
             <div class="field-group service-variant">
               <label class="field-label" for="booking-rate">Discovery Call Booking Rate (%)</label>
@@ -1051,6 +1069,8 @@
         ctr: getFieldValue('ctr'),
         downloads: getFieldValue('downloads'),
         websiteVisitors: getFieldValue('website-visitors'),
+        mainButton: getTextValue('main-button'),
+        pageClicks: getFieldValue('page-clicks'),
         // Service fields
         bookingRate: getFieldValue('booking-rate'),
         closeRate: getFieldValue('close-rate'),
@@ -1159,16 +1179,38 @@
     const leavesEarly = d => (readWatch(d) || {}).status === 'broken';
     const earlyNote = d => leavesEarly(d) ? ` People also stop watching after ${readWatch(d).of}, so work on the first line of your videos.` : '';
 
+    // The second click: from the page to the calendar, product or freebie. Optional. Blank, or no visitors, changes nothing.
+    // No sourced mark was found for it, so it is shown and never graded. It only says where an existing break sits:
+    //   'page'  = too few people clicked to reach the mark even if every one of them finished
+    //   'after' = enough people clicked, so they are being lost at the calendar, product page or form
+    const CLICK_TWO = {
+      calendar: { key: 'bookingRate', thing: 'your calendar' },
+      product:  { key: 'atcRate',     thing: 'a product' },
+      freebie:  { key: 'downloads',   thing: 'your freebie' }
+    };
+    function readClickTwo(d) {
+      if (d.pageClicks === null || !d.websiteVisitors) return null;
+      const { key, thing } = CLICK_TWO[d.mainButton || (d.effectiveType === 'product' ? 'product' : 'calendar')];
+      const clicks = Math.min(d.pageClicks, d.websiteVisitors);
+      const share = Math.round(clicks / d.websiteVisitors * 1000) / 10;
+      const mark = BENCHMARKS[key].healthy;
+      const where = key !== 'downloads' ? (clicks / d.websiteVisitors * 100 < mark ? 'page' : 'after')
+        : d.websiteVisitors < mark ? 'few' : clicks < mark ? 'page' : 'after';
+      return { key, thing, clicks, share, where, of: `${clicks === 0 ? 'none' : count(clicks)} of your ${plural(d.websiteVisitors, 'visitor')}` };
+    }
+
     function buildChecks(result) {
       const d = result.data, s = result.stageScores, B = BENCHMARKS;
       const eng = B.engagementRate[d.platform] || B.engagementRate.other;
       const watch = readWatch(d);
+      const second = readClickTwo(d);
       const list = [
         ['views', 'Monthly views', d.views, count(B.monthlyViews.healthy), s.awareness.views, count],
         ['engagement', 'Engagement rate', d.engagement, pct(eng.healthy), s.awareness.engagement, pct],
         ...(watch ? [['watch', 'How much of a video people watch', watch.share, watch.status === 'compare' ? 'Your own best 3' : pct(B.watchShare.healthy), watch.status, pct]] : []),
         ['ctr', 'Click through rate', d.ctr, pct(B.ctr.healthy), s.interest.ctr, pct],
-        ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count]
+        ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count],
+        ...(second ? [['clickTwo', `Visitors who click ${second.thing}`, second.share, 'Your last month', 'compare', pct]] : [])
       ];
       if (d.effectiveType === 'product') {
         list.push(['atcRate', 'Visitors who add to cart', d.atcRate, pct(B.atcRate.healthy), s.decision.atcRate, pct],
@@ -1438,6 +1480,85 @@
       reviews: ['your recent reviews', 'Open the page where customers review you.', 'Count the ones from the last 90 days.']
     };
 
+    // What the second click adds to a focus that is already set. It never changes the level or the focus.
+    const CLICK_TWO_PLANS = {
+      bookingRate: {
+        page: (d, c) => ({
+          why: `${pct(d.bookingRate)} of your visitors book a call, and ${c.of} clicked your calendar.${c.clicks ? ` Even if every one of them booked, you would be under the ${pct(BENCHMARKS.bookingRate.healthy)} mark.` : ''} Your page is not giving them enough to take the next step.`
+        }),
+        after: (d, c) => ({
+          why: `${c.of} clicked your calendar, and ${pct(d.bookingRate)} of visitors book a call. Your page is doing its job. You are losing them at the calendar.`,
+          step: 'Book a call with yourself, on your phone. Today, 10 minutes.',
+          steps: [
+            'Tap your own button and book a time, like a customer would. Count every tap and every question.',
+            'Write down what would stop you: no open times this week, too many questions, or a price they did not expect.',
+            'Take one of those out of the way today.'
+          ],
+          done: 'Ask one person to book a test call while you watch. If they finish without asking you a question, you are done.',
+          noWriting: true
+        })
+      },
+      atcRate: {
+        page: (d, c) => ({
+          why: `${pct(d.atcRate)} of your visitors add something to the cart, and ${c.of} clicked a product.${c.clicks ? ` Even if every one of them added it, you would be under the ${pct(BENCHMARKS.atcRate.healthy)} mark.` : ''} They are leaving before they look at what you sell.`,
+          step: 'Put your best seller where people see it first. Today, 10 minutes.',
+          steps: [
+            'Open your store on your phone and do not scroll. Can you see one product, who it is for and what to tap?',
+            'Move your best seller to the top of that screen. Write one line that says what it does for them.',
+            'Leave one button there. Name what they get, such as "Shop the gift box."'
+          ],
+          done: 'Give it two weeks, then check how many visitors click a product.',
+          next: 'More people will look at the product, and some will leave without adding it. That is when you work on the product page.'
+        }),
+        after: (d, c) => ({
+          why: `${c.of} clicked a product, and ${pct(d.atcRate)} of visitors add something to the cart. They are interested. The product page is not giving them enough to decide.`
+        })
+      },
+      downloads: {
+        page: (d, c) => ({
+          why: `You had ${plural(d.downloads, 'email sign up')} last month, and ${c.of} clicked your freebie.${c.clicks ? ` Even if every one of them signed up, you would be under the mark of ${BENCHMARKS.downloads.healthy}.` : ''} Your page is not giving them a reason to want it.`,
+          step: 'Rename your freebie in your customer\'s words. Today, 10 minutes.',
+          steps: [
+            'Write down the question people ask you most.',
+            'Change the name of your freebie so it answers that question, the way they ask it.',
+            'Move it to the top of your page with one button that says what they get.'
+          ],
+          done: 'Give it two weeks, then check how many visitors click it.'
+        }),
+        after: (d, c) => ({
+          why: `${c.of} clicked your freebie, and you had ${plural(d.downloads, 'email sign up')}. Your page is doing its job. You are losing them at the form.`,
+          step: 'Sign up for your own freebie, on your phone. Today, 10 minutes.',
+          steps: [
+            'Fill out your own form like a customer would. Count every box you have to fill in.',
+            'Keep the first name and the email. Take out the rest.',
+            'Check that the freebie shows up in your inbox. Look in spam too.'
+          ],
+          done: 'Ask one person to sign up while you watch. If they get it without asking you a question, you are done.'
+        })
+      }
+    };
+    const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+    function clickTwoPlan(key, d) {
+      const c = readClickTwo(d);
+      if (!c) return {};
+      const make = c.key === key && (CLICK_TWO_PLANS[key] || {})[c.where];
+      if (!make) return {};
+      const extra = make(d, c);
+      return { ...extra, why: capital(extra.why) };
+    }
+
+    // One sentence for a focus on the first click, and for the email.
+    function clickTwoNote(key, d) {
+      const c = readClickTwo(d);
+      if (!c) return '';
+      if (key === 'ctr') return c.where === 'after' && c.key !== 'downloads' ? ` On your page, ${c.of} clicked ${c.thing}, so leave the page alone for now.` : '';
+      if (c.key !== key) return '';
+      if (c.where === 'page') return ` On your page, ${c.of} clicked ${c.thing}, so start with what they see first.`;
+      const fix = { bookingRate: 'the calendar', atcRate: 'the product page', downloads: 'the sign up form' }[key];
+      return c.where === 'after' ? ` On your page, ${c.of} clicked ${c.thing}, so start with ${fix}.` : '';
+    }
+
     function missingPlan(key, checks) {
       const [what, look, math] = FIND_NUMBER[key];
       const missing = checks.filter(c => c.status === 'unknown').length;
@@ -1456,7 +1577,8 @@
       const checks = buildChecks(result);
       const key = pickFocus(result, checks);
       const missing = result.phase === 'REACH' && result.hasAnyUnknown;
-      const plan = missing ? missingPlan(key, checks) : PLANS[key || 'expand'](result.data);
+      const plan = missing ? missingPlan(key, checks) : { ...PLANS[key || 'expand'](result.data), ...clickTwoPlan(key, result.data) };
+      if (!missing && key === 'ctr') plan.why += clickTwoNote(key, result.data);
       return { key, checks, missing, ...plan };
     }
 
@@ -1526,6 +1648,7 @@
       if (watch) published.push(watch.status === 'compare'
         ? 'We did not find a watch time mark we trust for your platform or video length, so compare yours to your own three longest watched videos.'
         : 'The watch time mark comes from <a href="https://digital.hec.ca/en/blog/tiktok-analytics-to-optimize-your-reach/" target="_blank" rel="noopener">HEC Montréal\'s TikTok guide</a>: aim for half of the video, and at least 30% on a short one.');
+      if (readClickTwo(result.data)) published.push('We did not find a mark we trust for clicks on your page, so compare yours to your own number from last month.');
       if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
       document.getElementById('measure-note').innerHTML = published.join(' ')
         + ' The revenue mark is the goal you gave us. The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.';
@@ -1715,7 +1838,7 @@
         call: 'On a Clarity Call we can read your numbers together and pick the one to work on. Have your accounts open.'
       } : EMAIL_LINES[plan.key || 'expand'](d);
 
-      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing ? ownWords(d.icp, 200) : '';
+      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting ? ownWords(d.icp, 200) : '';
       return {
         mail_subject: lines.subject,
         mail_said: `\u201C${said}\u201D`,
@@ -1723,7 +1846,7 @@
         mail_level: plan.missing
           ? `For now your RISE level is Reach, the first of four. The ${blanks.length === 1 ? 'blank' : 'blanks'} put you there, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
           : `Your RISE level is ${LEVELS[result.phase].name}. ${LEVELS[result.phase].tag}`,
-        mail_number: [lines.number, workingLine(result, plan)].filter(Boolean).join(' '),
+        mail_number: [lines.number + (plan.missing ? '' : clickTwoNote(plan.key, d)), workingLine(result, plan)].filter(Boolean).join(' '),
         mail_step: plan.step,
         mail_step_1: plan.steps[0],
         mail_step_2: plan.steps[1],
@@ -1778,6 +1901,8 @@
               video_length: currentResult.data.videoLength,
               downloads: currentResult.data.downloads,
               website_visitors: currentResult.data.websiteVisitors,
+              main_button: currentResult.data.mainButton,
+              page_clicks: currentResult.data.pageClicks,
               booking_rate: currentResult.data.bookingRate,
               close_rate: currentResult.data.closeRate,
               atc_rate: currentResult.data.atcRate,
