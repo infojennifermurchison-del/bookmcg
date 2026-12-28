@@ -284,8 +284,7 @@
       background: rgba(13, 59, 102, 0.85);
       backdrop-filter: blur(8px);
       z-index: 1000;
-      align-items: center;
-      justify-content: center;
+      overflow-y: auto;
       padding: 24px;
     }
     .modal-overlay.active {
@@ -294,6 +293,7 @@
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal {
+      margin: auto;
       background: white;
       max-width: 520px;
       width: 100%;
@@ -536,6 +536,8 @@
     .keep-buttons button { padding: 14px 22px; font: inherit; font-weight: 700; font-size: 17px; color: #0D3B66; background: white; border: 2px solid #0D3B66; border-radius: var(--radius); cursor: pointer; }
     .keep-buttons button:hover, .keep-buttons button:focus-visible { background: #0D3B66; color: white; }
     .results-body .keep .keep-note { font-size: 16px; margin-top: 16px; }
+    .modal-form .heard-label { display: block; text-align: left; font-size: 15px; font-weight: 600; color: var(--color-ink); margin: 4px 0 6px; }
+    .modal-form select { width: 100%; padding: 14px 16px; margin-bottom: 14px; font: inherit; font-size: 16px; color: var(--color-ink); background: white; border: 1px solid var(--color-line); border-radius: var(--radius); }
     .modal-form .save-spot { display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); margin: 2px 0 16px; cursor: pointer; }
     .modal-form .save-spot input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
     @media print {
@@ -913,6 +915,18 @@
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        <label class="heard-label" for="heard-from">How did you hear about the Funnel Audit?</label>
+        <select id="heard-from" name="heard-from" required>
+          <option value="">Select one...</option>
+          <option>Coach Jenn's Monday class, live on TikTok</option>
+          <option>Another TikTok live</option>
+          <option>A video or post</option>
+          <option>Somebody referred me</option>
+          <option>An email</option>
+          <option>An event or a card</option>
+          <option>Google or the website</option>
+          <option>Somewhere else</option>
+        </select>
         <label class="save-spot"><input type="checkbox" id="want-training"> <span>Sign me up for the free training too. Every Monday at 6 PM Central, live on TikTok.</span></label>
         <button type="submit">Show My Results</button>
       </form>
@@ -1004,7 +1018,7 @@
     const TRAINING_WEBHOOK_URL = "";
     const TRAINING_EMAIL = "jennifer@bookmcg.com";
     // Jennifer's TikTok page. Until this is filled in, no link shows anywhere.
-    const TIKTOK_PAGE_URL = "";
+    const TIKTOK_PAGE_URL = "https://www.tiktok.com/@murchisonconsultinggroup";
     // Guides that are finished, in assets/guides. A place that is not here shows no link.
     const GUIDES = ['tiktok', 'youtube', 'facebook', 'instagram', 'threads', 'google', 'linkedin', 'website', 'psychologytoday', 'rula', 'insurance'];
 
@@ -2125,6 +2139,7 @@
       const plan = buildPlan(currentResult);
       const mail = buildEmail(currentResult, plan);
       const wants = document.getElementById('want-training').checked;
+      const heard = document.getElementById('heard-from').value;
       let sent = false;
       if (IS_LIVE) {
         try {
@@ -2149,8 +2164,9 @@
               email_subject: mail.mail_subject,
               email_sign: feltLabel(currentResult.data.feltProblem),
               icp: currentResult.data.icp,
-              // The lead notice prints the platform, so a training sign up is written beside it.
-              platform: currentResult.data.platform + (currentResult.data.places.length > 1 ? ` (also: ${currentResult.data.places.filter(v => v !== currentResult.data.platform).join(', ')})` : '') + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
+              // The lead notice prints the platform, so how they heard about us and a training sign up are written beside it.
+              platform: currentResult.data.platform + (currentResult.data.places.length > 1 ? ` (also: ${currentResult.data.places.filter(v => v !== currentResult.data.platform).join(', ')})` : '') + ` | HEARD FROM: ${heard}` + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
+              heard_from: heard,
               wants_training: wants,
               business_type: currentResult.data.businessType,
               effective_type: currentResult.data.effectiveType,
