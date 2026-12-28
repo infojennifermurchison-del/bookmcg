@@ -207,6 +207,17 @@
       accent-color: var(--color-teal);
       cursor: pointer;
     }
+    .place-set { border: none; padding: 0; margin: 0 0 22px; }
+    .place-set legend { padding: 0; }
+    .place-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .place-list label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--color-line); border-radius: var(--radius); background: white; font-size: 15px; line-height: 1.3; color: var(--color-ink); cursor: pointer; }
+    .place-list input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--color-teal); cursor: pointer; }
+    .place-list label:has(input:checked) { border-color: #0A757A; background: #EFF8F8; font-weight: 600; }
+    .four-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .place-list .place-none { grid-column: 1 / -1; }
+    .guide-line { font-size: 15px; line-height: 1.5; color: var(--color-ink); background: #EFF8F8; border-left: 4px solid var(--color-teal); padding: 12px 14px; margin: 0 0 22px; }
+    .guide-line a { color: #1D64A6; font-weight: 600; }
+    .guide-line[hidden], .place-off, .field-group[hidden], .four-counts > [hidden] { display: none !important; }
     .field-input:disabled {
       background: #F1F4F7;
       color: var(--color-muted);
@@ -540,6 +551,8 @@
       .audit-section { padding: 28px 20px; }
       .stage-icon { display: none; }
       .field-row { grid-template-columns: 1fr; }
+      .place-list { grid-template-columns: 1fr; }
+      .four-counts { grid-template-columns: 1fr 1fr; }
       .modal { padding: 32px 24px; }
       .modal-teaser { margin: -32px -24px 20px; padding: 16px 20px; }
       .results-cta { padding: 40px 20px; }
@@ -566,7 +579,7 @@
     <header class="audit-header">
       <div class="container">
         <h1>The <em>Funnel Auditor</em></h1>
-        <p>Tell us what is going on and put in your numbers. You get your RISE level, one thing to focus on and one step to take this week.</p>
+        <p>Tell us what is going on and type in your numbers. We do the math. You get your RISE level, one thing to focus on and one step to take this week.</p>
         <div class="time-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           About 5 minutes · Free
@@ -612,25 +625,50 @@
               <textarea class="field-textarea" id="icp" name="icp" required style="min-height:120px;" placeholder="I help ___ with ___ by ___ so they can ___ in ___."></textarea>
             </div>
 
-            <div class="field-row">
-              <div class="field-group">
-                <label class="field-label" for="monthly-revenue-target">Needed Monthly Revenue</label>
-                <div class="field-help">What does your business need to make each month?</div>
-                <input class="field-input" type="number" id="monthly-revenue-target" name="monthly-revenue-target" min="0" step="1" required placeholder="$10,000">
+            <div class="field-group">
+              <label class="field-label" for="monthly-revenue-target">Needed Monthly Revenue</label>
+              <div class="field-help">What does your business need to make each month?</div>
+              <input class="field-input" type="number" id="monthly-revenue-target" name="monthly-revenue-target" min="0" step="1" required placeholder="$10,000">
+            </div>
+
+            <fieldset class="place-set" id="places">
+              <legend class="field-label">Where are you making people aware that you exist?</legend>
+              <div class="field-help">Pick every place a stranger could find you today.</div>
+              <div class="place-list">
+                <label><input type="checkbox" name="place" value="tiktok"> TikTok</label>
+                <label><input type="checkbox" name="place" value="youtube"> YouTube</label>
+                <label><input type="checkbox" name="place" value="facebook"> Facebook</label>
+                <label><input type="checkbox" name="place" value="instagram"> Instagram</label>
+                <label><input type="checkbox" name="place" value="threads"> Threads</label>
+                <label><input type="checkbox" name="place" value="google"> Google Business Profile</label>
+                <label><input type="checkbox" name="place" value="linkedin"> LinkedIn</label>
+                <label><input type="checkbox" name="place" value="website"> My website</label>
+                <label><input type="checkbox" name="place" value="psychologytoday"> Psychology Today</label>
+                <label><input type="checkbox" name="place" value="rula"> Rula</label>
+                <label><input type="checkbox" name="place" value="insurance"> An insurance company's directory</label>
+                <label><input type="checkbox" name="place" value="other"> Somewhere else</label>
+                <label class="place-none"><input type="checkbox" name="place" value="none"> I'm not listed anywhere yet</label>
               </div>
-              <div class="field-group">
-                <label class="field-label" for="primary-platform">Primary Platform</label>
-                <div class="field-help">Where do you show up most to attract clients?</div>
-                <select class="field-select" id="primary-platform" name="primary-platform" required>
-                  <option value="">Select one...</option>
-                  <option value="tiktok">TikTok</option>
-                  <option value="instagram">Instagram</option>
-                  <option value="facebook">Facebook</option>
-                  <option value="linkedin">LinkedIn</option>
-                  <option value="youtube">YouTube</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
+            </fieldset>
+
+            <div class="field-group" id="primary-group" hidden>
+              <label class="field-label" for="primary-platform">Which one brings you the most people?</label>
+              <div class="field-help">Use this one place for every number below.</div>
+              <select class="field-select" id="primary-platform" name="primary-platform"></select>
+            </div>
+
+            <p class="guide-line" id="guide-line" hidden></p>
+
+            <div class="field-group" id="kind-group" hidden>
+              <label class="field-label" for="business-kind">Which one sounds the most like your business?</label>
+              <div class="field-help">This tells us which place to get you listed first.</div>
+              <select class="field-select" id="business-kind" name="business-kind">
+                <option value="">Select one...</option>
+                <option value="local">I see customers in person, at my place or theirs</option>
+                <option value="online">I coach, consult or teach online</option>
+                <option value="therapy">I am a licensed therapist or counselor</option>
+                <option value="goods">I sell products online</option>
+              </select>
             </div>
 
             <div class="field-group">
@@ -665,17 +703,29 @@
             <p class="stage-description">This is the top of your funnel. If Awareness is broken, nothing else matters, nobody will ever see the rest.</p>
 
             <div class="field-group">
-              <label class="field-label" for="monthly-views">Monthly Views / Impressions</label>
-              <div class="field-help">Total views across your primary platform in the last 30 days. Find this in TikTok Studio, Instagram Insights, or your platform's analytics.</div>
+              <label class="field-label" for="monthly-views" id="views-label">Monthly Views</label>
+              <div class="field-help" id="views-help">Total views in the last 30 days, from the one place that brings you the most people.</div>
               <input class="field-input" type="number" id="monthly-views" name="monthly-views" min="0" placeholder="e.g., 15000">
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="monthly-views"> I don't know this yet</label>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="engagement-rate">Engagement Rate (%)</label>
-              <div class="field-help">Total engagements (likes + comments + shares + saves) divided by views, times 100. Most platforms show this directly in analytics.</div>
-              <input class="field-input" type="number" id="engagement-rate" name="engagement-rate" min="0" max="100" step="0.1" placeholder="e.g., 2.8">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="engagement-rate"> I don't know this yet</label>
+              <div class="field-label">How many people responded?</div>
+              <div class="field-help">Totals for the last 30 days. Leave a box blank if your app does not show it. We add them up.</div>
+              <div class="four-counts">
+                <div><label class="field-label" for="likes" id="likes-label">Likes</label><input class="field-input" type="number" id="likes" name="likes" min="0" step="1" placeholder="e.g., 480"></div>
+                <div><label class="field-label" for="comments" id="comments-label">Comments</label><input class="field-input" type="number" id="comments" name="comments" min="0" step="1" placeholder="e.g., 60"></div>
+                <div><label class="field-label" for="shares" id="shares-label">Shares</label><input class="field-input" type="number" id="shares" name="shares" min="0" step="1" placeholder="e.g., 40"></div>
+                <div><label class="field-label" for="saves" id="saves-label">Saves</label><input class="field-input" type="number" id="saves" name="saves" min="0" step="1" placeholder="e.g., 20"></div>
+              </div>
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="likes comments shares saves"> I don't know these yet</label>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="interactions">Interactions</label>
+              <div class="field-help">Your app adds up the likes, comments, shares and saves for you. Type that total for the last 30 days.</div>
+              <input class="field-input" type="number" id="interactions" name="interactions" min="0" step="1" placeholder="e.g., 600">
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="interactions"> I don't know this yet</label>
             </div>
 
             <div class="field-row">
@@ -702,10 +752,10 @@
             <p class="stage-description">People see you, but do they click through, download, or take a next step?</p>
 
             <div class="field-group">
-              <label class="field-label" for="ctr">Click-Through Rate to Link-in-Bio (%)</label>
-              <div class="field-help">Of the people who view your content, what percent click through to your link-in-bio or website? Most platforms show this in analytics.</div>
-              <input class="field-input" type="number" id="ctr" name="ctr" min="0" max="100" step="0.1" placeholder="e.g., 1.5">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="ctr"> I don't know this yet</label>
+              <label class="field-label" for="link-clicks" id="ctr-label">Clicks to Your Link</label>
+              <div class="field-help" id="ctr-help">How many people clicked your link in the last 30 days?</div>
+              <input class="field-input" type="number" id="link-clicks" name="link-clicks" min="0" step="1" placeholder="e.g., 150">
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="link-clicks"> I don't know this yet</label>
             </div>
 
             <div class="field-group">
@@ -752,18 +802,18 @@
 
             <!-- SERVICE VARIANT (default) -->
             <div class="field-group service-variant">
-              <label class="field-label" for="booking-rate">Discovery Call Booking Rate (%)</label>
-              <div class="field-help">Of your website visitors, what percent actually book a discovery call? (Booked calls ÷ total visitors × 100)</div>
-              <input class="field-input" type="number" id="booking-rate" name="booking-rate" min="0" max="100" step="0.1" placeholder="e.g., 2.0">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="booking-rate"> I don't know this yet</label>
+              <label class="field-label" for="calls-booked">Calls Booked</label>
+              <div class="field-help">How many calls or appointments were booked in the last 30 days?</div>
+              <input class="field-input" type="number" id="calls-booked" name="calls-booked" min="0" step="1" placeholder="e.g., 3">
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="calls-booked"> I don't know this yet</label>
             </div>
 
             <!-- PRODUCT VARIANT -->
             <div class="field-group product-variant" style="display:none;">
-              <label class="field-label" for="atc-rate">Add-to-Cart Rate (%)</label>
-              <div class="field-help">Of your store visitors, what percent add an item to cart? (Add-to-carts ÷ total visitors × 100) Available in Shopify analytics or Google Analytics.</div>
-              <input class="field-input" type="number" id="atc-rate" name="atc-rate" min="0" max="100" step="0.1" placeholder="e.g., 7.0">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="atc-rate"> I don't know this yet</label>
+              <label class="field-label" for="carts">Carts Started</label>
+              <div class="field-help">How many people added something to their cart in the last 30 days?</div>
+              <input class="field-input" type="number" id="carts" name="carts" min="0" step="1" placeholder="e.g., 10">
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="carts"> I don't know this yet</label>
             </div>
           </section>
 
@@ -774,7 +824,7 @@
             </div>
             <div class="stage-num">Stage 4 · Action</div>
             <h2 class="stage-title">Are they buying?</h2>
-            <p class="stage-description">This is where strategy meets revenue. Your sales metrics tell us whether your offer, pricing, and sales process are working.</p>
+            <p class="stage-description">This is where strategy meets revenue. Type the counts. We do the math.</p>
 
             <div class="field-group">
               <label class="field-label" for="monthly-revenue-actual">Current Monthly Revenue ($)</label>
@@ -785,25 +835,18 @@
 
             <!-- SERVICE VARIANT (default) -->
             <div class="field-group service-variant">
-              <label class="field-label" for="close-rate">Discovery Call Close Rate (%)</label>
-              <div class="field-help">Of every 10 discovery calls you had in the last 90 days, how many turned into paying clients? (If you had 10 calls and closed 2, that's 20%.)</div>
-              <input class="field-input" type="number" id="close-rate" name="close-rate" min="0" max="100" step="0.1" placeholder="e.g., 25">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="close-rate"> I don't know this yet</label>
+              <label class="field-label" for="new-clients">Calls That Became Clients</label>
+              <div class="field-help">Of those calls, how many people paid you?</div>
+              <input class="field-input" type="number" id="new-clients" name="new-clients" min="0" step="1" placeholder="e.g., 1">
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="new-clients"> I don't know this yet</label>
             </div>
 
             <!-- PRODUCT VARIANT -->
             <div class="field-group product-variant" style="display:none;">
-              <label class="field-label" for="checkout-rate">Checkout Completion Rate (%)</label>
-              <div class="field-help">Of the people who add to cart, what percent actually complete checkout and pay? (Completed orders ÷ add-to-carts × 100) The inverse of cart abandonment, available in Shopify or your payment processor.</div>
-              <input class="field-input" type="number" id="checkout-rate" name="checkout-rate" min="0" max="100" step="0.1" placeholder="e.g., 55">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="checkout-rate"> I don't know this yet</label>
-            </div>
-
-            <div class="field-group product-variant" style="display:none;">
-              <label class="field-label" for="aov">Average Order Value ($)</label>
-              <div class="field-help">The average dollar amount per completed order in the last 30 days. (Total revenue ÷ number of orders)</div>
-              <input class="field-input" type="number" id="aov" name="aov" min="0" step="1" placeholder="e.g., 65">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="aov"> I don't know this yet</label>
+              <label class="field-label" for="orders">Orders</label>
+              <div class="field-help">How many orders were paid for in the last 30 days?</div>
+              <input class="field-input" type="number" id="orders" name="orders" min="0" step="1" placeholder="e.g., 5">
+              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="orders"> I don't know this yet</label>
             </div>
           </section>
 
@@ -816,11 +859,19 @@
             <h2 class="stage-title">Are they coming back and bringing others?</h2>
             <p class="stage-description">Happy clients fuel predictable growth through repeat purchases, referrals, and reviews. If Stage 5 is empty, you're stuck in a perpetual cold-lead machine.</p>
 
-            <div class="field-group">
-              <label class="field-label" for="repeat-rate">Repeat Customer Rate (%)</label>
-              <div class="field-help">Of customers who bought in the last 6 months, what percent came back to buy again?</div>
-              <input class="field-input" type="number" id="repeat-rate" name="repeat-rate" min="0" max="100" step="0.1" placeholder="e.g., 15">
-              <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="repeat-rate"> I don't know this yet</label>
+            <div class="field-row" style="margin-bottom:22px;">
+              <div class="field-group">
+                <label class="field-label" for="customers">Customers in the Last 6 Months</label>
+                <div class="field-help">How many different people paid you?</div>
+                <input class="field-input" type="number" id="customers" name="customers" min="0" step="1" placeholder="e.g., 12">
+                <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="customers"> I don't know this yet</label>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="repeat-customers">Came Back</label>
+                <div class="field-help">How many of them paid you more than once?</div>
+                <input class="field-input" type="number" id="repeat-customers" name="repeat-customers" min="0" step="1" placeholder="e.g., 3">
+                <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="repeat-customers"> I don't know this yet</label>
+              </div>
             </div>
 
             <div class="field-row">
@@ -912,6 +963,7 @@
           </ul>
           <button type="button" class="btn-cta" id="spot-btn">Sign me up</button>
           <p class="spot-note" id="spot-note" role="status"></p>
+          <p class="spot-note" id="tiktok-note" hidden><a target="_blank" rel="noopener">Follow my TikTok page</a> so you can find the class on Monday.</p>
         </div>
 
         <div class="keep">
@@ -951,10 +1003,15 @@
     // The Monday training list. Until this address is filled in, the button opens an email to Jennifer.
     const TRAINING_WEBHOOK_URL = "";
     const TRAINING_EMAIL = "jennifer@bookmcg.com";
+    // Jennifer's TikTok page. Until this is filled in, no link shows anywhere.
+    const TIKTOK_PAGE_URL = "";
+    // Guides that are finished, in assets/guides. A place that is not here shows no link.
+    const GUIDES = ['tiktok', 'youtube', 'facebook', 'instagram', 'threads', 'google', 'linkedin', 'website', 'psychologytoday', 'rula', 'insurance'];
 
     // ============================================================
     //  MARKS
     //  Engagement is per person reached, the same way the form asks for it (Buffer, 2026).
+    //  Views, clicks and watch time marks are for social posts. A Google profile, a directory or a website is never graded on them.
     //  Watch time is the share of the video people watch. 30 is the least to aim for on a short video and half is the goal
     //  (Digital HEC Montreal, 2024, about TikTok). quso.ai's 2026 study calls 50 and up "doing well" on YouTube Shorts.
     //  No sourced mark was found for Facebook, LinkedIn or videos over a minute, so those are shown and never judged.
@@ -967,6 +1024,7 @@
         instagram: { healthy: 5.4, developing: 2.7 },
         facebook:  { healthy: 5.6, developing: 2.8 },
         linkedin:  { healthy: 6.1, developing: 3.0 },
+        threads:   { healthy: 3.6, developing: 1.8 },
         youtube:   { healthy: 5.0, developing: 2.0 },
         other:     { healthy: 5.0, developing: 2.0 }
       },
@@ -993,6 +1051,92 @@
     // ============================================================
     //  HELPERS
     // ============================================================
+
+    // ============================================================
+    //  WHERE PEOPLE FIND YOU
+    //  skip    = numbers that place cannot give you. They are not asked, shown or counted.
+    //  listing = a profile people look up. Views and clicks are compared to your own last month. Only a zero counts as broken.
+    // ============================================================
+    const DIRECTORY_SKIP = ['likes', 'interactions', 'watch-time', 'video-length', 'downloads', 'website-visitors', 'main-button', 'page-clicks'];
+    const NEW_PEOPLE = { listing: true, skip: [...DIRECTORY_SKIP, 'link-clicks'], seen: 'new client', label: 'New Clients Who Found You There', row: 'New clients from there' };
+    const siteVisits = name => `${name} does not give you one clear number for this. Type how many people ${name} sent to your website in the last 30 days.`;
+    // four = what the app calls likes, comments, shares and saves. Without it, the app gives one total and we ask for that.
+    const PLACES = {
+      tiktok: { name: 'TikTok', four: ['Likes', 'Comments', 'Shares', 'Saves'], ctrHelp: siteVisits('TikTok') },
+      youtube: { name: 'YouTube', four: ['Likes', 'Comments', 'Shares'], ctrHelp: siteVisits('YouTube') },
+      facebook: { name: 'Facebook', ctrHelp: 'In Insights, look for Link clicks for the last 30 days.' },
+      instagram: { name: 'Instagram', ctrHelp: 'In Insights, look for External link taps for the last 30 days.' },
+      threads: { name: 'Threads', four: ['Likes', 'Replies', 'Reposts', 'Quotes'], ctrHelp: siteVisits('Threads') },
+      linkedin: { name: 'LinkedIn', four: ['Reactions', 'Comments', 'Reposts'], ctrHelp: 'A company page shows Clicks. On your own profile, type how many people LinkedIn sent to your website in the last 30 days.' },
+      other: { name: 'your main platform', four: ['Likes', 'Comments', 'Shares', 'Saves'] },
+      google: { name: 'Google', listing: true, skip: ['likes', 'interactions', 'watch-time', 'video-length'], seen: 'view', label: 'Profile Views', row: 'Profile views a month',
+        help: 'On your profile, open Performance and look at Views for the last 30 days.', ctrLabel: 'Website Clicks', ctrRow: 'Viewers who click', ctrHelp: 'In Performance, look for Website clicks for the last 30 days.' },
+      website: { name: 'your website', listing: true, skip: ['monthly-views', 'likes', 'interactions', 'watch-time', 'video-length', 'link-clicks'], seen: 'visitor', row: 'Website visitors a month' },
+      psychologytoday: { name: 'Psychology Today', listing: true, skip: DIRECTORY_SKIP, seen: 'view', label: 'Profile Views', row: 'Profile views a month',
+        help: 'Look for Profile Views in your profile performance numbers.', ctrLabel: 'Total Contacts', ctrRow: 'Viewers who contact you', ctrHelp: 'It is beside Profile Views. Type the total for the same dates.' },
+      rula: { ...NEW_PEOPLE, name: 'Rula', help: 'We found no page where Rula shows you profile views. Count the new clients who came from Rula in the last 30 days.' },
+      insurance: { ...NEW_PEOPLE, name: 'your insurance directory', help: 'We found no insurance directory that shows you views. Ask each new client how they found you, and count the ones who said your insurance directory in the last 30 days.' },
+      none: { name: 'nowhere yet', listing: true, skip: ['monthly-views', ...DIRECTORY_SKIP, 'link-clicks', 'calls-booked', 'new-clients', 'carts', 'orders', 'customers', 'repeat-customers', 'reviews', 'referrals'], seen: 'place', row: 'Places people can find you' }
+    };
+    const place = d => PLACES[d.platform] || PLACES.other;
+    const listing = d => Boolean(place(d).listing);
+
+    const placeBoxes = [...document.querySelectorAll('input[name="place"]')];
+    const primarySelect = document.getElementById('primary-platform');
+    const placeLabel = v => placeBoxes.find(b => b.value === v).parentElement.textContent.trim();
+    const pickedPlaces = () => placeBoxes.filter(b => b.checked).map(b => b.value);
+
+    function updatePlaces(e) {
+      // "Not listed" and a real place cannot both be true. The newest tap wins.
+      if (e && e.target.name === 'place' && e.target.checked) {
+        placeBoxes.forEach(b => { if (b !== e.target && (b.value === 'none') !== (e.target.value === 'none')) b.checked = false; });
+      }
+      const picked = pickedPlaces();
+      const before = primarySelect.value;
+      const many = picked.length > 1;
+      primarySelect.replaceChildren(...(many ? [new Option('Select one...', '')] : []), ...picked.map(v => new Option(placeLabel(v), v)));
+      primarySelect.value = many ? (updatePlaces.many && picked.includes(before) ? before : '') : (picked[0] || '');
+      updatePlaces.many = many;
+      primarySelect.required = many;
+      document.getElementById('primary-group').hidden = !many;
+      placeBoxes[0].setCustomValidity(picked.length ? '' : 'Pick at least one place, or pick "I\'m not listed anywhere yet."');
+
+      const now = primarySelect.value;
+      const p = PLACES[now] || {};
+      const none = now === 'none';
+      document.getElementById('kind-group').hidden = !none;
+      document.getElementById('business-kind').required = none;
+
+      const guide = document.getElementById('guide-line');
+      guide.hidden = !none && !GUIDES.includes(now);
+      if (none) guide.textContent = 'That is okay. Awareness starts somewhere, and we will help you pick the first place. You can skip most of the numbers.';
+      else if (!guide.hidden) {
+        const a = document.createElement('a');
+        a.href = `/assets/guides/${now}.pdf`; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = `Open the ${placeLabel(now)} guide (PDF)`;
+        guide.replaceChildren('Not sure where your numbers are? ', a, '. It shows you where to tap and which number goes in which box.');
+      }
+
+      const words = (id, text) => { document.getElementById(id).textContent = text; };
+      words('views-label', p.label || 'Monthly Views');
+      words('views-help', p.help || `Total views ${p.name && now !== 'other' ? 'on ' + p.name + ' ' : ''}in the last 30 days, from the one place that brings you the most people.`);
+      words('ctr-label', p.ctrLabel || 'Clicks to Your Link');
+      words('ctr-help', p.ctrHelp || 'How many people clicked your link in the last 30 days?');
+      const four = p.four || PLACES.tiktok.four;
+      ['likes', 'comments', 'shares', 'saves'].forEach((id, i) => {
+        words(id + '-label', four[i] || '');
+        document.getElementById(id).parentElement.hidden = !four[i];
+      });
+
+      document.querySelectorAll('#audit-form .place-off').forEach(el => el.classList.remove('place-off'));
+      [...(p.skip || []), p.four || !now ? 'interactions' : 'likes'].forEach(id => document.getElementById(id).closest('.field-group').classList.add('place-off'));
+      // A stage with nothing left to ask goes away too.
+      const off = el => el.classList.contains('place-off') || el.style.display === 'none';
+      document.querySelectorAll('#audit-form .audit-section, #audit-form .field-row').forEach(box => {
+        const groups = [...box.querySelectorAll('.field-group')];
+        if (box.querySelector('.stage-num') || box.matches('.field-row')) box.classList.toggle('place-off', groups.length > 0 && groups.every(off));
+      });
+    }
 
     // ============================================================
     //  BUSINESS TYPE TOGGLE
@@ -1036,21 +1180,21 @@
       }
     }
 
-    businessTypeSelect.addEventListener('change', updateBusinessTypeView);
-    primaryStreamSelect.addEventListener('change', updateBusinessTypeView);
+    businessTypeSelect.addEventListener('change', () => { updateBusinessTypeView(); updatePlaces(); });
+    primaryStreamSelect.addEventListener('change', () => { updateBusinessTypeView(); updatePlaces(); });
+    placeBoxes.forEach(b => b.addEventListener('change', updatePlaces));
+    primarySelect.addEventListener('change', updatePlaces);
+    updatePlaces();
+    window.addEventListener('pageshow', () => { updateBusinessTypeView(); updatePlaces(); });
 
     // "I don't know" checkbox behavior
     document.querySelectorAll('.dont-know').forEach(cb => {
       cb.addEventListener('change', e => {
-        const targetId = e.target.dataset.target;
-        const input = document.getElementById(targetId);
-        if (e.target.checked) {
-          input.disabled = true;
-          input.value = '';
-          input.removeAttribute('required');
-        } else {
-          input.disabled = false;
-        }
+        e.target.dataset.target.split(' ').forEach(id => {
+          const input = document.getElementById(id);
+          input.disabled = e.target.checked;
+          if (e.target.checked) input.value = '';
+        });
       });
     });
 
@@ -1063,11 +1207,26 @@
 
     function getFieldValue(id) {
       const el = document.getElementById(id);
-      if (!el) return null;
-      const cb = document.querySelector(`.dont-know[data-target="${id}"]`);
-      if (cb && cb.checked) return null;
+      if (!el || el.closest('.place-off')) return null;
+      if (el.disabled) return null;
       const v = parseFloat(el.value);
       return isNaN(v) ? null : v;
+    }
+
+    // People type counts. Every percent in the audit is worked out here.
+    function share(part, whole) {
+      if (part === null || whole === null) return null;
+      if (whole === 0) return 0;
+      const value = Math.min(100, part / whole * 100);
+      return value < 1 ? Math.round(value * 100) / 100 : Math.round(value * 10) / 10;
+    }
+
+    function countResponses() {
+      const total = getFieldValue('interactions');
+      if (total !== null) return total;
+      const each = ['likes', 'comments', 'shares', 'saves']
+        .filter(id => !document.getElementById(id).parentElement.hidden).map(getFieldValue).filter(v => v !== null);
+      return each.length ? each.reduce((a, b) => a + b, 0) : null;
     }
 
     function getTextValue(id) {
@@ -1088,66 +1247,87 @@
       let effectiveType = businessType;
       if (businessType === 'both') effectiveType = primaryStream || 'service';
 
+      const views = getFieldValue('monthly-views'), visitors = getFieldValue('website-visitors');
+      const calls = getFieldValue('calls-booked'), carts = getFieldValue('carts'), orders = getFieldValue('orders');
+      const product = effectiveType === 'product';
+      const revenue = getFieldValue('monthly-revenue-actual');
+
       const data = {
         problem: getTextValue('business-problem'),
         feltProblem: getTextValue('felt-problem'),
         icp: getTextValue('icp'),
         revenueTarget: getFieldValue('monthly-revenue-target'),
         platform: platform,
+        places: pickedPlaces(),
+        businessKind: getTextValue('business-kind'),
         businessType: businessType,
         effectiveType: effectiveType,
-        views: getFieldValue('monthly-views'),
-        engagement: getFieldValue('engagement-rate'),
+        views,
+        responses: countResponses(),
+        engagement: share(countResponses(), views),
         watchTime: getFieldValue('watch-time'),
         videoLength: getFieldValue('video-length'),
-        ctr: getFieldValue('ctr'),
+        linkClicks: getFieldValue('link-clicks'),
+        ctr: share(getFieldValue('link-clicks'), views),
         downloads: getFieldValue('downloads'),
-        websiteVisitors: getFieldValue('website-visitors'),
-        mainButton: getTextValue('main-button'),
+        websiteVisitors: visitors,
+        mainButton: document.getElementById('main-button').closest('.place-off') ? '' : getTextValue('main-button'),
         pageClicks: getFieldValue('page-clicks'),
         // Service fields
-        bookingRate: getFieldValue('booking-rate'),
-        closeRate: getFieldValue('close-rate'),
+        callsBooked: calls,
+        newClients: getFieldValue('new-clients'),
+        bookingRate: product ? null : share(calls, visitors),
+        closeRate: product ? null : share(getFieldValue('new-clients'), calls),
         // Product fields
-        atcRate: getFieldValue('atc-rate'),
-        checkoutRate: getFieldValue('checkout-rate'),
-        aov: getFieldValue('aov'),
-        revenueActual: getFieldValue('monthly-revenue-actual'),
-        repeatRate: getFieldValue('repeat-rate'),
+        carts,
+        orders,
+        atcRate: product ? share(carts, visitors) : null,
+        checkoutRate: product ? share(orders, carts) : null,
+        // Only when products are the whole business. Otherwise the revenue holds other sales too.
+        aov: product && businessType === 'product' && orders > 0 && revenue > 0 ? Math.round(revenue / orders * 100) / 100 : null,
+        revenueActual: revenue,
+        repeatRate: share(getFieldValue('repeat-customers'), getFieldValue('customers')),
         reviews: getFieldValue('reviews'),
         referrals: getFieldValue('referrals')
       };
 
+      // For a website, the people who see you are the visitors.
+      if (platform === 'website') data.views = data.websiteVisitors;
+      const skipped = place(data).skip || [];
+      const asked = (id, status) => skipped.includes(id) ? 'na' : status;
+      const seen = value => value === null ? 'unknown' : value === 0 ? 'broken' : 'compare';
+
       // Stage-level scoring — different based on business type
       const stageScores = {
         awareness: {
-          views: rate(data.views, BENCHMARKS.monthlyViews),
-          engagement: rate(data.engagement, engagementBenchmark)
+          views: platform === 'none' ? 'broken' : listing(data) ? seen(data.views) : rate(data.views, BENCHMARKS.monthlyViews),
+          engagement: asked('likes', rate(data.engagement, engagementBenchmark))
         },
         interest: {
-          ctr: rate(data.ctr, BENCHMARKS.ctr),
-          downloads: rate(data.downloads, BENCHMARKS.downloads)
+          ctr: asked('link-clicks', listing(data) ? seen(data.ctr) : rate(data.ctr, BENCHMARKS.ctr)),
+          downloads: asked('downloads', rate(data.downloads, BENCHMARKS.downloads))
         },
         decision: effectiveType === 'product' ? {
-          atcRate: rate(data.atcRate, BENCHMARKS.atcRate)
+          atcRate: asked('website-visitors', rate(data.atcRate, BENCHMARKS.atcRate))
         } : {
-          bookingRate: rate(data.bookingRate, BENCHMARKS.bookingRate)
+          bookingRate: asked('website-visitors', rate(data.bookingRate, BENCHMARKS.bookingRate))
         },
         action: effectiveType === 'product' ? {
-          checkoutRate: rate(data.checkoutRate, BENCHMARKS.checkoutRate),
+          // No carts or no calls yet means there is nothing to finish, so this one waits.
+          checkoutRate: carts === 0 ? 'na' : asked('orders', rate(data.checkoutRate, BENCHMARKS.checkoutRate)),
           revenueGap: (data.revenueActual !== null && data.revenueTarget !== null) ?
             (data.revenueActual >= data.revenueTarget ? 'healthy' :
              data.revenueActual >= data.revenueTarget * 0.5 ? 'developing' : 'broken') : 'unknown'
         } : {
-          closeRate: rate(data.closeRate, BENCHMARKS.closeRate),
+          closeRate: calls === 0 ? 'na' : asked('new-clients', rate(data.closeRate, BENCHMARKS.closeRate)),
           revenueGap: (data.revenueActual !== null && data.revenueTarget !== null) ?
             (data.revenueActual >= data.revenueTarget ? 'healthy' :
              data.revenueActual >= data.revenueTarget * 0.5 ? 'developing' : 'broken') : 'unknown'
         },
         advocacy: {
-          repeatRate: rate(data.repeatRate, BENCHMARKS.repeatRate),
-          reviews: rate(data.reviews, BENCHMARKS.reviews),
-          referrals: rate(data.referrals, BENCHMARKS.referrals)
+          repeatRate: asked('customers', rate(data.repeatRate, BENCHMARKS.repeatRate)),
+          reviews: asked('reviews', rate(data.reviews, BENCHMARKS.reviews)),
+          referrals: asked('referrals', rate(data.referrals, BENCHMARKS.referrals))
         }
       };
 
@@ -1169,7 +1349,8 @@
 
       // RISE PHASE LOGIC
       // Rule: any "unknown" AT ALL in any stage sends them to REACH
-      const hasAnyUnknown = Object.values(stageStatus).includes('unknown');
+      // With no place to be found, getting listed comes before any missing number.
+      const hasAnyUnknown = platform !== 'none' && Object.values(stageStatus).includes('unknown');
 
       let phase;
       if (hasAnyUnknown || stageStatus.awareness === 'broken') {
@@ -1231,10 +1412,10 @@
       const watch = readWatch(d);
       const second = readClickTwo(d);
       const list = [
-        ['views', 'Monthly views', d.views, count(B.monthlyViews.healthy), s.awareness.views, count],
+        ['views', place(d).row || 'Monthly views', d.platform === 'none' ? 0 : d.views, d.platform === 'none' ? '1 to start' : listing(d) ? 'Your last month' : count(B.monthlyViews.healthy), s.awareness.views, count],
         ['engagement', 'Engagement rate', d.engagement, pct(eng.healthy), s.awareness.engagement, pct],
         ...(watch ? [['watch', 'How much of a video people watch', watch.share, watch.status === 'compare' ? 'Your own best 3' : pct(B.watchShare.healthy), watch.status, pct]] : []),
-        ['ctr', 'Click through rate', d.ctr, pct(B.ctr.healthy), s.interest.ctr, pct],
+        ['ctr', place(d).ctrRow || 'Click through rate', d.ctr, listing(d) ? 'Your last month' : pct(B.ctr.healthy), s.interest.ctr, pct],
         ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count],
         ...(second ? [['clickTwo', `Visitors who click ${second.thing}`, second.share, 'Your last month', 'compare', pct]] : [])
       ];
@@ -1249,7 +1430,7 @@
                 ['repeatRate', 'Customers who come back', d.repeatRate, pct(B.repeatRate.healthy), s.advocacy.repeatRate, pct],
                 ['reviews', 'Reviews in 90 days', d.reviews, count(B.reviews.healthy), s.advocacy.reviews, count],
                 ['referrals', 'Referrals in 90 days', d.referrals, count(B.referrals.healthy), s.advocacy.referrals, count]);
-      return list.map(([key, label, value, mark, status, show]) =>
+      return list.filter(c => c[4] !== 'na').map(([key, label, value, mark, status, show]) =>
         ({ key, label, mark, status, you: value === null ? 'Not known' : show(value) }));
     }
 
@@ -1289,6 +1470,7 @@
     const isProduct = d => d.effectiveType === 'product';
     const revenueGap = d => Math.max(0, d.revenueTarget - d.revenueActual);
     const ordersNeeded = d => isProduct(d) && d.aov > 0 ? Math.ceil(revenueGap(d) / d.aov) : null;
+    const clientsNeeded = d => d.businessType === 'service' && d.newClients > 0 && d.revenueActual > 0 ? Math.ceil(revenueGap(d) / (d.revenueActual / d.newClients)) : null;
     const plural = (n, word) => `${count(n)} ${word}${n === 1 ? '' : 's'}`;
 
     const FIND_PEOPLE = {
@@ -1312,8 +1494,93 @@
     };
     const findPeople = d => isProduct(d) ? FIND_BUYERS : FIND_PEOPLE;
 
+    // Not listed anywhere: one place to start, picked by the kind of business.
+    const FIRST_PLACE = {
+      local: {
+        name: 'Google Business Profile',
+        why: 'It is free, and it is how people nearby find you on Google Search and Maps.',
+        steps: [
+          'On your phone or computer, go to business.google.com/add and tap "Add your business to Google."',
+          'Fill in your business name, what you do, the area you serve, your hours and your phone number. If you work from home, look for the choice that hides your address.',
+          'Pick a way to verify and finish it. Google may take a few days, so start today.'
+        ]
+      },
+      online: {
+        name: 'TikTok',
+        why: 'It is free, and people who have never heard of you can still see your first video.',
+        steps: [
+          'Open a free account. Use your real name and what you do, so people can search for you.',
+          'Put your sentence in the bio: "I help [who] with [what] so they can [promise]."',
+          'Post one video that answers the question people ask you most. One minute is plenty.'
+        ]
+      },
+      therapy: {
+        name: 'Psychology Today',
+        why: 'People go there looking for a therapist, so they already want help. There is a monthly fee, so check the price before you join.',
+        steps: [
+          'Go to psychologytoday.com and find the sign up page for therapists. Have your license number ready.',
+          'Write your first two lines to one person: "If you are [what they are going through], I can help you [what gets better]."',
+          'Add a clear photo, the insurance you take and whether you have openings now.'
+        ]
+      },
+      goods: {
+        name: 'Instagram',
+        why: 'It is free, and people can see what you sell before they ever visit your store.',
+        steps: [
+          'Open a free account and switch it to a business account, so you can see your numbers later.',
+          'In the bio, say who your product is for and add the link to your best seller.',
+          'Post three photos: the product, the product being used and the price.'
+        ]
+      }
+    };
+
+    const notListedPlan = d => {
+      const first = FIRST_PLACE[d.businessKind] || FIRST_PLACE.local;
+      return {
+        focus: 'getting listed in one place',
+        why: `Awareness starts somewhere. Nobody can hire you or buy from you until there is one place to find you. Start with ${first.name}. ${first.why}`,
+        step: `Get listed on ${first.name} this week.`,
+        steps: first.steps,
+        done: 'When it is up, send the link to three people who know you and ask, "Can you tell what I do?" One place is enough for now.'
+      };
+    };
+
+    // A listing nobody sees, or nobody clicks. There are no posts to fix, so the step is the listing.
+    const LISTING_SEEN = d => d.platform === 'website' ? {
+      step: 'Put your website link where people already know you. Today, 10 minutes.',
+      steps: [
+        'Open your site on your phone. Make sure it loads and says what you do at the top.',
+        'Add the link to your email signature and to every profile you already have.',
+        'Text it to three people who know you. Ask them to send it to one person who needs you.'
+      ],
+      done: 'On Friday, look at your visitors again.'
+    } : {
+      step: 'Fill in every blank on your listing. Today, 10 minutes.',
+      steps: [
+        'Look yourself up the way a stranger would. Write down everything that is blank, old or wrong.',
+        'Fill in who you help, what you do, when you are open and how to reach you.',
+        'Add one clear photo, and check that you show as open to new customers.'
+      ],
+      done: 'On Friday, look yourself up again and make sure the changes show.'
+    };
+    const LISTING_CLICK = d => ({
+      step: 'Rewrite the first two lines of your listing. Today, 10 minutes.',
+      steps: [
+        'Read your listing out loud. If the first line is about you, that is the line to fix.',
+        'Write this instead: "If you are [what they are going through], I can help you [what gets better]."',
+        'Tell them one thing to do next, then tap your own link and phone number to make sure they work.'
+      ],
+      done: 'Leave it up for a week, then check the number again.'
+    });
+    const nobody = d => ({ 'new client': `Nobody new found you through ${place(d).name} last month.`, visitor: 'Nobody visited your website last month.', view: `Nobody saw you on ${place(d).name} last month.` })[place(d).seen];
+    const noClicks = d => d.platform === 'psychologytoday' ? 'Nobody who saw your profile contacted you.' : 'Nobody who saw your profile clicked through to your website.';
+
     const PLANS = {
-      views: d => ({
+      views: d => d.platform === 'none' ? notListedPlan(d) : listing(d) ? ({
+        focus: 'being seen by the right people',
+        why: `${nobody(d)} Everything else has to wait until they can find you.`,
+        ...LISTING_SEEN(d)
+      }) : ({
         focus: 'being seen by the right people',
         why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`,
         ...findPeople(d)
@@ -1334,7 +1601,11 @@
         ],
         done: 'Open your next three videos this way, then check your average watch time.'
       }),
-      ctr: d => ({
+      ctr: d => listing(d) ? ({
+        focus: 'getting people to take the next step',
+        why: `${noClicks(d)} They found you. They need a clearer reason to reach out.`,
+        ...LISTING_CLICK(d)
+      }) : ({
         focus: 'getting people to take the next step',
         why: `Your click through rate is ${pct(d.ctr)}. People see you. They need a clearer reason to click.`,
         step: 'Rewrite the last line of your next post. Today, 10 minutes.',
@@ -1407,8 +1678,8 @@
           step: 'Turn the gap into a number of orders. Today, 10 minutes.',
           steps: [
             ordersNeeded(d)
-              ? `Write this down: ${plural(ordersNeeded(d), 'more order')} a month. That is your gap divided by your ${money(d.aov)} average order.`
-              : `Divide ${money(revenueGap(d))} by your average order. That is how many more orders you need each month.`,
+              ? `Write this down: ${plural(ordersNeeded(d), 'more order')} a month. That closes the gap at ${money(d.aov)} an order.`
+              : `Write down what one order usually brings in. Put ${money(revenueGap(d))} beside it. That is what you still need each month.`,
             'Look at your last 30 orders. Circle the product that shows up most.',
             'Message one person who bought it. Ask how they like it, and tell them the one thing that goes best with it.'
           ],
@@ -1416,8 +1687,10 @@
         } : {
           step: 'Turn the gap into a number of sales. Today, 10 minutes.',
           steps: [
-            `Divide ${money(revenueGap(d))} by what a client usually pays you. That is how many more sales you need each month.`,
-            'List that many people who showed interest in the last 30 days. If you run out of names, that tells you something too.',
+            clientsNeeded(d)
+              ? `Write this down: about ${plural(clientsNeeded(d), 'more client')} a month. That closes the gap if each one pays what your last ones did.`
+              : `Write down what one client usually pays you. Put ${money(revenueGap(d))} beside it. That is what you still need each month.`,
+            'List everyone who showed interest in the last 30 days. If you run out of names fast, that tells you something too.',
             'Message the first one today with one helpful tip and a question.'
           ],
           done: 'Keep the number where you can see it. On Friday, write down how many you have left.'
@@ -1477,17 +1750,18 @@
       })
     };
 
+    const DOES_MATH = 'Type them in. The audit does the math.';
     const FIND_NUMBER = {
-      revenue: ['your monthly revenue', 'Open the app or account where customers pay you. Look at the last 30 days.', 'Add up what came in, before expenses.'],
-      closeRate: ['how many calls become clients', 'Open your calendar and count your sales calls from the last 30 days.', 'Count how many of those people paid. Divide that by the calls and multiply by 100.'],
-      checkoutRate: ['how many carts become orders', 'Open your store reports and find carts started and orders placed for the last 30 days.', 'Divide the orders by the carts and multiply by 100.'],
-      bookingRate: ['how many visitors book a call', 'Find your website visitors for the last 30 days, then count the calls booked on your calendar.', 'Divide the calls by the visitors and multiply by 100.'],
-      atcRate: ['how many visitors add to cart', 'Open your store reports and find visitors and carts started for the last 30 days.', 'Divide the carts by the visitors and multiply by 100.'],
-      ctr: ['how many people click', 'Find link clicks and views for the last 30 days in the app you post on most.', 'Divide the clicks by the views and multiply by 100.'],
+      revenue: ['your monthly revenue', 'Open the app or account where customers pay you.', 'Set it to the last 30 days and write down what came in, before expenses.'],
+      closeRate: ['your calls and your new clients', 'Open your calendar and count your calls from the last 30 days.', `Count how many of those people paid you. ${DOES_MATH}`],
+      checkoutRate: ['your carts and your orders', 'Open your store reports and set them to the last 30 days.', `Write down carts started and orders paid. ${DOES_MATH}`],
+      bookingRate: ['your visitors and your calls', 'Find your website visitors for the last 30 days.', `Count the calls booked on your calendar for the same days. ${DOES_MATH}`],
+      atcRate: ['your visitors and your carts', 'Open your store reports and set them to the last 30 days.', `Write down visitors and carts started. ${DOES_MATH}`],
+      ctr: ['how many people click', 'Open the app you post on most and set it to the last 30 days.', `Write down your link clicks and your views. ${DOES_MATH}`],
       downloads: ['your email sign ups', 'Open your email service and look at new sign ups for the last 30 days.', 'If you do not collect emails yet, your number is zero. That counts as knowing.'],
-      engagement: ['your engagement rate', 'Find likes, comments, shares and saves for the last 30 days in the app you post on most.', 'Add them up, divide by your views and multiply by 100.'],
+      engagement: ['how many people respond', 'Open the app you post on most and set it to the last 30 days.', `Write down your views, likes, comments, shares and saves. ${DOES_MATH}`],
       views: ['your monthly views', 'Open the analytics in the app you post on most.', 'Set it to the last 30 days and write down the views.'],
-      repeatRate: ['how many customers come back', 'List everyone who paid you in the last year.', 'Count the ones who paid you more than once. Divide by the whole list and multiply by 100.'],
+      repeatRate: ['how many customers come back', 'List everyone who paid you in the last 6 months.', `Count the list, then count the ones who paid you more than once. ${DOES_MATH}`],
       referrals: ['your referrals', 'List your new customers from the last 90 days.', 'Mark each one who was sent by somebody. Ask them if you are not sure.'],
       reviews: ['your recent reviews', 'Open the page where customers review you.', 'Count the ones from the last 90 days.']
     };
@@ -1559,8 +1833,17 @@
       return { ...extra, why: capital(extra.why) };
     }
 
-    function missingPlan(key, checks) {
-      const [what, look, math] = FIND_NUMBER[key];
+    // A listing keeps its numbers somewhere else than an app you post on.
+    function findNumber(key, d) {
+      if (!listing(d) || !['views', 'ctr'].includes(key)) return FIND_NUMBER[key];
+      const p = place(d);
+      if (key === 'ctr') return [d.platform === 'psychologytoday' ? 'how many people contact you' : 'how many people click', `Open your numbers on ${p.name} for the last 30 days.`, d.platform === 'psychologytoday' ? `Write down Profile Views and Total Contacts. ${DOES_MATH}` : `Write down Views and Website clicks. ${DOES_MATH}`];
+      return p.seen === 'new client' ? ['how many new clients came from there', 'List your new clients from the last 30 days.', `Mark each one who found you through ${p.name}. Ask them if you are not sure.`]
+        : [p.seen === 'visitor' ? 'your website visitors' : 'your profile views', p.seen === 'visitor' ? 'Open the visitor report for your website.' : `Open your numbers on ${p.name}.`, `Set it to the last 30 days and write down the ${p.seen}s.`];
+    }
+
+    function missingPlan(key, checks, d) {
+      const [what, look, math] = findNumber(key, d);
       const missing = checks.filter(c => c.status === 'unknown').length;
       return {
         focus: 'knowing your numbers',
@@ -1575,7 +1858,7 @@
       const checks = buildChecks(result);
       const key = pickFocus(result, checks);
       const missing = result.phase === 'REACH' && result.hasAnyUnknown;
-      const plan = missing ? missingPlan(key, checks) : { ...PLANS[key || 'expand'](result.data), ...clickTwoPlan(key, result.data) };
+      const plan = missing ? missingPlan(key, checks, result.data) : { ...PLANS[key || 'expand'](result.data), ...clickTwoPlan(key, result.data) };
       return { key, checks, missing, ...plan };
     }
 
@@ -1583,10 +1866,11 @@
     //  RENDER RESULTS
     // ============================================================
     const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing', compare: 'Compare' };
-    const ENGAGEMENT_PUBLISHED = ['tiktok', 'instagram', 'facebook', 'linkedin'];
+    const ENGAGEMENT_PUBLISHED = ['tiktok', 'instagram', 'facebook', 'linkedin', 'threads'];
 
     function problemRead(result, plan) {
       const felt = result.data.feltProblem;
+      if (result.data.platform === 'none') return 'We believe you. People cannot buy from a business they cannot find, so this comes first.';
       if (plan.missing) return 'We believe you. We need a few more numbers before we can say where it is coming from.';
       if (felt === result.phase) return 'Your numbers say the same thing. You already know where it hurts.';
       const order = Object.keys(LEVELS);
@@ -1619,7 +1903,9 @@
       list('step-list', plan.steps);
       set('step-done', plan.done);
 
-      set('measure-rule', plan.missing
+      set('measure-rule', result.data.platform === 'none'
+        ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. You told us there is no place to find you yet, so we stopped at the first one.'
+        : plan.missing
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. When one is missing, we place you at Reach, because we cannot see past the blank.'
         : result.phase === 'EXPAND'
           ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Yours met the mark or came close at every step.'
@@ -1647,6 +1933,7 @@
 
       const published = [];
       if (ENGAGEMENT_PUBLISHED.includes(result.data.platform)) published.push('The engagement mark comes from <a href="https://buffer.com/resources/state-of-social-media-engagement-2026/" target="_blank" rel="noopener">Buffer\'s 2026 report</a>.');
+      if (listing(result.data) && result.data.platform !== 'none') published.push(`We did not find a mark we trust for ${place(result.data).name}, so compare those numbers to your own from last month.`);
       const watch = readWatch(result.data);
       if (watch) published.push(watch.status === 'compare'
         ? 'We did not find a watch time mark we trust for your platform or video length, so compare yours to your own three longest watched videos.'
@@ -1654,7 +1941,7 @@
       if (readClickTwo(result.data)) published.push('We did not find a mark we trust for clicks on your page, so compare yours to your own number from last month.');
       if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
       document.getElementById('measure-note').innerHTML = published.join(' ')
-        + ' The revenue mark is the goal you gave us. The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.';
+        + ' The revenue mark is the goal you gave us.' + (result.data.platform === 'none' ? '' : ' The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.');
 
       document.getElementById('audit-view').style.display = 'none';
       document.getElementById('results-view').classList.add('active');
@@ -1693,8 +1980,7 @@
     //  Every line is built here from the answers and sent as its own field.
     //  The Go High Level email only places the lines, so change the words here.
     // ============================================================
-    const PLATFORM_NAME = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', youtube: 'YouTube' };
-    const platformName = d => PLATFORM_NAME[d.platform] || 'your main platform';
+    const platformName = d => place(d).name;
     const about = (n, word) => n < 0.5 ? `less than one ${word}` : `about ${plural(Math.round(n), word)}`;
 
     // Their own words go into an email, so links and code never do.
@@ -1708,7 +1994,13 @@
     }
 
     const EMAIL_LINES = {
-      views: d => ({
+      views: d => d.platform === 'none' ? ({
+        subject: 'Your funnel audit: get listed in one place first',
+        number: 'You told me you are not listed anywhere yet. Awareness starts somewhere, and yours starts this week. You do not need five places. You need one.'
+      }) : listing(d) ? ({
+        subject: `Your funnel audit: ${plural(0, place(d).seen)} last month`,
+        number: `${nobody(d)} The people who need you are looking. This week we make you easier to find.`
+      }) : ({
         subject: `Your funnel audit: ${plural(d.views, 'view')} last month`,
         number: `You had ${plural(d.views, 'view')} on ${platformName(d)} last month. The mark I look for is ${count(BENCHMARKS.monthlyViews.healthy)}.`
       }),
@@ -1720,7 +2012,10 @@
         subject: `Your funnel audit: people watch ${readWatch(d).of}`,
         number: `People watch ${readWatch(d).of}. That is ${pct(readWatch(d).share)}. Half is the goal, and 30% is the least I would aim for. They are gone before you get to your point.`
       }),
-      ctr: d => ({
+      ctr: d => listing(d) ? ({
+        subject: 'Your funnel audit: people see you and stop there',
+        number: `${noClicks(d)} They were interested enough to look, so the words on your listing are the place to start.`
+      }) : ({
         subject: `Your funnel audit: ${pct(d.ctr)} of viewers click`,
         number: `${pct(d.ctr)} of the people who see you click through. The mark I look for is ${pct(BENCHMARKS.ctr.healthy)}.`
           + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * BENCHMARKS.ctr.healthy / 100, 'click')}, with no extra posting.` : '')
@@ -1777,6 +2072,7 @@
 
     // This week's step is free. Weeks two to four are taught in the Monday training (Jennifer, 2026-12-28).
     const TRAINING_LINE = "That's this week. Come to the free training for the rest of your four week plan. Every Monday at 6 PM Central, live on TikTok.";
+    const TIKTOK_LINE = TIKTOK_PAGE_URL && `Follow my TikTok page so you can find the class: ${TIKTOK_PAGE_URL}`;
     const WRITING_STEPS = ['watch', 'ctr', 'bookingRate', 'atcRate'];
 
     function buildEmail(result, plan) {
@@ -1785,7 +2081,8 @@
       const order = Object.keys(LEVELS);
       const said = ownWords(d.problem, 220) || feltLabel(felt);
       const blanks = plan.checks.filter(c => c.status === 'unknown').map(c => c.label.charAt(0).toLowerCase() + c.label.slice(1));
-      const read = plan.missing ? 'I believe you. I cannot tell you where it is coming from yet, because ' + (blanks.length === 1 ? 'one of your numbers is blank.' : 'some of your numbers are blank.')
+      const read = d.platform === 'none' ? 'I believe you. People cannot buy from a business they cannot find, so this comes first.'
+        : plan.missing ? 'I believe you. I cannot tell you where it is coming from yet, because ' + (blanks.length === 1 ? 'one of your numbers is blank.' : 'some of your numbers are blank.')
         : felt === result.phase ? 'Your numbers say the same thing, so trust yourself on this one.'
         : order.indexOf(felt) > order.indexOf(result.phase) ? 'That is real. Your numbers also show something that comes before it, so that is where I would start.'
         : 'I hear you. Your numbers in that spot are holding up, and the bigger opening is a little further along.';
@@ -1794,7 +2091,7 @@
         subject: `Your funnel audit: ${plural(blanks.length, 'number')} to find first`,
         number: (blanks.length === 1 ? `The blank is ${blanks[0]}.`
           : blanks.length <= 4 ? `The blanks are ${blanks.slice(0, -1).join(', ')} and ${blanks[blanks.length - 1]}.`
-          : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : FIND_NUMBER[plan.key][0]}, because it is the closest one to a sale.`)
+          : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : findNumber(plan.key, d)[0]}, because it is the closest one to a sale.`)
           + ' Filling in the blanks first keeps you from paying to fix the wrong thing.'
       } : EMAIL_LINES[plan.key || 'expand'](d);
 
@@ -1812,7 +2109,7 @@
         mail_step_2: plan.steps[1],
         mail_step_3: plan.steps[2],
         // The email has no place of its own for the training yet, so it rides with the last line of the step.
-        mail_done: [icp && `Keep your own sentence in front of you while you write: \u201C${icp.replace(/[.!?]*$/, '')}.\u201D`, plan.done, TRAINING_LINE, 'To sign up, reply to this email with the word TRAINING.'].filter(Boolean).join(' '),
+        mail_done: [icp && `Keep your own sentence in front of you while you write: \u201C${icp.replace(/[.!?]*$/, '')}.\u201D`, plan.done, TRAINING_LINE, 'To sign up, reply to this email with the word TRAINING.', TIKTOK_LINE].filter(Boolean).join(' '),
         mail_next: 'You will want to work on everything at once. Hold on to this one number until we meet.',
         mail_call: 'If you would rather talk one on one, you can book a Clarity Call.',
         mail_training: TRAINING_LINE
@@ -1853,7 +2150,7 @@
               email_sign: feltLabel(currentResult.data.feltProblem),
               icp: currentResult.data.icp,
               // The lead notice prints the platform, so a training sign up is written beside it.
-              platform: currentResult.data.platform + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
+              platform: currentResult.data.platform + (currentResult.data.places.length > 1 ? ` (also: ${currentResult.data.places.filter(v => v !== currentResult.data.platform).join(', ')})` : '') + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
               wants_training: wants,
               business_type: currentResult.data.businessType,
               effective_type: currentResult.data.effectiveType,
@@ -1900,6 +2197,11 @@
     // ============================================================
     function setUpTraining(firstName, email, plan, onList) {
       const btn = document.getElementById('spot-btn');
+      if (TIKTOK_PAGE_URL) {
+        const follow = document.getElementById('tiktok-note');
+        follow.querySelector('a').href = TIKTOK_PAGE_URL;
+        follow.hidden = false;
+      }
       const note = document.getElementById('spot-note');
       const done = () => {
         btn.hidden = true;
@@ -1942,6 +2244,7 @@
         plan.steps.map((t, i) => `${i + 1}. ${t}`).join('\n'),
         plan.done,
         TRAINING_LINE,
+        TIKTOK_LINE,
         'Take the audit again: https://www.bookmcg.com/audit'
       ].filter(Boolean).join('\n\n');
     }
