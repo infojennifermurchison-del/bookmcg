@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Small Business Funnel Audit | Murchison Consulting Group</title>
 <link rel="canonical" href="https://www.bookmcg.com/audit" />
-  <meta name="description" content="Free 5 minute funnel audit for small business owners. Describe the problem, enter your numbers and get your RISE level, one focus area and one step to take this week." />
+  <meta name="description" content="Free 5 minute funnel audit for small business owners. Describe the problem, enter your numbers and find out where your funnel is breaking and the one number to work on first." />
 
   <!-- ============================================================
        CONFIG: GHL webhook + booking link are set in the script below.
@@ -469,15 +469,7 @@
     }
     .res-focus h2 { font-size: 32px; }
     .res-focus h2 span { color: #0A757A; }
-    .res-step { padding: 48px 0 52px; }
-    .res-step h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; color: #0A757A; max-width: 620px; margin: 0 auto 20px; line-height: 1.35; }
-    .res-step ol { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto; }
-    .res-step li { counter-increment: s; font-size: 18px; line-height: 1.55; color: var(--color-ink-soft); padding: 16px 12px; border-top: 1px solid var(--color-line); }
-    .res-step li:first-child { border-top: none; padding-top: 0; }
-    .res-step li::before { content: counter(s); display: block; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #A85618; }
-    .res-step .step-done { margin-top: 16px; font-weight: 600; color: var(--color-ink); }
-
-    .results-cta { background: var(--color-ink); color: white; padding: 48px 32px; border-radius: var(--radius); margin-bottom: 56px; }
+    .results-cta { background: var(--color-ink); color: white; padding: 48px 32px; border-radius: var(--radius); margin: 56px 0; }
     .results-cta h2 { color: white; font-size: clamp(26px, 3.5vw, 34px); }
     .results-cta p { color: rgba(255,255,255,0.88); }
     .results-cta h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: #FFD83D; margin: 28px 0 8px; }
@@ -509,7 +501,29 @@
     .measure .developing { color: #A85A04; font-weight: 700; }
     .measure .broken { color: var(--color-danger); font-weight: 700; }
     .measure .unknown { color: var(--color-muted); font-weight: 700; }
+    .measure tr.has-fix > td { border-bottom: none; padding-bottom: 4px; }
+    .measure tr.fix td { padding: 0 10px 14px; font-size: 16px; line-height: 1.5; }
+    .measure tr.fix strong { color: var(--color-ink); }
+    .measure tr.fix.focus strong { color: #A85618; }
     .results-body .measure-note { font-size: 15px; }
+    button.btn-cta { border: none; cursor: pointer; }
+    .btn-cta[hidden] { display: none; }
+    .results-cta .spot-note { margin-top: 18px; font-size: 17px; }
+    .results-cta .spot-note a { color: #FFD83D; }
+    .keep { background: var(--color-cream); border-radius: var(--radius); padding: 36px 28px; margin-bottom: 56px; }
+    .keep label { display: block; font-weight: 600; font-size: 16px; color: var(--color-ink); margin: 20px 0 8px; }
+    .keep input { width: 100%; max-width: 380px; padding: 13px 14px; font: inherit; font-size: 17px; text-align: center; color: var(--color-ink); background: white; border: 1px solid #B9C4CE; border-radius: var(--radius); }
+    .keep-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+    .keep-buttons button { padding: 14px 22px; font: inherit; font-weight: 700; font-size: 17px; color: #0D3B66; background: white; border: 2px solid #0D3B66; border-radius: var(--radius); cursor: pointer; }
+    .keep-buttons button:hover, .keep-buttons button:focus-visible { background: #0D3B66; color: white; }
+    .results-body .keep .keep-note { font-size: 16px; margin-top: 16px; }
+    .modal-form .save-spot { display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); margin: 2px 0 16px; cursor: pointer; }
+    .modal-form .save-spot input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
+    @media print {
+      nav, header, footer, .site-nav, .site-footer, .hero-call, .last-call, .results-cta, .keep { display: none !important; }
+      .results-hero { padding: 20px 0; }
+      .results-hero, .results-hero * { color: #0D3B66 !important; background: white !important; }
+    }
     .measure-note a { color: #1D64A6; }
 
     /* MOBILE */
@@ -544,7 +558,7 @@
     <header class="audit-header">
       <div class="container">
         <h1>The <em>Funnel Auditor</em></h1>
-        <p>Tell us what is going on and put in your numbers. You get your RISE level, one thing to focus on and one step to take this week.</p>
+        <p>Tell us what is going on and put in your numbers. You get your RISE level and the one number to work on first.</p>
         <div class="time-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           About 5 minutes · Free
@@ -585,8 +599,9 @@
 
             <div class="field-group">
               <label class="field-label" for="icp">Ideal Client Profile</label>
-              <div class="field-help">Describe who you serve in one clear sentence. (Example: "Black women small business owners in their first three years who are posting daily but can't close sales.")</div>
-              <textarea class="field-textarea" id="icp" name="icp" required placeholder="I help ___ who ___ so that they can ___"></textarea>
+              <div class="field-help">Finish this sentence: I help [who] with [what] by [how] so they can [promise] in [how long]. (Example: "I help busy working moms with homes buried in clutter by sorting, tossing and setting up their worst room with them so they can walk into a calm space in one Sunday.")</div>
+              <div class="field-help">How long: how long does it take your clients to see results?</div>
+              <textarea class="field-textarea" id="icp" name="icp" required style="min-height:120px;" placeholder="I help ___ with ___ by ___ so they can ___ in ___."></textarea>
             </div>
 
             <div class="field-row">
@@ -623,7 +638,7 @@
 
             <div class="field-group" id="primary-stream-group" style="display:none;">
               <label class="field-label" for="primary-stream">Which is your PRIMARY revenue stream?</label>
-              <div class="field-help">We'll audit this stream fully. On your Clarity Call, we can audit the second stream together.</div>
+              <div class="field-help">We'll audit this stream fully. Run the audit again for the second one.</div>
               <select class="field-select" id="primary-stream" name="primary-stream">
                 <option value="">Select one...</option>
                 <option value="service">Services (coaching, consulting, done-for-you)</option>
@@ -653,6 +668,19 @@
               <div class="field-help">Total engagements (likes + comments + shares + saves) divided by views, times 100. Most platforms show this directly in analytics.</div>
               <input class="field-input" type="number" id="engagement-rate" name="engagement-rate" min="0" max="100" step="0.1" placeholder="e.g., 2.8">
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="engagement-rate"> I don't know this yet</label>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="watch-time">Average Watch Time (seconds), Optional</label>
+                <div class="field-help">For your last few videos, how long do people usually watch? Leave this blank if you do not post videos or cannot find it.</div>
+                <input class="field-input" type="number" id="watch-time" name="watch-time" min="0" step="0.1" placeholder="e.g., 9">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="video-length">Video Length (seconds), Optional</label>
+                <div class="field-help">How long are those videos? A one minute video is 60 seconds.</div>
+                <input class="field-input" type="number" id="video-length" name="video-length" min="0" step="1" placeholder="e.g., 30">
+              </div>
             </div>
           </section>
 
@@ -694,6 +722,24 @@
               <div class="field-help">How many unique people visit your website, store, or booking page each month?</div>
               <input class="field-input" type="number" id="website-visitors" name="website-visitors" min="0" placeholder="e.g., 500">
               <label class="unknown-check"><input type="checkbox" class="dont-know" data-target="website-visitors"> I don't know this yet</label>
+            </div>
+
+            <div class="field-row" style="margin-bottom:22px;">
+              <div class="field-group">
+                <label class="field-label" for="main-button">Where Your Main Button Goes, Optional</label>
+                <div class="field-help">When people get to your page, what do you want them to click?</div>
+                <select class="field-select" id="main-button" name="main-button">
+                  <option value="">Choose one</option>
+                  <option value="calendar">My calendar or booking link</option>
+                  <option value="product">A product</option>
+                  <option value="freebie">My freebie or email sign up</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="page-clicks">Clicks on That Button, Optional</label>
+                <div class="field-help">How many of your monthly visitors clicked it? Leave this blank if you cannot find it.</div>
+                <input class="field-input" type="number" id="page-clicks" name="page-clicks" min="0" step="1" placeholder="e.g., 40">
+              </div>
             </div>
 
             <!-- SERVICE VARIANT (default) -->
@@ -803,11 +849,12 @@
       <div class="modal-teaser">
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
-      <h3>Your focus area and your one step are ready.</h3>
-      <p>Enter your email and your results open right here. We will also email you a plan for your level.</p>
+      <h3>Your results are ready.</h3>
+      <p>Enter your email and your results open right here. We will email them to you too, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        <label class="save-spot"><input type="checkbox" id="want-training"> <span>Sign me up for the free training too. Every Monday at 6 PM Central, live on TikTok.</span></label>
         <button type="submit">Show My Results</button>
       </form>
       <p class="modal-privacy">No spam. Unsubscribe anytime.</p>
@@ -821,7 +868,7 @@
         <h2 id="phase-name" tabindex="-1"></h2>
         <p class="results-phase-tag" id="phase-tag"></p>
         <ol class="level-track" id="level-track" aria-label="The four RISE levels"></ol>
-        <p class="hero-call"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a></p>
+        <p class="hero-call"><a href="#save-spot" class="btn-cta">Sign up for the next free training</a></p>
       </div>
     </section>
 
@@ -839,29 +886,30 @@
           <p id="focus-why"></p>
         </div>
 
-        <div class="res-step">
-          <h2>Your one step this week</h2>
-          <h3 id="step-title"></h3>
-          <ol id="step-list"></ol>
-          <p class="step-done" id="step-done"></p>
-        </div>
-
-        <div class="res-block">
-          <h2>What will probably trip you up next</h2>
-          <p id="next-struggle"></p>
-        </div>
-
-        <div class="results-cta">
-          <h2>Bring that to a RISE Clarity Call</h2>
-          <p id="call-lead"></p>
+        <div class="results-cta" id="save-spot">
+          <h2 id="spot-title">Now you know what's broken</h2>
+          <p id="spot-text">Come to the free training and get the four week plan to fix it. Every Monday at 6 PM Central, live on TikTok.</p>
           <h3>You'll leave with</h3>
           <ul>
-            <li>The one thing holding your business back</li>
-            <li>A written 30 day plan to fix it</li>
+            <li>The one number to work on, and why it is stuck</li>
+            <li>Your plan for the next four weeks</li>
             <li>The number to watch so you know it's working</li>
           </ul>
-          <a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" id="book-call-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a>
-          <p class="cta-terms">30 minutes with Jennifer for $98, credited to your first month if you enroll in the 1:1 program.</p>
+          <button type="button" class="btn-cta" id="spot-btn">Sign me up</button>
+          <p class="spot-note" id="spot-note" role="status"></p>
+        </div>
+
+        <div class="keep">
+          <h2>Keep your results</h2>
+          <p>Send them to yourself, or to somebody who helps you with your business.</p>
+          <label for="keep-email">Send to</label>
+          <input type="email" id="keep-email" autocomplete="email">
+          <div class="keep-buttons">
+            <button type="button" id="keep-send">Email me my results</button>
+            <button type="button" id="keep-copy">Copy them</button>
+            <button type="button" id="keep-print">Print or save as PDF</button>
+          </div>
+          <p class="keep-note" id="keep-note" role="status"></p>
         </div>
 
         <div class="res-block res-measure">
@@ -872,7 +920,7 @@
             <tbody id="measure-rows"></tbody>
           </table>
           <p class="measure-note" id="measure-note"></p>
-          <p class="last-call"><a href="https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call" class="btn-cta" target="_blank" rel="noopener">Book a RISE Clarity Call</a></p>
+          <p class="last-call"><a href="#save-spot" class="btn-cta">Sign up for the next free training</a></p>
         </div>
 
       </div>
@@ -885,11 +933,16 @@
     // ============================================================
     const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/p7dDwokaotf2KbB4AHhu";
     const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
-    const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/rise-clarity-call";
+    // The Monday training list. Until this address is filled in, the button opens an email to Jennifer.
+    const TRAINING_WEBHOOK_URL = "";
+    const TRAINING_EMAIL = "jennifer@bookmcg.com";
 
     // ============================================================
     //  MARKS
     //  Engagement is per person reached, the same way the form asks for it (Buffer, 2026).
+    //  Watch time is the share of the video people watch. 30 is the least to aim for on a short video and half is the goal
+    //  (Digital HEC Montreal, 2024, about TikTok). quso.ai's 2026 study calls 50 and up "doing well" on YouTube Shorts.
+    //  No sourced mark was found for Facebook, LinkedIn or videos over a minute, so those are shown and never judged.
     //  Checkout is what is left after the average abandoned cart rate (Baymard).
     //  Everything else is a working mark set by Murchison Consulting Group.
     // ============================================================
@@ -903,6 +956,7 @@
         other:     { healthy: 5.0, developing: 2.0 }
       },
       monthlyViews:    { healthy: 10000, developing: 2000 },
+      watchShare:      { healthy: 50, developing: 30 },
       ctr:             { healthy: 2.0, developing: 1.0 },
       downloads:       { healthy: 50, developing: 10 },
       bookingRate:     { healthy: 3.0, developing: 1.0 },
@@ -1029,9 +1083,13 @@
         effectiveType: effectiveType,
         views: getFieldValue('monthly-views'),
         engagement: getFieldValue('engagement-rate'),
+        watchTime: getFieldValue('watch-time'),
+        videoLength: getFieldValue('video-length'),
         ctr: getFieldValue('ctr'),
         downloads: getFieldValue('downloads'),
         websiteVisitors: getFieldValue('website-visitors'),
+        mainButton: getTextValue('main-button'),
+        pageClicks: getFieldValue('page-clicks'),
         // Service fields
         bookingRate: getFieldValue('booking-rate'),
         closeRate: getFieldValue('close-rate'),
@@ -1123,14 +1181,47 @@
     const count = v => v.toLocaleString();
     const money = v => '$' + v.toLocaleString('en-US', Number.isInteger(v) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+    // Watch time is optional. Without both numbers, or at 0, it is null, and nothing else in the audit changes.
+    const WATCH_MARKED = ['tiktok', 'instagram', 'youtube'];
+    function readWatch(d) {
+      if (!d.watchTime || !d.videoLength) return null;
+      const share = Math.round(d.watchTime / d.videoLength * 100);
+      const judged = WATCH_MARKED.includes(d.platform) && d.videoLength <= 60;
+      return { share, status: judged ? rate(share, BENCHMARKS.watchShare) : 'compare', of: share >= 100 ? 'the whole video' : `${d.watchTime} of ${d.videoLength} seconds` };
+    }
+
+    // The second click: from the page to the calendar, product or freebie. Optional. Blank, or no visitors, changes nothing.
+    // No sourced mark was found for it, so it is shown and never graded. It only says where an existing break sits:
+    //   'page'  = too few people clicked to reach the mark even if every one of them finished
+    //   'after' = enough people clicked, so they are being lost at the calendar, product page or form
+    const CLICK_TWO = {
+      calendar: { key: 'bookingRate', thing: 'your calendar' },
+      product:  { key: 'atcRate',     thing: 'a product' },
+      freebie:  { key: 'downloads',   thing: 'your freebie' }
+    };
+    function readClickTwo(d) {
+      if (d.pageClicks === null || !d.websiteVisitors) return null;
+      const { key, thing } = CLICK_TWO[d.mainButton || (d.effectiveType === 'product' ? 'product' : 'calendar')];
+      const clicks = Math.min(d.pageClicks, d.websiteVisitors);
+      const share = Math.round(clicks / d.websiteVisitors * 1000) / 10;
+      const mark = BENCHMARKS[key].healthy;
+      const where = key !== 'downloads' ? (clicks / d.websiteVisitors * 100 < mark ? 'page' : 'after')
+        : d.websiteVisitors < mark ? 'few' : clicks < mark ? 'page' : 'after';
+      return { key, thing, clicks, share, where, of: `${clicks === 0 ? 'none' : count(clicks)} of your ${plural(d.websiteVisitors, 'visitor')}` };
+    }
+
     function buildChecks(result) {
       const d = result.data, s = result.stageScores, B = BENCHMARKS;
       const eng = B.engagementRate[d.platform] || B.engagementRate.other;
+      const watch = readWatch(d);
+      const second = readClickTwo(d);
       const list = [
         ['views', 'Monthly views', d.views, count(B.monthlyViews.healthy), s.awareness.views, count],
         ['engagement', 'Engagement rate', d.engagement, pct(eng.healthy), s.awareness.engagement, pct],
+        ...(watch ? [['watch', 'How much of a video people watch', watch.share, watch.status === 'compare' ? 'Your own best 3' : pct(B.watchShare.healthy), watch.status, pct]] : []),
         ['ctr', 'Click through rate', d.ctr, pct(B.ctr.healthy), s.interest.ctr, pct],
-        ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count]
+        ['downloads', 'Email sign ups a month', d.downloads, count(B.downloads.healthy), s.interest.downloads, count],
+        ...(second ? [['clickTwo', `Visitors who click ${second.thing}`, second.share, 'Your last month', 'compare', pct]] : [])
       ];
       if (d.effectiveType === 'product') {
         list.push(['atcRate', 'Visitors who add to cart', d.atcRate, pct(B.atcRate.healthy), s.decision.atcRate, pct],
@@ -1168,7 +1259,10 @@
         for (const group of FOCUS_ORDER[result.phase] || []) {
           const hit = group.find(k => status[k] === level);
           // Views and engagement that are only close do not hold a business at Reach.
-          if (hit && !(result.phase === 'REACH' && level === 'developing' && group.includes('views'))) return hit;
+          if (hit && !(result.phase === 'REACH' && level === 'developing' && group.includes('views'))) {
+            // Few clicks and people leaving early: they never reach the ask, so the hook comes first.
+            return hit === 'ctr' && status.watch === 'broken' ? 'watch' : hit;
+          }
         }
       }
       return null;
@@ -1182,220 +1276,111 @@
     const ordersNeeded = d => isProduct(d) && d.aov > 0 ? Math.ceil(revenueGap(d) / d.aov) : null;
     const plural = (n, word) => `${count(n)} ${word}${n === 1 ? '' : 's'}`;
 
-    const FIND_PEOPLE = {
-      step: 'Go find the people before you post again. Today, 10 minutes.',
-      steps: [
-        'Write down one thing that happens in someone\'s life right before they need you. A new baby. A new job. A failed inspection.',
-        'Type that into the search bar on the app you use most. Leave your service out, or you will mostly find your competitors.',
-        'Comment on one real person\'s post: "That is a lot to handle. One thing that helps is [your tip]. What part is hardest right now?"'
-      ],
-      done: 'Do three a day. On Friday, make the sentence you saw most the first line of your next post.'
-    };
-
-    // The same search, worded for people who sell products.
-    const FIND_BUYERS = {
-      ...FIND_PEOPLE,
-      steps: [
-        'Write down one thing that happens in someone\'s life right before they buy something like yours. A birthday. A first apartment. A trip.',
-        'Type that into the search bar on the app you use most. Leave your product out, or you will mostly find your competitors.',
-        'Comment on one real person\'s post: "Love this. One thing that makes it easier is [your tip]. What are you still looking for?"'
-      ]
-    };
-    const findPeople = d => isProduct(d) ? FIND_BUYERS : FIND_PEOPLE;
-
+    // The audit names what is broken. The four week plan to fix it is taught in the Monday training (Jennifer, 2026-12-28).
     const PLANS = {
       views: d => ({
         focus: 'being seen by the right people',
-        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`,
-        ...findPeople(d),
-        next: 'People will start to answer you, and you will not be sure how to get from a nice comment to what you sell without feeling pushy.'
+        why: `You had ${count(d.views)} views last month. Better sales pages will not help much until more of the right people see you.`
       }),
       engagement: d => ({
-        focus: 'posts that sound like your customer',
-        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on, so the words need to sound more like them.`,
-        ...findPeople(d),
-        next: 'You will have a page full of their words and too many ideas. Picking the one message to repeat is the hard part.'
+        focus: 'getting people to stop and respond',
+        why: `Your engagement rate is ${pct(d.engagement)}. People are seeing your posts and scrolling on.`
+      }),
+      watch: d => ({
+        focus: 'keeping people watching your videos',
+        why: `People watch ${readWatch(d).of}, then leave. They are gone before you get to your point.`
       }),
       ctr: d => ({
         focus: 'getting people to take the next step',
-        why: `Your click through rate is ${pct(d.ctr)}. People see you. They need a clearer reason to click.`,
-        step: 'Rewrite the last line of your next post. Today, 10 minutes.',
-        steps: [
-          'Open your best post from the last 30 days and read the last line. If it says "link in bio," that is the line to fix.',
-          'Write this instead: "If you are [who you help] and you want [one result], tap the link and [the one thing to do]."',
-          'Make sure that link opens the exact page you promised.'
-        ],
-        done: 'Use the same line on your next three posts, then check your clicks.',
-        next: 'More people will land on your page, and then you will wonder why they left. The page has to keep the promise the post made.'
+        why: `Your click through rate is ${pct(d.ctr)}. People see you, and very few of them take the next step.`
       }),
       downloads: d => ({
         focus: 'giving people a reason to stay in touch',
-        why: `You had ${count(d.downloads)} email sign up${d.downloads === 1 ? '' : 's'} last month. Most people are not ready to buy the day they find you, so you need a way to reach them again.`,
-        step: 'Start a one page answer to the question you hear most. Today, 10 minutes.',
-        steps: [
-          'Write down the question people ask you most.',
-          'Answer it in five short steps. Rough is fine today.',
-          'Send it to one person who has asked you. Ask what is missing.'
-        ],
-        done: 'This week, clean it up and put it where people already find you. Ask for an email address before they get it.',
-        next: 'People will sign up, and then you will not know what to send them. That is usually where the list goes quiet.'
+        why: `You had ${plural(d.downloads, 'email sign up')} last month. Most people are not ready to buy the day they find you, and most of yours leave with no way for you to reach them again.`
       }),
       bookingRate: d => ({
         focus: 'turning website visitors into calls',
-        why: `${pct(d.bookingRate)} of your visitors book a call. People are getting to your site and leaving before they talk to you.`,
-        step: 'Fix the first line on your website. Today, 10 minutes.',
-        steps: [
-          'Open your site on your phone and do not scroll. Can a stranger tell who you help, what you fix and what to tap?',
-          'Rewrite the top line: "I help [who] [get this result]."',
-          'Leave one button on that screen. Name what they get, such as "Book a 20 minute call."'
-        ],
-        done: 'Show it to someone who does not know your business for five seconds. Ask what you do. If they can tell you, you are done.',
-        next: 'Calls will come in, and some of them will be the wrong people. You will need to sort them out before they are on your calendar.'
+        why: `${pct(d.bookingRate)} of your visitors book a call. People are getting to your site and leaving before they talk to you.`
       }),
       atcRate: d => ({
-        focus: 'product pages that make people want it',
-        why: `${pct(d.atcRate)} of your visitors add something to the cart. They are looking, and the page is not giving them enough to decide.`,
-        step: 'Fix the first line on your best seller\'s page. Today, 10 minutes.',
-        steps: [
-          'Open the page on your phone. Read only what you see before you scroll.',
-          'Change the first line to say who it is for and what it does for them.',
-          'Look for the price, the shipping cost and your return policy. Write down what is hard to find.'
-        ],
-        done: 'This week, move what was hard to find closer to the button. Give it two weeks, then check your add to cart rate again.',
-        next: 'More carts will start, and some will be left behind at checkout. That is the next place to look.'
+        focus: 'getting visitors to add to cart',
+        why: `${pct(d.atcRate)} of your visitors add something to the cart. They are looking, and the page is not giving them enough to decide.`
       }),
       closeRate: d => ({
-        focus: 'following up until you get an answer',
-        why: `${pct(d.closeRate)} of your calls become clients. Start with the people who already said they were interested.`,
-        step: 'Go back to the people you already met. Today, 10 minutes.',
-        steps: [
-          'List everyone who showed interest in the last 30 days.',
-          'Put a next step and a date beside each name.',
-          'Send the first person this: "Hi [their name], I was thinking about what you told me. Here is one thing that may help: [your tip]. Would you like to talk it through?"'
-        ],
-        done: 'Follow up again on day 2, day 5 and day 9. On Friday, count your replies.',
-        next: 'People will write back with "it is too much" or "let me think about it," and you will feel the pull to drop your price.'
+        focus: 'turning calls into clients',
+        why: `${pct(d.closeRate)} of your calls become clients. People are talking to you and leaving without a yes.`
       }),
       checkoutRate: d => ({
         focus: 'getting carts through checkout',
-        why: `${pct(d.checkoutRate)} of your carts turn into orders. These people already picked something out, so this is the closest money to you.`,
-        step: 'Shop your own store. Today, 10 minutes.',
-        steps: [
-          'Buy from your store on your phone like a stranger. Stop right before you pay.',
-          'Write down every surprise, like late shipping costs or being made to open an account.',
-          'Fix one. If you can turn on guest checkout, start there.'
-        ],
-        done: 'On Friday, count carts started and carts finished.',
-        next: 'Some people will still leave. You will want to send a discount right away, and shoppers will learn to wait for it.'
+        why: `${pct(d.checkoutRate)} of your carts turn into orders. These people already picked something out, so this is the closest money to you.`
       }),
       revenue: d => ({
         focus: 'closing the gap to your goal',
-        why: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(Math.max(0, d.revenueTarget - d.revenueActual))} to find.`,
-        ...(isProduct(d) ? {
-          step: 'Turn the gap into a number of orders. Today, 10 minutes.',
-          steps: [
-            ordersNeeded(d)
-              ? `Write this down: ${plural(ordersNeeded(d), 'more order')} a month. That is your gap divided by your ${money(d.aov)} average order.`
-              : `Divide ${money(revenueGap(d))} by your average order. That is how many more orders you need each month.`,
-            'Look at your last 30 orders. Circle the product that shows up most.',
-            'Message one person who bought it. Ask how they like it, and tell them the one thing that goes best with it.'
-          ],
-          done: 'Message four more this week. On Friday, count the orders that came from people who already knew you.'
-        } : {
-          step: 'Turn the gap into a number of sales. Today, 10 minutes.',
-          steps: [
-            `Divide ${money(revenueGap(d))} by what a client usually pays you. That is how many more sales you need each month.`,
-            'List that many people who showed interest in the last 30 days. If you run out of names, that tells you something too.',
-            'Message the first one today with one helpful tip and a question.'
-          ],
-          done: 'Keep the number where you can see it. On Friday, write down how many you have left.'
-        }),
-        next: 'The number may be more sales than you can handle. Then the answer is your price or your offer, and that is hard to decide alone.'
+        why: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(Math.max(0, d.revenueTarget - d.revenueActual))} to find.`
       }),
       repeatRate: d => ({
         focus: 'bringing customers back',
-        why: `${pct(d.repeatRate)} of your customers come back. Your sales are working, so put a simple routine behind them.`,
-        step: 'Write down what happens after a sale. Today, 10 minutes.',
-        steps: isProduct(d) ? [
-          'Pick your last order. Write down every message that customer got after they paid, one per line.',
-          'Add a check in one week after it arrives, and a note about what goes with what they bought.',
-          'Send the next one to that customer yourself, straight from your page.'
-        ] : [
-          'Pick your last happy customer. Write down each thing you did after they paid, one action per line.',
-          'Add a check in one week later, and a note about what to book next.',
-          'Do it today for that customer, straight from your page.'
-        ],
-        done: 'You are finished when someone else could follow the page without calling you.',
-        next: 'You will hand it off, they will miss something, and you will want to take it back. It is usually the page that needs fixing.'
+        why: `${pct(d.repeatRate)} of your customers come back. They buy once, and then you do not hear from them again.`
       }),
       reviews: d => ({
-        focus: 'asking for reviews every time',
-        why: `You had ${count(d.reviews)} review${d.reviews === 1 ? '' : 's'} in the last 90 days. Happy customers often stay quiet until somebody asks.`,
-        step: 'Ask one happy customer for a review. Today, 10 minutes.',
-        steps: [
-          isProduct(d)
-            ? 'Write a two line ask: "How are you liking the [product]? Would you leave a short review about how you use it?"'
-            : 'Write a two line ask: "I loved working with you on [what you did]. Would you leave a short review about how it went?"',
-          'Add the link that opens your review page.',
-          'Send it to your last happy customer, with their name on it.'
-        ],
-        done: 'Send it to four more this week. Then pick the day after a sale when the ask always goes out.',
-        next: 'It will work, and then you will get busy and stop asking. It has to live somewhere besides your memory.'
+        focus: 'getting reviews',
+        why: `You had ${plural(d.reviews, 'review')} in the last 90 days. New people have very little to go on when they look you up.`
       }),
       referrals: d => ({
-        focus: 'asking for referrals on purpose',
-        why: `You had ${count(d.referrals)} referral${d.referrals === 1 ? '' : 's'} in the last 90 days. People may like your work and not know who to send you.`,
-        step: 'Ask one happy customer for one name. Today, 10 minutes.',
-        steps: [
-          isProduct(d)
-            ? 'Finish this sentence: "This is made for someone who [when they would use it]."'
-            : 'Finish this sentence: "I am best for someone who is dealing with [problem]."',
-          'Send it to one happy customer and ask, "Who is one person that sounds like?"',
-          'Write a short message they can forward, so it is easy for them.'
-        ],
-        done: 'Ask two more this week. Thank everyone who answers, even if the name does not work out.',
-        next: 'Names will come in and sit in your messages because you are busy with the work. Somebody has to own the follow up.'
+        focus: 'getting referrals',
+        why: `You had ${count(d.referrals)} referral${d.referrals === 1 ? '' : 's'} in the last 90 days. People may like your work and not know who to send you.`
       }),
       expand: () => ({
         focus: 'choosing what to grow',
-        why: 'Your numbers are holding up at every step. More ideas will not be the problem. Making room for the right one will.',
-        step: 'Look back at your last 90 days. Today, 10 minutes.',
-        steps: [
-          'Open your calendar and bank statement. List the five things that took the most time.',
-          'Beside each one, write what it brought in.',
-          'Mark each one Keep, Kill or Grow. Then stop one Kill this week.'
-        ],
-        done: 'On Friday, put the Grow that brings in the most on your calendar first.',
-        next: 'You will have two good ideas and enough room for one. It is tempting to build both before anyone has paid for either.'
+        why: 'Your numbers are holding up at every step. More ideas will not be the problem. Choosing the right one will.'
       })
     };
 
-    const FIND_NUMBER = {
-      revenue: ['your monthly revenue', 'Open the app or account where customers pay you. Look at the last 30 days.', 'Add up what came in, before expenses.'],
-      closeRate: ['how many calls become clients', 'Open your calendar and count your sales calls from the last 30 days.', 'Count how many of those people paid. Divide that by the calls and multiply by 100.'],
-      checkoutRate: ['how many carts become orders', 'Open your store reports and find carts started and orders placed for the last 30 days.', 'Divide the orders by the carts and multiply by 100.'],
-      bookingRate: ['how many visitors book a call', 'Find your website visitors for the last 30 days, then count the calls booked on your calendar.', 'Divide the calls by the visitors and multiply by 100.'],
-      atcRate: ['how many visitors add to cart', 'Open your store reports and find visitors and carts started for the last 30 days.', 'Divide the carts by the visitors and multiply by 100.'],
-      ctr: ['how many people click', 'Find link clicks and views for the last 30 days in the app you post on most.', 'Divide the clicks by the views and multiply by 100.'],
-      downloads: ['your email sign ups', 'Open your email service and look at new sign ups for the last 30 days.', 'If you do not collect emails yet, your number is zero. That counts as knowing.'],
-      engagement: ['your engagement rate', 'Find likes, comments, shares and saves for the last 30 days in the app you post on most.', 'Add them up, divide by your views and multiply by 100.'],
-      views: ['your monthly views', 'Open the analytics in the app you post on most.', 'Set it to the last 30 days and write down the views.'],
-      repeatRate: ['how many customers come back', 'List everyone who paid you in the last year.', 'Count the ones who paid you more than once. Divide by the whole list and multiply by 100.'],
-      referrals: ['your referrals', 'List your new customers from the last 90 days.', 'Mark each one who was sent by somebody. Ask them if you are not sure.'],
-      reviews: ['your recent reviews', 'Open the page where customers review you.', 'Count the ones from the last 90 days.']
+    const NUMBER_NAME = {
+      revenue: 'your monthly revenue',
+      closeRate: 'how many calls become clients',
+      checkoutRate: 'how many carts become orders',
+      bookingRate: 'how many visitors book a call',
+      atcRate: 'how many visitors add to cart',
+      ctr: 'how many people click',
+      downloads: 'your email sign ups',
+      engagement: 'your engagement rate',
+      views: 'your monthly views',
+      repeatRate: 'how many customers come back',
+      referrals: 'your referrals',
+      reviews: 'your recent reviews'
     };
 
+    // What the second click adds to a focus that is already set. It never changes the level or the focus.
+    const CLICK_TWO_PLANS = {
+      bookingRate: {
+        page: d => `${pct(d.bookingRate)} of your visitors book a call. Your page is not giving them enough to take the next step.`,
+        after: d => `${pct(d.bookingRate)} of your visitors book a call. Your page is doing its job. You are losing them at the calendar.`
+      },
+      atcRate: {
+        page: d => `${pct(d.atcRate)} of your visitors add something to the cart. They are leaving before they look at what you sell.`,
+        after: d => `${pct(d.atcRate)} of your visitors add something to the cart. They are interested. The product page is not giving them enough to decide.`
+      },
+      downloads: {
+        page: d => `You had ${plural(d.downloads, 'email sign up')} last month. Your page is not giving them a reason to want it.`,
+        after: d => `You had ${plural(d.downloads, 'email sign up')} last month. Your page is doing its job. You are losing them at the form.`
+      }
+    };
+    const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+    function clickTwoPlan(key, d) {
+      const c = readClickTwo(d);
+      if (!c) return {};
+      const make = c.key === key && (CLICK_TWO_PLANS[key] || {})[c.where];
+      if (!make) return {};
+      return { why: capital(make(d)) };
+    }
+
     function missingPlan(key, checks) {
-      const [what, look, math] = FIND_NUMBER[key];
       const missing = checks.filter(c => c.status === 'unknown').length;
       return {
         focus: 'knowing your numbers',
-        why: `${missing === 1 ? 'One number is' : missing + ' numbers are'} missing. Fill in the blanks first, so you do not spend money fixing the wrong thing.`,
-        step: `Find ${what}. Today, 10 minutes.`,
-        steps: [look, math, 'Write it on one page with today\'s date. Add the other numbers as you find them.'],
-        done: missing === 1 ? 'Then run this audit again. Your level may change.' : 'Find one more each week, then run this audit again. Your level may change.',
-        next: 'You will find the numbers and not know if they are good or bad, or which one to work on first.',
-        lead: 'Sit at a computer with your accounts open and we will look together.'
+        why: `${missing === 1 ? 'One number is' : missing + ' numbers are'} missing, so nobody can tell you where it is breaking yet. The first one to know is ${NUMBER_NAME[key]}.`
       };
     }
 
@@ -1403,14 +1388,14 @@
       const checks = buildChecks(result);
       const key = pickFocus(result, checks);
       const missing = result.phase === 'REACH' && result.hasAnyUnknown;
-      const plan = missing ? missingPlan(key, checks) : PLANS[key || 'expand'](result.data);
+      const plan = missing ? missingPlan(key, checks) : { ...PLANS[key || 'expand'](result.data), ...clickTwoPlan(key, result.data) };
       return { key, checks, missing, ...plan };
     }
 
     // ============================================================
     //  RENDER RESULTS
     // ============================================================
-    const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing' };
+    const STATUS_LABEL = { healthy: 'Met', developing: 'Close', broken: 'Needs work', unknown: 'Missing', compare: 'Compare' };
     const ENGAGEMENT_PUBLISHED = ['tiktok', 'instagram', 'facebook', 'linkedin'];
 
     function problemRead(result, plan) {
@@ -1443,18 +1428,17 @@
       set('problem-read', problemRead(result, plan));
       set('focus-name', plan.focus);
       set('focus-why', plan.why);
-      set('step-title', plan.step);
-      list('step-list', plan.steps);
-      set('step-done', plan.done);
-      set('next-struggle', plan.next);
-      set('call-lead', plan.lead || 'Take your step first if you can. Then bring what happened and we will work on the next part together.');
+      if (plan.missing || result.phase === 'EXPAND') {
+        set('spot-title', plan.missing ? 'Now you know what is missing' : 'Now you know where you stand');
+        set('spot-text', 'Come to the free training and leave with your plan for the next four weeks. Every Monday at 6 PM Central, live on TikTok.');
+      }
 
       set('measure-rule', plan.missing
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. When one is missing, we place you at Reach, because we cannot see past the blank.'
         : result.phase === 'EXPAND'
           ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Yours met the mark or came close at every step.'
-          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level is the first step that is holding you back. The highlighted row set your focus.');
-      const rows = plan.checks.map(c => {
+          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level is the first step that is holding you back. Start with the highlighted row.');
+      const rows = plan.checks.flatMap(c => {
         const tr = document.createElement('tr');
         if (c.key === plan.key) tr.className = 'focus';
         [c.label, c.you, c.mark, STATUS_LABEL[c.status]].forEach((text, i) => {
@@ -1463,17 +1447,29 @@
           else td.textContent = text;
           tr.append(td);
         });
-        return tr;
+        if (c.key !== plan.key) return [tr];
+        tr.classList.add('has-fix');
+        const more = document.createElement('tr'), td = document.createElement('td'), lead = document.createElement('strong');
+        more.className = 'fix focus';
+        td.colSpan = 4;
+        lead.textContent = 'Start here';
+        td.append(lead);
+        more.append(td);
+        return [tr, more];
       });
       document.getElementById('measure-rows').replaceChildren(...rows);
 
       const published = [];
       if (ENGAGEMENT_PUBLISHED.includes(result.data.platform)) published.push('The engagement mark comes from <a href="https://buffer.com/resources/state-of-social-media-engagement-2026/" target="_blank" rel="noopener">Buffer\'s 2026 report</a>.');
+      const watch = readWatch(result.data);
+      if (watch) published.push(watch.status === 'compare'
+        ? 'We did not find a watch time mark we trust for your platform or video length, so compare yours to your own three longest watched videos.'
+        : 'The watch time mark comes from <a href="https://digital.hec.ca/en/blog/tiktok-analytics-to-optimize-your-reach/" target="_blank" rel="noopener">HEC Montréal\'s TikTok guide</a>: aim for half of the video, and at least 30% on a short one.');
+      if (readClickTwo(result.data)) published.push('We did not find a mark we trust for clicks on your page, so compare yours to your own number from last month.');
       if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
       document.getElementById('measure-note').innerHTML = published.join(' ')
         + ' The revenue mark is the goal you gave us. The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.';
 
-      document.getElementById('book-call-cta').href = CALENDAR_URL;
       document.getElementById('audit-view').style.display = 'none';
       document.getElementById('results-view').classList.add('active');
       window.scrollTo(0, 0);
@@ -1529,108 +1525,69 @@
       views: d => ({
         subject: `Your funnel audit: ${plural(d.views, 'view')} last month`,
         number: `You had ${plural(d.views, 'view')} on ${platformName(d)} last month. The mark I look for is ${count(BENCHMARKS.monthlyViews.healthy)}.`
-          + (d.ctr && d.views ? ` At your ${pct(d.ctr)} click rate, that sent ${about(d.views * d.ctr / 100, 'person').replace('persons', 'people')} to your link all month.` : ''),
-        call: 'On a Clarity Call we can pick the one message you repeat, and what you say after somebody answers.'
       }),
       engagement: d => ({
         subject: `Your funnel audit: ${pct(d.engagement)} engagement`,
-        number: `Your engagement rate on ${platformName(d)} is ${pct(d.engagement)}. ${ENGAGEMENT_PUBLISHED.includes(d.platform) ? 'The usual rate there, from Buffer\'s 2026 report, is about' : 'The mark I look for is'} ${pct((BENCHMARKS.engagementRate[d.platform] || BENCHMARKS.engagementRate.other).healthy)}. People see your posts and keep scrolling. Often the words sound like the business and not like the customer.`,
-        call: 'On a Clarity Call we can go through what you collected and choose the one message worth repeating.'
+        number: `Your engagement rate on ${platformName(d)} is ${pct(d.engagement)}. ${ENGAGEMENT_PUBLISHED.includes(d.platform) ? 'The usual rate there, from Buffer\'s 2026 report, is about' : 'The mark I look for is'} ${pct((BENCHMARKS.engagementRate[d.platform] || BENCHMARKS.engagementRate.other).healthy)}. People see your posts and keep scrolling. Often the words sound like the business and not like the customer.`
+      }),
+      watch: d => ({
+        subject: `Your funnel audit: people watch ${readWatch(d).of}`,
+        number: `People watch ${readWatch(d).of}. That is ${pct(readWatch(d).share)}. Half is the goal, and 30% is the least I would aim for. They are gone before you get to your point.`
       }),
       ctr: d => ({
         subject: `Your funnel audit: ${pct(d.ctr)} of viewers click`,
         number: `${pct(d.ctr)} of the people who see you click through. The mark I look for is ${pct(BENCHMARKS.ctr.healthy)}.`
-          + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * BENCHMARKS.ctr.healthy / 100, 'click')}, with no extra posting.` : ''),
-        call: 'On a Clarity Call we can put your post and your page side by side and see where they stop matching.'
+          + (d.views ? ` On your ${plural(d.views, 'view')}, that is ${about(d.views * d.ctr / 100, 'click')}. At the mark it would be ${about(d.views * BENCHMARKS.ctr.healthy / 100, 'click')}, with no extra posting.` : '')
       }),
       downloads: d => ({
         subject: `Your funnel audit: ${plural(d.downloads, 'email sign up')} last month`,
-        number: `You had ${plural(d.downloads, 'email sign up')} last month. The mark I look for is ${BENCHMARKS.downloads.healthy}. Everyone else saw you, meant to come back, and got distracted by dinner.`,
-        call: 'On a Clarity Call we can decide what your first few emails say, and what they lead to.'
+        number: `You had ${plural(d.downloads, 'email sign up')} last month. The mark I look for is ${BENCHMARKS.downloads.healthy}. Everyone else saw you, meant to come back, and got distracted by dinner.`
       }),
       bookingRate: d => ({
         subject: `Your funnel audit: ${pct(d.bookingRate)} of visitors book a call`,
         number: `${pct(d.bookingRate)} of your website visitors book a call. The mark I look for is ${pct(BENCHMARKS.bookingRate.healthy)}.`
-          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.bookingRate / 100, 'call')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.bookingRate.healthy / 100, 'call')}, from the same visitors.` : ''),
-        call: 'On a Clarity Call we can look at your page together and decide who should be able to book, and who should not.'
+          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.bookingRate / 100, 'call')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.bookingRate.healthy / 100, 'call')}, from the same visitors.` : '')
       }),
       atcRate: d => ({
         subject: `Your funnel audit: ${pct(d.atcRate)} of visitors add to cart`,
         number: `${pct(d.atcRate)} of your store visitors add something to the cart. The mark I look for is ${pct(BENCHMARKS.atcRate.healthy)}.`
-          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.atcRate / 100, 'cart')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.atcRate.healthy / 100, 'cart')}, from the same visitors.` : ''),
-        call: 'On a Clarity Call we can shop your best seller together and find what makes people hesitate.'
+          + (d.websiteVisitors ? ` On your ${plural(d.websiteVisitors, 'visitor')}, that is ${about(d.websiteVisitors * d.atcRate / 100, 'cart')} a month. At the mark it would be ${about(d.websiteVisitors * BENCHMARKS.atcRate.healthy / 100, 'cart')}, from the same visitors.` : '')
       }),
       closeRate: d => ({
         subject: `Your funnel audit: ${pct(d.closeRate)} of calls become clients`,
-        number: `${pct(d.closeRate)} of your sales calls become clients. The mark I look for is ${pct(BENCHMARKS.closeRate.healthy)}. These people gave you their time already, so they are the closest money you have.`,
-        call: 'On a Clarity Call we can work out what you say when they tell you it is too much, without touching your price.'
+        number: `${pct(d.closeRate)} of your sales calls become clients. The mark I look for is ${pct(BENCHMARKS.closeRate.healthy)}. These people gave you their time already, so they are the closest money you have.`
       }),
       checkoutRate: d => ({
         subject: `Your funnel audit: ${pct(d.checkoutRate)} of carts check out`,
-        number: `${pct(d.checkoutRate)} of your carts turn into orders. The average store finishes about ${pct(BENCHMARKS.checkoutRate.healthy)}, going by Baymard\'s cart research. The rest picked something out, put it in the cart and left it there.`,
-        call: 'On a Clarity Call we can go through your checkout and decide what a customer hears from you after they leave a cart, before a discount is on the table.'
+        number: `${pct(d.checkoutRate)} of your carts turn into orders. The average store finishes about ${pct(BENCHMARKS.checkoutRate.healthy)}, going by Baymard\'s cart research. The rest picked something out, put it in the cart and left it there.`
       }),
       revenue: d => ({
         subject: `Your funnel audit: ${money(revenueGap(d))} a month to find`,
         number: `You need ${money(d.revenueTarget)} a month and you made ${money(d.revenueActual)}. That leaves ${money(revenueGap(d))}.`
-          + (ordersNeeded(d) ? ` At your ${money(d.aov)} average order, that is ${plural(ordersNeeded(d), 'more order')} a month.` : ' A dollar amount is hard to work on. A number of sales is something you can put on a calendar.'),
-        call: isProduct(d)
-          ? 'On a Clarity Call we can look at whether the answer is more orders, bigger orders or a different price.'
-          : 'On a Clarity Call we can look at whether the answer is more clients, a different offer or a different price.'
+          + (ordersNeeded(d) ? ` At your ${money(d.aov)} average order, that is ${plural(ordersNeeded(d), 'more order')} a month.` : ' A dollar amount is hard to work on. A number of sales is something you can put on a calendar.')
       }),
       repeatRate: d => ({
         subject: `Your funnel audit: ${pct(d.repeatRate)} of customers come back`,
-        number: `${pct(d.repeatRate)} of your customers come back to buy again. The mark I look for is ${pct(BENCHMARKS.repeatRate.healthy)}. They already trust you, and right now nothing reminds them.`,
-        call: 'On a Clarity Call we can turn your page into a routine that somebody else can run.'
+        number: `${pct(d.repeatRate)} of your customers come back to buy again. The mark I look for is ${pct(BENCHMARKS.repeatRate.healthy)}. They already trust you, and right now nothing reminds them.`
       }),
       reviews: d => ({
         subject: `Your funnel audit: ${plural(d.reviews, 'review')} in 90 days`,
-        number: `You had ${plural(d.reviews, 'review')} in the last 90 days. The mark I look for is ${BENCHMARKS.reviews.healthy}. Your happy customers are not hiding it from you. They get busy too, and somebody has to ask.`,
-        call: 'On a Clarity Call we can decide where the ask lives, so it goes out on your busiest week too.'
+        number: `You had ${plural(d.reviews, 'review')} in the last 90 days. The mark I look for is ${BENCHMARKS.reviews.healthy}. Your happy customers are not hiding it from you. They get busy too, and somebody has to ask.`
       }),
       referrals: d => ({
         subject: `Your funnel audit: ${plural(d.referrals, 'referral')} in 90 days`,
-        number: `You had ${plural(d.referrals, 'referral')} in the last 90 days. The mark I look for is ${BENCHMARKS.referrals.healthy}. People may like what you do and have no idea who to send you.`,
-        call: 'On a Clarity Call we can decide who follows up on a name, and what happens in the first two days.'
+        number: `You had ${plural(d.referrals, 'referral')} in the last 90 days. The mark I look for is ${BENCHMARKS.referrals.healthy}. People may like what you do and have no idea who to send you.`
       }),
       expand: () => ({
         subject: 'Your funnel audit: your numbers are holding up',
-        number: 'Every number met the mark or came close, which does not happen by accident. What comes next is a choice, and choices are harder than fixes.',
-        call: 'On a Clarity Call we can put your ideas next to your time and your numbers, and pick one.'
+        number: 'Every number met the mark or came close, which does not happen by accident. What comes next is a choice, and choices are harder than fixes.'
       })
     };
-
-    // One number that is already working, closest to the focus on the way to it.
-    const WORKING = {
-      views: d => `${plural(d.views, 'view')} a month gives you plenty to work with`,
-      engagement: d => `your ${pct(d.engagement)} engagement rate on ${platformName(d)} meets the mark`,
-      ctr: d => `${pct(d.ctr)} of viewers click through to you, which meets the mark`,
-      downloads: d => `${plural(d.downloads, 'email sign up')} a month meets the mark`,
-      bookingRate: d => `${pct(d.bookingRate)} of your visitors book a call, which meets the mark`,
-      atcRate: d => `${pct(d.atcRate)} of your visitors add to cart, which meets the mark`,
-      closeRate: d => `${pct(d.closeRate)} of your calls become clients, which meets the mark`,
-      checkoutRate: d => `${pct(d.checkoutRate)} of your carts check out, which meets the mark`,
-      revenue: d => `you are making the ${money(d.revenueTarget)} a month you said you need`,
-      repeatRate: d => `${pct(d.repeatRate)} of your customers come back, which meets the mark`,
-      reviews: d => `${plural(d.reviews, 'review')} in 90 days meets the mark`,
-      referrals: d => `${plural(d.referrals, 'referral')} in 90 days meets the mark`
-    };
-
-    function workingLine(result, plan) {
-      const at = plan.checks.findIndex(c => c.key === plan.key);
-      const healthy = plan.checks.filter(c => c.status === 'healthy');
-      if (!healthy.length || !plan.key) return '';
-      const before = healthy.filter(c => plan.checks.indexOf(c) < at);
-      const pick = before[before.length - 1] || healthy[0];
-      return `One thing to leave alone: ${WORKING[pick.key](result.data)}.`;
-    }
 
     function feltLabel(value) {
       const option = [...document.getElementById('felt-problem').options].find(o => o.value && o.value === value);
       return option ? option.textContent : '';
     }
-
-    const WRITING_STEPS = ['ctr', 'bookingRate', 'atcRate'];
 
     function buildEmail(result, plan) {
       const d = result.data;
@@ -1647,12 +1604,10 @@
         subject: `Your funnel audit: ${plural(blanks.length, 'number')} to find first`,
         number: (blanks.length === 1 ? `The blank is ${blanks[0]}.`
           : blanks.length <= 4 ? `The blanks are ${blanks.slice(0, -1).join(', ')} and ${blanks[blanks.length - 1]}.`
-          : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : FIND_NUMBER[plan.key][0]}, because it is the closest one to a sale.`)
-          + ' Filling in the blanks first keeps you from paying to fix the wrong thing.',
-        call: 'On a Clarity Call we can read your numbers together and pick the one to work on. Have your accounts open.'
+          : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : NUMBER_NAME[plan.key]}, because it is the closest one to a sale.`)
+          + ' Until they are filled in, you could pay to fix the wrong thing.'
       } : EMAIL_LINES[plan.key || 'expand'](d);
 
-      const icp = WRITING_STEPS.includes(plan.key) && !plan.missing ? ownWords(d.icp, 200) : '';
       return {
         mail_subject: lines.subject,
         mail_said: `\u201C${said}\u201D`,
@@ -1660,14 +1615,16 @@
         mail_level: plan.missing
           ? `For now your RISE level is Reach, the first of four. The ${blanks.length === 1 ? 'blank' : 'blanks'} put you there, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
           : `Your RISE level is ${LEVELS[result.phase].name}. ${LEVELS[result.phase].tag}`,
-        mail_number: [lines.number, workingLine(result, plan)].filter(Boolean).join(' '),
-        mail_step: plan.step,
-        mail_step_1: plan.steps[0],
-        mail_step_2: plan.steps[1],
-        mail_step_3: plan.steps[2],
-        mail_done: [icp && `Keep your own sentence in front of you while you write: \u201C${icp.replace(/[.!?]*$/, '')}.\u201D`, plan.done].filter(Boolean).join(' '),
-        mail_next: plan.next,
-        mail_call: lines.call
+        mail_number: lines.number,
+        // The email has fixed places for a heading, three numbered lines and what comes next, so they carry the training.
+        mail_step: plan.missing || !plan.key ? 'Get your plan for the next four weeks.' : 'Get your four week plan to fix it.',
+        mail_step_1: 'Come to the free training. Every Monday at 6 PM Central, live on TikTok.',
+        mail_step_2: 'Bring this email with you.',
+        mail_step_3: 'Leave with your four week plan and the one number to watch.',
+        mail_done: 'To sign up, reply to this email with the word TRAINING.',
+        mail_next: 'You will want to work on everything at once. Hold on to this one number until we meet.',
+        mail_call: 'If you would rather talk one on one, you can book a Clarity Call.',
+        mail_training: plan.missing || !plan.key ? 'Come to the free training and leave with your plan for the next four weeks. Every Monday at 6 PM Central, live on TikTok.' : 'Come to the free training and get the four week plan to fix it. Every Monday at 6 PM Central, live on TikTok.'
       };
     }
 
@@ -1679,9 +1636,11 @@
       // Only the live site talks to Go High Level. Previews and tests show results and send nothing.
       const plan = buildPlan(currentResult);
       const mail = buildEmail(currentResult, plan);
+      const wants = document.getElementById('want-training').checked;
+      let sent = false;
       if (IS_LIVE) {
         try {
-          await fetch(GHL_WEBHOOK_URL, {
+          const reply = await fetch(GHL_WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1693,17 +1652,13 @@
               business_problem: currentResult.data.problem,
               felt_problem: currentResult.data.feltProblem,
               focus_area: plan.focus,
-              action_step: plan.step,
-              step_1: plan.steps[0],
-              step_2: plan.steps[1],
-              step_3: plan.steps[2],
-              step_done: plan.done,
-              next_struggle: plan.next,
               ...mail,
               email_subject: mail.mail_subject,
               email_sign: feltLabel(currentResult.data.feltProblem),
               icp: currentResult.data.icp,
-              platform: currentResult.data.platform,
+              // The lead notice prints the platform, so a training sign up is written beside it.
+              platform: currentResult.data.platform + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
+              wants_training: wants,
               business_type: currentResult.data.businessType,
               effective_type: currentResult.data.effectiveType,
               revenue_target: currentResult.data.revenueTarget,
@@ -1711,8 +1666,12 @@
               monthly_views: currentResult.data.views,
               engagement_rate: currentResult.data.engagement,
               ctr: currentResult.data.ctr,
+              watch_time: currentResult.data.watchTime,
+              video_length: currentResult.data.videoLength,
               downloads: currentResult.data.downloads,
               website_visitors: currentResult.data.websiteVisitors,
+              main_button: currentResult.data.mainButton,
+              page_clicks: currentResult.data.pageClicks,
               booking_rate: currentResult.data.bookingRate,
               close_rate: currentResult.data.closeRate,
               atc_rate: currentResult.data.atcRate,
@@ -1727,6 +1686,7 @@
               submitted_at: new Date().toISOString()
             })
           });
+          sent = reply.ok;
         } catch (err) {
           console.warn('Webhook failed but proceeding with results:', err);
         }
@@ -1735,7 +1695,84 @@
       // Close modal, show results
       document.getElementById('email-modal').classList.remove('active');
       renderResults(currentResult);
+      setUpKeep(plan, email, sent);
+      setUpTraining(firstName, email, plan, wants && sent);
     });
+
+    // ============================================================
+    //  SIGN UP FOR THE MONDAY TRAINING
+    // ============================================================
+    function setUpTraining(firstName, email, plan, onList) {
+      const btn = document.getElementById('spot-btn');
+      const note = document.getElementById('spot-note');
+      const done = () => {
+        btn.hidden = true;
+        note.textContent = 'You are signed up. Find me on TikTok Monday at 6 PM Central, and bring these results with you.';
+      };
+      if (onList) return done();
+      btn.addEventListener('click', async () => {
+        if (TRAINING_WEBHOOK_URL && IS_LIVE) {
+          btn.disabled = true;
+          try {
+            const reply = await fetch(TRAINING_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ first_name: firstName, email, focus_area: plan.focus, source: 'Funnel Audit results page' })
+            });
+            if (reply.ok) return done();
+          } catch (err) { /* Falls through to email below. */ }
+          btn.disabled = false;
+        }
+        const body = `Hi Jennifer,\n\nPlease sign me up for the free Monday training.\n\nName: ${firstName}\nEmail: ${email}\nI am working on: ${plan.focus}`;
+        location.href = `mailto:${TRAINING_EMAIL}?subject=${encodeURIComponent('Sign me up for the Monday training')}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+        const link = document.createElement('a');
+        link.href = 'mailto:' + TRAINING_EMAIL;
+        link.textContent = TRAINING_EMAIL;
+        note.replaceChildren('Your email app should open with a note to me. Press send and you are signed up. If nothing opened, email ', link, ' and say TRAINING.');
+      });
+    }
+
+    // ============================================================
+    //  KEEP YOUR RESULTS
+    //  Opens their own email app, so it works even if our email is slow or lands in Promotions.
+    // ============================================================
+    function resultsText(result, plan) {
+      const row = plan.checks.find(c => c.key === plan.key);
+      return [
+        `My RISE level: ${LEVELS[result.phase].name}`,
+        `Focus on this: ${plan.focus}`,
+        row ? `The number to watch: ${row.label}. Mine is ${row.you}. The mark is ${row.mark}.` : '',
+        'Get the four week plan to fix it at the free training. Every Monday at 6 PM Central, live on TikTok.',
+        'Take the audit again: https://www.bookmcg.com/audit'
+      ].filter(Boolean).join('\n\n');
+    }
+
+    function setUpKeep(plan, email, sent) {
+      const text = resultsText(currentResult, plan);
+      const to = document.getElementById('keep-email');
+      const note = document.getElementById('keep-note');
+      to.value = email;
+      if (sent) note.textContent = 'We also emailed these to you. Check your Promotions tab.';
+      document.getElementById('keep-send').addEventListener('click', () => {
+        if (!to.value.trim() || !to.checkValidity()) { note.textContent = 'Type the email address first.'; to.focus(); return; }
+        location.href = `mailto:${encodeURIComponent(to.value.trim()).replace(/%40/g, '@')}?subject=${encodeURIComponent('My funnel audit results')}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+        note.textContent = 'Your email app should open with your results filled in. Press send. If nothing opened, tap Copy them and paste them into an email or a note.';
+      });
+      document.getElementById('keep-copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (err) {
+          const box = document.createElement('textarea');
+          box.value = text;
+          document.body.append(box);
+          box.select();
+          document.execCommand('copy');
+          box.remove();
+        }
+        note.textContent = 'Copied. Paste them into an email or a note.';
+      });
+      document.getElementById('keep-print').addEventListener('click', () => window.print());
+    }
   </script>
 
 </body>
