@@ -29,6 +29,14 @@ check("product: flat fee is covered", () => assert.match(flat(price({ ...base, f
 check("product: a price under cost says so", () => assert.match(flat(price({ ...base, now: 20 })), /you lose \$2\.60/));
 check("product: store price under cost says so", () => assert.match(flat(price({ ...base, disc: 80 })), /You lose \$5\.28/));
 
+const candle = { name: "", mat: 7, rate: 20, uph: 5, over: 2, who: "me", ship: 8, fee: 2.9, flat: 0.3, mkt: 0, margin: 30, now: null, batch: null, disc: null }, sells = (o, ...xs) => { const t = flat(price({ ...candle, ...o })); xs.forEach((x) => assert.ok(t.includes(x), x + " in " + t)); };
+check("product: shipping inside the price", () => { sells({}, "$31.75", "$21.94"); assert.ok(!/own line/.test(flat(price(candle)))); assert.equal(flat(price(candle)), flat(price({ ...candle, who: undefined }))); });
+check("product: shipping on its own line covers the fee", () => sells({ who: "cust" }, "$19.83", "$8.24", "$28.07", "$13.70 plus shipping"));
+check("product: own line works with a marketplace fee", () => sells({ who: "cust", mkt: 6.5 }, "$8.84"));
+check("product: resold goods pay for packing time", () => { const o = { mat: 14, rate: 18, uph: 6, ship: 6 }; sells(o, "$37.71", "$3.00"); sells({ ...o, who: "cust" }, "$28.77", "$6.18"); });
+check("product: 0 an hour is called out", () => { sells({ rate: 0 }, "does not pay you for your time"); assert.ok(!/does not pay you/.test(flat(price(candle)))); });
+check("product: the table adds up to what the customer pays", () => { for (const who of ["me", "cust"]) for (const mkt of [0, 6.5, 15]) for (const ship of [0, 4.37, 8, 23.9]) { const rows = price({ ...candle, who, mkt, ship }).sections[1].blocks[0][2].map((r) => +r[1].replace(/[$,]/g, "")); assert.ok(Math.abs(rows.slice(0, -1).reduce((a, b) => a + b, 0) - rows.at(-1)) < 0.031, who + mkt + ship); } });
+
 const service = load("service-price").build, S = { goal: 7500, costs: 0, tax: 25, last: null, comm: "47", share: 70, hours: 10, len: "60", prep: 0, per: "2", months: 6, want: 20, ramp: 12, buy: 5, lead: 10, churn: 0 };
 check("service: program price is the monthly price times the months", () => { const t = flat(service(S)); assert.match(t, /\$150 a month/); assert.match(t, /\$900 for the full 6 month/); assert.match(t, /149 members/); });
 check("service: programs that end are refilled", () => assert.match(flat(service(S)), /73 leads/)); // (149/12 + 20/6) / 5% * 12/52 = 72.6
