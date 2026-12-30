@@ -1392,27 +1392,39 @@
         advocacy:  aggregateStage(stageScores.advocacy)
       };
 
-      // RISE PHASE LOGIC
-      // Rule: any "unknown" AT ALL in any stage sends them to REACH
-      // With no place to be found, getting listed comes before any missing number.
+      // RISE PHASE LOGIC (combined, Jennifer 2026-12-30)
+      // Go in order: seen, reaching the website, buying, coming back. The level is the first step where the numbers together fall short.
+      // One weak number on its own still shows as something to fix. A blank is a number to find, and it only stops the level
+      // when nothing else can answer that step.
       const hasAnyUnknown = platform !== 'none' && Object.values(stageStatus).includes('unknown');
+      const weak = v => v === 'broken' || v === 'developing';
+      const { awareness, interest, decision, action, advocacy } = stageScores;
+      // The audit already uses this count to decide when website numbers are big enough to judge.
+      const siteTraffic = visitors !== null && visitors >= BENCHMARKS.signupRate.enoughVisitors;
+      const buying = [...Object.values(decision), ...Object.values(action)];
+      const back = Object.values(advocacy).filter(v => v !== 'na');
+      const backKnown = back.filter(v => v !== 'unknown');
 
-      let phase;
-      if (hasAnyUnknown || stageStatus.awareness === 'broken') {
+      let phase, missing = false;
+      if (platform === 'none') {
         phase = 'REACH';
-      } else if (stageStatus.interest === 'broken' || stageStatus.interest === 'developing') {
+      } else if (!siteTraffic && (awareness.views === 'broken' || weak(interest.ctr))) {
         phase = 'REACH';
-      } else if (stageStatus.decision === 'broken' || stageStatus.action === 'broken') {
+      } else if (!siteTraffic && (awareness.views === 'unknown' || interest.ctr === 'unknown')) {
+        phase = 'REACH'; missing = true;
+      } else if (buying.some(weak)) {
         phase = 'IMPACT';
-      } else if (stageStatus.decision === 'developing' || stageStatus.action === 'developing') {
-        phase = 'IMPACT';
-      } else if (stageStatus.advocacy === 'broken' || stageStatus.advocacy === 'developing') {
+      } else if (buying.includes('unknown')) {
+        phase = 'IMPACT'; missing = true;
+      } else if (backKnown.filter(weak).length > 1 || (backKnown.length === 1 && weak(backKnown[0]))) {
         phase = 'SCALE';
+      } else if (back.length && !backKnown.length) {
+        phase = 'SCALE'; missing = true;
       } else {
         phase = 'EXPAND';
       }
 
-      return { data, stageScores, stageStatus, phase, hasAnyUnknown };
+      return { data, stageScores, stageStatus, phase, missing, hasAnyUnknown };
     }
 
     // ============================================================
@@ -1482,9 +1494,11 @@
 
     // Which numbers can set the focus at each level.
     const FOCUS_ORDER = {
-      REACH: [['views', 'engagement'], ['ctr', 'downloads']],
-      IMPACT: [['bookingRate', 'atcRate'], ['closeRate', 'checkoutRate', 'revenue']],
-      SCALE: [['repeatRate', 'reviews', 'referrals']]
+      REACH: [['views', 'engagement'], ['ctr']],
+      IMPACT: [['bookingRate', 'atcRate'], ['closeRate', 'checkoutRate', 'revenue'], ['downloads']],
+      SCALE: [['repeatRate', 'reviews', 'referrals']],
+      // Every step holds up. If one number is still weak, it is the thing to fix.
+      EXPAND: [['atcRate', 'bookingRate', 'closeRate', 'checkoutRate'], ['repeatRate', 'reviews', 'referrals'], ['ctr', 'downloads', 'engagement', 'views']]
     };
 
     // When numbers are missing, start with the one closest to a sale.
@@ -1493,11 +1507,12 @@
     function pickFocus(result, checks) {
       const status = {};
       checks.forEach(c => { status[c.key] = c.status; });
-      if (result.phase === 'REACH' && result.hasAnyUnknown) {
-        return MISSING_ORDER.find(k => status[k] === 'unknown');
+      if (result.missing) {
+        const here = FOCUS_ORDER[result.phase].flat();
+        return MISSING_ORDER.find(k => here.includes(k) && status[k] === 'unknown');
       }
       // A stage that is broken comes before one that is only close, the same way the level is set.
-      for (const level of ['broken', 'developing']) {
+      for (const level of result.phase === 'EXPAND' ? ['broken'] : ['broken', 'developing']) {
         for (const group of FOCUS_ORDER[result.phase] || []) {
           const hit = group.find(k => status[k] === level);
           // Views and engagement that are only close do not hold a business at Reach.
@@ -1904,7 +1919,7 @@
     function buildPlan(result) {
       const checks = buildChecks(result);
       const key = pickFocus(result, checks);
-      const missing = result.phase === 'REACH' && result.hasAnyUnknown;
+      const missing = result.missing;
       const plan = missing ? missingPlan(key, checks, result.data) : { ...PLANS[key || 'expand'](result.data), ...clickTwoPlan(key, result.data) };
       return { key, checks, missing, ...plan };
     }
@@ -2052,7 +2067,7 @@
       };
 
       set('phase-name', `Your RISE level is ${LEVELS[result.phase].name}`);
-      set('phase-tag', plan.missing ? 'Some of your numbers are missing, so we start you here until we can see them.' : LEVELS[result.phase].tag);
+      set('phase-tag', plan.missing ? 'Some of your numbers are missing, so we stop here until we can see them.' : LEVELS[result.phase].tag);
       list('level-track', Object.values(LEVELS).map(l => l.name));
       const here = document.getElementById('level-track').children[Object.keys(LEVELS).indexOf(result.phase)];
       here.className = 'here';
@@ -2070,10 +2085,12 @@
       set('measure-rule', result.data.platform === 'none'
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. You told us there is no place to find you yet, so we stopped at the first one.'
         : plan.missing
-        ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. When one is missing, we place you at Reach, because we cannot see past the blank.'
+        ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level stops at the first step where the number is missing, because we cannot see past the blank.'
+        : result.phase === 'EXPAND' && plan.key
+          ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. We read them together, and yours hold up at every step. One number is still weak, so start with the highlighted row.'
         : result.phase === 'EXPAND'
           ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Yours met the mark or came close at every step.'
-          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level is the first step that is holding you back. Start with the highlighted row.');
+          : 'We check your numbers in the order customers find you: they see you, click, buy and come back. We read your social and website numbers together, and your level is the first job that is holding you back. Start with the highlighted row.');
       const rows = plan.checks.flatMap(c => {
         const tr = document.createElement('tr');
         if (c.key === plan.key) tr.className = 'focus';
@@ -2137,7 +2154,7 @@
 
     // Picks which results email Go High Level sends. The names match the branches in its workflow.
     function emailVersion(result) {
-      if (result.phase === 'REACH' && result.hasAnyUnknown) return 'REACH_NUMBERS';
+      if (result.phase === 'REACH' && result.missing) return 'REACH_NUMBERS';
       if (result.phase === 'IMPACT') {
         return result.data.effectiveType === 'product' ? 'IMPACT_PRODUCT' : 'IMPACT_SERVICE';
       }
@@ -2270,7 +2287,7 @@
         mail_said: `\u201C${said}\u201D`,
         mail_read: read,
         mail_level: plan.missing
-          ? `For now your RISE level is Reach, the first of four. The ${blanks.length === 1 ? 'blank' : 'blanks'} put you there, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
+          ? `For now your RISE level is ${LEVELS[result.phase].name}. That is as far as I can see with ${blanks.length === 1 ? 'a blank' : 'blanks'}, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
           : `Your RISE level is ${LEVELS[result.phase].name}. ${LEVELS[result.phase].tag}`,
         mail_number: lines.number,
         mail_step: plan.step,
