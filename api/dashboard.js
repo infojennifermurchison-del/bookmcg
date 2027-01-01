@@ -1,10 +1,12 @@
-// The client business dashboard at /dashboard. Each client has their own code.
+// The client business dashboard at /dashboard. A client gets a temporary code from
+// Jennifer, picks their own password with it, and signs in with that from then on.
 // Entries live in one Google Sheet per client, reached only through the Apps
 // Script in api/_dashboard/Code.gs. A client's id always comes from the signed
 // cookie and never from the request, so one client cannot ask for another's.
 //
 //   POST /api/dashboard  {action, ...}
-//   everyone: signin {code}, signout, load
+//   everyone: signin {code} or {email, password}, signout, load
+//   holding a temporary code: password {email, password}, which is all it opens
 //   signed in: save {entry}, remove {id}, plan {plan}
 //   coach only: list, add {name, biz}, code {client}, status {client, active},
 //               and load, save, remove, plan with a client id
@@ -27,11 +29,29 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
+// Passwords are kept only as a salted scrypt result, mixed with the secret first, so nobody can read one back.
+const scrypt = (pw, salt) => new Promise((ok, no) => crypto.scrypt(hmac("password", pw.normalize("NFKC")), salt, 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (e, k) => (e ? no(e) : ok(k.toString("base64url")))));
+const hashPassword = async (pw) => { const salt = crypto.randomBytes(16).toString("base64url"); return `s1.${salt}.${await scrypt(pw, salt)}`; };
+async function samePassword(pw, kept) { const [v, salt, k] = String(kept || "s1.none.none").split("."); return safeEqual(await scrypt(pw, salt || "none"), k) && v === "s1" && Boolean(kept); }
+const cleanEmail = (e) => String(e || "").trim().toLowerCase().slice(0, 200);
+export function weakPassword(pw, email) {
+  const low = pw.toLowerCase(), flat = low.replace(/[^a-z0-9]/g, "");
+  if (pw.length < 10) return "Use at least 10 characters. Three or four words together work well.";
+  if (pw.length > 200) return "That is too long. Keep it under 200 characters.";
+  if (new Set(low).size < 5 || /^(0?1234567890?|abcdefghij|qwertyuiop)/.test(flat) || /^(password|dashboard|risehigher|murchison|bookmcg|iloveyou|welcome|letmein)[0-9]*$/.test(flat)) return "That one is easy to guess. Try three or four words that only make sense to you.";
+  const name = email.split("@")[0].replace(/[^a-z0-9]/g, "");
+  if (name.length > 3 && flat.includes(name)) return "Leave your email name out of your password.";
+  return "";
+}
+// where a request comes from, kept only as a scrambled mark for 15 minutes
+const place = (req) => hmac("place", String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim()).slice(0, 24);
+const SLOW = "Too many tries. Wait 15 minutes, then try again.";
+
 // cookie: role.client.code.expires.signature. Changing the coach code signs the coach out.
 const sign = (v) => hmac(`cookie|${env("DASHBOARD_COACH_CODE")}`, v);
-function setCookie(res, role, client, code) {
-  const v = [role, client, code, Date.now() + DAYS * 864e5].join(".");
-  res.setHeader("Set-Cookie", `${COOKIE}=${v}.${sign(v)}; Path=/api/dashboard; HttpOnly; Secure; SameSite=Lax; Max-Age=${DAYS * 86400}`);
+function setCookie(res, role, client, code, days = DAYS) {
+  const v = [role, client, code, Date.now() + days * 864e5].join(".");
+  res.setHeader("Set-Cookie", `${COOKIE}=${v}.${sign(v)}; Path=/api/dashboard; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.round(days * 86400)}`);
 }
 const clearCookie = (res) => res.setHeader("Set-Cookie", `${COOKIE}=; Path=/api/dashboard; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
 function session(req) {
@@ -90,17 +110,41 @@ export default async function handler(req, res) {
 
   try {
     if (b.action === "signin") {
-      const code = plain(b.code), coach = plain(env("DASHBOARD_COACH_CODE"));
       await new Promise((r) => setTimeout(r, 700)); // slow down guessing
+      if (b.email != null) {
+        const email = cleanEmail(b.email), pw = String(b.password || "").slice(0, 400);
+        const w = await sheet({ action: "who", email, place: place(req) });
+        if (w.slow) return no(429, SLOW);
+        if (!(await samePassword(pw, w.client && w.pass))) return no(401, "That email and password did not match. If you forgot it, ask Jennifer for a new code.");
+        await sheet({ action: "signed", role: "client", client: w.client, code: w.code });
+        setCookie(res, "client", w.client, w.code);
+        return res.status(200).json({ ok: true });
+      }
+      const code = plain(b.code), coach = plain(env("DASHBOARD_COACH_CODE")), key = codeKey(code);
+      const w = await sheet({ action: "signin", code: key, place: place(req) });
+      if (w.slow) return no(429, SLOW);
       if (coach.length >= 12 && safeEqual(code, coach)) { setCookie(res, "coach", "all", "x"); return res.status(200).json({ ok: true }); }
-      const key = codeKey(code), { client } = code.length === 12 ? await sheet({ action: "signin", code: key }) : {};
-      if (!client) return no(401, "That code did not match. Check it, or ask Jennifer for a new one.");
-      setCookie(res, "client", client, key);
-      return res.status(200).json({ ok: true });
+      if (w.old) return no(401, "That code ran out. Ask Jennifer for a new one.");
+      if (!w.client) return no(401, "That code did not match. If you already picked a password, sign in with that. If not, ask Jennifer for a new code.");
+      setCookie(res, "setup", w.client, key, 1 / 24);
+      return res.status(200).json({ ok: true, setup: true });
     }
 
     const me = session(req);
     if (!me) return no(401, "Please sign in.");
+    if (b.action === "password") {
+      if (me.role !== "setup") return no(403, "To change your password, ask Jennifer for a new code.");
+      const email = cleanEmail(b.email), pw = String(b.password || "");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return no(400, "Please check your email address.");
+      const weak = weakPassword(pw, email);
+      if (weak) return no(400, weak);
+      const stamp = crypto.randomBytes(24).toString("base64url");
+      const w = await sheet({ action: "password", role: "setup", client: me.client, code: me.code, email, pass: await hashPassword(pw), stamp });
+      if (w.taken) return no(400, "Another dashboard already uses that email. Please use a different one.");
+      setCookie(res, "client", me.client, stamp);
+      return res.status(200).json({ ok: true });
+    }
+    if (me.role === "setup") return b.action === "load" ? res.status(200).json({ ok: true, role: "setup" }) : no(403, "Pick your password first.");
     const coach = me.role === "coach";
     const who = coach ? { role: "coach", client: String(b.client || "") } : { role: "client", client: me.client, code: me.code };
 
@@ -129,7 +173,7 @@ export default async function handler(req, res) {
     if (b.action === "status") { await sheet({ action: "status", ...who, active: b.active === true }); return res.status(200).json({ ok: true }); }
     return no(400, "Unknown request.");
   } catch (err) {
-    if (err.gone && session(req)?.role === "client") { clearCookie(res); return no(401, "Please sign in again."); }
+    if (err.gone && session(req)?.role !== "coach") { clearCookie(res); return no(401, "Please sign in again."); }
     console.error("dashboard", b.action, err.message);
     return no(502, "The dashboard could not reach its storage. Nothing was lost on your screen. Try again in a minute.");
   }
