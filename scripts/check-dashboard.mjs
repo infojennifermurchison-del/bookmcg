@@ -34,9 +34,11 @@ class Sheet {
 }
 const book = (id) => (books[id] ??= { sheets: [new Sheet("Sheet1")], getId: () => id, getUrl: () => "https://sheets.test/" + id, getSpreadsheetTimeZone: () => "America/Chicago",
   getSheets() { return this.sheets; }, getSheetByName(n) { return this.sheets.find((s) => s.name === n) || null; }, insertSheet(n) { const s = new Sheet(n); this.sheets.push(s); return s; } });
+let cache = {};
 const sandbox = {
   console, SpreadsheetApp: { getActive: () => book("list"), create: () => book(crypto.randomUUID()), openById: (id) => { assert(books[id], "unknown sheet"); return books[id]; }, flush() {} },
   PropertiesService: { getScriptProperties: () => ({ getProperty: () => process.env.DASHBOARD_SECRET }) },
+  CacheService: { getScriptCache: () => ({ get: (k) => cache[k] ?? null, put: (k, v) => { cache[k] = v; } }) },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   ContentService: { createTextOutput: (t) => ({ setMimeType: () => t }), MimeType: {} },
   Utilities: { getUuid: () => crypto.randomUUID(), formatDate: (d) => d.toISOString().slice(0, 10), parseDate: (s) => new sandbox.Date(s.replace(" ", "T") + ":00Z") },
@@ -73,8 +75,38 @@ if (process.argv.includes("--serve")) {
   assert.equal((await call({ action: "load" })).status, 401);
   assert.equal((await call({ action: "signin", code: "ABCD EFGH JKLM" }, {})).status, 401);
   assert.equal((await call({ action: "signin", code: "" }, {})).status, 401);
-  assert.equal((await call({ action: "signin", code: A.code.toLowerCase().replace(/ /g, "") }, a)).status, 200);
-  assert.equal((await call({ action: "signin", code: B.code }, b)).status, 200);
+  const clientRow = (i) => book("list").getSheetByName("Clients").g[i], PW = "blue kettle 42 porch", login = (email, password, jar = {}) => call({ action: "signin", email, password }, jar);
+  const started = async (code, email, jar, password = PW) => { const s = await call({ action: "signin", code }, jar); assert.equal(s.setup, true); return call({ action: "password", email, password }, jar); };
+
+  // a temporary code opens only the page where the client picks a password
+  assert.equal((await call({ action: "signin", code: A.code.toLowerCase().replace(/ /g, "") }, a)).setup, true);
+  const held = { ...a };
+  assert.deepEqual(await call({ action: "load" }, a), { ok: true, role: "setup", status: 200 });
+  for (const action of ["save", "remove", "plan", "list", "add", "code", "status"]) assert.equal((await call({ action, client: A.client }, a)).status, 403, action);
+  for (const [email, pw] of [["nope", PW], ["a@x.com", "short"], ["a@x.com", "aaaaaaaaaaaa"], ["a@x.com", "Password2027"], ["a@x.com", "1234567890"], ["tashag@x.com", "tashag is great"]]) assert.equal((await call({ action: "password", email, password: pw }, a)).status, 400, pw);
+  assert.equal((await call({ action: "password", email: " Tasha@Example.com ", password: PW }, a)).status, 200);
+  assert.equal((await call({ action: "load" }, a)).client.name, "Client A");
+  // the code is spent, and a second device holding it cannot pick another password
+  assert.equal((await call({ action: "signin", code: A.code }, {})).status, 401);
+  assert.equal((await call({ action: "password", email: "thief@x.com", password: PW }, held)).status, 401);
+  // the password is never kept in a form anyone can read
+  assert(!JSON.stringify(books).includes(PW)); assert.match(String(clientRow(1)[10]), /^s1\./);
+  // two clients may pick the same password, but not the same email
+  await call({ action: "signin", code: B.code }, b);
+  assert.equal((await call({ action: "password", email: "tasha@example.com", password: PW }, b)).status, 400);
+  assert.equal((await call({ action: "password", email: "b@example.com", password: PW }, b)).status, 200);
+  assert.notEqual(clientRow(1)[10], clientRow(2)[10]);
+  const a2 = {}; assert.equal((await login("TASHA@example.com", PW, a2)).status, 200); assert.equal((await call({ action: "load" }, a2)).client.name, "Client A");
+  assert.equal((await login("b@example.com", "wrong one here")).status, 401); assert.equal((await login("who@example.com", PW)).status, 401); assert.equal((await login("", "")).status, 401);
+  // the coach code still opens everything after clients pick their own
+  const again = {}; assert.equal((await call({ action: "signin", code: "coach-test-code" }, again)).status, 200);
+  assert.equal((await call({ action: "load", client: A.client }, again)).client.name, "Client A"); assert.equal((await call({ action: "load" }, again)).clients[0].own, true);
+  // five wrong tries lock that client for 15 minutes, right password or not, and nobody else
+  await login("b@example.com", PW); for (let i = 0; i < 5; i++) assert.equal((await login("b@example.com", "wrong one here")).status, 401);
+  assert.equal((await login("b@example.com", PW)).status, 429); assert.equal((await login("tasha@example.com", PW)).status, 200);
+  clientRow(2)[12] = new sandbox.Date(Date.now() - 1000); assert.equal((await login("b@example.com", PW)).status, 200);
+  // one place can only try so many times
+  cache = {}; let slow = 0; for (let i = 0; i < 31; i++) slow = JSON.parse(sandbox.doPost({ postData: { contents: JSON.stringify({ action: "signin", code: "x", place: "p", key: process.env.DASHBOARD_SECRET }) } })).slow; assert.equal(slow, true); cache = {};
 
   // everything saved comes back the same, and nothing typed becomes a formula
   const sale = { id: "sale000001", kind: "person", name: "=HYPERLINK(\"x\")", type: "Could buy", source: "+Referral", first: "2027-01-04", offered: null, bought: "2027-01-19", item: "1/2 day", qty: 2, amount: 300.5, repeat: false, closed: false, note: null };
@@ -111,9 +143,17 @@ if (process.argv.includes("--serve")) {
   const fresh = await call({ action: "code", client: A.client }, coach);
   assert.equal((await call({ action: "load" }, a)).status, 401);
   assert.equal((await call({ action: "signin", code: A.code }, {})).status, 401);
-  assert.equal((await call({ action: "signin", code: fresh.code }, a)).status, 200);
+  assert.equal((await login("tasha@example.com", PW)).status, 401);
+  clientRow(1)[8] = new sandbox.Date(Date.now() - 1000); assert.match((await call({ action: "signin", code: fresh.code }, {})).error, /ran out/);
+  clientRow(1)[8] = new sandbox.Date(Date.now() + 1e6);
+  assert.equal((await started(fresh.code, "tasha@example.com", a, "a whole new phrase")).status, 200);
+  assert.equal((await call({ action: "load" }, a)).entries.length, 2);
   await call({ action: "status", client: A.client, active: false }, coach);
-  assert.equal((await call({ action: "load" }, a)).status, 401);
+  assert.equal((await call({ action: "load" }, a)).status, 401); assert.equal((await login("tasha@example.com", "a whole new phrase")).status, 401);
   assert.equal((await call({ action: "load" }, coach)).clients.length, 2);
+
+  // a list made before passwords gets the new columns, and its codes keep working for 14 days
+  const g = book("list").getSheetByName("Clients").g; g.forEach((r) => { r.length = 8; }); const key = crypto.createHmac("sha256", process.env.DASHBOARD_SECRET + "|code").update("ABCDEFGHJKMN").digest("base64url"); g[2][7] = key;
+  assert.equal((await started("ABCD EFGH JKMN", "b@example.com", {})).status, 200); assert.equal(g[0][12], "Locked until"); assert(g[1][8] instanceof sandbox.Date);
   console.log("All dashboard checks passed.");
 }

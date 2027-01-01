@@ -12,8 +12,9 @@
  */
 
 const LIST_TAB = 'Clients';
-const LIST_HEADERS = ['Name', 'Business', 'Status', 'Client sheet', 'Last entry', 'Client ID', 'Sheet ID', 'Code check'];
-const L = { name: 0, biz: 1, status: 2, link: 3, last: 4, id: 5, sheet: 6, code: 7 };
+const LIST_HEADERS = ['Name', 'Business', 'Status', 'Client sheet', 'Last entry', 'Client ID', 'Sheet ID', 'Code check', 'Code good until', 'Signs in with', 'Password check', 'Wrong tries', 'Locked until'];
+const L = { name: 0, biz: 1, status: 2, link: 3, last: 4, id: 5, sheet: 6, code: 7, until: 8, email: 9, pass: 10, tries: 11, lock: 12 };
+const CODE_DAYS = 14, TRIES = 5, LOCK_MINUTES = 15, TRIES_PER_PLACE = 30;
 const NAVY = '#0D3B66', TINT = '#F6F8FA', MUTED = '#586573';
 
 // key, heading, type: t text, n number, d date, b yes or no
@@ -42,11 +43,22 @@ function setup() {
 
 function listSheet_(ss) {
   let sh = ss.getSheetByName(LIST_TAB);
-  if (sh) return sh;
+  if (sh) { upgrade_(sh); return sh; }
   sh = ss.insertSheet(LIST_TAB, 0);
   head_(sh, LIST_HEADERS, 3);
   return sh;
 }
+
+// The list made before clients had their own passwords is five columns short.
+function upgrade_(sh) {
+  if (String(sh.getRange(1, LIST_HEADERS.length).getValues()[0][0]) === LIST_HEADERS[LIST_HEADERS.length - 1]) return;
+  head_(sh, LIST_HEADERS, 3);
+  const n = sh.getLastRow() - 1;
+  if (n > 0) sh.getRange(2, L.until + 1, n, 1).setValues(Array.from({ length: n }, () => [until_()]));
+}
+
+function until_() { return new Date(Date.now() + CODE_DAYS * 864e5); }
+function time_(v) { return v instanceof Date ? v.getTime() : Number(v) || 0; }
 
 function head_(sh, headers, plain) {
   sh.getRange(1, 1, 1, headers.length).setValues([headers]).setBackground(NAVY).setFontColor('#FFFFFF').setFontWeight('bold');
@@ -63,7 +75,7 @@ function doPost(e) {
   try { b = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'bad request' }); }
   const key = PropertiesService.getScriptProperties().getProperty('KEY');
   if (!key || !same_(String(b.key || ''), key)) return out_({ ok: false, error: 'not allowed' });
-  const writes = ['save', 'remove', 'plan', 'add', 'code', 'status', 'load'].indexOf(b.action) >= 0;
+  const writes = ['save', 'remove', 'plan', 'add', 'code', 'status', 'load', 'signin', 'who', 'signed', 'password'].indexOf(b.action) >= 0;
   const lock = LockService.getScriptLock();
   try {
     if (writes) lock.waitLock(25000);
@@ -86,15 +98,33 @@ function handle_(b) {
   const rows = last < 2 ? [] : sh.getRange(2, 1, last - 1, LIST_HEADERS.length).getValues();
   const active = (r) => String(r[L.status]) === 'Active';
 
+  const set = (i, col, v) => sh.getRange(i + 2, col + 1).setValue(v);
+
+  // Signing in. Tries are counted before the answer goes back, so many at once still count.
+  if (b.action === 'signin' || b.action === 'who') {
+    const cache = CacheService.getScriptCache(), k = 'place' + String(b.place || ''), n = Number(cache.get(k)) || 0;
+    if (n >= TRIES_PER_PLACE) return { slow: true };
+    cache.put(k, String(n + 1), LOCK_MINUTES * 60);
+  }
   if (b.action === 'signin') {
-    const r = rows.find((x) => active(x) && x[L.code] && same_(String(b.code || ''), String(x[L.code])));
+    const r = rows.find((x) => active(x) && x[L.code] && !x[L.pass] && same_(String(b.code || ''), String(x[L.code])));
+    if (r && time_(r[L.until]) < Date.now()) return { old: true };
     return { client: r ? String(r[L.id]) : null };
   }
-  if (b.action === 'list') return { clients: rows.filter((r) => r[L.id]).map((r) => ({ id: String(r[L.id]), name: String(r[L.name]), biz: String(r[L.biz]), active: active(r) })) };
+  if (b.action === 'who') {
+    const i = rows.findIndex((x) => active(x) && x[L.pass] && b.email && String(x[L.email]) === String(b.email));
+    if (i < 0) return { client: null };
+    const r = rows[i];
+    if (time_(r[L.lock]) > Date.now()) return { slow: true };
+    const tries = (Number(r[L.tries]) || 0) + 1;
+    if (tries >= TRIES) { set(i, L.tries, 0); set(i, L.lock, new Date(Date.now() + LOCK_MINUTES * 60000)); } else set(i, L.tries, tries);
+    return { client: String(r[L.id]), pass: String(r[L.pass]), code: String(r[L.code]) };
+  }
+  if (b.action === 'list') return { clients: rows.filter((r) => r[L.id]).map((r) => ({ id: String(r[L.id]), name: String(r[L.name]), biz: String(r[L.biz]), active: active(r), own: !!r[L.pass], until: time_(r[L.until]) || null })) };
   if (b.action === 'add') {
     const doc = SpreadsheetApp.create('Dashboard: ' + String(b.name));
     build_(doc);
-    sh.getRange(last + 1, 1, 1, LIST_HEADERS.length).setValues([[txt_(b.name), txt_(b.biz), 'Active', doc.getUrl(), '', txt_(b.client), txt_(doc.getId()), txt_(b.code)]]);
+    sh.getRange(last + 1, 1, 1, LIST_HEADERS.length).setValues([[txt_(b.name), txt_(b.biz), 'Active', doc.getUrl(), '', txt_(b.client), txt_(doc.getId()), txt_(b.code), until_(), '', '', '', '']]);
     return { client: b.client };
   }
 
@@ -102,10 +132,19 @@ function handle_(b) {
   const i = rows.findIndex((r) => r[L.id] && String(r[L.id]) === String(b.client));
   if (i < 0) fail_('That client is not on the list.', true);
   const row = rows[i];
-  // A client's own request also carries the code they signed in with, so a new code or a closed client shuts the old one out at once.
+  // A client's own request also carries the stamp they signed in with, so a new code, a new password or a closed client shuts the old one out at once.
   if (b.role !== 'coach' && !(active(row) && same_(String(b.code || ''), String(row[L.code])))) fail_('Please sign in again.', true);
+  if (b.action === 'signed') { set(i, L.tries, ''); set(i, L.lock, ''); return {}; }
+  if (b.action === 'password') {
+    if (b.role !== 'setup' || row[L.pass] || time_(row[L.until]) < Date.now()) fail_('Please sign in again.', true);
+    if (rows.some((x, j) => j !== i && String(x[L.email]) === String(b.email))) return { taken: true };
+    sh.getRange(i + 2, L.code + 1, 1, 6).setValues([[txt_(b.stamp), '', txt_(b.email), txt_(b.pass), '', '']]);
+    return {};
+  }
+  // A code from Jennifer only opens the page where the client picks a password.
+  if (b.role !== 'coach' && !row[L.pass]) fail_('Please sign in again.', true);
 
-  if (b.action === 'code') { sh.getRange(i + 2, L.code + 1).setValue(txt_(b.newCode)); return {}; }
+  if (b.action === 'code') { sh.getRange(i + 2, L.code + 1, 1, 6).setValues([[txt_(b.newCode), until_(), '', '', '', '']]); return {}; }
   if (b.action === 'status') { sh.getRange(i + 2, L.status + 1).setValue(b.active ? 'Active' : 'Closed'); return {}; }
 
   const doc = SpreadsheetApp.openById(String(row[L.sheet]));

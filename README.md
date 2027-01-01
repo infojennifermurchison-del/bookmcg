@@ -381,8 +381,9 @@ or read; the only signal is a reply.
 
 ## Client business dashboard
 
-Lives at `/dashboard`. Each coaching client signs in with their own private code
-and sees only their own plan, sales, expenses, promises and checks. The coach code
+Lives at `/dashboard`. Jennifer gives a client a temporary code. It works once, within
+14 days, and only to pick an email and password of their own, which they sign in with
+from then on. Each client sees only their own plan, sales, expenses, promises and checks. The coach code
 opens every client on one screen, adds clients, makes new codes and closes access.
 **Practice with made up numbers** needs no code and saves nothing. Add `#practice`
 to the address to also see the coach view with made up clients.
@@ -391,9 +392,16 @@ Entries are kept in one Google Sheet per client in Jennifer's Drive, so Jennifer
 Claude can read and edit them there. Clients never open the sheets. The unit math
 always rounds up, from Jennifer's revenue unit goals lesson.
 
+Passwords are stored only as a salted scrypt result, so nobody can read one. Five wrong
+tries lock that client for 15 minutes, and one network gets 30 tries in 15 minutes. A new
+code clears the old password and signs the client out everywhere. Clients who pick the
+same password do not clash, because each signs in with their own email.
+
 | File | Purpose |
 |------|---------|
 | `dashboard.html` | The page. It holds no client data |
+| `dashboard-help.html`, `assets/dashboard-how-to.mp4` | The how to video and the steps for putting it on a phone. No sign in needed |
+| `dashboard.webmanifest`, `assets/dashboard-icon-*.png` | The name and icon a phone uses on the home screen |
 | `dashboard-sample.json` | The made up businesses used for practice |
 | `api/dashboard.js` | Codes, sign in, and the only path to the sheets. The client always comes from the signed cookie, never the request |
 | `api/_dashboard/Code.gs`, `appsscript.json` | The Apps Script that reads and writes the sheets |
