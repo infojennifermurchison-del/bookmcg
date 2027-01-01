@@ -54,6 +54,11 @@
       "permanent": false
     },
     {
+      "source": "/api/_dashboard/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/exit-tickets",
       "destination": "/exit-ticket-builder",
       "permanent": false
@@ -124,6 +129,9 @@
     "api/rise.js": {
       "maxDuration": 10,
       "includeFiles": "api/_rise/**"
+    },
+    "api/dashboard.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -168,6 +176,23 @@
         {
           "key": "Referrer-Policy",
           "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
         }
       ]
     }
