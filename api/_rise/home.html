@@ -540,5 +540,6 @@ var EMPTY={
 })();
 document.getElementById("signOut").addEventListener("click",function(e){e.preventDefault();fetch("/api/rise",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"signout":true}'}).then(function(){location.reload();});});
 </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
