@@ -923,7 +923,7 @@
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
       <h3>Your focus area and your one step are ready.</h3>
-      <p>Enter your email and your results open right here. We will email them to you too, so check your Promotions tab.</p>
+      <p>Enter your email and your results open right here. We will email them to you too, with a PDF copy of your answers, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
@@ -1043,6 +1043,8 @@
     // ============================================================
     const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/p7dDwokaotf2KbB4AHhu";
     const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
+    // Zapier workflow "Funnel Audit: email the full answers as a PDF". It sends the PDF to the person and to Jennifer.
+    const ANSWERS_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/24705944/Uzp1dPIs7aM0hALi/";
     // The Monday training list. Until this address is filled in, the button opens an email to Jennifer.
     const TRAINING_WEBHOOK_URL = "";
     const TRAINING_EMAIL = "jennifer@bookmcg.com";
@@ -2325,6 +2327,22 @@
       };
     }
 
+    // Every question this person was shown and what they typed, in page order. The PDF copy is built from it.
+    function fullAnswers() {
+      const form = document.getElementById('audit-form');
+      const shown = el => { for (let n = el; n && n !== form; n = n.parentElement) if (n.hidden || n.style.display === 'none' || n.classList.contains('place-off')) return false; return true; };
+      const text = el => el.textContent.replace(/\s+/g, ' ').trim();
+      const unknown = id => [...form.querySelectorAll('.dont-know:checked')].some(box => box.dataset.target.split(' ').includes(id));
+      return [...form.querySelectorAll('.audit-section')].filter(shown).map(section => ({
+        title: text(section.querySelector('.stage-title')),
+        items: [...section.querySelectorAll('fieldset, textarea, select, input[type="number"]')].filter(shown).map(el => {
+          if (el.matches('fieldset')) return [text(el.querySelector('legend')), [...el.querySelectorAll('input:checked')].map(box => text(box.parentElement)).join(', ')];
+          const answer = el.matches('select') ? (el.value ? text(el.selectedOptions[0]) : '') : el.value.trim();
+          return [text(form.querySelector(`label[for="${el.id}"]`)), answer || (unknown(el.id) ? "I don't know this yet" : '')];
+        })
+      })).filter(section => section.items.length);
+    }
+
     document.getElementById('email-gate-form').addEventListener('submit', async e => {
       e.preventDefault();
       const firstName = document.getElementById('first-name').value.trim();
@@ -2396,6 +2414,21 @@
         } catch (err) {
           console.warn('Webhook failed but proceeding with results:', err);
         }
+        // Sent as plain text because Zapier's hooks refuse the check a browser makes before sending JSON.
+        if (ANSWERS_WEBHOOK_URL) fetch(ANSWERS_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          body: JSON.stringify({
+            first_name: firstName,
+            email: email,
+            level: LEVELS[currentResult.phase].name,
+            focus: plan.focus,
+            step: plan.step,
+            answers: JSON.stringify(fullAnswers()),
+            submitted_at: new Date().toISOString()
+          })
+        }).catch(err => console.warn('PDF copy not sent:', err));
       }
 
       // Close modal, show results
