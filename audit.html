@@ -527,8 +527,11 @@
     .results-body .measure-note { font-size: 15px; }
     button.btn-cta { border: none; cursor: pointer; }
     .btn-cta[hidden] { display: none; }
-    .results-cta .spot-note { margin-top: 18px; font-size: 17px; }
-    .results-cta .spot-note a { color: #FFD83D; }
+    .btn-quiet { margin-top: 20px; padding: 14px 26px; font: inherit; font-weight: 700; font-size: 17px; color: #0D3B66; background: white; border: 2px solid #0D3B66; border-radius: var(--radius); cursor: pointer; }
+    .btn-quiet:hover, .btn-quiet:focus-visible { background: #0D3B66; color: white; }
+    .btn-quiet[hidden] { display: none; }
+    .train .spot-note { margin-top: 18px; font-size: 17px; }
+    .train .spot-note a { color: #1D64A6; }
     .keep { background: var(--color-cream); border-radius: var(--radius); padding: 36px 28px; margin-bottom: 56px; }
     .keep label { display: block; font-weight: 600; font-size: 16px; color: var(--color-ink); margin: 20px 0 8px; }
     .keep input { width: 100%; max-width: 380px; padding: 13px 14px; font: inherit; font-size: 17px; text-align: center; color: var(--color-ink); background: white; border: 1px solid #B9C4CE; border-radius: var(--radius); }
@@ -541,7 +544,7 @@
     .modal-form .save-spot { display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); margin: 2px 0 16px; cursor: pointer; }
     .modal-form .save-spot input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
     @media print {
-      nav, header, footer, .site-nav, .site-footer, .hero-call, .last-call, .results-cta, .keep { display: none !important; }
+      nav, header, footer, .site-nav, .site-footer, .hero-call, .last-call, .results-cta, .train, .keep { display: none !important; }
       .results-hero { padding: 20px 0; }
       .results-hero, .results-hero * { color: #0D3B66 !important; background: white !important; }
     }
@@ -920,7 +923,7 @@
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
       <h3>Your focus area and your one step are ready.</h3>
-      <p>Enter your email and your results open right here. We will email them to you too, so check your Promotions tab.</p>
+      <p>Enter your email and your results open right here. We will email them to you too, with a PDF copy of your answers, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
@@ -950,7 +953,7 @@
         <h2 id="phase-name" tabindex="-1"></h2>
         <p class="results-phase-tag" id="phase-tag"></p>
         <ol class="level-track" id="level-track" aria-label="The four RISE levels"></ol>
-        <p class="hero-call"><a href="#save-spot" class="btn-cta">Sign up for the next free training</a></p>
+        <p class="hero-call"><a href="#book-call" class="btn-cta">Fix this with me, one on one</a></p>
       </div>
     </section>
 
@@ -975,6 +978,20 @@
           <p class="step-done" id="step-done"></p>
         </div>
 
+        <div class="results-cta" id="book-call">
+          <h2>Let's fix this together</h2>
+          <p id="call-why"></p>
+          <h3>Your RISEhigHER Activation Call</h3>
+          <ul>
+            <li>45 minutes, one on one with me, on your business</li>
+            <li>We find what is keeping you stuck, and you leave with your next steps</li>
+            <li>I prepare before we meet and send your follow up after</li>
+            <li>One month in the RISEhigHER Network after your call, with the tools and resources to put it all to work</li>
+          </ul>
+          <a class="btn-cta" id="call-btn" target="_blank" rel="noopener">Book my Activation Call</a>
+          <p class="cta-terms">$147, and your month in the network is included.</p>
+        </div>
+
         <div class="res-block" id="sentence-check">
           <h2>Is your sentence clear?</h2>
           <blockquote id="sentence-echo"></blockquote>
@@ -984,16 +1001,10 @@
           <p class="measure-note">This checks for five parts and for words that can mean anything. It cannot tell if your promise is true, and it does not change your level.</p>
         </div>
 
-        <div class="results-cta" id="save-spot">
-          <h2>That's this week</h2>
+        <div class="res-block train" id="save-spot">
+          <h2>Not ready for a call?</h2>
           <p>Come to the free training for the rest of your four week plan. Every Monday at 5 PM Central, live on TikTok.</p>
-          <h3>You'll leave with</h3>
-          <ul>
-            <li>The system to fix the number holding you back</li>
-            <li>All four weeks of your plan, in order</li>
-            <li>The number to watch so you know it's working</li>
-          </ul>
-          <button type="button" class="btn-cta" id="spot-btn">Sign me up</button>
+          <button type="button" class="btn-quiet" id="spot-btn">Sign me up for the free training</button>
           <p class="spot-note" id="spot-note" role="status"></p>
           <p class="spot-note" id="tiktok-note" hidden><a target="_blank" rel="noopener">Follow my TikTok page</a> so you can find the class on Monday.</p>
         </div>
@@ -1019,7 +1030,7 @@
             <tbody id="measure-rows"></tbody>
           </table>
           <p class="measure-note" id="measure-note"></p>
-          <p class="last-call"><a href="#save-spot" class="btn-cta">Sign up for the next free training</a></p>
+          <p class="last-call"><a class="btn-cta" id="call-btn-last" target="_blank" rel="noopener">Book my Activation Call</a></p>
         </div>
 
       </div>
@@ -1032,9 +1043,14 @@
     // ============================================================
     const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/p7dDwokaotf2KbB4AHhu";
     const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
+    // Zapier workflow "Funnel Audit: email the full answers as a PDF". It sends the PDF to the person and to Jennifer.
+    const ANSWERS_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/24705944/Uzp1dPIs7aM0hALi/";
     // The Monday training list. Until this address is filled in, the button opens an email to Jennifer.
     const TRAINING_WEBHOOK_URL = "";
     const TRAINING_EMAIL = "jennifer@bookmcg.com";
+    // The RISEhigHER Activation Call: 45 minutes, $147, paid when they book. It comes with one month in the network after the call.
+    // The price is also written in the results page below and in email-templates/funnel-audit-result.html.
+    const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6";
     // Jennifer's TikTok page. Until this is filled in, no link shows anywhere.
     const TIKTOK_PAGE_URL = "https://www.tiktok.com/@murchisonconsultinggroup";
     // Guides that are finished, in assets/guides. A place that is not here shows no link.
@@ -2076,6 +2092,8 @@
       set('problem-echo', `\u201C${result.data.problem}\u201D`);
       set('problem-read', problemRead(result, plan));
       set('focus-name', plan.focus);
+      set('call-why', callReason(result, plan));
+      for (const id of ['call-btn', 'call-btn-last']) document.getElementById(id).href = CALL_URL;
       set('focus-why', plan.why);
       set('step-title', plan.step);
       list('step-list', plan.steps);
@@ -2261,6 +2279,14 @@
     const TIKTOK_LINE = TIKTOK_PAGE_URL && `Follow my TikTok page so you can find the class: ${TIKTOK_PAGE_URL}`;
     const WRITING_STEPS = ['watch', 'ctr', 'bookingRate', 'atcRate'];
 
+    // Why the call, in the words of their own result. The page and the email both use it.
+    function callReason(result, plan) {
+      if (result.data.platform === 'none') return 'You have a business people cannot find yet. Let\'s pick the one place to start and get you set up to be found.';
+      if (plan.missing) return 'You do not need every number to start. Bring what you have, and we will find the rest and work out what to fix first.';
+      if (!plan.key) return 'Your numbers are holding up, so what comes next is a choice. Let\'s choose it together before you spend time or money on the wrong one.';
+      return `Your numbers say to work on ${plan.focus}. You can do that alone, or we can find out why it is happening and fix it together.`;
+    }
+
     function buildEmail(result, plan) {
       const d = result.data;
       const felt = d.feltProblem;
@@ -2294,12 +2320,27 @@
         mail_step_1: plan.steps[0],
         mail_step_2: plan.steps[1],
         mail_step_3: plan.steps[2],
-        // The email has no place of its own for the training yet, so it rides with the last line of the step.
-        mail_done: [icp && `Keep your own sentence in front of you while you write: \u201C${icp.replace(/[.!?]*$/, '')}.\u201D`, plan.done, TRAINING_LINE, 'To sign up, reply to this email with the word TRAINING.', TIKTOK_LINE].filter(Boolean).join(' '),
+        mail_done: [icp && `Keep your own sentence in front of you while you write: \u201C${icp.replace(/[.!?]*$/, '')}.\u201D`, plan.done].filter(Boolean).join(' '),
         mail_next: 'You will want to work on everything at once. Hold on to this one number until we meet.',
-        mail_call: 'If you would rather talk one on one, you can book a Clarity Call.',
-        mail_training: TRAINING_LINE
+        mail_call: callReason(result, plan),
+        mail_training: ['Not ready for a call?', TRAINING_LINE.replace("That's this week. ", ''), 'To sign up, reply to this email with the word TRAINING.', TIKTOK_LINE].filter(Boolean).join(' ')
       };
+    }
+
+    // Every question this person was shown and what they typed, in page order. The PDF copy is built from it.
+    function fullAnswers() {
+      const form = document.getElementById('audit-form');
+      const shown = el => { for (let n = el; n && n !== form; n = n.parentElement) if (n.hidden || n.style.display === 'none' || n.classList.contains('place-off')) return false; return true; };
+      const text = el => el.textContent.replace(/\s+/g, ' ').trim();
+      const unknown = id => [...form.querySelectorAll('.dont-know:checked')].some(box => box.dataset.target.split(' ').includes(id));
+      return [...form.querySelectorAll('.audit-section')].filter(shown).map(section => ({
+        title: text(section.querySelector('.stage-title')),
+        items: [...section.querySelectorAll('fieldset, textarea, select, input[type="number"]')].filter(shown).map(el => {
+          if (el.matches('fieldset')) return [text(el.querySelector('legend')), [...el.querySelectorAll('input:checked')].map(box => text(box.parentElement)).join(', ')];
+          const answer = el.matches('select') ? (el.value ? text(el.selectedOptions[0]) : '') : el.value.trim();
+          return [text(form.querySelector(`label[for="${el.id}"]`)), answer || (unknown(el.id) ? "I don't know this yet" : '')];
+        })
+      })).filter(section => section.items.length);
     }
 
     document.getElementById('email-gate-form').addEventListener('submit', async e => {
@@ -2373,6 +2414,21 @@
         } catch (err) {
           console.warn('Webhook failed but proceeding with results:', err);
         }
+        // Sent as plain text because Zapier's hooks refuse the check a browser makes before sending JSON.
+        if (ANSWERS_WEBHOOK_URL) fetch(ANSWERS_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          body: JSON.stringify({
+            first_name: firstName,
+            email: email,
+            level: LEVELS[currentResult.phase].name,
+            focus: plan.focus,
+            step: plan.step,
+            answers: JSON.stringify(fullAnswers()),
+            submitted_at: new Date().toISOString()
+          })
+        }).catch(err => console.warn('PDF copy not sent:', err));
       }
 
       // Close modal, show results
@@ -2433,6 +2489,7 @@
         `My one step this week: ${plan.step}`,
         plan.steps.map((t, i) => `${i + 1}. ${t}`).join('\n'),
         plan.done,
+        `Fix it with Coach Jenn on an Activation Call: ${CALL_URL}`,
         TRAINING_LINE,
         TIKTOK_LINE,
         'Take the audit again: https://www.bookmcg.com/audit'
