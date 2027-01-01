@@ -1,9 +1,9 @@
 /* Shared by monday-training.html (sign up) and monday-class.html (the page people use in class). */
 window.MCG_CLASS = (function () {
   // First and last Monday of the class. Change these two dates and both pages follow.
-  const FIRST_CLASS = '2027-01-11';
+  const FIRST_CLASS = '2027-01-04';
   const LAST_CLASS = '2027-06-28';
-  const START_HOUR = 18; // 6 PM Central
+  const START_HOUR = 17; // 5 PM Central
 
   // Where each app keeps its numbers. The sign up form sends these lines to the reminder emails too.
   const PLACES = {

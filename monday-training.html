@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Free Monday Class for Small Business Owners | Murchison Consulting</title>
-<meta name="description" content="Free live class every Monday at 6 PM Central on TikTok. Bring your numbers, find out why people are not buying and leave with a 30 day plan to fix it." />
+<meta name="description" content="Free live class every Monday at 5 PM Central on TikTok. Bring your numbers, find out why people are not buying and leave with a 30 day plan to fix it." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://www.bookmcg.com/monday-training" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Murchison Consulting Group" />
 <meta property="og:url" content="https://www.bookmcg.com/monday-training" />
 <meta property="og:title" content="Free Monday Class for Small Business Owners | Murchison Consulting" />
-<meta property="og:description" content="Free live class every Monday at 6 PM Central on TikTok. Bring your numbers, find out why people are not buying and leave with a 30 day plan to fix it." />
+<meta property="og:description" content="Free live class every Monday at 5 PM Central on TikTok. Bring your numbers, find out why people are not buying and leave with a 30 day plan to fix it." />
 <meta property="og:image" content="https://www.bookmcg.com/assets/share-card.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="assets/mcg-monogram.png" />
@@ -99,7 +99,7 @@ label.q { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-w
       <p class="say">You keep posting and the sales still come and go, or they have not come yet. Bring your numbers. We will find the break together and build your plan before we hang up.</p>
       <div class="signup" id="signup">
         <form id="class-form">
-          <p class="when"><b id="class-date">Mondays</b><span>6:00 PM Central, live on TikTok</span></p>
+          <p class="when"><b id="class-date">Mondays</b><span>5:00 PM Central, live on TikTok</span></p>
           <div class="f"><label class="q" for="fn">First name</label><input class="in" id="fn" name="first_name" autocomplete="given-name" required maxlength="60" /></div>
           <div class="f"><label class="q" for="em">Email</label><input class="in" id="em" name="email" type="email" autocomplete="email" required maxlength="120" /></div>
           <div class="f"><label class="q" for="tr">Where does most of your traffic come from?</label>
@@ -119,7 +119,7 @@ label.q { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-w
         </form>
         <div class="done" id="done" tabindex="-1" hidden>
           <h2>You&rsquo;re in, <span id="done-name"></span></h2>
-          <p><b id="done-date"></b>, 6:00 PM Central on TikTok. Find your numbers before then:</p>
+          <p><b id="done-date"></b>, 5:00 PM Central on TikTok. Find your numbers before then:</p>
           <ol id="done-steps"></ol>
           <a class="go" href="monday-class.html">Open my class page</a>
           <a class="cal" id="cal" target="_blank" rel="noopener">Add it to Google Calendar</a>
@@ -174,7 +174,7 @@ label.q { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-w
       <div class="asks">
         <details><summary>What if I have not sold anything yet?</summary><p>Come. Before a sale there are views, clicks, calls and carts. We will find the first one that stops, and that is where your plan starts.</p></details>
         <details><summary>What if I do not know where my traffic comes from?</summary><p>Pick &ldquo;I don&rsquo;t know.&rdquo; Finding out is the first thing we do.</p></details>
-        <details><summary>Can I do this on my phone?</summary><p>Yes. The easiest way is to watch on your phone and work on a computer. If you only have your phone, put your numbers on your class page before 6:00, so you are not switching back and forth.</p></details>
+        <details><summary>Can I do this on my phone?</summary><p>Yes. The easiest way is to watch on your phone and work on a computer. If you only have your phone, put your numbers on your class page before 5:00, so you are not switching back and forth.</p></details>
         <details><summary>How long is it?</summary><p>Plan on about 75 minutes.</p></details>
         <details><summary>Are you going to sell me something?</summary><p>At the end I will tell you about my 3 and 6 month coaching program. The class is free, and your plan is yours whether you join or not.</p></details>
       </div>
@@ -254,7 +254,7 @@ label.q { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-w
     $('done-steps').replaceChildren(...place.steps.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
     const day = next.iso.replace(/-/g, '');
     $('cal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
-      action: 'TEMPLATE', text: 'Find the Break, Build the Plan (live on TikTok)', dates: `${day}T180000/${day}T191500`, ctz: 'America/Chicago',
+      action: 'TEMPLATE', text: 'Find the Break, Build the Plan (live on TikTok)', dates: `${day}T170000/${day}T181500`, ctz: 'America/Chicago',
       details: 'Your class page: https://www.bookmcg.com/monday-class'
     });
     e.target.hidden = true; $('done').hidden = false; $('done').focus();
