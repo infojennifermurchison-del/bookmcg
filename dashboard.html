@@ -51,9 +51,9 @@ input[type=date]{appearance:none;-webkit-appearance:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0;background:#fff;padding-block:10px;border-top:1px solid var(--line)}.acts .btn{flex:1}
 .err{font-weight:600;color:var(--deep);background:var(--lemon);border-radius:8px;padding:8px 12px}.err:empty{display:none}
-.pick{display:grid;gap:10px;padding:20px 16px}.pick button{text-align:left;padding:12px 16px}
+input.code{width:100%;border:1.5px solid #b9c4ce;border-radius:10px;padding:8px 10px;background:var(--tint);font-size:24px}.copied{margin:0;font-weight:600;color:var(--navy)}.copied.ok{color:#0a757a}.pick{display:grid;gap:10px;padding:20px 16px}.pick button{text-align:left;padding:12px 16px}
 fieldset{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 14px;margin:0;display:grid;gap:10px}legend{font:600 16px Poppins,sans-serif;color:var(--navy);padding-inline:4px}
-#toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:84px;background:var(--deep);color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}#toast[hidden]{display:none}#toast button{background:none;border:0;color:var(--lemon);font-weight:600}
+#toast{position:fixed;z-index:20;inset:auto;margin:0;border:0;left:50%;transform:translateX(-50%);bottom:84px;background:var(--deep);color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}#toast[hidden]{display:none}#toast button{background:none;border:0;color:var(--lemon);font-weight:600}
 .coach{display:grid;gap:20px}.card{border:1px solid #cfd8e0;border-radius:14px;padding:16px;display:grid;gap:8px}
 .empty{padding-block:18px;color:var(--muted)}
 @media(min-width:800px){.figs{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr}.coach{grid-template-columns:1fr 1fr}}
@@ -63,7 +63,7 @@ fieldset{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 14p
 <main id="view"><div class="in"><p class="empty">Opening the dashboard.</p></div></main>
 <nav id="nav" hidden><div class="in"></div></nav>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" popover="manual" hidden></div>
 <script>{
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],SRC=['Referral','Instagram','Facebook','Church','Event','Website','Google'],CAT=['Supplies','Marketing','Software','Help I paid','Travel','Fees','Other'];
@@ -168,7 +168,7 @@ ${[0,1,2].map(i=>`<fieldset><legend>Focus ${i+1}${i?', if you need one':''}</leg
 function show(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;keep()}
 const close=()=>{form=null;$('#dlg').close();keep()};$('#dlg').addEventListener('close',()=>{form=null;keep()});
 const vals=()=>Object.fromEntries(new FormData($('#f'))),clean=v=>String(v).replace(/[$,%\s]/g,'');
-function toast(t,u){undo=u||null;const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${u?'<button data-a="undo">Undo</button>':'<span style="width:8px;height:40px"></span>'}`;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+function toast(t,u){undo=u||null;const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${u?'<button data-a="undo">Undo</button>':'<span style="width:8px;height:40px"></span>'}`;e.hidden=false;if(e.showPopover){if(e.matches(':popover-open'))e.hidePopover();e.showPopover()}clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true;if(e.hidePopover&&e.matches(':popover-open'))e.hidePopover()},6000)}
 const body=e=>{const{id,...r}=e;return JSON.parse(JSON.stringify(r))};
 async function put(e,msg,u){if(!db)return toast('Not connected, so this was not saved. Check your signal and try again.');const ref=e.id?db.doc('entries/'+e.id):db.collection('entries').doc();try{await ref.set({...body(e),client:S.client});toast(msg,u&&(()=>u(ref)));return true}catch(x){const er=$('#f .err');if(er)er.textContent=x.message;toast(x.message)}}
 async function save(){const er=$('.err'),btn=$('#f .btn'),bad=t=>{er.textContent=t;er.scrollIntoView({block:'nearest'})};const v=vals();
@@ -194,7 +194,9 @@ else if(a==='del'){const x=form.base;try{await db.doc('entries/'+x.id).delete();
 else if(a==='newcode'){const c=clients.find(x=>x.id===v);show(`<div class="pick"><h2 id="dt">New code for ${esc(c.name)}?</h2><p>The old code stops working right away, on every device.</p><button class="btn" data-a="newcode2" data-v="${esc(v)}">Make a new code</button><button class="link" data-a="close">Never mind</button></div>`)}
 else if(a==='newcode2'){b.disabled=true;try{showCode(clients.find(x=>x.id===v).name,(await api({action:'code',client:v})).code)}catch(x){b.disabled=false;toast(x.message)}}
 else if(a==='shut'){const c=mem.clients.find(x=>x.id===v);b.disabled=true;try{await api({action:'status',client:v,active:!c.active});c.active=!c.active;mem.clients=mem.clients.map(x=>({...x}));fire();toast(c.active?'Their code works again.':'Their code is turned off.')}catch(x){b.disabled=false;toast(x.message)}}
-else if(a==='copy'){try{await navigator.clipboard.writeText($('#invite').value);toast('Copied.')}catch(_){$('#invite').select();toast('Press and hold to copy it.')}}
+else if(a==='copy'){const el=$(v==='code'?'#thecode':'#invite'),said=$('#copied');let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch(_){el.focus();el.select();try{ok=document.execCommand('copy')}catch(_){}}
+ document.querySelectorAll('[data-a="copy"]').forEach(x=>x.textContent=x.dataset.t);if(ok)b.textContent='Copied \u2713';else{el.focus();el.select()}
+ said.className=ok?'copied ok':'copied';said.textContent=ok?(v==='code'?'The code is copied.':'The message is copied.')+' Now paste it where you want it.':'Your browser blocked the copy button. The words are highlighted, so press Ctrl and C together, or on a phone press and hold them and tap Copy.'}
 else if(a==='signout'){if(role!=='demo')try{await api({action:'signout'})}catch(x){return toast(x.message)}location.href='/dashboard'}
 else if(a==='practice')practice();
 else if(a==='undo'){const u=undo;undo=null;$('#toast').hidden=true;try{await u?.()}catch(_){toast('Undo did not work.')}}});
@@ -221,6 +223,6 @@ async function practice(){try{const d=await(await fetch('/dashboard-sample.json'
 async function load(){let j;try{j=await api({action:'load'})}catch(x){return x.status===401?login():x.status===503?login(x.message):$('#view').innerHTML=`<div class="login"><p>${esc(x.message)}</p><button class="btn" style="margin-top:14px" onclick="location.reload()">Try again</button></div>`}
 role=j.role;if(role==='client'){mem.clients=[j.client];mem.entries=own(j);S.client=j.client.id;S.tab='home'}
 else{S.client='coach';const all=await Promise.allSettled(j.clients.map(c=>api({action:'load',client:c.id}))),bad=all.filter(x=>x.status==='rejected').length;mem.clients=j.clients.map((c,i)=>({...c,plan:all[i].value?.client.plan||{}}));mem.entries=all.flatMap(x=>x.value?own(x.value):[]);if(bad)setTimeout(()=>toast(plural(bad,'client')+' did not load. Reload to try again.'),50)}connect();scrollTo(0,0)}
-function showCode(name,code){const t=`Your business dashboard is ready.\n\nOpen: https://www.bookmcg.com/dashboard\nYour private code: ${code}\n\nKeep this code to yourself. It opens your numbers.`;form=null;show(`<div class="pick"><h2 id="dt">Code for ${esc(name)}</h2><p class="code">${esc(code)}</p><p class="muted">Copy it now. It is not shown again, but you can always make a new one.</p><textarea id="invite" readonly rows="7" aria-label="Message with the code" style="width:100%;border:1.5px solid #b9c4ce;border-radius:10px;padding:10px">${esc(t)}</textarea><button class="btn" data-a="copy">Copy this message</button><button class="link" data-a="close">Done</button></div>`)}
+function showCode(name,code){const t=`Your business dashboard is ready.\n\nOpen: https://www.bookmcg.com/dashboard\nYour private code: ${code}\n\nKeep this code to yourself. It opens your numbers.`;form=null;show(`<div class="pick"><h2 id="dt">Code for ${esc(name)}</h2><input id="thecode" class="code" readonly value="${esc(code)}" aria-label="Private code" onclick="this.select()"><button class="link" data-a="copy" data-v="code" data-t="Copy only the code">Copy only the code</button><p class="muted">Copy it now. It is not shown again, but you can always make a new one.</p><textarea id="invite" readonly rows="7" aria-label="Message with the code" style="width:100%;border:1.5px solid #b9c4ce;border-radius:10px;padding:10px">${esc(t)}</textarea><button class="btn" data-a="copy" data-v="message" data-t="Copy this message">Copy this message</button><p id="copied" class="copied" role="status"></p><button class="link" data-a="close">Done</button></div>`)}
 location.hash==='#practice'?practice():load();
 }</script></body></html>
