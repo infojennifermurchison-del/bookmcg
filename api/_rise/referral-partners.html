@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral Partner Planner | RISEhigHER Network</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/mcg-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/members/kit.css">
+</head>
+<body>
+<noscript>This tool needs JavaScript turned on.</noscript>
+<script src="/members/kit.js"></script>
+<script>
+/* Referral Partner Planner. Ten real people, sorted into four partner types, with a date and a message for each.
+   Replaces the Partner Architect GPT. It never names a real person or business on its own. */
+var TYPE = {trigger:"Trigger", bundle:"Bundle", authority:"Authority", pivot:"Pivot"};
+var KNOW = {well:"Know them well", met:"Met before", no:"Never met"}, ORDER = ["well", "met", "no"];
+var PROMISE = /\b(guarantee\w*|overnight|instantly|double your|triple your|10x|risk free|never fails?)\b/i;
+/* The next weekday, counting the day itself. Partners get messages Monday to Friday. */
+function weekday(d){ while(d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return d; }
+function short(d){ return d.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"}); }
+RISE.tool({
+  key:"referral_partners", title:"Referral Partner Planner",
+  intro:"List ten real people who could send you customers. Get a date and a message for each one.",
+  verse:["Two people are better off than one, for they can help each other succeed.", "Ecclesiastes 4:9, NLT"],
+  how:["Say who you help and what is going on right before they need you.","List people you could really contact, and pick a partner type for each. Start with three and work up to ten.","Get your schedule, a message for each person, a follow up, and an introduction they can forward.","Stuck on names? Leave the list empty. You will get questions and an AI prompt to help you think of people."],
+  button:"Build my partner plan",
+  small:"Your answers and your list of names stay on this device. Nothing is sent to anyone. You send each message yourself.",
+  steps:[
+    {title:"You and your customer", hint:"These words go into your messages, so write them the way you talk.", fields:[
+      {id:"me", type:"text", label:"Your first name", req:"Enter your first name.", len:60},
+      {id:"biz", type:"text", label:"Your business name", req:"Enter your business name.", len:120},
+      {id:"who", type:"text", label:"I help...", ph:"For example, brides", req:"Say who you help.", len:160},
+      {id:"help", type:"text", label:"What do you help them do?", ph:"For example, get a dress that fits in time for the wedding", req:"Say what you help them do.", len:200},
+      {id:"when", type:"text", label:"They need me right when they...", hint:"Finish the sentence with a moment, not a feeling.", ph:"For example, find a dress they love in the wrong size", req:"Say what is going on right before they need you.", len:200}]},
+    {title:"What you bring", hint:"Give first. People remember who helped them.", fields:[
+      {id:"give", type:"text", label:"What can you do for a partner first? I would like to...", hint:"Something small, free, and real.", ph:"For example, give your customers a free fitting checklist", req:"Name one small thing you can do for them.", len:200},
+      {id:"proof", type:"text", label:"One true result you can share", hint:"Write it as a full sentence. Leave it blank if you do not have one yet.", ph:"For example, Last spring I finished 12 wedding dresses on time.", len:240},
+      {id:"reach", type:"text", label:"The best way to reach you", hint:"A phone number, an email, or your booking link.", req:"Say how a new customer should reach you.", len:200},
+      {id:"pay", type:"select", label:"Do you plan to pay people for referrals?", req:"Pick one.", options:[["no","No"],["yes","Yes, or I am thinking about it"]]}]},
+    {title:"Your ten people", hint:"Real people only. Trigger: sees the need first. Bundle: sells something your customer buys around the same time. Authority: a voice your customer trusts. Pivot: gets asked for something they do not offer, and you do.", fields:[
+      {id:"ppl", type:"rows", each:"Person", start:3, max:10, label:"Who could you contact?", cols:[
+        {id:"n", type:"text", label:"Name, the way you would greet them", ph:"For example, Gwen", req:"Add a name, or remove this person.", len:80},
+        {id:"r", type:"text", label:"What they do", ph:"For example, owns a bridal shop", len:120},
+        {id:"t", type:"select", label:"Partner type", req:"Pick a partner type.", options:[["trigger","Trigger: sees the need first"],["bundle","Bundle: sells alongside me"],["authority","Authority: a trusted voice"],["pivot","Pivot: refers what they do not offer"]]},
+        {id:"k", type:"select", label:"How well do you know them?", req:"Pick one.", options:[["well","I know them well"],["met","We have met"],["no","We have never met"]]},
+        {id:"w", type:"text", label:"One true thing you noticed about their work", hint:"Write it as a full sentence to them.", ph:"For example, I loved your window display this fall.", len:240}]}]},
+    {title:"Your schedule", hint:"Monday to Friday only.", fields:[
+      {id:"start", type:"date", label:"When will you send the first message?", def:RISE.today, req:"Pick a start date."},
+      {id:"pace", type:"select", label:"How many people a day?", def:"1", req:"Pick one.", options:[["1","One a day"],["2","Two a day"]]}]}],
+  build:function(v){
+    var p = String(v.start).split("-").map(Number), first = new Date(p[0], p[1] - 1, p[2]);
+    if(p.length !== 3 || isNaN(first)) return {error:"Pick a start date.", field:"start"};
+    var b = RISE.bare, N = v.ppl.length, notes = [], out = [];
+    var ppl = v.ppl.map(function(x, i){ return {x:x, i:i}; }).sort(function(a, c){ return ORDER.indexOf(a.x.k) - ORDER.indexOf(c.x.k) || a.i - c.i; }).map(function(o){ return o.x; });
+    var d = weekday(first), perDay = Number(v.pace) || 1;
+    var plan = ppl.map(function(x, i){
+      if(i && i % perDay === 0){ d = new Date(d); d.setDate(d.getDate() + 1); weekday(d); }
+      var f = new Date(d); f.setDate(f.getDate() + 7);
+      return {x:x, on:short(d), again:short(f)};
+    });
+    var iHelp = "I help " + b(v.who) + " " + b(v.help) + ".";
+    var LINE = {
+      trigger:"You may meet them before I do, right when they " + b(v.when) + ".",
+      bundle:"Your customers may need both of us around the same time.",
+      authority:"People trust what you say, so I would want you to know my work before you ever mention it.",
+      pivot:"You may get asked for this when it is not something you offer, and I would be glad to take care of those people."
+    };
+    function message(x){
+      var open = x.k === "well" ? "Hi " + x.n + ", it's " + v.me + "." : x.k === "met" ? "Hi " + x.n + ", this is " + v.me + " with " + b(v.biz) + ". [ADD: where you met]" : "Hi " + x.n + ", my name is " + v.me + ", with " + b(v.biz) + ". We have not met yet.";
+      var saw = x.w ? " " + RISE.dot(x.w) : x.k === "no" ? " [ADD: one true thing you noticed about their work]" : "";
+      return open + saw + "\n\n" + iHelp + " " + LINE[x.t] + "\n\nI would like to " + b(v.give) + ". Could we talk for 15 minutes? I also want to hear who is a good fit for you, so I can send people your way.\n\nIf now is not a good time, that is fine too.\n\n" + v.me;
+    }
+    if(N){
+      var count = {}; ppl.forEach(function(x){ count[x.t] = (count[x.t] || 0) + 1; });
+      var missing = Object.keys(TYPE).filter(function(t){ return !count[t]; });
+      if(N < 10) notes.push("You have " + RISE.plural(N, "person", "people") + ". Add " + (10 - N) + " more to reach ten. The prompt at the bottom can help.");
+      if(missing.length) notes.push("Nobody on your list is this type yet: " + missing.map(function(t){ return TYPE[t]; }).join(", ") + ". That is fine if the people you have are strong.");
+      if(ppl.every(function(x){ return x.k === "no"; })) notes.push("You have never met anyone on this list. Add two or three people who already know your work. They answer faster.");
+      var seen = {}; ppl.forEach(function(x){ var k = x.n.toLowerCase(); if(seen[k] === 1) notes.push(x.n + " is on your list twice."); seen[k] = (seen[k] || 0) + 1; });
+      if(ppl.some(function(x){ return /\[ADD/.test(message(x)); })) notes.push("Some messages have a blank marked ADD. Fill it in before you send it.");
+    }
+    if(PROMISE.test([v.help, v.give, v.proof].join(" "))) notes.push("Something you wrote sounds like a promise. Say what you have seen happen instead.");
+    if(v.pay === "yes") notes.push("Stop before you offer anyone money. Many fields limit or ban paying for referrals, including insurance, finance, law, health care, and real estate. Check the rules for your license and theirs first.");
+    notes.push("Ask partners to get the person's okay before they share a name or number with you.");
+    if(N){
+      out.push({step:"Your plan", title:"Who to contact, and when", blocks:[["table", ["Send on", "Person", "Type", "Check back"], plan.map(function(o){ return [o.on, o.x.n + (o.x.r ? "\n" + b(o.x.r) : "") + "\n" + KNOW[o.x.k], TYPE[o.x.t], o.again]; }), {left:true}], ["p", "People who know you come first."], ["note", "Before you send", notes]]});
+      plan.forEach(function(o){ out.push({step:TYPE[o.x.t] + " partner, " + o.on, title:o.x.n, blocks:[["prompt", message(o.x), "Copy this message", "Copied. Read it out loud once before you send it."]]}); });
+      out.push({step:"If you hear nothing", title:"Check back one time", blocks:[["p", "Send this a week later, on the check back date. If they still do not answer, move on and stay friendly."], ["prompt", "Hi [name], it's " + v.me + " with " + b(v.biz) + ". I know things get busy, so I am checking back one time. I would still like to " + b(v.give) + ". Is there a better time to talk, or a better person for me to ask?", "Copy the follow up", "Copied. Change [name] before you send it."]]});
+    } else {
+      out.push({step:"Start here", title:"Think of ten real people", screen:true, blocks:[["p", "Your list is empty, so start with these questions. Look through your phone, your email, and the people who follow you. Then add their names above and press the button again."],
+        ["list", ["Trigger: who is in the room right when they " + b(v.when) + "?", "Bundle: what else do " + b(v.who) + " buy around that time, and who sells it?", "Authority: whose advice do " + b(v.who) + " already follow?", "Pivot: who gets asked for your kind of help and has to say no?"], "ol"], ["note", "Keep in mind", notes]]});
+    }
+    out.push({step:"When they say yes", title:"An introduction they can forward", blocks:[["p", "Send this to your partner after you have talked, so they do not have to write anything."], ["prompt", "Hi [name], I want to introduce you to " + v.me + " with " + b(v.biz) + ". " + v.me + " helps " + b(v.who) + " " + b(v.help) + "." + (v.proof ? " Here is a note from " + v.me + ": \"" + RISE.dot(v.proof) + "\"" : "") + " Here is the best way to reach " + v.me + ": " + b(v.reach) + ".", "Copy the introduction", "Copied. Send it to your partner to forward."]]});
+    var ask = "Help me think of referral partners for my business.\n\nABOUT ME\nBusiness: " + b(v.biz) + "\n" + iHelp + "\nThey need me right when they " + b(v.when) + ".\n\nFOUR TYPES OF PARTNERS\n" + "Trigger: they see the need before I do.\nBundle: they sell something my customer buys around the same time.\nAuthority: my customer already trusts what they say.\nPivot: they get asked for something they do not offer, and I do." + "\n\nFor each type, give me:\n1. Five kinds of people or businesses that fit my customer. Be specific to what I do.\n2. Why my customer would already be talking to them.\n3. What to type into Google Maps, LinkedIn, or Facebook to find real ones near me.\n4. One small thing I could do for them first.\n\n" + RISE.RULES + "\n6. Do not give me the name of a person, business, or event. Give me the kind, and I will find real ones.\n7. Do not use hyphens or dashes.";
+    out.push({title:N ? "Need more names?" : "Still stuck? Ask your AI", screen:true, blocks:[["p", "This prompt asks for kinds of partners and how to search for them. It leaves out the names on your list. You find the real people."], ["prompt", ask]]});
+    return {sections:out};
+  }
+});
+</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
