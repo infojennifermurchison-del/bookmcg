@@ -378,3 +378,44 @@ holds the rest; Resume shifts the held dates so the next one goes today. Every
 email gets the business name, mailing address, and a reply STOP line. The
 member is told plainly that the CRM cannot know whether an email was delivered
 or read; the only signal is a reply.
+
+## Client business dashboard
+
+Lives at `/dashboard`. Each coaching client signs in with their own private code
+and sees only their own plan, sales, expenses, promises and checks. The coach code
+opens every client on one screen, adds clients, makes new codes and closes access.
+**Practice with made up numbers** needs no code and saves nothing. Add `#practice`
+to the address to also see the coach view with made up clients.
+
+Entries are kept in one Google Sheet per client in Jennifer's Drive, so Jennifer and
+Claude can read and edit them there. Clients never open the sheets. The unit math
+always rounds up, from Jennifer's revenue unit goals lesson.
+
+| File | Purpose |
+|------|---------|
+| `dashboard.html` | The page. It holds no client data |
+| `dashboard-sample.json` | The made up businesses used for practice |
+| `api/dashboard.js` | Codes, sign in, and the only path to the sheets. The client always comes from the signed cookie, never the request |
+| `api/_dashboard/Code.gs`, `appsscript.json` | The Apps Script that reads and writes the sheets |
+| `scripts/check-dashboard.mjs` | Run `node scripts/check-dashboard.mjs` before publishing a change. Add `--serve` to try it on your computer |
+
+**Vercel environment variables**
+
+| Name | Value |
+|------|-------|
+| `DASHBOARD_SCRIPT_URL` | The Apps Script web app address, ending in `/exec` |
+| `DASHBOARD_SECRET` | The connection key from the sheet menu. Changing it means every client needs a new code |
+| `DASHBOARD_COACH_CODE` | Jennifer's own code, at least 12 letters and numbers. Changing it signs everyone out |
+
+Until all three are set, the page says it is not open yet and practice still works.
+
+**Setup, once**
+
+1. Make a new Google Sheet named `MCG Client Dashboards`. Extensions, Apps Script.
+2. Paste in `Code.gs`. In Project Settings show the manifest, then paste in `appsscript.json`. Save.
+3. Reload the sheet. Menu MCG Dashboards, Set up. Allow it, then copy the key into Vercel.
+4. In Apps Script choose Deploy, New deployment, Web app. Execute as: Me. Who has access: Anyone. Copy the address into Vercel.
+5. Add the coach code in Vercel and redeploy. Open `/dashboard` and sign in with it.
+
+"Anyone" lets bookmcg.com reach the script. Every request without the connection key is refused.
+After a change to `Code.gs`, use Deploy, Manage deployments, Edit, New version, so the address stays the same.
