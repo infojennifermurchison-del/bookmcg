@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Class Page | Find the Break, Build the Plan</title>
+<meta name="description" content="The page you use during the free Monday class: find your numbers, take the audit and build your 30 day plan." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://www.bookmcg.com/monday-class" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Murchison Consulting Group" />
+<meta property="og:url" content="https://www.bookmcg.com/monday-class" />
+<meta property="og:title" content="Your Class Page | Find the Break, Build the Plan" />
+<meta property="og:description" content="The page you use during the free Monday class: find your numbers, take the audit and build your 30 day plan." />
+<meta property="og:image" content="https://www.bookmcg.com/assets/share-card.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="assets/mcg-monogram.png" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="/site.css" />
+<style>
+.svc-hero { padding: 26px 16px; }
+label.q { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 600; font-size: 16px; color: #0D3B66; margin: 0 0 6px; }
+.in { width: 100%; box-sizing: border-box; font: 400 18px/1.3 "Source Sans 3", "Segoe UI", sans-serif; color: #22303C; background: #fff; border: 1px solid #8FA1B1; border-radius: 6px; padding: 13px 14px; }
+.in:focus-visible, .go:focus-visible, .opt input:focus-visible + span { outline: 3px solid #00A0A8; outline-offset: 2px; }
+.go { display: block; width: 100%; box-sizing: border-box; border: 0; cursor: pointer; text-align: center; text-decoration: none; background: #FF8A3D; color: #0A2F52; font: 700 19px/1.25 "Source Sans 3", "Segoe UI", sans-serif; padding: 17px 20px; border-radius: 6px; }
+.go:hover { background: #F0731F; color: #0A2F52; }
+.err { color: #0D3B66; background: #FFF6CC; border-left: 5px solid #FFD83D; padding: 12px 14px; font-size: 16.5px; line-height: 1.45; text-align: left; margin: 14px 0 0; }
+[hidden] { display: none !important; }
+.svc-hero h1 { font-size: 40px; }
+.stage { max-width: 760px; margin: 0 auto; }
+.num { font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; color: #A85618; font-size: 18px; text-align: center; margin: 0 0 6px !important; }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; border: 0; padding: 0; margin: 26px 0 0; }
+.opt input { position: absolute; opacity: 0; }
+.opt span { display: block; border: 1px solid #8FA1B1; border-radius: 6px; background: #fff; color: #0D3B66; font-size: 17px; font-weight: 600; padding: 11px 16px; cursor: pointer; }
+.opt input:checked + span { background: #0D3B66; border-color: #0D3B66; color: #fff; }
+.taps { max-width: 620px; margin: 22px auto 0; padding: 20px 24px 20px 44px; background: #fff; border-top: 4px solid #FFD83D; font-size: 17.5px; line-height: 1.55; color: #22303C; }
+.taps li + li { margin-top: 10px; }
+.zero { max-width: 620px; margin: 24px auto 0; text-align: center; font-size: 18px !important; }
+.counts h3 { text-align: center; margin: 34px 0 12px; }
+.counts .r { display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: center; padding: 11px 0; border-top: 1px solid #D8E1E9; font-size: 17px; line-height: 1.4; color: #22303C; }
+.counts .r .in { text-align: right; }
+.counts select.in { margin-top: 4px; }
+.act { max-width: 420px; margin: 28px auto 0; }
+.paper { background: #fff; border: 1px solid #C9D5E0; padding: 34px 40px; margin-top: 30px; }
+.paper .f { margin-bottom: 18px; }
+.paper textarea.in { min-height: 86px; resize: vertical; }
+.paper .hint { font-size: 15.5px; color: #586573; margin: 0 0 6px; line-height: 1.45; }
+.wk { border-top: 3px solid #0D3B66; padding: 22px 0 8px; }
+.wk h3 { font-size: 21px; margin-bottom: 12px; }
+.wk .f { margin: 12px 0 16px; }
+.tick { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 9px 0; font-size: 17.5px; line-height: 1.45; color: #22303C; cursor: pointer; }
+.tick input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: #0A757A; }
+.system { background: #F6F8FA; border-top: 4px solid #FFD83D; padding: 20px 20px 6px; margin: 14px 0; }
+.system h4 { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 19px; color: #0D3B66; margin: 0 0 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.from-audit { background: #FFF6CC; border-left: 5px solid #FFD83D; padding: 12px 16px; margin: 0 0 22px !important; }
+.keep { display: block; margin: 16px auto 0; background: none; border: 0; color: #1D64A6; font: 700 17px "Source Sans 3", sans-serif; cursor: pointer; text-decoration: underline; padding: 10px; }
+.terms2 { display: grid; grid-template-columns: 1fr 1fr; max-width: 620px; margin: 0 auto 28px; }
+.terms2 div { padding: 8px 18px; }
+.terms2 div + div { border-left: 1px solid rgba(255,255,255,.4); }
+.terms2 b { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 32px; }
+.svc-book .terms2 span { font-size: 17.5px; line-height: 1.45; }
+@media (max-width: 640px) {
+  .svc-frame { padding: 30px 14px; } .svc-frame::after { display: none; } .svc-hero h1 { font-size: 31px; }
+  .svc-sec { padding: 52px 18px; }
+  .counts .r { grid-template-columns: 1fr 112px; }
+  .paper { padding: 24px 16px; } .two { grid-template-columns: 1fr; gap: 0; } .two .f { margin-bottom: 18px; }
+  .taps { padding-right: 16px; }
+}
+@media print {
+  .masthead, .site-header, .site-footer, .svc-hero, .svc-book, #step1, #step2, .no-print { display: none !important; }
+  .svc-sec { padding: 0; } .paper { border: 0; padding: 0; } .in { border: 0; border-bottom: 1px solid #8FA1B1; border-radius: 0; }
+}
+.sys-name { font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; font-size: 24px; color: #0D3B66; margin: 6px 0; }
+.sys-do { margin: 0 0 18px; padding-left: 24px; line-height: 1.6; }
+</style>
+</head>
+<body class="svc svc-consulting">
+
+<a class="masthead" href="index.html" aria-label="Murchison Consulting Group home">
+  <div class="masthead-inner">
+    <img class="masthead-logo" src="assets/mcg-logo-transparent.webp" alt="Murchison Consulting Group" />
+    <div class="masthead-text">
+      <div class="masthead-title">Four Capabilities. One Stronger Organization.</div>
+      <div class="masthead-cs">Compliance <span class="dot">·</span> Business Consulting <span class="dot">·</span> Education Consulting <span class="dot">·</span> Community</div>
+      <div class="masthead-desc">Business, grant and education consulting in the Houston area and online.</div>
+    </div>
+    <img class="masthead-photo" src="assets/jennifer-masthead.webp" alt="Jennifer E. Murchison, M.Ed." />
+  </div>
+</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="index.html#doors">Services</a>
+      <a class="nav-link" href="trainings.html">Trainings</a>
+      <a class="nav-link" href="community.html">Community</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="header-cta" href="audit.html">Take the free Funnel Audit &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="svc-hero">
+    <div class="svc-frame">
+      <p class="svc-word">Find the Break, Build the Plan</p>
+      <h1>Your class page</h1>
+      <p class="say"><b id="when">Mondays</b>, 5:00 PM Central, live on TikTok. What you type here stays on this device until you send your audit.</p>
+      <p class="under">Watching and working on one phone? Do steps 1 and 2 before class.</p>
+    </div>
+  </section>
+
+  <section class="svc-sec soft" id="step1">
+    <div class="svc-in stage">
+      <p class="num">Step 1</p>
+      <h2>Where do most of your people come from?</h2>
+      <fieldset class="picks" id="picks"><legend hidden>Your biggest traffic source</legend></fieldset>
+      <ol class="taps" id="taps" hidden></ol>
+      <p class="zero" id="taps-note" hidden>Apps move their menus around. If yours looks different, look for Analytics or Insights.</p>
+    </div>
+  </section>
+
+  <section class="svc-sec" id="step2">
+    <div class="svc-in stage">
+      <p class="num">Step 2</p>
+      <h2>Put in what you counted. The page does the math.</h2>
+      <p class="zero"><b>If it has not happened yet, put 0.</b> No sales is a 0. Leave a box empty only when it happened and you cannot find the number.</p>
+      <div class="counts" id="counts">
+        <h3>Are people seeing you? Last 30 days</h3>
+        <label class="r"><span>Views</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="views" /></label>
+        <label class="r"><span>Likes, comments, shares and saves, added together</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="acts" /></label>
+        <label class="r"><span>Average watch time in seconds, if you post videos</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="watch" /></label>
+        <label class="r"><span>How long those videos are, in seconds</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="length" /></label>
+        <label class="r"><span>Click 1: from your posts to your page</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="clicks" /></label>
+        <label class="r"><span>New people on your email list</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="downloads" /></label>
+        <h3>Are they taking the next step?</h3>
+        <label class="r" style="grid-template-columns:1fr"><span>What do you mostly sell?</span>
+          <select class="in" id="kind"><option value="service">Services: my time, my expertise or work I do for people</option><option value="product">Products people buy</option></select></label>
+        <label class="r"><span>People who visited your website, store or booking page, last 30 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="visitors" /></label>
+        <label class="r" style="grid-template-columns:1fr"><span>Where does the main button on your page go?</span>
+          <select class="in" id="button"><option value="">Choose one</option><option value="calendar">My calendar or booking link</option><option value="product">A product</option><option value="freebie">My freebie or email sign up</option></select></label>
+        <label class="r"><span>Click 2: visitors who clicked that button</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="pageclicks" /></label>
+        <div data-kind="service"><label class="r"><span>Calls they booked, last 30 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="booked" /></label><label class="r"><span>Sales calls you had, last 90 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="held" /></label><label class="r"><span>How many of those calls became clients</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="won" /></label></div>
+        <div data-kind="product" hidden><label class="r"><span>Carts started, last 30 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="carts" /></label><label class="r"><span>Orders paid for, last 30 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="orders" /></label></div>
+        <label class="r"><span>Money that came in, last 30 days ($)</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="revenue" /></label>
+        <h3>Are they coming back?</h3>
+        <label class="r"><span>People who bought from you, last 6 months</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="buyers" /></label>
+        <label class="r"><span>How many of them bought more than once</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="again" /></label>
+        <label class="r"><span>Reviews, last 90 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="reviews" /></label>
+        <label class="r"><span>Customers somebody sent you, last 90 days</span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="referrals" /></label>
+      </div>
+      <div class="act"><a class="go" id="to-audit" href="audit.html?from=class">Take my numbers to the audit</a></div>
+      <p class="zero">The audit opens with these filled in. Answer the questions at the top, check your numbers and run it. It brings you back here for step 3.</p>
+    </div>
+  </section>
+
+  <section class="svc-sec soft" id="plan">
+    <div class="svc-in stage">
+      <p class="num no-print">Step 3</p>
+      <h2>My 30 day plan</h2>
+      <p class="sub no-print">One break. One number. The same four weeks, whatever your audit says.</p>
+      <div class="paper">
+        <p class="from-audit no-print" id="from-audit" hidden></p>
+        <div class="f"><label class="q" for="p-break">My broken step</label><input class="in" id="p-break" maxlength="120" /></div>
+        <div class="two">
+          <div class="f"><label class="q" for="p-now">My number today</label><input class="in" id="p-now" maxlength="40" /></div>
+          <div class="f"><label class="q" for="p-goal">My number in 30 days</label><input class="in" id="p-goal" maxlength="40" /></div>
+        </div>
+        <p class="hint no-print" id="mark" hidden></p>
+        <section class="wk"><h3>Week 1: Research it and build the system</h3>
+          <label class="tick"><input type="checkbox" id="a1" /><span>I wrote down my number and where I found it.</span></label>
+          <label class="tick"><input type="checkbox" id="a2" /><span>I looked at my last 10 tries. A try is a post, a page, a call or a message.</span></label>
+          <div class="f"><label class="q" for="best">What did the best two have in common?</label><textarea class="in" id="best"></textarea></div>
+          <label class="tick"><input type="checkbox" id="a3" /><span>I asked three people what stopped them or what made them say yes.</span></label>
+          <div class="f"><label class="q" for="heard">What did they say, in their words?</label><textarea class="in" id="heard"></textarea></div>
+          <label class="tick"><input type="checkbox" id="a4" /><span>I looked at three businesses that do this step well.</span></label>
+          <div class="system"><h4>My system</h4>
+            <div class="f no-print"><label class="q" for="s-pick">Where is my break?</label><select class="in" id="s-pick"><option value="">Pick one</option></select></div>
+            <div id="sys" hidden><p class="sys-name" id="sys-name"></p><ol class="sys-do" id="sys-do"></ol>
+            <div class="f"><label class="q" for="s-words">My line. Fill in the blanks.</label><p class="hint" id="sys-line"></p><textarea class="in" id="s-words"></textarea></div>
+            <div class="f"><label class="q" for="s-when">The days I will do it</label><input class="in" id="s-when" maxlength="80" /></div></div>
+          </div></section>
+        <section class="wk"><h3>Week 2: Install it</h3>
+          <label class="tick"><input type="checkbox" id="b1" /><span>It is on my calendar.</span></label>
+          <label class="tick"><input type="checkbox" id="b2" /><span>Everything it needs is set up.</span></label>
+          <label class="tick"><input type="checkbox" id="b3" /><span>I ran it as written all week, and I did not change it.</span></label></section>
+        <section class="wk"><h3>Week 3: Monitor it</h3>
+          <div class="f"><label class="q" for="days">The two days I will check my number</label><input class="in" id="days" maxlength="80" /></div>
+          <div class="f"><label class="q" for="log">What I did, what happened and what I skipped</label><textarea class="in" id="log"></textarea></div>
+          <label class="tick"><input type="checkbox" id="c1" /><span>I fixed only what kept me from running it.</span></label></section>
+        <section class="wk"><h3>Week 4: Measure, refine and repeat</h3>
+          <div class="f"><label class="q" for="p-end">My number now</label><input class="in" id="p-end" maxlength="40" /></div>
+          <label class="tick"><input type="checkbox" id="d1" /><span><b>Better?</b> I am keeping it and running it again.</span></label>
+          <label class="tick"><input type="checkbox" id="d2" /><span><b>The same?</b> I am changing one part.</span></label>
+          <label class="tick"><input type="checkbox" id="d3" /><span><b>Worse?</b> I am going back to my week 1 notes.</span></label>
+          <label class="tick"><input type="checkbox" id="d4" /><span>I took the audit again to find my next break.</span></label></section>
+      </div>
+      <button class="keep no-print" type="button" id="print">Print it or save it as a PDF</button>
+      <p class="zero no-print">You can also take a screenshot. Your plan stays on this device and this browser only.</p>
+    </div>
+  </section>
+
+  <section class="svc-book" id="join">
+    <h2>This plan fixes your first break. In the program, I train you through the rest.</h2>
+    <p>I show you how to do each step, you practice it with me, and you have support between sessions. Three hours together every month, one on one.</p>
+    <div class="terms2"><div><b>$1,800</b><span>3 months</span></div><div><b>$3,400</b><span>6 months</span></div></div>
+    <a class="btn-book" href="https://buy.stripe.com/eVqdRb2sLaKl6CEewK5J60f">Join the program</a>
+    <p class="terms">Paid in full at checkout. Pick 3 or 6 months there. Your agreement comes to you by email to sign.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="assets/mcg-logo-reverse.webp" alt="Murchison Consulting Group" />
+      <span class="foot-tag">Helping owners and leaders find what is stuck and fix it first.</span>
+    </div>
+    <nav class="footer-links">
+      <a href="compliance.html">Compliance</a>
+      <a href="small-business-consulting.html">Business Consulting</a>
+      <a href="education-consulting.html">Education Consulting</a>
+      <a href="community.html">Community</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="mailto:jennifer@bookmcg.com">jennifer@bookmcg.com</a>
+      <a href="tel:+18326846697">832-684-6697</a>
+    </div>
+    <div class="copy">&copy; <span id="year"></span> Murchison Consulting Group, LLC · 14150 Huffmeister Road, Suite 200, Cypress, TX 77429</div>
+  </div>
+</footer>
+
+<script src="monday-class.js"></script>
+<script>
+(function () {
+  const C = window.MCG_CLASS, $ = id => document.getElementById(id);
+  const COUNTS = ['views', 'acts', 'watch', 'length', 'clicks', 'downloads', 'visitors', 'pageclicks', 'booked', 'held', 'won', 'carts', 'orders', 'revenue', 'buyers', 'again', 'reviews', 'referrals'];
+  const PLAN = ['p-break', 'p-now', 'p-goal', 'best', 'heard', 's-when', 's-words', 'days', 'log', 'p-end'];
+  const TICKS = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'c1', 'd1', 'd2', 'd3', 'd4'];
+  const saved = C.load();
+  const next = C.nextClass();
+  if (next) $('when').textContent = next.label;
+
+  function show(key) {
+    const place = C.PLACES[key];
+    $('taps').replaceChildren(...place.steps.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    $('taps').hidden = false; $('taps-note').hidden = key === 'unknown';
+  }
+  Object.entries(C.PLACES).forEach(([key, place]) => {
+    const l = document.createElement('label'); l.className = 'opt';
+    const i = document.createElement('input'); i.type = 'radio'; i.name = 'place'; i.value = key; i.checked = saved.platform === key;
+    const s = document.createElement('span'); s.textContent = place.name.charAt(0).toUpperCase() + place.name.slice(1);
+    i.addEventListener('change', () => { C.save({ platform: key }); show(key); });
+    l.append(i, s); $('picks').append(l);
+  });
+  if (C.PLACES[saved.platform]) show(saved.platform);
+
+  const kind = () => {
+    document.querySelectorAll('[data-kind]').forEach(d => { d.hidden = d.dataset.kind !== $('kind').value; });
+  };
+  const counts = saved.counts || {};
+  COUNTS.forEach(id => { if (counts[id] != null) $(id).value = counts[id]; });
+  if (saved.kind) $('kind').value = saved.kind;
+  if (saved.button) $('button').value = saved.button;
+  kind();
+
+  // null means "I don't know". Zero out of zero is 0, because it has not happened yet.
+  const read = id => $(id).value === '' ? null : Math.max(0, Number($(id).value));
+  const share = (part, whole) => part === null || whole === null ? (part === 0 || whole === 0 ? 0 : null)
+    : whole === 0 ? 0 : Math.min(100, Math.round(part / whole * 1000) / 10);
+  function keepCounts() {
+    const c = {}; COUNTS.forEach(id => { c[id] = read(id); });
+    const product = $('kind').value === 'product';
+    C.save({ counts: c, kind: $('kind').value, button: $('button').value, audit: {
+      'business-type': $('kind').value,
+      'monthly-views': c.views, 'engagement-rate': share(c.acts, c.views), 'watch-time': c.watch, 'video-length': c.length, ctr: share(c.clicks, c.views), downloads: c.downloads,
+      'website-visitors': c.visitors, 'main-button': $('button').value || null, 'page-clicks': c.pageclicks, 'monthly-revenue-actual': c.revenue === null ? null : Math.round(c.revenue),
+      ...(product
+        ? { 'atc-rate': share(c.carts, c.visitors), 'checkout-rate': share(c.orders, c.carts), aov: c.orders && c.revenue !== null ? Math.round(c.revenue / c.orders) : c.orders === 0 ? 0 : null }
+        : { 'booking-rate': share(c.booked, c.visitors), 'close-rate': share(c.won, c.held) }),
+      'repeat-rate': share(c.again, c.buyers), reviews: c.reviews, referrals: c.referrals
+    } });
+  }
+  $('counts').addEventListener('input', () => { kind(); keepCounts(); });
+
+  // Step 3 starts from the audit result, and what a person has typed always wins.
+  const plan = saved.plan || {}, r = saved.result;
+  if (r) {
+    $('from-audit').textContent = r.missing && !r.system
+      ? 'Your audit found numbers you still need. Find your break with your paper, pick it below, and find the missing numbers in week 1.'
+      : r.missing
+      ? `Your audit found numbers you still need. Your first break is ${r.label.toLowerCase()}. Find the missing ones in week 1 too.`
+      : `From your audit: your RISE level is ${r.level}, and your focus is ${r.focus}.`;
+    $('from-audit').hidden = false;
+    if (r.mark && r.system) { $('mark').textContent = `Our mark for this one is ${r.mark}. Pick a number you can reach in 30 days on the way there.`; $('mark').hidden = false; }
+  }
+  const start = r && r.system ? { 'p-break': r.label, 'p-now': r.you } : {};
+  // The audit picks the system. Without an audit, they pick the break they found with their paper.
+  function showSystem(key) {
+    const sys = C.SYSTEMS[key];
+    $('sys').hidden = !sys;
+    if (!sys) return;
+    $('sys-name').textContent = sys.name;
+    $('sys-line').textContent = sys.line;
+    $('sys-do').replaceChildren(...sys.what.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  }
+  Object.entries(C.SYSTEMS).forEach(([key, sys]) => $('s-pick').add(new Option(sys.step, key)));
+  $('s-pick').value = plan['s-pick'] || (r && r.system) || '';
+  showSystem($('s-pick').value);
+  $('s-pick').addEventListener('change', () => { plan['s-pick'] = $('s-pick').value; C.save({ plan }); showSystem($('s-pick').value); });
+  PLAN.forEach(id => {
+    $(id).value = plan[id] != null ? plan[id] : (start[id] || '');
+    $(id).addEventListener('input', () => { plan[id] = $(id).value; C.save({ plan }); });
+  });
+  TICKS.forEach(id => {
+    $(id).checked = !!plan[id];
+    $(id).addEventListener('change', () => { plan[id] = $(id).checked; C.save({ plan }); });
+  });
+  $('print').addEventListener('click', () => window.print());
+})();
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
