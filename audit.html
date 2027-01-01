@@ -936,7 +936,7 @@
           <option>Google or the website</option>
           <option>Somewhere else</option>
         </select>
-        <label class="save-spot"><input type="checkbox" id="want-training"> <span>Sign me up for the free training too. Every Monday at 6 PM Central, live on TikTok.</span></label>
+        <label class="save-spot"><input type="checkbox" id="want-training"> <span>Sign me up for the free training too. Every Monday at 5 PM Central, live on TikTok.</span></label>
         <button type="submit">Show My Results</button>
       </form>
       <p class="modal-privacy">No spam. Unsubscribe anytime.</p>
@@ -986,7 +986,7 @@
 
         <div class="results-cta" id="save-spot">
           <h2>That's this week</h2>
-          <p>Come to the free training for the rest of your four week plan. Every Monday at 6 PM Central, live on TikTok.</p>
+          <p>Come to the free training for the rest of your four week plan. Every Monday at 5 PM Central, live on TikTok.</p>
           <h3>You'll leave with</h3>
           <ul>
             <li>The system to fix the number holding you back</li>
@@ -2257,7 +2257,7 @@
     }
 
     // This week's step is free. Weeks two to four are taught in the Monday training (Jennifer, 2026-12-28).
-    const TRAINING_LINE = "That's this week. Come to the free training for the rest of your four week plan. Every Monday at 6 PM Central, live on TikTok.";
+    const TRAINING_LINE = "That's this week. Come to the free training for the rest of your four week plan. Every Monday at 5 PM Central, live on TikTok.";
     const TIKTOK_LINE = TIKTOK_PAGE_URL && `Follow my TikTok page so you can find the class: ${TIKTOK_PAGE_URL}`;
     const WRITING_STEPS = ['watch', 'ctr', 'bookingRate', 'atcRate'];
 
@@ -2395,7 +2395,7 @@
       const note = document.getElementById('spot-note');
       const done = () => {
         btn.hidden = true;
-        note.textContent = 'You are signed up. Find me on TikTok Monday at 6 PM Central, and bring these results with you.';
+        note.textContent = 'You are signed up. Find me on TikTok Monday at 5 PM Central, and bring these results with you.';
       };
       if (onList) return done();
       btn.addEventListener('click', async () => {
