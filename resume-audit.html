@@ -175,6 +175,8 @@
     .stage > h4 { font-size: 21px; margin: 0 0 4px; }
     .math { background: var(--tint); padding: 20px 24px; margin-top: 20px; }
     .math input { max-width: 180px; }
+    .unpack { margin-top: 24px; } .unpack p { font-size: 16px; margin-top: 10px; }
+    .lead + .unpack { margin: 0 0 32px; }
     .call { background: var(--navy); color: #fff; text-align: center; padding: 42px 30px; border-radius: var(--r); margin-top: 52px; }
     .call h2 { color: #fff; font-size: 28px; margin-bottom: 12px; }
     .call p { max-width: 540px; margin: 0 auto 22px; }
@@ -474,6 +476,9 @@
     const badge = (n) => h("span", { cls: "b" }, "P" + n);
     const pp = (n, title, sub, ...kids) => h("div", { cls: "pp" }, badge(n), h("div", {}, h("h4", {}, title, h("small", {}, sub)), ...kids));
     const callLink = (words, cls) => h("a", { cls, href: CALL_URL, target: "_blank", rel: "noopener" }, words);
+    // The same call button, in several places on the results and the plan.
+    const TERMS = "45 minutes, one on one. $147, and a month in the RISEhigHER Network is included.";
+    const unpack = (terms) => h("div", { cls: "unpack noprint" }, callLink("Unpack this on a call", "btn"), terms && p(TERMS));
 
     // The key under every idea: where the number falls, what it means, and how to raise it.
     function key(o) {
@@ -490,7 +495,7 @@
       const rep = S.found.report, r = o.rating;
       return h("article", { cls: "opp", id: "idea" + o.id },
         h("header", {}, h("div", { cls: "ring " + COLOR[r.level], style: `--n:${share(r)}` }, h("div", {}, h("b", {}, String(r.total)), h("small", {}, "of " + r.max))),
-          h("div", { cls: COLOR[r.level] }, h("span", { cls: "tag" }, r.label), h("h3", {}, `${i + 1}. ${o.title}`), p(o.one_line))),
+          h("div", { cls: COLOR[r.level] }, h("span", { cls: "tag" }, r.label), h("h3", {}, `${i + 1}. ${o.title}`), p(o.one_line), unpack())),
         h("div", { cls: "body" },
           h("div", { cls: "quad" },
             pp(1, "Proof", "What you have proven", o.proof.slice(0, 3).map((x) => h("blockquote", {}, `“${x.original}”`, x.job && h("span", { cls: "src" }, " " + x.job), x.result && !x.original.includes(x.result) && h("strong", {}, " Result: " + x.result)))),
@@ -505,7 +510,7 @@
           !S.found.checked ? p("The live search did not finish, so this is not checked yet.") : o.links.length ? ul(o.links.map((l) => [`${KIND[l.kind]}. ${l.shows} `, link(l.url, l.title || l.url)])) : p("The search did not find any. That does not mean nobody pays. It means you ask five buyers before you build anything."),
           h("div", { cls: "truth" }, h("div", {}, h("h4", {}, "What the report does not prove"), p(o.report_gap)), h("div", {}, h("h4", {}, "Watch out for this"), p(o.watch_out))),
           key(o),
-          h("div", { cls: "row" }, btn(S.plans[o.id] ? "Open my 6P plan" : "Build my 6P plan for this one", () => choose(o.id)), callLink("Talk this one through with me", "btn quiet"))));
+          h("div", { cls: "row" }, btn(S.plans[o.id] ? "Open my 6P plan" : "Build my 6P plan for this one", () => choose(o.id)), callLink("Unpack this on a call", "btn quiet"))));
     }
     // A real PDF file. If it cannot be made, the browser's own print box opens instead.
     function pdfBtn(body) {
@@ -525,7 +530,7 @@
     function stepFound() {
       const F = S.found, n = ["", "one", "two", "three", "four", "five"][F.opportunities.length];
       show(h("h2", {}, `${S.lead.name}, you have ${n} places to start`),
-        p(`Ranked by what you can prove, who pays for it, and what employers say they need. Read them all, then pick one. Just one.`, "lead"),
+        p(`Ranked by what you can prove, who pays for it, and what employers say they need. Read them all, then pick one. Just one.`, "lead"), unpack(true),
         h("nav", { cls: "board", "aria-label": "Your ideas, ranked" }, F.opportunities.map((o, i) => h("a", { href: "#idea" + o.id, cls: COLOR[o.rating.level] }, h("strong", {}, `${i + 1}. ${o.title}`), h("i", { style: `--n:${share(o.rating)}` }), h("b", {}, String(o.rating.total)), h("span", { cls: "tag" }, o.rating.label)))),
         h("div", { cls: "row keep", style: "margin:-20px 0 40px" }, pdfBtn({ opportunities: F.opportunities }), mailed(F.sent)),
         !F.checked && h("div", { cls: "oops", style: "margin-bottom:30px" }, p("The live search for paying buyers did not finish, so these are scored without it."), btn("Run the search again", check, "text")),
@@ -578,21 +583,22 @@
       const P6 = [["Proof", "What have I proven I can do?"], ["Problem", "What problem can I solve?"], ["People", "Who will pay me to solve it?"], ["Positioning", "Where can I get in front of them?"], ["Point of Entry", "What will get them to hire me first?"], ["Pipeline", "How do I turn prospects into paying customers?"]];
       const six = (n, ...kids) => h("div", { cls: "part", id: "p" + n }, h("div", { cls: "phead" }, badge(n), h("div", {}, h("h3", {}, P6[n - 1][0]), p(P6[n - 1][1]))), ...kids);
       const sub = (title, ...kids) => h("div", { cls: "part sub" }, h("h3", {}, title), ...kids);
-      const tiles = (rows) => h("div", { cls: "tiles" }, rows.filter(([, v]) => v && v.length).map(([t, v]) => h("div", {}, h("h4", {}, t), Array.isArray(v) ? ul(v) : typeof v === "string" ? p(v) : v)));
+      const tiles = (rows) => h("div", { cls: "tiles" }, rows.filter(([, v]) => v && (v.nodeType || v.length)).map(([t, v]) => h("div", {}, h("h4", {}, t), Array.isArray(v) ? ul(v) : typeof v === "string" ? p(v) : v)));
       const how = (title, s) => h("div", {}, h("h5", {}, title), dl([["What they do", s.they], ["What you do", s.you], ["Where", s.where]]), h("dl", {}, h("dt", {}, "What you say"), h("dd", {}, say(s.say))), h("p", { cls: "ask" }, h("strong", {}, "Ask for this: "), s.ask), dl([["Tool", s.tool], ["Let AI help", s.ai], ["Count this", s.count]]));
-      const plan = h("div", { cls: "plan" },
+      const first = h("div", { cls: "plan" },
         h("div", { cls: "printed" }, h("img", { src: "/assets/mcg-logo-transparent.webp", alt: "Murchison Consulting Group" })),
-        h("div", { cls: "hero" }, h("h2", {}, o.title), p(o.one_line)),
+        h("div", { cls: "hero" }, h("h2", {}, o.title), p(o.one_line), unpack(true)));
+      const plan = h("div", { cls: "plan" },
         h("nav", { cls: "jump", "aria-label": "The 6 Ps" }, P6.map(([name], i) => h("a", { href: "#p" + (i + 1), "aria-label": name }, h("b", {}, "P" + (i + 1)), name))),
         six(1, p("You have already done this. Use these lines when somebody asks, “Why you?”"), h("br"), o.proof.map((x) => say(`“${x.original}”${x.result && !x.original.includes(x.result) ? " Result: " + x.result : ""}`))),
         six(2, p(o.problem), tiles([["The most painful piece", P.entry.pain]])),
-        six(3, tiles([["Who uses your help", P.people.end_user], ["What kind of organization", P.people.organization], ["Who says yes", P.people.decision_maker], ["Who holds the money", P.people.budget_holder], ["Who can refer you", P.people.referral_partners], ["What happens right before they look for help", P.people.triggers]])),
+        six(3, tiles([["Who uses your help", P.people.end_user], ["What kind of organization", P.people.organization], ["Who says yes", P.people.decision_maker], ["Who holds the money", P.people.budget_holder], ["Who can refer you", P.people.referral_partners], ["What happens right before they look for help", P.people.triggers]]), unpack()),
         six(4, h("div", { cls: "big" }, P.position.statement), p(P.position.angle), tiles([["Where to hang out online", spots("online")], ["Where to show up in person", spots("in_person")], ["Be known for talking about", P.position.topics]]), h("br"), p("Check the page before you go. Dates and rules change.", "src")),
         six(5, h("div", { cls: "big" }, P.entry.offer), tiles([["What they get", P.entry.includes], ["How long it takes", P.entry.time], ["How to price it", P.entry.pricing], ["When to bring it up", P.entry.when_to_offer], ["What to offer next", P.entry.next_offer]]),
-          h("div", { cls: "math" }, h("label", { for: "price" }, "Try a price and see the math"), price, math)),
+          h("div", { cls: "math" }, h("label", { for: "price" }, "Try a price and see the math"), price, math), unpack()),
         six(6, p("This is your sales funnel. A stranger goes in the top, and each step hands them to the next one."),
           h("ol", { cls: "funnel" }, P.funnel.map((f, i) => h("li", { cls: "s" + i, style: `--i:${i}` }, h("a", { href: "#stage" + i }, h("b", {}, f.stage), f.question)))),
-          p("Then somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them. Do one side well, online or face to face, before you do both.", "loop"),
+          p("Then somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them. Do one side well, online or face to face, before you do both.", "loop"), unpack(),
           P.funnel.map((f, i) => h("div", { cls: "step s" + i, id: "stage" + i }, h("header", {}, h("h4", {}, `${i + 1}. ${f.stage}`), p(f.question)),
             h("div", { cls: "sides" }, how("Online", P.online[i]), how("Face to face", P.in_person[i])),
             h("p", { cls: "why" }, h("strong", {}, "From the report: "), f.facts.map((x) => `${x.text} (p. ${x.page}) `))))),
@@ -600,13 +606,13 @@
         sub("What to teach: free classes", h("div", { cls: "posts" }, P.webinars.map((w) => h("div", { cls: "stage" }, h("h4", {}, w.title), dl([["Teach this", w.teach], ["They leave with", w.take_home], ["Ask for this", w.ask]]))))),
         sub("What to say in person", tiles([["Your introduction", P.talk.intro], ["Ask these", P.talk.questions], ["Send this the next day", P.talk.follow_up]])),
         sub("Your week", tiles(P.week.map((d) => [d.day, ul([[h("strong", {}, "Online: "), d.online], [h("strong", {}, "In person: "), d.in_person]])]))),
-        sub("Your first 30 days", tiles(P.month.map((m, i) => [`Week ${i + 1}. ${m.focus}`, h("div", {}, ul(m.steps), p("Done when: " + m.done_when))]))),
+        sub("Your first 30 days", tiles(P.month.map((m, i) => [`Week ${i + 1}. ${m.focus}`, h("div", {}, ul(m.steps), p("Done when: " + m.done_when))])), unpack()),
         P.before_start.length > 0 && sub("Settle this first", ul(P.before_start)),
         h("br"), p("AI wrote this plan from your answers and a live search. Read the scripts out loud and make them sound like you. If a line is not true, take it out. Nobody can promise you income, and we do not.", "src"),
         p(`The Résumé Audit. © ${YEAR} Murchison Consulting Group, LLC. All rights reserved.`, "src"));
-      const copy = async () => { try { await navigator.clipboard.writeText(plan.innerText); note.textContent = "Copied. Paste it into a document."; } catch { note.textContent = "Your browser did not allow that. Download the PDF."; } };
+      const copy = async () => { try { await navigator.clipboard.writeText([o.title, o.one_line, plan.innerText.replace(/Unpack this on a call\n*/g, "")].join("\n\n")); note.textContent = "Copied. Paste it into a document."; } catch { note.textContent = "Your browser did not allow that. Download the PDF."; } };
       const file = { opportunity: o, plan: P, places: P.places || [] };
-      show(h("div", { cls: "row keep", style: "margin:0 0 30px" }, btn("Back to my opportunities", () => { S.chosen = 0; save(); render(); }, "btn quiet"), pdfBtn(file), btn("Copy my plan", copy, "btn quiet"), note, mailed(P.sent)), plan, callBox(), h("div", { cls: "row" }, pdfBtn(file), startOver()));
+      show(first, h("div", { cls: "row keep", style: "margin:26px 0 30px" }, btn("Back to my opportunities", () => { S.chosen = 0; save(); render(); }, "btn quiet"), pdfBtn(file), btn("Copy my plan", copy, "btn quiet"), note, mailed(P.sent)), plan, callBox(), h("div", { cls: "row" }, pdfBtn(file), startOver()));
     }
 
     const callBox = () => h("div", { cls: "call" }, h("h2", {}, "Want to talk it through first?"),
