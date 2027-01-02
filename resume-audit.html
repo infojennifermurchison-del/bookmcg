@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Résumé Audit: Find the Business in Your Résumé | Murchison Consulting Group</title>
+  <link rel="canonical" href="https://www.bookmcg.com/resume-audit" />
+  <meta name="description" content="No business yet? Upload your résumé and see which problems you already know how to solve, who pays for that help, and where to start." />
+  <!-- The questions and the plan are written by api/resume-audit.js. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy: #0D3B66; --deep: #0A2F52; --teal: #00A0A8; --teal-d: #075457; --orange: #FF8A3D; --blue: #1D64A6; --lemon: #FFD83D; --ink: #22303C; --muted: #586573; --line: #E4E9EE; --tint: #F6F8FA; --r: 8px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, .btn, .num { font-family: "Poppins", "Segoe UI", sans-serif; }
+    h2, h3, h4 { color: var(--navy); line-height: 1.25; text-wrap: balance; }
+    a { color: var(--blue); }
+    .in { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+    .top { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; text-align: center; padding: 26px 0 60px; border-bottom: 7px solid var(--lemon); }
+    .top .home { color: #fff; font-size: 16px; text-decoration: none; display: inline-block; padding: 8px; }
+    .top .home:hover { text-decoration: underline; }
+    .top h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -.02em; margin: 30px 0 18px; }
+    .top p { max-width: 620px; margin: 0 auto; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+    .top .fork { margin-top: 24px; font-size: 17px; }
+    .top .fork a { color: #fff; font-weight: 700; }
+    main { padding: 48px 0 80px; }
+
+    .steps { display: flex; justify-content: center; gap: 10px 28px; flex-wrap: wrap; list-style: none; margin: 0 0 34px; padding: 0; font-size: 16px; color: var(--muted); }
+    .steps li[aria-current] { color: var(--navy); font-weight: 700; border-bottom: 3px solid var(--teal); }
+    .lead { color: var(--muted); margin: 10px 0 26px; }
+    section > h2 { font-size: 30px; }
+    section > h2:focus { outline: none; }
+
+    label, legend { font-weight: 600; color: var(--navy); display: block; margin-bottom: 6px; }
+    fieldset { border: 0; margin: 0 0 28px; }
+    .f { margin: 0 0 28px; }
+    .help { font-size: 16px; color: var(--muted); margin: -2px 0 8px; }
+    input[type=text], input[type=email], input[type=number], select, textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #B9C6D2; border-radius: var(--r); padding: 12px 14px; }
+    textarea { min-height: 96px; resize: vertical; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pick { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pick label { margin: 0; font-weight: 400; color: var(--ink); cursor: pointer; display: flex; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #B9C6D2; border-radius: var(--r); }
+    .pick input { width: 19px; height: 19px; margin: 0 10px 0 0; accent-color: #0A757A; flex: none; }
+    .pick label:has(:checked) { border-color: #0A757A; background: #EFF8F8; font-weight: 600; }
+    .stack { display: grid; }
+    .drop { border: 2px dashed #9DB0C1; border-radius: var(--r); background: var(--tint); padding: 30px 24px; text-align: center; margin-bottom: 24px; }
+    .drop.over { border-color: var(--teal); background: #EFF8F8; }
+    .drop input { max-width: 100%; font: inherit; font-size: 16px; }
+    .drop .file { font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+    .fine { font-size: 16px; color: var(--muted); }
+
+    .btn { display: inline-block; font-size: 17px; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; border-radius: 4px; padding: 15px 28px; border: 0; background: var(--orange); color: var(--deep); }
+    .btn:hover { background: #F0731F; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .quiet { background: #fff; color: var(--navy); border: 1px solid var(--navy); padding: 13px 22px; font-size: 16px; font-weight: 600; }
+    .quiet:hover { background: var(--tint); }
+    .text { font: inherit; font-size: 16px; background: none; border: 0; color: var(--blue); text-decoration: underline; cursor: pointer; padding: 10px 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
+    .oops { color: var(--deep); background: #FFF6EF; border-left: 4px solid var(--orange); padding: 12px 16px; margin-top: 20px; }
+    .trap { position: absolute; left: -9999px; }
+
+    .wait { text-align: center; padding: 50px 0; }
+    .wait .spin { width: 46px; height: 46px; margin: 0 auto 24px; border: 5px solid var(--line); border-top-color: var(--teal); border-radius: 50%; animation: s 1s linear infinite; }
+    @keyframes s { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { .wait .spin { animation-duration: 6s; } }
+
+    .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 6px 0 26px; }
+    .bar i { display: block; height: 100%; background: var(--teal); }
+    .line { background: var(--tint); border-top: 5px solid var(--lemon); padding: 22px 24px; margin-bottom: 26px; }
+    .line blockquote { font-size: 21px; line-height: 1.45; color: var(--navy); overflow-wrap: anywhere; }
+    .line p { font-size: 16px; color: var(--muted); margin-top: 10px; }
+
+    .opp { border: 1px solid #C9D5E0; border-radius: var(--r); margin: 0 0 30px; overflow: hidden; }
+    .opp > header { background: var(--navy); color: #fff; padding: 24px 28px; display: flex; gap: 22px; align-items: flex-start; }
+    .opp > header h3 { color: #fff; font-size: 24px; margin-bottom: 6px; }
+    .opp .num { flex: none; text-align: center; font-size: 34px; font-weight: 800; line-height: 1; color: var(--lemon); }
+    .opp .num small { display: block; font: 600 14px/1.3 "Source Sans 3", sans-serif; color: #fff; margin-top: 6px; }
+    .opp .body { padding: 26px 28px; }
+    .opp h4, .plan h4 { font-size: 18px; margin: 24px 0 6px; }
+    .opp .body > h4:first-child { margin-top: 0; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 0 0 8px; }
+    .src { color: var(--muted); font-size: 16px; }
+    details { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--blue); padding: 6px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; }
+    th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+    th:last-child, td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+    .more { margin: 44px 0 0; }
+    .more h2 { font-size: 26px; margin: 40px 0 12px; }
+
+    .plan > h2 { font-size: 34px; }
+    .plan .part { border-top: 7px solid var(--lemon); margin-top: 48px; padding-top: 30px; }
+    .plan .part > h3 { font-size: 28px; margin-bottom: 8px; }
+    .plan dl { margin-top: 14px; }
+    .plan dt { font-weight: 700; color: var(--navy); margin-top: 14px; }
+    .say { background: #EFF8F8; border-left: 4px solid var(--teal); padding: 14px 18px; margin: 10px 0; white-space: pre-line; }
+    .stage { border: 1px solid #C9D5E0; border-radius: var(--r); padding: 22px 24px; margin: 18px 0; }
+    .stage > h4 { font-size: 21px; margin: 0 0 4px; }
+    .tabs { display: flex; gap: 10px; margin: 20px 0 6px; }
+    .tabs button { flex: 1; font: 600 17px "Poppins", sans-serif; padding: 13px; border: 1px solid var(--navy); border-radius: 4px; background: #fff; color: var(--navy); cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: var(--navy); color: #fff; }
+    .math { background: var(--tint); padding: 20px 24px; margin-top: 20px; }
+    .math input { max-width: 180px; }
+    .call { background: var(--navy); color: #fff; text-align: center; padding: 42px 30px; border-radius: var(--r); margin-top: 52px; }
+    .call h2 { color: #fff; font-size: 28px; margin-bottom: 12px; }
+    .call p { max-width: 540px; margin: 0 auto 22px; }
+    .call .terms { margin: 16px auto 0; font-size: 16px; }
+    footer.end { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-size: 16px; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .in { padding: 0 20px; } .two { grid-template-columns: 1fr; gap: 0; }
+      .two .f { margin-bottom: 20px; }
+      .opp > header { padding: 20px; gap: 16px; } .opp > header h3 { font-size: 21px; } .opp .body, .stage { padding: 20px; }
+      .row .btn { width: 100%; } .top p { font-size: 18px; } .top { padding-bottom: 44px; }
+    }
+    @media print {
+      .top, .steps, .row, .tabs, .call, .keep, .math input, .math label, footer.end, .noprint { display: none !important; }
+      body { font-size: 11pt; } main { padding: 0; } .stage, .say { break-inside: avoid; } .side[hidden] { display: block !important; }
+      .in { max-width: none; padding: 0; } .plan .part { margin-top: 24px; padding-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="in">
+      <a class="home" href="/">Murchison Consulting Group</a>
+      <h1>The Résumé Audit</h1>
+      <p>Your résumé was written to help you find another job. Let’s use it to help you build your own business.</p>
+      <p class="fork">Have a business? <a href="/audit">Take the Funnel Audit</a>. Know it’s time? You are in the right place.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="in">
+      <ol class="steps" id="steps" aria-label="Steps"><li>Your résumé</li><li>What you can do</li><li>Your real life</li><li>Your opportunities</li></ol>
+      <noscript>This tool needs JavaScript. Turn it on and refresh the page.</noscript>
+      <div id="app"></div>
+    </div>
+  </main>
+
+  <footer class="end"><div class="in">Murchison Consulting Group, LLC. <a href="/privacy">Privacy Policy</a></div></footer>
+
+  <script>
+  (() => {
+    const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6"; // same Activation Call as the Funnel Audit
+    const KEY = "mcg-resume-audit";
+    const app = document.getElementById("app");
+    const blank = () => ({ step: 1, lines: [], questions: [], at: 0, intake: {}, lead: {}, found: null, chosen: 0, plans: {} });
+    let S = blank();
+    try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { /* start fresh */ }
+    // The résumé file itself is never saved here, only the lines and answers.
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode */ } };
+
+    /* ---------- Page helpers. Everything goes in as text, never as HTML ---------- */
+    function h(tag, props, ...kids) {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(props || {})) {
+        if (v == null || v === false) continue;
+        if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+        else if (k in el && typeof v !== "string") el[k] = v;
+        else el.setAttribute(k === "cls" ? "class" : k, v === true ? "" : v);
+      }
+      kids.flat(3).forEach((c) => { if (c != null && c !== false && c !== "") el.append(c); });
+      return el;
+    }
+    const p = (t, cls) => h("p", { cls }, t);
+    const ul = (xs, tag = "ul") => h(tag, {}, xs.map((x) => h("li", {}, x)));
+    const link = (url, t) => (/^https?:\/\//.test(url) ? h("a", { href: url, target: "_blank", rel: "noopener nofollow" }, t || url) : t);
+    const btn = (t, onclick, cls = "btn") => h("button", { type: "button", cls, onclick }, t);
+    const sign = (n) => (n > 0 ? "up " + n + "%" : n < 0 ? "down " + Math.abs(n) + "%" : "flat");
+
+    function show(...kids) {
+      document.querySelectorAll("#steps li").forEach((li, i) => (i === S.step - 1 ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current")));
+      const sec = h("section", {}, ...kids);
+      app.replaceChildren(sec);
+      const t = sec.querySelector("h2");
+      if (t) { t.tabIndex = -1; if (show.ready) { t.focus({ preventScroll: true }); document.getElementById("steps").scrollIntoView({ block: "start" }); } }
+      show.ready = true;
+    }
+    const oops = h("p", { cls: "oops", role: "alert", hidden: true });
+    const fail = (t) => { oops.textContent = t; oops.hidden = !t; if (t) oops.scrollIntoView({ block: "center" }); };
+
+    let clock;
+    function wait(title, notes) {
+      clearInterval(clock);
+      const note = h("p", { role: "status" }, notes[0]);
+      show(h("div", { cls: "wait" }, h("div", { cls: "spin" }), h("h2", {}, title), h("br"), note, p("Keep this page open.", "fine")));
+      let i = 0;
+      clock = setInterval(() => { i = Math.min(i + 1, notes.length - 1); note.textContent = notes[i]; }, 20000);
+    }
+    async function ask(mode, body) {
+      let r;
+      try {
+        r = await fetch("/api/resume-audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, lead: S.lead, website: S.website || "", ...body }) });
+        r = JSON.parse(await r.text());
+      } catch { throw new Error("The connection dropped. Your answers are saved. Try again."); } finally { clearInterval(clock); }
+      if (!r.ok) throw new Error(r.error || "That did not work. Try again.");
+      return r.result;
+    }
+    const startOver = () => btn("Start over and erase my answers", () => {
+      if (!confirm("Erase everything on this device and start over?")) return;
+      S = blank(); try { localStorage.removeItem(KEY); } catch { /* fine */ } render();
+    }, "text");
+
+    /* ---------- Step 1: the résumé ---------- */
+    function stepResume() {
+      let file = null;
+      const name = p("", "file");
+      const box = h("textarea", { id: "paste", rows: "7" });
+      const input = h("input", { type: "file", id: "file", accept: ".pdf,.docx", onchange: () => take(input.files[0]) });
+      function take(f) {
+        fail("");
+        file = null; name.textContent = "";
+        if (!f) return;
+        const type = (f.name.match(/\.(pdf|docx)$/i) || [])[1];
+        if (!type) return fail("Use a PDF or a Word file that ends in .docx. You can also paste the words.");
+        if (f.size > 3 * 1024 * 1024) return fail("That file is over 3 MB. Save a smaller copy, or paste the words instead.");
+        file = { type: type.toLowerCase(), f }; name.textContent = "Ready: " + f.name;
+      }
+      const drop = h("div", { cls: "drop",
+        ondragover: (e) => { e.preventDefault(); drop.classList.add("over"); }, ondragleave: () => drop.classList.remove("over"),
+        ondrop: (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files[0]); } },
+        h("label", { for: "file" }, "Upload your résumé (PDF or Word)"), input, name);
+      async function go() {
+        fail("");
+        if (!file && box.value.trim().length < 80) return fail("Add your résumé first. Upload the file or paste the words.");
+        const pasted = box.value;
+        try {
+          const body = file ? { file: { type: file.type, data: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(file.f); }) } } : { text: pasted };
+          wait("Reading your résumé", ["This takes about a minute.", "Pulling out every line that proves something.", "Almost there. Long career, long résumé."]);
+          const r = await ask("extract", body);
+          S = { ...blank(), step: 2, lines: r.lines.map((l) => ({ ...l, confidence: 0, enjoy: "", skip: false })), questions: r.questions };
+          save(); render();
+        } catch (e) { render(); const again = document.getElementById("paste"); if (again) again.value = pasted; fail(e.message || "That file could not be read. Paste the words instead."); }
+      }
+      show(h("h2", {}, "What do you have in the house?"),
+        p("That is what Elisha asked the widow in 2 Kings 4:2. First she said she had nothing. Then she remembered the oil. Your oil may be sitting in a bullet point.", "lead"),
+        drop, h("div", { cls: "f" }, h("label", { for: "paste" }, "Or paste it here"), box),
+        p("When you press the button, your résumé goes to Claude, an AI service from Anthropic, to be read. We do not keep a copy of the file. Take your address and phone number off first if you like. AI can get things wrong, so check what it says about you.", "fine"),
+        oops, h("div", { cls: "row" }, btn("Read my résumé", go)));
+    }
+
+    /* ---------- Step 2: one line at a time ---------- */
+    const RATE = [[1, "I would need a lot of help"], [2, "I could do it with some guidance"], [3, "I can do it on my own"], [4, "I can do it for another organization"], [5, "I can teach it or lead it"]];
+    const radios = (name, options, now, set, cls = "pick") => h("div", { cls }, options.map(([v, t]) =>
+      h("label", {}, h("input", { type: "radio", name, value: String(v), checked: now === v, onchange: () => { set(v); save(); } }), t)));
+
+    function stepLines() {
+      const total = S.lines.length, i = Math.min(S.at, total - 1), l = S.lines[i];
+      const good = () => S.lines.filter((x) => !x.skip && x.confidence >= 3).length;
+      const move = (to) => { fail(""); S.at = to; save(); render(); };
+      const done = () => {
+        if (good() < 3) return fail("I need at least three lines you can do on your own. Rate a few more as 3 or higher.");
+        fail(""); S.step = 3; save(); render();
+      };
+      const next = () => {
+        if (!l.confidence) return fail("Pick one of the five, or skip this line.");
+        l.skip = false; if (i + 1 < total) move(i + 1); else done();
+      };
+      const result = h("textarea", { id: "result", rows: "3", oninput: () => { l.result = result.value; save(); } }); result.value = l.result;
+      show(h("h2", {}, "How sure are you?"),
+        p("Rate what you can do today, even if you have not done it in a while.", "lead"),
+        p(`Line ${i + 1} of ${total}`, "fine"), h("div", { cls: "bar" }, h("i", { style: `width:${Math.round((i + 1) / total * 100)}%` })),
+        h("div", { cls: "line" }, h("blockquote", {}, l.original), p([l.job, "Skill: " + l.skill].filter(Boolean).join(". "))),
+        h("fieldset", {}, h("legend", {}, "Could you do this for somebody else?"), radios("conf", RATE.map(([v, t]) => [v, v + ". " + t]), l.confidence, (v) => { l.confidence = v; }, "pick stack")),
+        h("div", { cls: "f" }, h("label", { for: "result" }, l.ask && !l.result ? l.ask : "What changed because of your work?"), p("A number is great. A true sentence is fine. Leave it blank if you are not sure.", "help"), result),
+        h("fieldset", {}, h("legend", {}, "Would you enjoy doing it again?"), radios("joy", [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No, thank you"]], l.enjoy, (v) => { l.enjoy = v; })),
+        oops,
+        h("div", { cls: "row" }, btn(i + 1 < total ? "Next line" : "Finish", next), i > 0 && btn("Back", () => move(i - 1), "btn quiet"),
+          btn("Skip this line", () => { l.skip = true; l.confidence = 0; if (i + 1 < total) move(i + 1); else done(); }, "text")),
+        good() >= 5 && i + 1 < total && h("p", { cls: "row" }, btn("That is enough. Move on with what I rated.", done, "text")),
+        startOver());
+    }
+
+    /* ---------- Step 3: real life ---------- */
+    function stepLife() {
+      const k = S.intake, L = S.lead;
+      const set = (o, key) => (e) => { o[key] = e.target.value; save(); };
+      const field = (id, label, help, o, key, props = {}) => {
+        const el = h(props.area ? "textarea" : "input", { id, type: props.area ? null : props.type || "text", oninput: set(o, key), autocomplete: props.auto, inputmode: props.mode, min: props.min });
+        el.value = o[key] || "";
+        return h("div", { cls: "f" }, h("label", { for: id }, label), help && p(help, "help"), el);
+      };
+      const one = (key, label, opts) => h("fieldset", {}, h("legend", {}, label), radios(key, opts.map((x) => [x, x]), k[key], (v) => { k[key] = v; }));
+      const many = (key, label, opts) => h("fieldset", {}, h("legend", {}, label), h("div", { cls: "pick" }, opts.map((x) => h("label", {}, h("input", { type: "checkbox", checked: (k[key] || []).includes(x), onchange: (e) => { k[key] = (k[key] || []).filter((y) => y !== x).concat(e.target.checked ? x : []); save(); } }), x))));
+      k.answers = S.questions.map((q, i) => ({ q, a: ((k.answers || [])[i] || {}).a || "" }));
+      const heard = h("select", { id: "heard", onchange: set(L, "heard") }, ["", "Coach Jenn's Monday class, live on TikTok", "Another TikTok live", "A video or post", "Somebody referred me", "An email", "An event or a card", "Google or the website", "Somewhere else"].map((x) => h("option", { value: x }, x || "Select one...")));
+      heard.value = L.heard || "";
+      const trap = h("input", { type: "text", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", name: "website", oninput: (e) => { S.website = e.target.value; } });
+      function go() {
+        if (!k.city || !k.state) return fail("Add your city and state. That is how we find places near you.");
+        if (!k.hours) return fail("Pick how many hours a week you really have.");
+        if (!k.money) return fail("Pick what you can spend to start.");
+        if (!(L.name || "").trim()) return fail("Add your first name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((L.email || "").trim())) return fail("Add a working email.");
+        fail(""); S.found = null; S.plans = {}; S.chosen = 0; save(); find();
+      }
+      show(h("h2", {}, "Now tell me about your real life"),
+        p("The best idea in the world does not help if it needs forty hours and you have four. City, hours, and money are required. Answer what you can on the rest.", "lead"),
+        h("div", { cls: "two" }, field("city", "City", "", k, "city", { auto: "address-level2" }), field("state", "State", "", k, "state", { auto: "address-level1" })),
+        one("hours", "Hours a week you can give this", ["Under 3", "3 to 5", "6 to 10", "11 to 20", "More than 20"]),
+        one("money", "Money you can spend to start", ["Under $100", "$100 to $500", "$500 to $2,000", "More than $2,000"]),
+        field("goal", "What you want it to bring in each month", "In dollars. This is your goal, not a promise.", k, "goal", { type: "number", mode: "numeric", min: "0" }),
+        one("working", "Are you working now?", ["Yes, full time", "Yes, part time", "Not right now", "Retired"]),
+        many("buyers", "Who would you like to help?", ["Companies", "Schools or government", "Nonprofits or churches", "Small business owners", "Families or individuals", "Not sure"]),
+        many("style", "How do you like to work?", ["One on one", "Teaching a group", "Doing it for them", "Writing or making things", "Fixing systems", "Speaking"]),
+        field("paid", "What do people already ask you for? Has anybody paid you for it?", "Outside of a job. The thing your cousin keeps calling about counts.", k, "paid", { area: true }),
+        field("know", "Who do you know that has this kind of problem, or could introduce you?", "Use roles, not names. Example: two principals, a clinic manager, my old boss.", k, "know", { area: true }),
+        field("online", "Where are you already online?", "Pages, groups, email lists, or nowhere yet.", k, "online"),
+        field("limits", "Anything you will not do?", "Example: no videos, no nights, or a rule at your job about outside work.", k, "limits"),
+        k.answers.map((a, i) => field("q" + i, a.q, i ? "" : "This one came from your résumé.", a, "a", { area: true })),
+        h("div", { cls: "two" }, field("name", "First name", "", L, "name", { auto: "given-name" }), field("email", "Email", "", L, "email", { type: "email", auto: "email" })),
+        h("div", { cls: "f" }, h("label", { for: "heard" }, "How did you hear about the Résumé Audit?"), heard),
+        h("div", { cls: "f pick" }, h("label", {}, h("input", { type: "checkbox", checked: !!L.training, onchange: (e) => { L.training = e.target.checked; save(); } }), "Sign me up for the free training too. Every Monday at 5 PM Central, live on TikTok.")),
+        h("div", { cls: "trap" }, trap),
+        p("We keep your name, your email, and your answers about city, hours, money, goal, and work, along with the names of the ideas you get. We do not keep your résumé. Unsubscribe anytime.", "fine"),
+        oops, h("div", { cls: "row" }, btn("Show me my opportunities", go), btn("Back to my lines", () => { fail(""); S.step = 2; save(); render(); }, "btn quiet")), startOver());
+    }
+    // Skipped lines are left out, so the line numbers the server sees are its own.
+    const used = () => S.lines.filter((l) => !l.skip && l.confidence).map(({ original, job, skill, result, confidence, enjoy }) => ({ original, job, skill, result, confidence, enjoy }));
+
+    async function find() {
+      S.step = 4;
+      wait("Looking for the business in your résumé", ["Matching what you have done to what employers say they need.", "Reading the jobs report so you do not have to. It is 345 pages.", "Checking each idea against your hours and your money.", "Still working. This step can take two minutes."]);
+      try {
+        S.found = await ask("recommend", { lines: used(), intake: S.intake, retry: !!S.retry });
+        S.retry = false; save();
+        await check();
+      } catch (e) { S.step = 3; S.retry = true; save(); render(); fail(e.message); }
+    }
+    async function check() {
+      wait("Checking who already pays for this", ["Searching the web for posted prices, contracts, and paid roles.", "A good idea is nice. A buyer is better.", "Still searching. This step can take two minutes."]);
+      try {
+        const r = await ask("demand", { opportunities: S.found.opportunities, intake: S.intake });
+        r.checked.forEach((c) => Object.assign(S.found.opportunities.find((o) => o.id === c.id) || {}, { links: c.links, points: c.points, total: c.total }));
+        S.found.checked = true;
+      } catch { S.found.checked = false; }
+      const sum = (o) => Object.values(o.points).reduce((a, b) => a + b, 0);
+      S.found.opportunities.sort((a, b) => sum(b) - sum(a));
+      save(); render();
+    }
+
+    /* ---------- Step 4: the opportunities ---------- */
+    const PARTS = [["proof", "Results you can show", 25], ["demand", "Proof that people pay", 25], ["report", "Fits what employers say they need", 20], ["access", "How close you are to buyers", 15], ["fit", "You are sure of it and enjoy it", 10], ["ease", "How easy it is to start", 5]];
+    const KIND = { price: "Posted price", contract: "Contract", hiring: "Paid role" };
+    function card(o, i) {
+      const rep = S.found.report, sum = Object.values(o.points).reduce((a, b) => a + b, 0);
+      return h("article", { cls: "opp" },
+        h("header", {}, h("div", { cls: "num" }, String(sum), h("small", {}, S.found.checked ? "of 100" : "of 75")), h("div", {}, h("h3", {}, `${i + 1}. ${o.title}`), p(o.one_line))),
+        h("div", { cls: "body" },
+          h("h4", {}, "The problem"), p(o.problem), h("h4", {}, "How you solve it"), p(o.how), h("h4", {}, "Who pays"), p(o.buyer),
+          h("h4", {}, "Your proof"), ul(o.proof.map((x) => [`“${x.original}”`, x.job && h("span", { cls: "src" }, " " + x.job), x.result && !x.original.includes(x.result) && h("span", {}, " Result: " + x.result)])),
+          h("h4", {}, "What the report says"),
+          (o.roles.length || o.facts.length) ? ul([...o.roles.map((r) => [`${r.name}: jobs expected to be ${sign(r.change)} by 2032. The average is ${sign(rep.rolesAverage)}.`, h("span", { cls: "src" }, ` (p. ${rep.rolesPage})`)]), ...o.facts.map((f) => [f.text, h("span", { cls: "src" }, ` (p. ${f.page})`)])]) : p("Nothing in the report lines up with this one."),
+          h("h4", {}, "What the report does not prove"), p(o.report_gap),
+          h("h4", {}, "Proof that people pay"),
+          !S.found.checked ? p("The live search did not finish, so this is not checked yet.") : o.links.length ? ul(o.links.map((l) => [`${KIND[l.kind]}. ${l.shows} `, link(l.url, l.title || l.url)])) : p("The search did not find any. That does not mean nobody pays. It means you ask five buyers before you build anything."),
+          h("h4", {}, "Your first offer"), p(o.first_offer), h("h4", {}, "What comes next"), p(o.next_offer), h("h4", {}, "Watch out for this"), p(o.watch_out),
+          h("details", {}, h("summary", {}, "How this got its score"), h("table", {}, h("tbody", {}, PARTS.map(([key, t, max]) => h("tr", {}, h("td", {}, t), h("td", {}, o.points[key] == null ? "not checked" : `${o.points[key]} of ${max}`)))))),
+          h("div", { cls: "row" }, btn(S.plans[o.id] ? "Open my plan" : "Build my plan for this one", () => choose(o.id)))));
+    }
+    function stepFound() {
+      const F = S.found, n = ["", "one", "two", "three", "four", "five"][F.opportunities.length];
+      show(h("h2", {}, `${S.lead.name}, you have ${n} places to start`),
+        p(`Ranked by what you can prove, who pays for it, and what employers say they need. Read them all, then pick one. Just one.`, "lead"),
+        !F.checked && h("div", { cls: "oops" }, p("The live search for paying buyers did not finish, so these are scored without it."), btn("Run the search again", check, "text")),
+        h("br"), F.opportunities.map(card), oops,
+        h("div", { cls: "more" },
+          F.fading.length > 0 && [h("h2", {}, "Skills that need a partner"), p("The report expects fewer of these jobs. The skill still counts when you pair it with one that is growing."), h("br"), ul(F.fading.map((f) => [`${f.skill}. ${f.role}: jobs expected to be ${sign(f.change)} by 2032 (p. ${F.report.rolesPage}). Pair it with this: ${f.pair_with}`]))],
+          F.passed_over.length > 0 && [h("h2", {}, "What I passed over"), ul(F.passed_over.map((x) => [h("strong", {}, x.idea + ". "), x.why]))],
+          h("h2", {}, "Where this comes from"),
+          p(`${F.report.source}. ${F.report.scope} So it tells you which skills are wanted. It does not tell you a small business or a family will buy. That is why we search for buyers too. Job growth numbers: ${F.report.rolesNote}`, "src"),
+          h("br"), p("AI wrote these ideas from your answers and it can be wrong. Nobody can promise you income, and we do not.", "src")),
+        callBox(), h("div", { cls: "row" }, btn("Change my answers", () => { S.step = 3; save(); render(); }, "btn quiet"), startOver()));
+    }
+
+    /* ---------- The plan ---------- */
+    async function choose(id) {
+      fail("");
+      const o = S.found.opportunities.find((x) => x.id === id);
+      if (!S.plans[id]) {
+        try {
+          wait("Finding where your buyers gather", ["Searching for real places, online and near you.", "Groups, chapters, and events where the person who pays shows up.", "Still searching. This step can take two minutes."]);
+          const body = { opportunity: o, intake: S.intake };
+          let places = null;
+          try { places = (await ask("places", body)).places; } catch { /* the plan still works without them */ }
+          wait("Writing your plan", ["What to post, what to say, and who to say it to.", "Writing it two ways: online and face to face.", "Putting it in order, week by week.", "Almost done. Good plans take a minute. Or three."]);
+          const plan = await ask("plan", { ...body, lines: used(), places: places || [] });
+          S.plans[id] = { ...plan, places };
+        } catch (e) { render(); return fail(e.message); }
+      }
+      S.chosen = id; save(); render();
+    }
+    const say = (t) => h("div", { cls: "say" }, t);
+    const dl = (rows) => h("dl", {}, rows.filter(([, v]) => v && v.length).map(([t, v]) => [h("dt", {}, t), h("dd", {}, Array.isArray(v) ? ul(v) : v)]));
+    const part = (title, ...kids) => h("div", { cls: "part" }, h("h3", {}, title), ...kids);
+
+    function stepPlan() {
+      const o = S.found.opportunities.find((x) => x.id === S.chosen), P = S.plans[S.chosen];
+      const stages = (xs) => xs.map((s, i) => h("div", { cls: "stage" }, h("h4", {}, `${i + 1}. ${s.stage}`), p(s.they, "src"), dl([["Do this", s.you], ["Go here", s.where]]), h("dt", {}, "Say this"), say(s.say), dl([["Ask for this", s.ask], ["Use this tool", s.tool], ["Count this", s.count]])));
+      const spots = (side) => {
+        const xs = (P.places || []).filter((x) => x.side === side);
+        return xs.length ? ul(xs.map((x) => [h("strong", {}, x.name), ". " + x.who + " " + x.how + " ", link(x.url, "Open the page")])) : p(P.places ? "The search did not find one I could back up with a link. Your steps below give you the words to search for." : "The live search did not finish. Your steps below give you the words to search for.");
+      };
+      const side = { online: h("div", { cls: "side" }, h("h4", {}, "Online"), stages(P.online)), in_person: h("div", { cls: "side", hidden: true }, h("h4", {}, "Face to face"), stages(P.in_person)) };
+      const tab = (key, t) => h("button", { type: "button", "aria-pressed": String(key === "online"), onclick: (e) => { for (const s in side) side[s].hidden = s !== key; [...e.target.parentNode.children].forEach((b) => b.setAttribute("aria-pressed", String(b === e.target))); } }, t);
+
+      const goal = Number(S.intake.goal) || 0, math = p("", "");
+      const price = h("input", { type: "number", id: "price", min: "0", inputmode: "decimal", oninput: () => { P.price = price.value; save(); sum(); } });
+      price.value = P.price || "";
+      function sum() {
+        const n = Number(price.value);
+        math.textContent = !(n > 0) ? "" : goal ? `At $${n.toLocaleString("en-US")}, your goal of $${goal.toLocaleString("en-US")} a month takes ${Math.ceil(goal / n).toLocaleString("en-US")} ${Math.ceil(goal / n) === 1 ? "sale" : "sales"} a month, before costs and taxes. Does that fit in your hours (${S.intake.hours} a week)? If not, the price or the offer has to change.` : "Add a monthly goal in your answers and I will do this math.";
+      }
+      sum();
+
+      const note = h("span", { role: "status", cls: "fine" });
+      const plan = h("div", { cls: "plan" },
+        h("h2", {}, o.title), p(o.one_line, "lead"),
+        part("1. Proof", p("What you have already done. Use these lines when somebody asks, “Why you?”"), h("br"), ul(o.proof.map((x) => [`“${x.original}”`, x.result && !x.original.includes(x.result) && " Result: " + x.result]))),
+        part("2. Problem", p(o.problem), dl([["The most painful piece", P.entry.pain]])),
+        part("3. People", dl([["Who uses your help", P.people.end_user], ["What kind of organization", P.people.organization], ["Who says yes", P.people.decision_maker], ["Who holds the money", P.people.budget_holder], ["Who can refer you", P.people.referral_partners], ["What happens right before they look for help", P.people.triggers]])),
+        part("4. Positioning", say(P.position.statement), p(P.position.angle), h("h4", {}, "Be known for talking about"), ul(P.position.topics), h("h4", {}, "Where to hang out online"), spots("online"), h("h4", {}, "Where to show up in person"), spots("in_person"), p("Check the page before you go. Dates and rules change.", "src")),
+        part("5. Point of Entry", h("h4", {}, P.entry.offer), ul(P.entry.includes), dl([["How long it takes", P.entry.time], ["How to price it", P.entry.pricing], ["What to offer next", P.entry.next_offer], ["When to bring it up", P.entry.when_to_offer]]),
+          h("div", { cls: "math" }, h("label", { for: "price" }, "Try a price and see the math"), price, math)),
+        part("6. Pipeline", p("How a stranger becomes a customer who sends you more. Do one side well before you do both."), h("div", { cls: "tabs" }, tab("online", "Online"), tab("in_person", "Face to face")), side.online, side.in_person),
+        part("What to say in person", h("h4", {}, "Your introduction"), say(P.talk.intro), h("h4", {}, "Ask these"), ul(P.talk.questions, "ol"), h("h4", {}, "Send this the next day"), say(P.talk.follow_up)),
+        part("Seven posts, ready to paste", P.posts.map((x, i) => h("div", { cls: "stage" }, h("h4", {}, `Post ${i + 1}`), p(x.where, "src"), say([x.hook, x.say, x.ask].join("\n\n"))))),
+        part("Free classes you can teach", P.webinars.map((w) => h("div", { cls: "stage" }, h("h4", {}, w.title), dl([["Teach this", w.teach], ["They leave with", w.take_home], ["Ask for this", w.ask]])))),
+        part("Your week", P.week.map((d) => [h("h4", {}, d.day), ul([["Online: ", d.online], ["In person: ", d.in_person]])])),
+        part("Your first 30 days", P.month.map((m, i) => [h("h4", {}, `Week ${i + 1}. ${m.focus}`), ul(m.steps), p("Done when: " + m.done_when)])),
+        P.before_start.length > 0 && part("Settle this first", ul(P.before_start)),
+        h("br"), p("AI wrote this plan from your answers and a live search. Read the scripts out loud and make them sound like you. If a line is not true, take it out. Nobody can promise you income, and we do not.", "src"));
+      const copy = async () => {
+        const hid = [...plan.querySelectorAll(".side[hidden]")]; hid.forEach((x) => (x.hidden = false));
+        const words = plan.innerText; hid.forEach((x) => (x.hidden = true));
+        try { await navigator.clipboard.writeText(words); note.textContent = "Copied. Paste it into a document."; } catch { note.textContent = "Your browser did not allow that. Use Save as PDF."; }
+      };
+      show(h("div", { cls: "row keep", style: "margin:0 0 30px" }, btn("Back to my opportunities", () => { S.chosen = 0; save(); render(); }, "btn quiet"), btn("Copy my plan", copy, "btn quiet"), btn("Save as PDF", () => print(), "btn quiet"), note), plan, callBox(), h("div", { cls: "row" }, startOver()));
+    }
+
+    const callBox = () => h("div", { cls: "call" }, h("h2", {}, "Want to talk it through first?"),
+      p("Your RISEhigHER Activation Call is 45 minutes, one on one with me. Bring your results. We settle which one you start with and you leave with your next steps."),
+      h("a", { cls: "btn", href: CALL_URL, target: "_blank", rel: "noopener" }, "Book my Activation Call"), p("$147, and it includes one month in the RISEhigHER Network.", "terms"));
+
+    function render() {
+      if (S.step === 4 && !S.found) S.step = 3;
+      if (S.step > 1 && !S.lines.length) S.step = 1;
+      if (S.step === 1) stepResume();
+      else if (S.step === 2) stepLines();
+      else if (S.step === 3) stepLife();
+      else if (S.chosen && S.plans[S.chosen]) stepPlan();
+      else stepFound();
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -201,6 +201,41 @@ uses the browser's print dialog, so it needs no server.
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
 
+## Résumé Audit (public)
+
+Lives at `/resume-audit` (short link `/resume`), next to the Funnel Audit. It is for
+people with no business yet: résumé in, 3 to 5 ranked business ideas out, then a
+full plan (Proof, Problem, People, Positioning, Point of Entry, Pipeline) for the
+one they choose.
+
+| File | Purpose |
+|------|---------|
+| `resume-audit.html` | The page |
+| `api/resume-audit.js` | The coaching rules, the score, the live search, and the Claude calls |
+| `api/_lib/jobs-report-2027.json` | The facts from the World Economic Forum Future of Jobs Report 2027, each with its page number |
+| `scripts/check-resume-audit.mjs` | Run `node scripts/check-resume-audit.mjs` before publishing. It uses a pretend Claude, so it costs nothing |
+
+Claude can only pick facts from the facts file, and a link shows only if the live
+search returned it. The score is arithmetic in `basePoints` and `demandPoints`:
+results 25, proof that people pay 25, the report 20, access to buyers 15,
+confidence and interest 10, ease 5.
+
+One full run is five requests to Claude, two of them with live web search, billed
+to the account behind `ANTHROPIC_API_KEY`. This page is public, so set a monthly
+spending limit in the Claude Console. Nothing in the code can replace that.
+
+**Vercel environment variables**
+
+| Variable | |
+|------|---------|
+| `RESUME_AUDIT_WEBHOOK_URL` | GoHighLevel Inbound Webhook. Without it the tool works but **leads are not saved** |
+| `RESUME_AUDIT_HOURLY_LIMIT` | Optional. Requests per address per hour, default 30 (six full runs). Raise it before a class on shared wifi |
+| `RESUME_AUDIT_MODEL`, `RESUME_AUDIT_EFFORT` | Optional. Default `claude-opus-5-5` and `medium` |
+
+The webhook receives `first_name`, `email`, `source`, `tags`, `heard_from`,
+`wants_training`, `city`, `state`, `hours`, `startup_money`, `revenue_goal`,
+`working_now`, and `opportunities`. It never receives the résumé.
+
 ## Speaker Opportunity Board (member tool)
 
 Lives at `/members/speaking` (short link `/speaking`), behind the member code.

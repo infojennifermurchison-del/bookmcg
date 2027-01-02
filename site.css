@@ -317,3 +317,11 @@
 .trn .svc-book .btn-book { margin-top: 0; }
 .trn .thub .tcta { text-align: center; margin: 0 0 34px; }
 .trn .thub .tcta .btn-hero { margin-top: 0; }
+
+/* The two way call to action: Funnel Audit or Résumé Audit */
+.fork { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 720px; margin: 32px auto 0; text-align: center; }
+.fork .fork-q { font-family: "Poppins", "Segoe UI", sans-serif; font-size: 21px; font-weight: 700; color: #0D3B66; margin: 0 0 12px; }
+.fork .btn-hero, .fork .btn-book { display: flex; margin: 0; }
+.fork .fork-n { font-size: 16px; line-height: 1.45; margin: 12px 0 0; text-wrap: balance; }
+.svc-book .fork-q, .home-book .fork-q { color: #fff; }
+@media (max-width: 600px) { .fork { grid-template-columns: 1fr; gap: 30px; } }
