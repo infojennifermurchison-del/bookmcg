@@ -470,6 +470,13 @@ same password do not clash, because each signs in with their own email.
 | `api/_dashboard/Code.gs`, `appsscript.json` | The Apps Script that reads and writes the sheets |
 | `scripts/check-dashboard.mjs` | Run `node scripts/check-dashboard.mjs` before publishing a change. Add `--serve` to try it on your computer |
 
+**Leadership clients** lead others and do not run a business, so they get one small screen:
+classrooms visited, three percentages against the month before, the next teacher training and
+three promises. They answer five questions before each meeting at `/dashboard#update`, which
+opens the form. The coach picks Leadership when adding the client. What makes it a leadership
+dashboard is the `Classroom walks` tab in that client's sheet. Training dates and meeting
+dates are typed into the sheet.
+
 **Vercel environment variables**
 
 | Name | Value |

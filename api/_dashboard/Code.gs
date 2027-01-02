@@ -23,7 +23,12 @@ const TABS = {
   expense: { tab: 'Expenses', cols: [['what', 'What', 't'], ['amount', 'Amount', 'n'], ['date', 'Date', 'd'], ['cat', 'Kind', 't']] },
   todo: { tab: 'Promises', cols: [['text', 'What they agreed to do', 't'], ['met', 'Meeting date', 'd'], ['due', 'Due', 'd'], ['doing', 'What they did about it', 't'], ['done', 'Done', 'b'], ['doneOn', 'Done on', 'd']] },
   check: { tab: 'Checks', cols: [['date', 'Date', 'd'], ['did', 'Times they did the work', 'n'], ['heard', 'Heard the offer', 'n'], ['came', 'Showed up', 'n'], ['choice', 'Now what', 't'], ['note', 'What they learned', 't']] },
+  // Leadership clients only, people who lead others and do not run a business
+  walk: { tab: 'Classroom walks', cols: [['date', 'Date sent', 'd'], ['meet', 'For the meeting on', 'd'], ['walked', 'Science classrooms visited', 'n'], ['claim', 'Students made a claim', 'n'], ['evid', 'Students supported it with evidence', 'n'], ['model', 'Students created a model', 'n'], ['act', 'One thing they will do with teachers', 't']] },
+  training: { tab: 'Teacher trainings', cols: [['date', 'Date', 'd'], ['change', 'What they want to see in classrooms after it', 't']] },
+  meet: { tab: 'Meetings', cols: [['date', 'Meeting date', 'd']] },
 };
+const BUSINESS = ['person', 'expense', 'todo', 'check'], LEADER = ['walk', 'todo', 'training', 'meet'];
 const PLAN_TAB = 'Plan';
 const WANTS = 8;
 
@@ -123,7 +128,7 @@ function handle_(b) {
   if (b.action === 'list') return { clients: rows.filter((r) => r[L.id]).map((r) => ({ id: String(r[L.id]), name: String(r[L.name]), biz: String(r[L.biz]), active: active(r), own: !!r[L.pass], until: time_(r[L.until]) || null })) };
   if (b.action === 'add') {
     const doc = SpreadsheetApp.create('Dashboard: ' + String(b.name));
-    build_(doc);
+    build_(doc, !!b.leader);
     sh.getRange(last + 1, 1, 1, LIST_HEADERS.length).setValues([[txt_(b.name), txt_(b.biz), 'Active', doc.getUrl(), '', txt_(b.client), txt_(doc.getId()), txt_(b.code), until_(), '', '', '', '']]);
     return { client: b.client };
   }
@@ -148,7 +153,8 @@ function handle_(b) {
   if (b.action === 'status') { sh.getRange(i + 2, L.status + 1).setValue(b.active ? 'Active' : 'Closed'); return {}; }
 
   const doc = SpreadsheetApp.openById(String(row[L.sheet]));
-  if (b.action === 'load') return { client: { id: String(row[L.id]), name: String(row[L.name]), biz: String(row[L.biz]), plan: readPlan_(doc) }, entries: readAll_(doc) };
+  if (b.action === 'load') return { client: { id: String(row[L.id]), name: String(row[L.name]), biz: String(row[L.biz]), leader: leader_(doc), plan: readPlan_(doc) }, entries: readAll_(doc) };
+  if (b.action === 'plan' && leader_(doc)) fail_('This dashboard has no plan page.');
   if (b.action === 'plan') writePlan_(doc, b.plan || {});
   else if (b.action === 'save') saveEntry_(doc, b.entry);
   else if (b.action === 'remove') removeEntry_(doc, b.id);
@@ -159,11 +165,20 @@ function handle_(b) {
 
 /* ---------------- One client's sheet ---------------- */
 
-function build_(doc) {
+// A leadership client's sheet is the one with a tab for classroom walks. Each kind of sheet only ever gets its own tabs.
+function leader_(doc) { return !!doc.getSheetByName(TABS.walk.tab); }
+function kinds_(doc) { return leader_(doc) ? LEADER : BUSINESS; }
+
+function build_(doc, leader) {
   const first = doc.getSheets()[0];
+  if (leader) {
+    LEADER.forEach((k) => tab_(doc, k));
+    doc.deleteSheet(first);
+    return;
+  }
   first.setName(PLAN_TAB);
   writePlan_(doc, {});
-  Object.keys(TABS).forEach((k) => tab_(doc, k));
+  BUSINESS.forEach((k) => tab_(doc, k));
 }
 
 function tab_(doc, kind) {
@@ -200,7 +215,7 @@ function value_(v, type, tz) {
 
 function readAll_(doc) {
   const tz = doc.getSpreadsheetTimeZone(), all = [];
-  Object.keys(TABS).forEach((kind) => {
+  kinds_(doc).forEach((kind) => {
     const sh = tab_(doc, kind), cols = TABS[kind].cols, n = sh.getLastRow() - 1;
     if (n < 1) return;
     sh.getRange(2, 1, n, cols.length + 1).getValues().forEach((r, i) => {
@@ -224,14 +239,14 @@ function findRow_(sh, width, id) {
 
 function saveEntry_(doc, e) {
   const t = TABS[e && e.kind];
-  if (!t || !e.id) fail_('Unknown entry.');
+  if (!t || !e.id || kinds_(doc).indexOf(e.kind) < 0) fail_('Unknown entry.');
   const sh = tab_(doc, e.kind), tz = doc.getSpreadsheetTimeZone(), w = t.cols.length + 1;
   const at = findRow_(sh, w, e.id);
   sh.getRange(at > 0 ? at : Math.max(1, sh.getLastRow()) + 1, 1, 1, w).setValues([t.cols.map((c) => cell_(e[c[0]], c[2], tz)).concat([txt_(e.id)])]);
 }
 
 function removeEntry_(doc, id) {
-  Object.keys(TABS).forEach((k) => {
+  kinds_(doc).forEach((k) => {
     const sh = tab_(doc, k), at = findRow_(sh, TABS[k].cols.length + 1, id);
     if (at > 0) sh.getRange(at, 1, 1, TABS[k].cols.length + 1).clearContent();
   });

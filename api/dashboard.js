@@ -8,7 +8,7 @@
 //   everyone: signin {code} or {email, password}, signout, load
 //   holding a temporary code: password {email, password}, which is all it opens
 //   signed in: save {entry}, remove {id}, plan {plan}
-//   coach only: list, add {name, biz}, code {client}, status {client, active},
+//   coach only: list, add {name, biz, leader}, code {client}, status {client, active},
 //               and load, save, remove, plan with a client id
 
 import crypto from "node:crypto";
@@ -77,6 +77,7 @@ const SHAPE = {
   person: { name: T(120), type: T(40), source: T(60), first: D, offered: D, bought: D, item: T(120), qty: N, amount: N, repeat: B, closed: B, note: T(1500) },
   expense: { what: T(160), amount: N, date: D, cat: T(40) },
   todo: { text: T(400), met: D, due: D, doing: T(1500), done: B, doneOn: D },
+  walk: { date: D, meet: D, walked: N, claim: N, evid: N, model: N, act: T(400) }, // leadership clients
   check: { date: D, did: N, heard: N, came: N, choice: T(60), note: T(1500) },
 };
 const pick = (shape, o) => Object.fromEntries(Object.entries(shape).map(([k, f]) => [k, f(o?.[k])]));
@@ -166,7 +167,7 @@ export default async function handler(req, res) {
     if (b.action === "add") {
       const name = T(120)(b.name), code = makeCode(), client = crypto.randomBytes(9).toString("hex");
       if (!name) return no(400, "Please add a name.");
-      await sheet({ action: "add", client, name, biz: T(160)(b.biz) || "", code: codeKey(code) });
+      await sheet({ action: "add", client, name, biz: T(160)(b.biz) || "", leader: b.leader === true, code: codeKey(code) });
       return res.status(200).json({ ok: true, client, code });
     }
     if (b.action === "code") { const code = makeCode(); await sheet({ action: "code", ...who, newCode: codeKey(code) }); return res.status(200).json({ ok: true, code }); }
