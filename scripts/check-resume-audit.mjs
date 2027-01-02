@@ -65,7 +65,7 @@ const claude = http.createServer(async (req, res) => {
 await new Promise((ok) => claude.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${claude.address().port}`;
 Object.assign(process.env, { ANTHROPIC_API_KEY: "test", ANTHROPIC_BASE_URL: base, RESUME_AUDIT_WEBHOOK_URL: base + "/lead", RESUME_AUDIT_HOURLY_LIMIT: "200", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1" });
-const { default: handler, docxText, basePoints, demandPoints } = await import("../api/resume-audit.js");
+const { default: handler, docxText, basePoints, demandPoints, rate } = await import("../api/resume-audit.js");
 
 const TYPES = { ".html": "text/html", ".css": "text/css", ".webp": "image/webp", ".js": "text/javascript", ".svg": "image/svg+xml" };
 const root = new URL("../", import.meta.url);
@@ -133,18 +133,22 @@ await check("made up facts, jobs, and lines are dropped", async () => {
   assert.equal(rec.fading.length, 1); assert.ok(rec.fading[0].change < 0);
 });
 await check("no dashes in what Claude writes", () => assert.ok(!/[-–—]/.test(rec.opportunities.map((o) => o.problem + o.how + o.first_offer).join())));
-await check("the lead is sent without the résumé", () => {
-  assert.equal(leads.length, 1); assert.equal(leads[0].email, lead.email); assert.match(leads[0].opportunities, /Idea 1/);
-  assert.ok(leads[0].tags.includes("monday training")); assert.ok(!JSON.stringify(leads[0]).includes("drop-outs"));
-});
 await check("Claude never gets their email", () => assert.ok(!JSON.stringify(calls).includes(lead.email)));
 await check("too few confident lines is explained", async () => assert.match((await post({ mode: "recommend", lines: rated().slice(0, 2), intake, lead })).error, /at least three lines/));
+let ranked;
 await check("only links the search returned are shown, and they count once", async () => {
   const r = await post({ mode: "demand", opportunities: rec.opportunities, intake, lead });
   assert.equal(r.ok, true, r.error);
-  assert.deepEqual(r.result.checked.map((c) => c.links.length), [0, 1, 0]);
-  const c = r.result.checked; assert.equal(c[1].points.demand - c[0].points.demand, 5);
+  const c = Object.fromEntries(r.result.checked.map((x) => [x.id, x]));
+  assert.deepEqual([1, 2, 3].map((id) => c[id].links.length), [0, 1, 0]); assert.equal(c[2].points.demand - c[1].points.demand, 5);
+  assert.equal(r.result.checked[0].id, 2); ranked = r.result.checked;
 });
+await check("the results go to GoHighLevel once, with the full copy", () => {
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].email, lead.email); assert.equal(leads[0].idea, "Idea 2"); assert.equal(leads[0].score, `${ranked[0].rating.total} of 100`); assert.match(leads[0].results, /Score: \d+ of 100/); assert.ok(!/undefined|\[object/.test(leads[0].results));
+});
+const isPdf = (r, name) => { assert.equal(r.ok, true, r.error); const d = Buffer.from(r.result.pdf, "base64"); assert.equal(d.subarray(0, 5).toString(), "%PDF-"); if (process.env.KEEP) fs.writeFileSync(`${process.env.KEEP}/${name}.pdf`, d); };
+await check("the results download as a PDF", async () => isPdf(await post({ mode: "pdf", opportunities: rec.opportunities.map((o) => ({ ...o, ...ranked.find((c) => c.id === o.id) })), lead }), "results"));
 await check("a paused search picks up where it left off", () => { const s = calls.filter((c) => c.tools).at(-1); assert.equal(s.messages.length, 2); assert.equal(s.messages[1].role, "assistant"); });
 let found;
 await check("made up places are dropped and real names keep their hyphen", async () => {
@@ -156,10 +160,23 @@ await check("the plan is complete and in order", async () => {
   assert.equal(r.ok, true, r.error);
   for (const k of ["online", "in_person"]) assert.deepEqual(r.result[k].map((s) => s.stage), ["Awareness", "Interest", "Decision", "Conversion", "Retention"]);
   assert.equal(r.result.week[0].day, "Monday");
+  assert.equal(r.result.funnel.length, 5); for (const f of r.result.funnel) assert.ok(f.question && f.facts.every((x) => x.page));
+  assert.equal(leads.length, 2); assert.equal(leads[1].kind, "plan"); assert.match(leads[1].results, /PIPELINE/); assert.ok(!/undefined|\[object/.test(leads[1].results));
+  isPdf(await post({ mode: "pdf", opportunity: rec.opportunities[0], plan: r.result, places: found, lead }), "plan");
 });
 await check("a cut off answer is an error, not half a plan", async () => {
   breakNext = "max_tokens"; const r = await post({ mode: "extract", text: RESUME });
   assert.equal(r.ok, false); assert.match(r.error, /saved/);
+});
+await check("a failed start tells Jennifer once, and a fixable one does not", async () => {
+  assert.equal(leads.length, 2);
+  for (const retry of [false, true]) { breakNext = "max_tokens"; assert.equal((await post({ mode: "recommend", lines: rated(), intake, lead, retry })).ok, false); }
+  assert.equal(leads.length, 3); assert.equal(leads[2].kind, "stuck");
+});
+await check("the score key reads the same with and without the search", () => {
+  const at = (proof, demand) => rate({ proof, ...(demand != null && { demand }), report: 0, access: 0, fit: 0, ease: 0 }).level;
+  assert.deepEqual([at(70, 0), at(69, 0), at(50, 0), at(49, 0)], ["strong", "test", "test", "early"]);
+  assert.deepEqual([at(53), at(52), at(38), at(37)], ["strong", "test", "test", "early"]);
 });
 await check("the score adds up to 100 at best and stays low with no proof", () => {
   const o = { line_ids: [1], roles: [{ change: 33 }], facts: [1, 2, 3], access: "know_buyers", ease: "now" };

@@ -212,13 +212,16 @@ one they choose.
 |------|---------|
 | `resume-audit.html` | The page |
 | `api/resume-audit.js` | The coaching rules, the score, the live search, and the Claude calls |
+| `api/_lib/pdf.js`, `api/_lib/logo.png` | Draw the PDF people download |
 | `api/_lib/jobs-report-2027.json` | The facts from the World Economic Forum Future of Jobs Report 2027, each with its page number |
 | `scripts/check-resume-audit.mjs` | Run `node scripts/check-resume-audit.mjs` before publishing. It uses a pretend Claude, so it costs nothing |
 
 Claude can only pick facts from the facts file, and a link shows only if the live
 search returned it. The score is arithmetic in `basePoints` and `demandPoints`:
 results 25, proof that people pay 25, the report 20, access to buyers 15,
-confidence and interest 10, ease 5.
+confidence and interest 10, ease 5. The score key is `KEY`: 70 and up is a strong
+start, 50 to 69 is worth testing, under 50 is not yet. Those cutoffs are a judgment
+call, not research. `PS` and `FUNNEL` hold the 6 Ps and the five funnel stages.
 
 One full run is five requests to Claude, two of them with live web search, billed
 to the account behind `ANTHROPIC_API_KEY`. This page is public, so set a monthly
@@ -232,9 +235,14 @@ spending limit in the Claude Console. Nothing in the code can replace that.
 | `RESUME_AUDIT_HOURLY_LIMIT` | Optional. Requests per address per hour, default 30 (six full runs). Raise it before a class on shared wifi |
 | `RESUME_AUDIT_MODEL`, `RESUME_AUDIT_EFFORT` | Optional. Default `claude-opus-5-5` and `medium` |
 
-The webhook receives `first_name`, `email`, `source`, `tags`, `heard_from`,
-`wants_training`, `city`, `state`, `hours`, `startup_money`, `revenue_goal`,
-`working_now`, and `opportunities`. It never receives the résumé.
+The webhook receives `kind` (`results`, `plan`, or `stuck` when the ideas failed),
+`first_name`, `email`, `source`, `heard_from`, `wants_training`, `city`, `state`,
+`hours`, `startup_money`, `revenue_goal`, `working_now`, `idea`, `one_line`, `buyer`,
+`first_offer`, `watch_out`, `proof`, `score`, `score_meaning`, `raise`, `all_ideas`,
+and `results` (everything in the PDF, as text, with the résumé lines that back it up).
+It never receives the résumé file. GoHighLevel has contact fields named "Resume
+Audit ..." for the follow up emails to fill in. The emails are in
+`email-templates/resume-audit-nurture.html`. The GoHighLevel workflow is not built yet.
 
 ## Speaker Opportunity Board (member tool)
 

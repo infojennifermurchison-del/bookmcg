@@ -83,14 +83,51 @@
     .line blockquote { font-size: 21px; line-height: 1.45; color: var(--navy); overflow-wrap: anywhere; }
     .line p { font-size: 16px; color: var(--muted); margin-top: 10px; }
 
-    .opp { border: 1px solid #C9D5E0; border-radius: var(--r); margin: 0 0 30px; overflow: hidden; }
-    .opp > header { background: var(--navy); color: #fff; padding: 24px 28px; display: flex; gap: 22px; align-items: flex-start; }
-    .opp > header h3 { color: #fff; font-size: 24px; margin-bottom: 6px; }
-    .opp .num { flex: none; text-align: center; font-size: 34px; font-weight: 800; line-height: 1; color: var(--lemon); }
-    .opp .num small { display: block; font: 600 14px/1.3 "Source Sans 3", sans-serif; color: #fff; margin-top: 6px; }
-    .opp .body { padding: 26px 28px; }
+    /* The 6 Ps. Each P is the same badge everywhere: here, on the ideas, and in the plan. */
+    .wide { max-width: 1080px; }
+    .b { flex: none; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r); background: var(--navy); color: var(--lemon); font: 800 20px/1 "Poppins", sans-serif; }
+    .ps { background: var(--tint); padding: 52px 0 56px; }
+    .ps h2 { text-align: center; font-size: clamp(28px, 4vw, 36px); } .ps .lead { text-align: center; }
+    .ps ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ps li { margin: 0; background: #fff; border-top: 5px solid var(--teal); border-radius: var(--r); padding: 22px; box-shadow: 0 2px 14px rgba(13,59,102,.08); }
+    .ps li:last-child { border-color: var(--lemon); }
+    .ps h3 { font-size: 20px; margin: 14px 0 4px; } .ps li p { line-height: 1.4; }
+
+    .good { --c: #0E8A8F; --t: #0A757A; } .mid { --c: #D97706; --t: #A85200; } .low { --c: #DC2626; --t: #B91C1C; }
+    .ring { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(closest-side, #fff 78%, transparent 79%), conic-gradient(var(--c) calc(var(--n) * 1%), var(--line) 0); text-align: center; }
+    .ring b { display: block; font: 800 32px/1 "Poppins", sans-serif; color: var(--navy); } .ring small { font-size: 14px; color: var(--muted); }
+    .tag { display: inline-block; background: #fff; color: var(--t); border: 2px solid var(--c); border-radius: 999px; font: 600 15px/1.2 "Poppins", sans-serif; padding: 6px 14px; }
+    .board { display: grid; gap: 10px; margin: 30px 0 46px; }
+    .board a { display: grid; grid-template-columns: 1fr minmax(120px, 30%) 52px 148px; gap: 20px; align-items: center; text-decoration: none; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 15px 20px; box-shadow: 0 2px 10px rgba(13,59,102,.06); }
+    .board a:hover { border-color: var(--teal); }
+    .board strong { font-size: 19px; line-height: 1.3; } .board b { font: 800 26px/1 "Poppins", sans-serif; text-align: right; }
+    .board i, .rows i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(var(--c, var(--teal)), var(--c, var(--teal))) 0 / calc(var(--n) * 1%) no-repeat, var(--line); }
+    .board .tag { text-align: center; }
+
+    .opp { border-radius: 14px; margin: 0 0 54px; overflow: hidden; box-shadow: 0 6px 32px rgba(13,59,102,.16); scroll-margin-top: 20px; }
+    .opp > header { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; padding: 32px 36px; display: flex; gap: 28px; align-items: center; }
+    .opp > header h3 { color: #fff; font-size: clamp(23px, 3vw, 30px); margin: 10px 0 6px; }
+    .opp .body { padding: 34px 36px 38px; }
     .opp h4, .plan h4 { font-size: 18px; margin: 24px 0 6px; }
-    .opp .body > h4:first-child { margin-top: 0; }
+    .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .pp { display: flex; gap: 16px; border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+    .pp > div { min-width: 0; } .pp h4 { margin: 0 0 6px; } .pp h4 small { display: block; font: 400 16px/1.3 "Source Sans 3", sans-serif; color: var(--muted); }
+    .pp p + p { margin-top: 10px; } .pp.next { background: var(--tint); border-style: dashed; }
+    .pp blockquote { border-left: 4px solid var(--teal); padding-left: 14px; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-top: 12px; }
+    .stats > div { background: #EFF8F8; border-radius: var(--r); padding: 18px 20px; line-height: 1.4; }
+    .stats b { display: block; font: 800 34px/1.1 "Poppins", sans-serif; color: #0A757A; margin-bottom: 6px; }
+    .truth { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; }
+
+    .key { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--r); padding: 26px 28px; margin-top: 32px; }
+    .key > h4 { margin: 0; font-size: 21px; }
+    .scale { position: relative; display: grid; grid-template-columns: 50fr 20fr 30fr; gap: 3px; margin: 44px 0 16px; text-align: center; font-size: 16px; line-height: 1.3; }
+    .scale span::before { content: ""; display: block; height: 14px; background: var(--c); opacity: .35; margin-bottom: 8px; } .scale .on { font-weight: 700; } .scale .on::before { opacity: 1; }
+    .scale small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+    .scale em { position: absolute; left: clamp(4%, calc(var(--n) * 1%), 96%); top: -38px; transform: translateX(-50%); font: 800 18px/1 "Poppins", sans-serif; color: var(--navy); }
+    .scale em::after { content: ""; display: block; margin: 5px auto 0; width: 0; border: 7px solid transparent; border-top-color: var(--navy); border-bottom: 0; }
+    .key p { margin-top: 8px; }
+    .rows { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 18px; align-items: center; font-size: 16px; margin-top: 12px; }
     ul, ol { padding-left: 24px; }
     li { margin: 0 0 8px; }
     .src { color: var(--muted); font-size: 16px; }
@@ -102,17 +139,40 @@
     .more { margin: 44px 0 0; }
     .more h2 { font-size: 26px; margin: 40px 0 12px; }
 
-    .plan > h2 { font-size: 34px; }
-    .plan .part { border-top: 7px solid var(--lemon); margin-top: 48px; padding-top: 30px; }
-    .plan .part > h3 { font-size: 28px; margin-bottom: 8px; }
+    .hero { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; border-radius: 14px; padding: 40px; }
+    .hero h2 { color: #fff; font-size: clamp(28px, 4vw, 40px); margin-bottom: 10px; } .hero p { font-size: 20px; max-width: 640px; }
+    .jump { position: sticky; top: 0; z-index: 2; background: #fff; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 14px 0; margin-top: 12px; }
+    .jump a { text-align: center; text-decoration: none; color: var(--navy); background: var(--tint); border-radius: var(--r); padding: 9px 4px; font: 600 15px/1.3 "Poppins", sans-serif; }
+    .jump a:hover { background: #E3F3F3; } .jump b { display: block; color: #0A757A; font-weight: 800; font-size: 18px; }
+    .plan .part { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 40px; scroll-margin-top: 76px; }
+    .phead { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; } .phead .b { width: 64px; height: 64px; font-size: 27px; }
+    .phead h3 { font-size: 30px; } .phead p { color: var(--muted); font-size: 19px; }
+    .plan .part > h3 { font-size: 25px; margin: 0 0 12px; } .plan .part.sub { border: 0; margin-top: 12px; padding-top: 32px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 16px; }
+    .tiles > div { background: var(--tint); border-radius: var(--r); padding: 20px 22px; } .tiles h4 { margin: 0 0 6px; } .tiles h4 ~ h4 { margin-top: 16px; } .tiles ul { margin-top: 4px; }
+    .big { background: var(--navy); color: #fff; font-size: 21px; line-height: 1.5; border-radius: var(--r); padding: 26px 30px; margin-bottom: 18px; }
+
+    /* The funnel. Each band links to its stage. */
+    .funnel { list-style: none; padding: 0; max-width: 820px; margin: 8px auto 20px; }
+    .funnel li { margin: 0 auto 6px; width: calc(100% - var(--i) * 9%); }
+    .funnel a { display: block; text-align: center; text-decoration: none; color: #fff; background: var(--f); padding: 17px 9%; clip-path: polygon(0 0, 100% 0, calc(100% - 4.5%) 100%, 4.5% 100%); font-size: 17px; line-height: 1.3; }
+    .funnel b { display: block; font: 700 21px/1.3 "Poppins", sans-serif; }
+    .s0 { --f: #0D3B66; } .s1 { --f: #1D64A6; } .s2 { --f: #0A757A; } .s3 { --f: #075457; } .s4 { --f: #FFD83D; --on: #0A2F52; } .funnel .s4 a { color: var(--on); }
+    .loop { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+    .step { border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(13,59,102,.13); margin: 0 0 30px; scroll-margin-top: 84px; }
+    .step > header { background: var(--f); color: var(--on, #fff); padding: 20px 28px; } .step > header h4 { color: inherit; font-size: 24px; margin: 0; }
+    .sides { display: grid; grid-template-columns: 1fr 1fr; } .sides > div { padding: 26px 28px; min-width: 0; } .sides > div + div { border-left: 1px solid var(--line); }
+    .sides h5 { font: 700 19px/1.3 "Poppins", sans-serif; color: #0A757A; margin-bottom: 6px; }
+    .step dt { margin-top: 12px; } .step dd { line-height: 1.5; }
+    .step .ask { background: #FFF8D6; border-radius: var(--r); padding: 12px 16px; margin-top: 14px; }
+    .why { background: var(--tint); padding: 16px 28px; font-size: 16px; }
+    .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+    .posts .stage { margin: 0; }
     .plan dl { margin-top: 14px; }
     .plan dt { font-weight: 700; color: var(--navy); margin-top: 14px; }
     .say { background: #EFF8F8; border-left: 4px solid var(--teal); padding: 14px 18px; margin: 10px 0; white-space: pre-line; }
     .stage { border: 1px solid #C9D5E0; border-radius: var(--r); padding: 22px 24px; margin: 18px 0; }
     .stage > h4 { font-size: 21px; margin: 0 0 4px; }
-    .tabs { display: flex; gap: 10px; margin: 20px 0 6px; }
-    .tabs button { flex: 1; font: 600 17px "Poppins", sans-serif; padding: 13px; border: 1px solid var(--navy); border-radius: 4px; background: #fff; color: var(--navy); cursor: pointer; }
-    .tabs button[aria-pressed=true] { background: var(--navy); color: #fff; }
     .math { background: var(--tint); padding: 20px 24px; margin-top: 20px; }
     .math input { max-width: 180px; }
     .call { background: var(--navy); color: #fff; text-align: center; padding: 42px 30px; border-radius: var(--r); margin-top: 52px; }
@@ -124,14 +184,21 @@
     @media (max-width: 600px) {
       .in { padding: 0 20px; } .two { grid-template-columns: 1fr; gap: 0; }
       .two .f { margin-bottom: 20px; }
-      .opp > header { padding: 20px; gap: 16px; } .opp > header h3 { font-size: 21px; } .opp .body, .stage { padding: 20px; }
+      .opp > header { padding: 24px 20px; gap: 18px; flex-direction: column; align-items: flex-start; } .opp .body, .stage { padding: 20px; }
+      .ps ol, .quad, .truth, .sides { grid-template-columns: 1fr; } .ps li { display: grid; grid-template-columns: 46px 1fr; gap: 0 16px; padding: 16px 18px; } .ps .b { grid-row: span 2; } .ps h3 { margin: 0; font-size: 18px; }
+      .board a { grid-template-columns: 1fr auto; gap: 10px 14px; } .board strong { grid-column: 1 / -1; } .board b { order: 1; } .board .tag { order: 2; justify-self: start; } .board i { grid-column: 1 / -1; order: 3; }
+      .pp { padding: 18px; } .pp.next { flex-wrap: wrap; } .pp.next > div { flex-basis: 100%; } .key { padding: 20px; } .hero { padding: 28px 22px; } .big { padding: 20px; font-size: 19px; }
+      .jump { grid-template-columns: repeat(6, 1fr); gap: 5px; } .jump a { font-size: 0; padding: 11px 0; }
+      .funnel li { width: calc(100% - var(--i) * 6%); } .funnel a { padding: 14px 8%; font-size: 16px; } .funnel b { font-size: 18px; }
+      .sides > div { padding: 20px; } .sides > div + div { border-left: 0; border-top: 1px solid var(--line); } .step > header, .why { padding: 16px 20px; }
+     
       .row .btn { width: 100%; } .top p { font-size: 18px; } .top { padding-bottom: 44px; }
     }
     @media print {
       .printed { display: block; } .printed img { height: 110px; width: auto; }
-      .top, .steps, .row, .tabs, .call, .keep, .math input, .math label, footer.end, .noprint { display: none !important; }
-      body { font-size: 11pt; } main { padding: 0; } .stage, .say { break-inside: avoid; } .side[hidden] { display: block !important; }
-      .in { max-width: none; padding: 0; } .plan .part { margin-top: 24px; padding-top: 16px; }
+      .top, .steps, .row, .jump, .ps, .call, .keep, .math input, .math label, footer.end, .noprint { display: none !important; }
+      body { font-size: 11pt; } main { padding: 0; } .stage, .say { break-inside: avoid; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .in { max-width: none; padding: 0; } .in.wide { max-width: none; } .plan .part { margin-top: 24px; padding-top: 16px; }
     }
   </style>
 </head>
@@ -146,8 +213,23 @@
     </div>
   </header>
 
+  <section class="ps" id="ps">
+    <div class="in wide">
+      <h2>From résumé to revenue</h2>
+      <p class="lead">This is the RISEhigHER 6P Framework. You walk in with a résumé and walk out with all six.</p>
+      <ol>
+        <li><span class="b">P1</span><h3>Proof</h3><p>What have I proven I can do?</p></li>
+        <li><span class="b">P2</span><h3>Problem</h3><p>What problem can I solve?</p></li>
+        <li><span class="b">P3</span><h3>People</h3><p>Who will pay me to solve it?</p></li>
+        <li><span class="b">P4</span><h3>Positioning</h3><p>Where can I get in front of them?</p></li>
+        <li><span class="b">P5</span><h3>Point of Entry</h3><p>What will get them to hire me first?</p></li>
+        <li><span class="b">P6</span><h3>Pipeline</h3><p>How do I turn prospects into paying customers?</p></li>
+      </ol>
+    </div>
+  </section>
+
   <main>
-    <div class="in">
+    <div class="in" id="wrap">
       <ol class="steps" id="steps" aria-label="Steps"><li>Your résumé</li><li>What you can do</li><li>Your real life</li><li>Your opportunities</li></ol>
       <noscript>This tool needs JavaScript. Turn it on and refresh the page.</noscript>
       <div id="app"></div>
@@ -159,7 +241,7 @@
   <script>
   (() => {
     const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6"; // same Activation Call as the Funnel Audit
-    const KEY = "mcg-resume-audit", YEAR = new Date().getFullYear();
+    const KEY = "mcg-resume-audit-2", YEAR = new Date().getFullYear();
     document.querySelector(".year").textContent = YEAR;
     const app = document.getElementById("app");
     const blank = () => ({ step: 1, lines: [], questions: [], at: 0, intake: {}, lead: {}, found: null, chosen: 0, plans: {} });
@@ -358,7 +440,7 @@
         h("div", { cls: "f" }, h("label", { for: "heard" }, "How did you hear about the Résumé Audit?"), heard),
         h("div", { cls: "f pick" }, h("label", {}, h("input", { type: "checkbox", checked: !!L.training, onchange: (e) => { L.training = e.target.checked; save(); } }), "Sign me up for the free training too. Every Monday at 5 PM Central, live on TikTok.")),
         h("div", { cls: "trap" }, trap),
-        p("We keep your name, your email, and your answers about city, hours, money, goal, and work, along with the names of the ideas you get. We do not keep your résumé. Unsubscribe anytime.", "fine"),
+        p("You can download a PDF of your results. We also keep a copy of them so we can email you and Coach Jenn can follow up. They include the résumé lines that back up your ideas, but never your résumé file. We also keep your name, your email, and your answers about city, hours, money, goal, and work, and we send you a few follow up emails. Unsubscribe anytime.", "fine"),
         oops, h("div", { cls: "row" }, btn("Show me my opportunities", go), btn("Back to my lines", () => { fail(""); S.step = 2; save(); render(); }, "btn quiet")), startOver());
     }
     // Skipped lines are left out, so the line numbers the server sees are its own.
@@ -377,39 +459,77 @@
       wait("Checking who already pays for this", ["Searching the web for posted prices, contracts, and paid roles.", "A good idea is nice. A buyer is better.", "Still searching. This step can take two minutes."]);
       try {
         const r = await ask("demand", { opportunities: S.found.opportunities, intake: S.intake });
-        r.checked.forEach((c) => Object.assign(S.found.opportunities.find((o) => o.id === c.id) || {}, { links: c.links, points: c.points, total: c.total }));
-        S.found.checked = true;
+        r.checked.forEach((c) => Object.assign(S.found.opportunities.find((o) => o.id === c.id) || {}, { links: c.links, points: c.points, rating: c.rating }));
+        S.found.checked = r.searched; S.found.sent = r.sent;
       } catch { S.found.checked = false; }
-      const sum = (o) => Object.values(o.points).reduce((a, b) => a + b, 0);
-      S.found.opportunities.sort((a, b) => sum(b) - sum(a));
+      S.found.opportunities.sort((a, b) => b.rating.total - a.rating.total);
       save(); render();
     }
 
     /* ---------- Step 4: the opportunities ---------- */
     const PARTS = [["proof", "Results you can show", 25], ["demand", "Proof that people pay", 25], ["report", "Fits what employers say they need", 20], ["access", "How close you are to buyers", 15], ["fit", "You are sure of it and enjoy it", 10], ["ease", "How easy it is to start", 5]];
     const KIND = { price: "Posted price", contract: "Contract", hiring: "Paid role" };
+    const COLOR = { strong: "good", test: "mid", early: "low" };
+    const share = (r) => Math.round(r.total / r.max * 100);
+    const badge = (n) => h("span", { cls: "b" }, "P" + n);
+    const pp = (n, title, sub, ...kids) => h("div", { cls: "pp" }, badge(n), h("div", {}, h("h4", {}, title, h("small", {}, sub)), ...kids));
+    const callLink = (words, cls) => h("a", { cls, href: CALL_URL, target: "_blank", rel: "noopener" }, words);
+
+    // The key under every idea: where the number falls, what it means, and how to raise it.
+    function key(o) {
+      const r = o.rating, zone = (cls, level, name, range) => h("span", { cls: cls + (r.level === level ? " on" : "") }, name, h("small", {}, range));
+      const at = (pct) => Math.ceil(r.max * pct / 100);
+      return h("div", { cls: "key " + COLOR[r.level] }, h("h4", {}, `Is ${r.total} a good score? ${r.label}.`),
+        h("div", { cls: "scale", style: `--n:${share(r)}` }, h("em", {}, String(r.total)),
+          zone("low", "early", "Not yet", `under ${at(50)}`), zone("mid", "test", "Worth testing", `${at(50)} to ${at(70) - 1}`), zone("good", "strong", "Strong start", `${at(70)} and up`)),
+        p(r.means), p(r.raise),
+        h("details", {}, h("summary", {}, "See how the points add up"), h("div", { cls: "rows" }, PARTS.map(([k, t, max]) => [h("span", {}, t), h("i", { style: `--n:${(o.points[k] || 0) / max * 100}` }), h("span", {}, o.points[k] == null ? "not checked" : `${o.points[k]} of ${max}`)])),
+          p("A guide to where to start, not a grade on you.", "src")));
+    }
     function card(o, i) {
-      const rep = S.found.report, sum = Object.values(o.points).reduce((a, b) => a + b, 0);
-      return h("article", { cls: "opp" },
-        h("header", {}, h("div", { cls: "num" }, String(sum), h("small", {}, S.found.checked ? "of 100" : "of 75")), h("div", {}, h("h3", {}, `${i + 1}. ${o.title}`), p(o.one_line))),
+      const rep = S.found.report, r = o.rating;
+      return h("article", { cls: "opp", id: "idea" + o.id },
+        h("header", {}, h("div", { cls: "ring " + COLOR[r.level], style: `--n:${share(r)}` }, h("div", {}, h("b", {}, String(r.total)), h("small", {}, "of " + r.max))),
+          h("div", { cls: COLOR[r.level] }, h("span", { cls: "tag" }, r.label), h("h3", {}, `${i + 1}. ${o.title}`), p(o.one_line))),
         h("div", { cls: "body" },
-          h("h4", {}, "The problem"), p(o.problem), h("h4", {}, "How you solve it"), p(o.how), h("h4", {}, "Who pays"), p(o.buyer),
-          h("h4", {}, "Your proof"), ul(o.proof.map((x) => [`“${x.original}”`, x.job && h("span", { cls: "src" }, " " + x.job), x.result && !x.original.includes(x.result) && h("span", {}, " Result: " + x.result)])),
-          h("h4", {}, "What the report says"),
-          (o.roles.length || o.facts.length) ? ul([...o.roles.map((r) => [`${r.name}: jobs expected to be ${sign(r.change)} by 2032. The average is ${sign(rep.rolesAverage)}.`, h("span", { cls: "src" }, ` (p. ${rep.rolesPage})`)]), ...o.facts.map((f) => [f.text, h("span", { cls: "src" }, ` (p. ${f.page})`)])]) : p("Nothing in the report lines up with this one."),
-          h("h4", {}, "What the report does not prove"), p(o.report_gap),
+          h("div", { cls: "quad" },
+            pp(1, "Proof", "What you have proven", o.proof.slice(0, 3).map((x) => h("blockquote", {}, `“${x.original}”`, x.job && h("span", { cls: "src" }, " " + x.job), x.result && !x.original.includes(x.result) && h("strong", {}, " Result: " + x.result)))),
+            pp(2, "Problem", "What needs solving", p(o.problem), p(o.how)),
+            pp(3, "People", "Who pays", p(o.buyer)),
+            pp(5, "Point of Entry", "Your first offer", p(o.first_offer), p("After that: " + o.next_offer))),
+          h("div", { cls: "pp next", style: "margin-top:18px" }, badge(4), badge(6), h("div", {}, h("h4", {}, "Positioning and Pipeline"), p("These two come with your plan: where to go, what to post, what to say, and how a stranger becomes a customer."))),
+          (o.roles.length || o.facts.length) > 0 && [h("h4", {}, "What the report says"), h("div", { cls: "stats" },
+            o.roles.map((x) => h("div", {}, h("b", {}, `${Math.abs(x.change)}%`), `${x.name}: jobs expected to be ${sign(x.change)} by 2032. The average is ${sign(rep.rolesAverage)}.`, h("span", { cls: "src" }, ` (p. ${rep.rolesPage})`))),
+            o.facts.map((f) => { const big = f.text.match(/\d+%/); return h("div", {}, big && h("b", {}, big[0]), f.text, h("span", { cls: "src" }, ` (p. ${f.page})`)); }))],
           h("h4", {}, "Proof that people pay"),
           !S.found.checked ? p("The live search did not finish, so this is not checked yet.") : o.links.length ? ul(o.links.map((l) => [`${KIND[l.kind]}. ${l.shows} `, link(l.url, l.title || l.url)])) : p("The search did not find any. That does not mean nobody pays. It means you ask five buyers before you build anything."),
-          h("h4", {}, "Your first offer"), p(o.first_offer), h("h4", {}, "What comes next"), p(o.next_offer), h("h4", {}, "Watch out for this"), p(o.watch_out),
-          h("details", {}, h("summary", {}, "How this got its score"), h("table", {}, h("tbody", {}, PARTS.map(([key, t, max]) => h("tr", {}, h("td", {}, t), h("td", {}, o.points[key] == null ? "not checked" : `${o.points[key]} of ${max}`)))))),
-          h("div", { cls: "row" }, btn(S.plans[o.id] ? "Open my plan" : "Build my plan for this one", () => choose(o.id)))));
+          h("div", { cls: "truth" }, h("div", {}, h("h4", {}, "What the report does not prove"), p(o.report_gap)), h("div", {}, h("h4", {}, "Watch out for this"), p(o.watch_out))),
+          key(o),
+          h("div", { cls: "row" }, btn(S.plans[o.id] ? "Open my 6P plan" : "Build my 6P plan for this one", () => choose(o.id)), callLink("Talk this one through with me", "btn quiet"))));
     }
+    // A real PDF file. If it cannot be made, the browser's own print box opens instead.
+    function pdfBtn(body) {
+      const b = btn("Download my PDF", async () => {
+        b.disabled = true; b.textContent = "Making your PDF...";
+        try {
+          const r = await ask("pdf", body), bytes = Uint8Array.from(atob(r.pdf), (c) => c.charCodeAt(0));
+          const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+          const a = h("a", { href: url, download: r.file }); document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } catch { print(); }
+        b.disabled = false; b.textContent = "Download my PDF";
+      }, "btn quiet");
+      return b;
+    }
+    const mailed = (sent) => sent ? p(`A copy is on its way to ${S.lead.email} too. Check your spam folder if you do not see it.`, "fine") : null;
     function stepFound() {
       const F = S.found, n = ["", "one", "two", "three", "four", "five"][F.opportunities.length];
       show(h("h2", {}, `${S.lead.name}, you have ${n} places to start`),
         p(`Ranked by what you can prove, who pays for it, and what employers say they need. Read them all, then pick one. Just one.`, "lead"),
-        !F.checked && h("div", { cls: "oops" }, p("The live search for paying buyers did not finish, so these are scored without it."), btn("Run the search again", check, "text")),
-        h("br"), F.opportunities.map(card), oops,
+        h("nav", { cls: "board", "aria-label": "Your ideas, ranked" }, F.opportunities.map((o, i) => h("a", { href: "#idea" + o.id, cls: COLOR[o.rating.level] }, h("strong", {}, `${i + 1}. ${o.title}`), h("i", { style: `--n:${share(o.rating)}` }), h("b", {}, String(o.rating.total)), h("span", { cls: "tag" }, o.rating.label)))),
+        h("div", { cls: "row keep", style: "margin:-20px 0 40px" }, pdfBtn({ opportunities: F.opportunities }), mailed(F.sent)),
+        !F.checked && h("div", { cls: "oops", style: "margin-bottom:30px" }, p("The live search for paying buyers did not finish, so these are scored without it."), btn("Run the search again", check, "text")),
+        F.opportunities.map(card), oops,
         h("div", { cls: "more" },
           F.fading.length > 0 && [h("h2", {}, "Skills that need a partner"), p("The report expects fewer of these jobs. The skill still counts when you pair it with one that is growing."), h("br"), ul(F.fading.map((f) => [`${f.skill}. ${f.role}: jobs expected to be ${sign(f.change)} by 2032 (p. ${F.report.rolesPage}). Pair it with this: ${f.pair_with}`]))],
           F.passed_over.length > 0 && [h("h2", {}, "What I passed over"), ul(F.passed_over.map((x) => [h("strong", {}, x.idea + ". "), x.why]))],
@@ -429,7 +549,7 @@
           const body = { opportunity: o, intake: S.intake };
           let places = null;
           try { places = (await ask("places", body)).places; } catch { /* the plan still works without them */ }
-          wait("Writing your plan", ["What to post, what to say, and who to say it to.", "Writing it two ways: online and face to face.", "Putting it in order, week by week.", "Almost done. Good plans take a minute. Or three."]);
+          wait("Writing your plan", ["What to post, what to say, and who to say it to.", "Writing it two ways: online and face to face.", "Building your funnel, from stranger to customer.", "Almost done. Good plans take a minute. Or three."]);
           const plan = await ask("plan", { ...body, lines: used(), places: places || [] });
           S.plans[id] = { ...plan, places };
         } catch (e) { render(); return fail(e.message); }
@@ -438,18 +558,13 @@
     }
     const say = (t) => h("div", { cls: "say" }, t);
     const dl = (rows) => h("dl", {}, rows.filter(([, v]) => v && v.length).map(([t, v]) => [h("dt", {}, t), h("dd", {}, Array.isArray(v) ? ul(v) : v)]));
-    const part = (title, ...kids) => h("div", { cls: "part" }, h("h3", {}, title), ...kids);
 
     function stepPlan() {
       const o = S.found.opportunities.find((x) => x.id === S.chosen), P = S.plans[S.chosen];
-      const stages = (xs) => xs.map((s, i) => h("div", { cls: "stage" }, h("h4", {}, `${i + 1}. ${s.stage}`), p(s.they, "src"), dl([["Do this", s.you], ["Go here", s.where]]), h("dt", {}, "Say this"), say(s.say), dl([["Ask for this", s.ask], ["Use this tool", s.tool], ["Count this", s.count]])));
       const spots = (side) => {
         const xs = (P.places || []).filter((x) => x.side === side);
         return xs.length ? ul(xs.map((x) => [h("strong", {}, x.name), ". " + x.who + " " + x.how + " ", link(x.url, "Open the page")])) : p(P.places ? "The search did not find one I could back up with a link. Your steps below give you the words to search for." : "The live search did not finish. Your steps below give you the words to search for.");
       };
-      const side = { online: h("div", { cls: "side" }, h("h4", {}, "Online"), stages(P.online)), in_person: h("div", { cls: "side", hidden: true }, h("h4", {}, "Face to face"), stages(P.in_person)) };
-      const tab = (key, t) => h("button", { type: "button", "aria-pressed": String(key === "online"), onclick: (e) => { for (const s in side) side[s].hidden = s !== key; [...e.target.parentNode.children].forEach((b) => b.setAttribute("aria-pressed", String(b === e.target))); } }, t);
-
       const goal = Number(S.intake.goal) || 0, math = p("", "");
       const price = h("input", { type: "number", id: "price", min: "0", inputmode: "decimal", oninput: () => { P.price = price.value; save(); sum(); } });
       price.value = P.price || "";
@@ -460,30 +575,38 @@
       sum();
 
       const note = h("span", { role: "status", cls: "fine" });
+      const P6 = [["Proof", "What have I proven I can do?"], ["Problem", "What problem can I solve?"], ["People", "Who will pay me to solve it?"], ["Positioning", "Where can I get in front of them?"], ["Point of Entry", "What will get them to hire me first?"], ["Pipeline", "How do I turn prospects into paying customers?"]];
+      const six = (n, ...kids) => h("div", { cls: "part", id: "p" + n }, h("div", { cls: "phead" }, badge(n), h("div", {}, h("h3", {}, P6[n - 1][0]), p(P6[n - 1][1]))), ...kids);
+      const sub = (title, ...kids) => h("div", { cls: "part sub" }, h("h3", {}, title), ...kids);
+      const tiles = (rows) => h("div", { cls: "tiles" }, rows.filter(([, v]) => v && v.length).map(([t, v]) => h("div", {}, h("h4", {}, t), Array.isArray(v) ? ul(v) : typeof v === "string" ? p(v) : v)));
+      const how = (title, s) => h("div", {}, h("h5", {}, title), dl([["What they do", s.they], ["What you do", s.you], ["Where", s.where]]), h("dl", {}, h("dt", {}, "What you say"), h("dd", {}, say(s.say))), h("p", { cls: "ask" }, h("strong", {}, "Ask for this: "), s.ask), dl([["Tool", s.tool], ["Let AI help", s.ai], ["Count this", s.count]]));
       const plan = h("div", { cls: "plan" },
         h("div", { cls: "printed" }, h("img", { src: "/assets/mcg-logo-transparent.webp", alt: "Murchison Consulting Group" })),
-        h("h2", {}, o.title), p(o.one_line, "lead"),
-        part("1. Proof", p("What you have already done. Use these lines when somebody asks, “Why you?”"), h("br"), ul(o.proof.map((x) => [`“${x.original}”`, x.result && !x.original.includes(x.result) && " Result: " + x.result]))),
-        part("2. Problem", p(o.problem), dl([["The most painful piece", P.entry.pain]])),
-        part("3. People", dl([["Who uses your help", P.people.end_user], ["What kind of organization", P.people.organization], ["Who says yes", P.people.decision_maker], ["Who holds the money", P.people.budget_holder], ["Who can refer you", P.people.referral_partners], ["What happens right before they look for help", P.people.triggers]])),
-        part("4. Positioning", say(P.position.statement), p(P.position.angle), h("h4", {}, "Be known for talking about"), ul(P.position.topics), h("h4", {}, "Where to hang out online"), spots("online"), h("h4", {}, "Where to show up in person"), spots("in_person"), p("Check the page before you go. Dates and rules change.", "src")),
-        part("5. Point of Entry", h("h4", {}, P.entry.offer), ul(P.entry.includes), dl([["How long it takes", P.entry.time], ["How to price it", P.entry.pricing], ["What to offer next", P.entry.next_offer], ["When to bring it up", P.entry.when_to_offer]]),
+        h("div", { cls: "hero" }, h("h2", {}, o.title), p(o.one_line)),
+        h("nav", { cls: "jump", "aria-label": "The 6 Ps" }, P6.map(([name], i) => h("a", { href: "#p" + (i + 1), "aria-label": name }, h("b", {}, "P" + (i + 1)), name))),
+        six(1, p("You have already done this. Use these lines when somebody asks, “Why you?”"), h("br"), o.proof.map((x) => say(`“${x.original}”${x.result && !x.original.includes(x.result) ? " Result: " + x.result : ""}`))),
+        six(2, p(o.problem), tiles([["The most painful piece", P.entry.pain]])),
+        six(3, tiles([["Who uses your help", P.people.end_user], ["What kind of organization", P.people.organization], ["Who says yes", P.people.decision_maker], ["Who holds the money", P.people.budget_holder], ["Who can refer you", P.people.referral_partners], ["What happens right before they look for help", P.people.triggers]])),
+        six(4, h("div", { cls: "big" }, P.position.statement), p(P.position.angle), tiles([["Where to hang out online", spots("online")], ["Where to show up in person", spots("in_person")], ["Be known for talking about", P.position.topics]]), h("br"), p("Check the page before you go. Dates and rules change.", "src")),
+        six(5, h("div", { cls: "big" }, P.entry.offer), tiles([["What they get", P.entry.includes], ["How long it takes", P.entry.time], ["How to price it", P.entry.pricing], ["When to bring it up", P.entry.when_to_offer], ["What to offer next", P.entry.next_offer]]),
           h("div", { cls: "math" }, h("label", { for: "price" }, "Try a price and see the math"), price, math)),
-        part("6. Pipeline", p("How a stranger becomes a customer who sends you more. Do one side well before you do both."), h("div", { cls: "tabs" }, tab("online", "Online"), tab("in_person", "Face to face")), side.online, side.in_person),
-        part("What to say in person", h("h4", {}, "Your introduction"), say(P.talk.intro), h("h4", {}, "Ask these"), ul(P.talk.questions, "ol"), h("h4", {}, "Send this the next day"), say(P.talk.follow_up)),
-        part("Seven posts, ready to paste", P.posts.map((x, i) => h("div", { cls: "stage" }, h("h4", {}, `Post ${i + 1}`), p(x.where, "src"), say([x.hook, x.say, x.ask].join("\n\n"))))),
-        part("Free classes you can teach", P.webinars.map((w) => h("div", { cls: "stage" }, h("h4", {}, w.title), dl([["Teach this", w.teach], ["They leave with", w.take_home], ["Ask for this", w.ask]])))),
-        part("Your week", P.week.map((d) => [h("h4", {}, d.day), ul([["Online: ", d.online], ["In person: ", d.in_person]])])),
-        part("Your first 30 days", P.month.map((m, i) => [h("h4", {}, `Week ${i + 1}. ${m.focus}`), ul(m.steps), p("Done when: " + m.done_when)])),
-        P.before_start.length > 0 && part("Settle this first", ul(P.before_start)),
+        six(6, p("This is your sales funnel. A stranger goes in the top, and each step hands them to the next one."),
+          h("ol", { cls: "funnel" }, P.funnel.map((f, i) => h("li", { cls: "s" + i, style: `--i:${i}` }, h("a", { href: "#stage" + i }, h("b", {}, f.stage), f.question)))),
+          p("Then somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them. Do one side well, online or face to face, before you do both.", "loop"),
+          P.funnel.map((f, i) => h("div", { cls: "step s" + i, id: "stage" + i }, h("header", {}, h("h4", {}, `${i + 1}. ${f.stage}`), p(f.question)),
+            h("div", { cls: "sides" }, how("Online", P.online[i]), how("Face to face", P.in_person[i])),
+            h("p", { cls: "why" }, h("strong", {}, "From the report: "), f.facts.map((x) => `${x.text} (p. ${x.page}) `))))),
+        sub("What to post: seven, ready to paste", h("div", { cls: "posts" }, P.posts.map((x, i) => h("div", { cls: "stage" }, h("h4", {}, `Post ${i + 1}`), p(x.where, "src"), say([x.hook, x.say, x.ask].join("\n\n")))))),
+        sub("What to teach: free classes", h("div", { cls: "posts" }, P.webinars.map((w) => h("div", { cls: "stage" }, h("h4", {}, w.title), dl([["Teach this", w.teach], ["They leave with", w.take_home], ["Ask for this", w.ask]]))))),
+        sub("What to say in person", tiles([["Your introduction", P.talk.intro], ["Ask these", P.talk.questions], ["Send this the next day", P.talk.follow_up]])),
+        sub("Your week", tiles(P.week.map((d) => [d.day, ul([[h("strong", {}, "Online: "), d.online], [h("strong", {}, "In person: "), d.in_person]])]))),
+        sub("Your first 30 days", tiles(P.month.map((m, i) => [`Week ${i + 1}. ${m.focus}`, h("div", {}, ul(m.steps), p("Done when: " + m.done_when))]))),
+        P.before_start.length > 0 && sub("Settle this first", ul(P.before_start)),
         h("br"), p("AI wrote this plan from your answers and a live search. Read the scripts out loud and make them sound like you. If a line is not true, take it out. Nobody can promise you income, and we do not.", "src"),
         p(`The Résumé Audit. © ${YEAR} Murchison Consulting Group, LLC. All rights reserved.`, "src"));
-      const copy = async () => {
-        const hid = [...plan.querySelectorAll(".side[hidden]")]; hid.forEach((x) => (x.hidden = false));
-        const words = plan.innerText; hid.forEach((x) => (x.hidden = true));
-        try { await navigator.clipboard.writeText(words); note.textContent = "Copied. Paste it into a document."; } catch { note.textContent = "Your browser did not allow that. Use Save as PDF."; }
-      };
-      show(h("div", { cls: "row keep", style: "margin:0 0 30px" }, btn("Back to my opportunities", () => { S.chosen = 0; save(); render(); }, "btn quiet"), btn("Copy my plan", copy, "btn quiet"), btn("Save as PDF", () => print(), "btn quiet"), note), plan, callBox(), h("div", { cls: "row" }, startOver()));
+      const copy = async () => { try { await navigator.clipboard.writeText(plan.innerText); note.textContent = "Copied. Paste it into a document."; } catch { note.textContent = "Your browser did not allow that. Download the PDF."; } };
+      const file = { opportunity: o, plan: P, places: P.places || [] };
+      show(h("div", { cls: "row keep", style: "margin:0 0 30px" }, btn("Back to my opportunities", () => { S.chosen = 0; save(); render(); }, "btn quiet"), pdfBtn(file), btn("Copy my plan", copy, "btn quiet"), note, mailed(P.sent)), plan, callBox(), h("div", { cls: "row" }, pdfBtn(file), startOver()));
     }
 
     const callBox = () => h("div", { cls: "call" }, h("h2", {}, "Want to talk it through first?"),
@@ -491,6 +614,8 @@
       h("a", { cls: "btn", href: CALL_URL, target: "_blank", rel: "noopener" }, "Book my Activation Call"), p("$147, and it includes one month in the RISEhigHER Network.", "terms"));
 
     function render() {
+      document.getElementById("ps").hidden = S.step > 1;
+      document.getElementById("wrap").classList.toggle("wide", S.step === 4);
       if (S.step === 4 && !S.found) S.step = 3;
       if (S.step > 1 && !S.lines.length) S.step = 1;
       if (S.step === 1) stepResume();

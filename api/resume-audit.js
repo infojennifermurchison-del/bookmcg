@@ -8,6 +8,10 @@
 //   {mode:"demand", opportunities, intake, lead} live search for proof that people pay; final ranking
 //   {mode:"places", opportunity, intake, lead}   live search for real places online and in person
 //   {mode:"plan", opportunity, places, lines, intake, lead}   the 6P plan
+//   {mode:"pdf", opportunities | opportunity + plan, lead}    the PDF to keep. Does not use Claude.
+//
+// When the ranking or a plan is done, this also sends the details to GoHighLevel,
+// which emails the visitor, sends Jennifer her copy, and runs the follow up emails.
 //
 // Two rules keep the answers honest:
 //   1. Claude picks report facts and job titles by name from
@@ -21,8 +25,7 @@
 //
 // Server environment variables (set in Vercel, never in this repository):
 //   ANTHROPIC_API_KEY           Claude API key (already set for the other tools)
-//   RESUME_AUDIT_WEBHOOK_URL    GoHighLevel Inbound Webhook for new leads. Optional:
-//                               the tool works without it, but leads are not captured.
+//   RESUME_AUDIT_WEBHOOK_URL    GoHighLevel Inbound Webhook that starts the follow up emails
 //   RESUME_AUDIT_MODEL          optional, defaults to claude-opus-5-5
 //   RESUME_AUDIT_EFFORT         optional, low | medium | high (default medium)
 //   RESUME_AUDIT_HOURLY_LIMIT   optional, calls per visitor address per hour (default 30;
@@ -31,6 +34,7 @@
 import fs from "node:fs";
 import zlib from "node:zlib";
 import Anthropic from "@anthropic-ai/sdk";
+import { buildPdf } from "./_lib/pdf.js";
 
 const MODEL = process.env.RESUME_AUDIT_MODEL || "claude-opus-5-5";
 const EFFORT = process.env.RESUME_AUDIT_EFFORT || "medium";
@@ -38,8 +42,20 @@ const HOURLY = Number(process.env.RESUME_AUDIT_HOURLY_LIMIT) || 30;
 const DEADLINE_MS = 280 * 1000; // vercel.json allows 300 seconds
 const MAX_FILE = 3 * 1024 * 1024;
 const MAX_LINES = 30;
+const GHL_URL = process.env.RESUME_AUDIT_WEBHOOK_URL || "";
+const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6"; // the Activation Call
+const LOGO = fs.readFileSync(new URL("./_lib/logo.png", import.meta.url)).toString("base64");
 
 const REPORT = JSON.parse(fs.readFileSync(new URL("./_lib/jobs-report-2027.json", import.meta.url), "utf8"));
+// The 6P Framework and the funnel inside the sixth P, in Jennifer's words.
+const PS = [["Proof", "What have I proven I can do?"], ["Problem", "What problem can I solve?"], ["People", "Who will pay me to solve it?"], ["Positioning", "Where can I get in front of them?"], ["Point of Entry", "What will get them to hire me first?"], ["Pipeline", "How do I turn prospects into paying customers?"]];
+const FUNNEL = [
+  ["Awareness", "How will people discover me?", ["rise_creative62", "rise_market32"]],
+  ["Interest", "How will I get them interested in my solution?", ["rise_listen44", "rise_write35"]],
+  ["Decision", "How will I help them decide to work with me?", ["rise_analytic59", "rise_lead54"]],
+  ["Conversion", "How will I turn their interest into revenue?", ["us_sales17"]],
+  ["Retention", "How will I keep them buying and referring?", ["rise_service47"]],
+].map(([stage, question, ids]) => ({ stage, question, facts: ids.map((id) => REPORT.facts.find((f) => f.id === id)).map(({ text, page }) => ({ text, page })) }));
 const FACTS = new Map(REPORT.facts.map((f) => [f.id, f]));
 const STAGES = ["Awareness", "Interest", "Decision", "Conversion", "Retention"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
@@ -95,7 +111,7 @@ const CORE_SCHEMA = obj({
   before_start: list(str),
 });
 
-const stage = obj({ stage: pick(...STAGES), they: str, you: str, where: str, say: str, ask: str, tool: str, count: str });
+const stage = obj({ stage: pick(...STAGES), they: str, you: str, where: str, say: str, ask: str, tool: str, ai: str, count: str });
 const PIPELINE_SCHEMA = obj({
   online: list(stage),
   in_person: list(stage),
@@ -197,13 +213,21 @@ const CORE_ASK = `
 Write People, Positioning, Point of Entry, the first month, and what to settle first.
 * people: end_user is who uses the help. organization is the kind of organization, with size or type (if they sell to families or individuals, say so). decision_maker is the title of who says yes. budget_holder is who controls the money and which budget it usually comes from, if that is known. If not, say how to ask. referral_partners: 3 to 5 kinds of people who already serve this buyer. triggers: 3 to 5 things that happen right before this buyer starts looking for help.
 * position: statement is "I help [who] with [what] by [how] so they can [change]." angle is why them and not somebody else, using their proof. topics: 5 things to be known for talking about, each one specific.
-* entry: pain is the most painful piece of the problem. offer is the name of a small paid offer. includes is 3 to 5 things the buyer gets. time is how long it takes. pricing is how to set a price: what to check, what to count, and what a fair test looks like. Never state a dollar amount unless it is in the notes you were given. next_offer is what comes after. when_to_offer is the moment to bring it up.
+* entry: pain is the most painful piece of the problem. offer is the name of the first offer in the opportunity, exactly as it is named there. includes is 3 to 5 things the buyer gets. time is how long it takes. pricing is how to set a price: what to check, what to count, and what a fair test looks like. Never state a dollar amount unless it is in the notes you were given. next_offer is what comes after. when_to_offer is the moment to bring it up.
 * month: 4 weeks. Each has a focus, 3 or 4 steps that fit in their weekly hours, and done_when, which is something they can count.
 * before_start: up to 4 things to settle first, most important first. Include an outside work policy if they have a job, and a license or insurance if it applies.`;
 
 const PIPELINE_ASK = `
-Write the Pipeline two complete ways, online and face to face, then the content and the week.
-* online and in_person: all five stages in this order: Awareness, Interest, Decision, Conversion, Retention. Each side must work by itself for someone who only does that side. they: what the buyer is thinking. you: exactly what to do. where: the place by name. say: the words, two to four sentences. ask: the one next step, under twelve words. tool: the free or low cost tool to use, or paper if that is enough. count: the one thing to count, in words, never a target number.
+Write the Pipeline. It is a sales funnel: it takes a stranger all the way to a customer who comes back and sends others. Write it two complete ways, online and face to face, then the content and the week.
+The Point of Entry is the first offer in the opportunity. Call it by that exact name every time it comes up. Everything in the funnel leads to it.
+What each stage is for:
+* Awareness: how buyers discover them. Online: posts, comments, search. Face to face: networking, events, introductions, speaking.
+* Interest: how buyers get interested in the solution. Online: a free class, a download, a direct message. Face to face: a workshop, a demonstration, a real conversation.
+* Decision: how they help the buyer decide. Online: a video consultation and a real result from their proof. Face to face: a discovery meeting. Use the results they rated, never invented case studies or testimonials.
+* Conversion: how interest becomes revenue. The buyer pays for the Point of Entry. Say how the offer is put in writing and how the money is collected.
+* Retention: how buyers keep buying and referring. Review the results together, offer the next offer by name, and ask for a referral. That referral starts the next person at Awareness.
+The ask at each stage must move the buyer into the next stage. If somebody read the five asks in order, they should sound like one path, not five ideas.
+* online and in_person: all five stages in this order: Awareness, Interest, Decision, Conversion, Retention. Each side must work by itself for someone who only does that side. they: what the buyer is doing and thinking at this point. you: exactly what to do. where: the place by name. say: the words, two to four sentences. ask: the one next step, under twelve words. tool: the free or low cost tool to use, or paper if that is enough. ai: one thing AI can do for them at this stage, and the plain words to type to get it. count: the one thing to count, in words, never a target number.
 * posts: 7 posts ready to paste. hook is the first line. say is the rest, three to six sentences. ask is the last line. where is the place to post it.
 * webinars: 4 short free classes. title, teach (the three points), take_home (what people leave with), ask (the next step).
 * talk: intro is a 20 second introduction that starts with the buyer's problem. questions: 5 questions that find out if the problem is real, what it costs, what they tried, who decides, and when it needs to be fixed. follow_up is a short message to send the next day.
@@ -387,8 +411,12 @@ function readOpportunity(o) {
     first_offer: t("first_offer"), next_offer: t("next_offer"), watch_out: t("watch_out"),
     paid_history: ["paid", "asked"].includes(o && o.paid_history) ? o.paid_history : "none",
     line_ids: arr(o && o.line_ids, 5).map(Number),
-    links: arr(o && o.links, 3).map((l) => ({ url: text(l && l.url, 500), shows: text(l && l.shows, 400) })),
-    points: { proof: pt("proof", 25), report: pt("report", 20), access: pt("access", 15), fit: pt("fit", 10), ease: pt("ease", 5) },
+    links: arr(o && o.links, 3).map((l) => ({ url: text(l && l.url, 500), shows: text(l && l.shows, 400), title: text(l && l.title, 200) })),
+    report_gap: t("report_gap"),
+    roles: arr(o && o.roles, 3).map((x) => text(x && x.name, 120)).filter((n) => Object.hasOwn(REPORT.roles, n)).map((n) => ({ name: n, change: REPORT.roles[n] })),
+    facts: arr(o && o.facts, 4).map((f) => REPORT.facts.find((x) => x.text === (f && f.text))).filter(Boolean),
+    proof: arr(o && o.proof, 5).map((x) => ({ original: text(x && x.original, 600), job: text(x && x.job, 200), result: text(x && x.result, 500) })).filter((x) => x.original),
+    points: { proof: pt("proof", 25), report: pt("report", 20), access: pt("access", 15), fit: pt("fit", 10), ease: pt("ease", 5), ...(p.demand != null && { demand: pt("demand", 25) }) },
   };
 }
 const oppText = (o) => `Business: ${o.title}\n${o.one_line}\nProblem: ${o.problem}\nHow they solve it: ${o.how}\nWho pays: ${o.buyer}\nFirst offer: ${o.first_offer}\nNext offer: ${o.next_offer}\nWatch out: ${o.watch_out}`;
@@ -414,6 +442,90 @@ export function basePoints(o, lines) {
 // Somebody already paying this person counts most. Each live link that shows buyers paying adds to it.
 export function demandPoints(paidHistory, linkCount) {
   return { paid: 10, asked: 6, none: 0 }[paidHistory] + Math.min(linkCount, 3) * 5;
+}
+
+// What the number means. Judged as a share, because a score with no live search is out of 75.
+export const KEY = [
+  { from: 70, level: "strong", label: "Strong start", means: "You can prove it, you can reach the people who pay, and there are signs they do. Start here." },
+  { from: 50, level: "test", label: "Worth testing", means: "There is something here, and a piece is missing. Ask five buyers before you spend money on it." },
+  { from: 0, level: "early", label: "Not yet", means: "This is not a no. It needs more proof or a closer connection to buyers before it should get your time." },
+];
+const RAISE = {
+  proof: [25, "add a result to the work behind it. A number, a before and after, or a thank you note all count."],
+  demand: [25, "get one real person to pay for something small, or ask five buyers what they pay for now."],
+  access: [15, "get introduced to two people who could say yes."],
+  fit: [10, "do it once more, for free or with help, until you would rate yourself a 4."],
+  ease: [5, "shrink the first offer until you could sell it this month."],
+};
+export function rate(points) {
+  const total = Object.values(points).reduce((a, c) => a + c, 0), max = points.demand == null ? 75 : 100;
+  const band = KEY.find((k) => total / max * 100 >= k.from);
+  const gaps = Object.entries(RAISE).filter(([k]) => points[k] != null).sort((a, c) => (c[1][0] - points[c[0]]) - (a[1][0] - points[a[0]]));
+  return { total, max, level: band.level, label: band.label, means: band.means, raise: "To raise this score, " + gaps[0][1][1] };
+}
+
+/* ---------- The PDF ---------- */
+const today = () => new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", dateStyle: "long" });
+const sign = (n) => (n > 0 ? `up ${n}%` : n < 0 ? `down ${-n}%` : "flat");
+const callBlocks = [["h", "Want to talk it through with me?"], ["p", "Your RISEhigHER Activation Call is 45 minutes, one on one. We settle where you start and you leave with your next steps. It is $147 and includes one month in the RISEhigHER Network."], ["link", "Book my Activation Call", CALL_URL]];
+const honest = "AI wrote this from your answers and a live search, and it can be wrong. Nobody can promise you income, and we do not.";
+
+export function resultsDoc(lead, opps) {
+  const max = rate(opps[0].points).max, at = (pct) => Math.ceil(max * pct / 100);
+  return {
+    title: "Your Résumé Audit", sub: `${lead.name || "Your results"}   |   ${today()}`,
+    sections: [
+      { title: "How to read your scores", blocks: [
+        ...KEY.map((k, i) => ["li", `${k.label} (${!i ? at(k.from) + " and up" : k.from ? `${at(k.from)} to ${at(KEY[i - 1].from) - 1}` : "under " + at(KEY[i - 1].from)}, out of ${max}). ${k.means}`]),
+        ["p", "Each score is added up from your answers, the report, and a live search. It is a guide to where to start, not a grade on you."]] },
+      ...opps.map((o, i) => {
+        const r = rate(o.points);
+        return { title: `${i + 1}. ${o.title}`, fresh: i > 0, blocks: [
+          ["p", o.one_line], ["score", r],
+          ["h", "P1 Proof. What you have proven"], ...o.proof.map((x) => ["li", `"${x.original}" ${x.job}${x.result && !x.original.includes(x.result) ? ". Result: " + x.result : ""}`]),
+          ["h", "P2 Problem. What needs solving"], ["p", o.problem], ["p", "How you solve it: " + o.how], ["h", "P3 People. Who pays"], ["p", o.buyer],
+          ["h", "P5 Point of Entry. Your first offer"], ["p", o.first_offer], ["p", "What comes next: " + o.next_offer],
+          ["h", "What the report says"],
+          ...o.roles.map((x) => ["li", `${x.name}: jobs expected to be ${sign(x.change)} by 2032. The average is ${sign(REPORT.rolesAverage)}. (p. ${REPORT.rolesPage})`]),
+          ...o.facts.map((f) => ["li", `${f.text} (p. ${f.page})`]),
+          ["h", "What the report does not prove"], ["p", o.report_gap],
+          ["h", "Proof that people pay"], ...(o.links.length ? o.links.flatMap((l) => [["li", l.shows], ["link", l.title || l.url, l.url]]) : [["p", o.points.demand == null ? "The live search did not finish, so this is not checked yet." : "The search did not find any. Ask five buyers before you build anything."]]),
+          ["h", "Watch out for this"], ["p", o.watch_out],
+          ["link", "Talk this one through with me", CALL_URL]] };
+      }),
+      { title: "Your next step", blocks: [["p", "Pick one. Just one. Then build the plan for it. That is where P4 Positioning and P6 Pipeline come in: where to go, what to say, and how a stranger becomes a customer."], ...callBlocks, ["h", "Where this comes from"], ["p", `${REPORT.source}. ${REPORT.scope} ${REPORT.rolesNote}`], ["p", honest]] },
+    ],
+  };
+}
+
+// The plan comes back from the page for the PDF, so every value is read as plain text.
+export function planDoc(lead, o, plan, places) {
+  const P = plan && typeof plan === "object" ? plan : {}, t = (v) => text(v, 1500), at = (k) => (P[k] && typeof P[k] === "object" ? P[k] : {});
+  const lis = (v) => arr(v, 12).map((x) => ["li", t(x)]), pair = (h, v) => [["h", h], ...(Array.isArray(v) ? lis(v) : [["p", t(v)]])];
+  const e = at("entry"), who = at("people"), pos = at("position"), talk = at("talk");
+  const spots = (side) => arr(places, 11).filter((x) => x && x.side === side).flatMap((x) => [["li", `${t(x.name)}. ${t(x.who)} ${t(x.how)}`], ["link", "Open the page", text(x.url, 500)]]);
+  const side = (x) => [["li", "What they do: " + t(x.they)], ["li", "What you do: " + t(x.you)], ["li", "Where: " + t(x.where)], ["say", t(x.say)], ["li", "Ask for this: " + t(x.ask)], ["li", "Tool: " + t(x.tool)], ["li", "Let AI help: " + t(x.ai)], ["li", "Count this: " + t(x.count)]];
+  const at5 = (k, stage) => arr(P[k], 5).find((x) => x && x.stage === stage) || {};
+  const six = (i, blocks, more) => ({ badge: "P" + (i + 1), title: PS[i][0], sub: PS[i][1], blocks, ...more });
+  return {
+    title: "Your 6P business plan", sub: `${lead.name || "Your plan"}   |   ${today()}`,
+    sections: [
+      { title: o.title, blocks: [["p", o.one_line]] },
+      six(0, o.proof.map((x) => ["say", `"${x.original}"${x.result && !x.original.includes(x.result) ? " Result: " + x.result : ""}`])),
+      six(1, [["p", o.problem], ...pair("The most painful piece", e.pain)]),
+      six(2, [...pair("Who uses your help", who.end_user), ...pair("What kind of organization", who.organization), ...pair("Who says yes", who.decision_maker), ...pair("Who holds the money", who.budget_holder), ...pair("Who can refer you", who.referral_partners), ...pair("What happens right before they look for help", who.triggers)]),
+      six(3, [["say", t(pos.statement)], ["p", t(pos.angle)], ...pair("Be known for talking about", pos.topics), ["h", "Where to hang out online"], ...spots("online"), ["h", "Where to show up in person"], ...spots("in_person"), ["p", "Check the page before you go. Dates and rules change."]]),
+      six(4, [...pair(t(e.offer), e.includes), ...pair("How long it takes", e.time), ...pair("How to price it", e.pricing), ...pair("What to offer next", e.next_offer), ...pair("When to bring it up", e.when_to_offer)]),
+      six(5, [["funnel", FUNNEL.map((f) => [f.stage, f.question])], ["p", "Each step hands the buyer to the next one. Somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them."]], { fresh: true }),
+      ...FUNNEL.map((f, i) => ({ title: `${i + 1}. ${f.stage}`, sub: f.question, blocks: [["h", "Online"], ...side(at5("online", f.stage)), ["h", "Face to face"], ...side(at5("in_person", f.stage)), ["h", "Why this matters now"], ...f.facts.map((x) => ["li", `${x.text} (p. ${x.page})`])] })),
+      { title: "Seven posts, ready to paste", blocks: arr(P.posts, 7).flatMap((x, i) => [["h", `Post ${i + 1}. ${t(x.where)}`], ["say", `${t(x.hook)} ${t(x.say)} ${t(x.ask)}`]]) },
+      { title: "Free classes you can teach", blocks: arr(P.webinars, 4).flatMap((x) => [["h", t(x.title)], ["p", t(x.teach)], ["p", "They leave with: " + t(x.take_home)], ["p", "Ask for this: " + t(x.ask)]]) },
+      { title: "What to say in person", blocks: [["say", t(talk.intro)], ...pair("Ask these", talk.questions), ["h", "Send this the next day"], ["say", t(talk.follow_up)]] },
+      { title: "Your week", blocks: arr(P.week, 5).flatMap((x) => [["h", t(x.day)], ["li", "Online: " + t(x.online)], ["li", "In person: " + t(x.in_person)]]) },
+      { title: "Your first 30 days", blocks: arr(P.month, 4).flatMap((x, i) => [["h", `Week ${i + 1}. ${t(x.focus)}`], ...lis(x.steps), ["p", "Done when: " + t(x.done_when)]]) },
+      { title: "Settle this first", blocks: [...lis(P.before_start), ...callBlocks, ["p", honest]] },
+    ].filter((s) => s.blocks.length),
+  };
 }
 
 /* ---------- The modes ---------- */
@@ -465,6 +577,7 @@ async function recommend(ctx, b) {
     delete full.fact_ids;
     full.proof = full.line_ids.map((id) => lines.find((l) => l.id === id)).map((l) => ({ original: l.original, job: l.job, result: l.result }));
     full.points = basePoints(full, lines);
+    full.rating = rate(full.points);
     return full;
   }).filter((o) => o.title && o.line_ids.length);
   if (opportunities.length < 2) throw new Error("too few opportunities");
@@ -476,11 +589,11 @@ async function recommend(ctx, b) {
   };
 }
 
-async function demand(ctx, b) {
-  const opps = arr(b.opportunities, 5).map(readOpportunity).filter((o) => o.id && o.title);
-  const intake = readIntake(b.intake);
-  if (!opps.length) throw new Say("Start with your résumé first.");
+async function findBuyers(ctx, opps, intake) {
   const r = await search(ctx, `A person in ${[intake.city, intake.state].filter(Boolean).join(", ") || "the United States"} is choosing between these businesses:\n\n${opps.map((o) => `${o.id}. ${o.title}. ${o.one_line} Who pays: ${o.buyer}`).join("\n")}\n\nFor each one, look for proof that somebody in the United States pays for this kind of help today. The best proof is a provider that lists its price, a government or school request for proposals or contract award, or an organization paying to fill this exact kind of contract or part time role. Articles that only say a market is growing do not count. Find up to three for each. If you find nothing for one, say so plainly, because that matters. Write short notes with the number of the business, what the page shows, and the web address.`, intake);
+  return { found: r.found, links: await pickLinks(ctx, r, opps) };
+}
+async function pickLinks(ctx, r, opps) {
   let links = [];
   if (r.found.size) {
     const out = await fill(ctx, SHAPE_SYSTEM, `${shapeAsk(r)}\n\n## The businesses\n${opps.map((o) => `${o.id}. ${o.title}`).join("\n")}\n\nList the pages that show somebody paying for this. opportunity is the number of the business. kind is price when a provider lists a price, contract for a request for proposals or an award, hiring when an organization is paying to fill the role. shows is one sentence on what the page shows, with the price or amount if the notes have it.`, DEMAND_SCHEMA);
@@ -490,13 +603,26 @@ async function demand(ctx, b) {
       return r.found.has(l.url) && !seen.has(key) && seen.add(key);
     });
   }
-  return {
-    checked: opps.map((o) => {
-      const mine = links.filter((l) => l.opportunity === o.id).slice(0, 3).map(({ url, kind, shows }) => ({ url, kind, shows, title: r.found.get(url) }));
-      const points = { ...o.points, demand: demandPoints(o.paid_history, mine.length) };
-      return { id: o.id, links: mine, points, total: Object.values(points).reduce((a, c) => a + c, 0) };
-    }),
-  };
+  return links;
+}
+
+async function demand(ctx, b, lead) {
+  const opps = arr(b.opportunities, 5).map(readOpportunity).filter((o) => o.id && o.title);
+  const intake = readIntake(b.intake);
+  if (!opps.length) throw new Say("Start with your résumé first.");
+  // If the search fails they still get their ideas, scored without it.
+  let buyers = null;
+  try { buyers = await findBuyers(ctx, opps, intake); } catch (err) { console.error("resume audit search failed", err && err.message); }
+  for (const o of opps) {
+    o.links = [];
+    if (!buyers) continue;
+    o.links = buyers.links.filter((l) => l.opportunity === o.id).slice(0, 3).map(({ url, kind, shows }) => ({ url, kind, shows, title: buyers.found.get(url) }));
+    o.points.demand = demandPoints(o.paid_history, o.links.length);
+  }
+  const score = (o) => rate(o.points).total;
+  opps.sort((x, y) => score(y) - score(x));
+  const sent = await deliver("results", lead, intake, resultsDoc(lead, opps), opps[0], opps);
+  return { searched: !!buyers, sent, key: KEY, checked: opps.map((o) => ({ id: o.id, links: o.links, points: o.points, rating: rate(o.points) })) };
 }
 
 async function places(ctx, b) {
@@ -511,7 +637,7 @@ async function places(ctx, b) {
   return { places: [...ok.filter((p) => p.side === "online").slice(0, 5), ...ok.filter((p) => p.side === "in_person").slice(0, 6)] };
 }
 
-async function plan(ctx, b) {
+async function plan(ctx, b, lead) {
   const o = readOpportunity(b.opportunity), intake = readIntake(b.intake), lines = readLines(b.lines);
   if (!o.title || !lines.length) throw new Say("Choose one opportunity first.");
   const where = arr(b.places, 11).map((p) => ({ side: p && p.side === "online" ? "Online" : "In person", name: text(p && p.name, 200), who: text(p && p.who, 300), how: text(p && p.how, 400) })).filter((p) => p.name);
@@ -535,33 +661,51 @@ async function plan(ctx, b) {
   const names = where.map((p) => [noDashes(p.name), p.name]).filter(([a, c]) => a !== c);
   const named = (v) => names.reduce((t, [a, c]) => t.split(a).join(c), v);
   for (const s of [...online, ...inPerson, ...pipe.posts]) { s.where = named(s.where); s.you = named(s.you || ""); }
-  return {
+  const full = {
     ...core, month: core.month.slice(0, 4), before_start: core.before_start.slice(0, 4),
-    online, in_person: inPerson, week,
+    funnel: FUNNEL, online, in_person: inPerson, week,
     posts: pipe.posts.slice(0, 7), webinars: pipe.webinars.slice(0, 4), talk: pipe.talk,
   };
+  full.sent = await deliver("plan", lead, intake, planDoc(lead, o, full, b.places), o, [o]);
+  return full;
 }
 
-const MODES = { extract, recommend, demand, places, plan };
+async function pdf(ctx, b, lead) {
+  const one = b.plan ? readOpportunity(b.opportunity) : null;
+  const opps = arr(b.opportunities, 5).map(readOpportunity).filter((o) => o.title);
+  if (one ? !one.title : !opps.length) throw new Say("There is nothing to put in the PDF yet.");
+  const doc = one ? planDoc(lead, one, b.plan, b.places) : resultsDoc(lead, opps);
+  return { file: one ? "My first business plan.pdf" : "My Resume Audit.pdf", pdf: await buildPdf({ ...doc, logo: LOGO }) };
+}
 
-// The lead goes to GoHighLevel: who they are and the names of the ideas. Never the résumé.
-async function sendLead(lead, intake, result) {
-  const url = process.env.RESUME_AUDIT_WEBHOOK_URL;
-  if (!url) { console.error("RESUME_AUDIT_WEBHOOK_URL is not set, so this lead was not saved"); return; }
-  const titles = result ? result.opportunities.map((o) => o.title) : [];
+const MODES = { extract, recommend, demand, places, plan, pdf };
+
+async function post(name, url, body) {
+  if (!url) return false;
   try {
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        first_name: lead.name, email: lead.email, source: "Resume Audit", tags: ["resume audit", ...(lead.training ? ["monday training"] : [])],
-        heard_from: lead.heard, wants_training: lead.training ? "yes" : "no", city: intake.city, state: intake.state, hours: intake.hours,
-        startup_money: intake.money, revenue_goal: intake.goal || "", working_now: intake.working, opportunities: titles.join("; "),
-      }),
-    });
-    if (!r.ok) console.error("resume audit lead was refused", r.status);
-  } catch (err) { console.error("resume audit lead failed", err && err.message); }
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000), body: JSON.stringify(body) });
+    if (!r.ok) console.error(`resume audit ${name} was refused`, r.status);
+    return r.ok;
+  } catch (err) { console.error(`resume audit ${name} failed`, err && err.message); return false; }
+}
+
+// The results as plain words, for the emails GoHighLevel sends.
+export const asText = (doc) => doc.sections.map((x) => [x.title.toUpperCase(), ...x.blocks.map(([kind, v, url]) =>
+  kind === "score" ? `Score: ${v.total} of ${v.max}. ${v.label}. ${v.means} ${v.raise}` : kind === "funnel" ? "" : `${kind === "li" ? "* " : ""}${v || ""}${url ? " " + url : ""}`).filter((t) => t.trim())].join("\n")).join("\n\n");
+
+// Gives GoHighLevel what its emails fill in. Never the résumé file. Returns true if it took them.
+async function deliver(kind, lead, intake, doc, o, opps) {
+  const r = o && rate(o.points), proof = o && o.proof[0];
+  const person = {
+    kind, first_name: lead.name, email: lead.email, source: "Resume Audit", heard_from: lead.heard, wants_training: lead.training ? "yes" : "no",
+    city: intake.city, state: intake.state, hours: intake.hours, startup_money: intake.money, revenue_goal: intake.goal ? "$" + intake.goal.toLocaleString("en-US") : "", working_now: intake.working,
+    ...(o && {
+      idea: o.title, one_line: o.one_line, buyer: o.buyer, first_offer: o.first_offer, watch_out: o.watch_out, proof: proof ? proof.original : "",
+      score: o.points.demand == null && kind === "plan" ? "" : `${r.total} of ${r.max}`, score_meaning: `${r.label}. ${r.means}`, raise: r.raise,
+      all_ideas: opps.map((x, i) => `${i + 1}. ${x.title} (${rate(x.points).total} of ${rate(x.points).max})`).join("; "),
+    }),
+  };
+  return post("lead", GHL_URL, { ...person, results: doc ? asText(doc) : "" });
 }
 
 export default async function handler(req, res) {
@@ -595,20 +739,21 @@ export default async function handler(req, res) {
   res.write(" ");
   const beat = setInterval(() => res.write(" "), 10 * 1000);
 
-  let result = null, error = "";
+  let result = null, error = "", broke = false;
   try {
-    result = await MODES[mode](ctx, b);
+    result = await MODES[mode](ctx, b, lead);
   } catch (err) {
     if (err instanceof Say) error = err.message;
     else {
+      broke = true;
       console.error(`resume audit ${mode} failed`, err && err.message);
       error = stop.signal.aborted ? "That took too long. Your answers are saved. Try again."
         : err && [429, 503, 529].includes(err.status) ? "The Résumé Audit is busy right now. Your answers are saved. Try again in a minute."
         : "That did not come back right. Your answers are saved. Try again.";
     }
   }
-  // A failed try still saves the lead once. The page marks later tries.
-  if (mode === "recommend" && (result || !b.retry)) await sendLead(lead, readIntake(b.intake), result);
+  // If it broke before they got any ideas, tell Jennifer once, so the person is not lost.
+  if (mode === "recommend" && broke && !b.retry) await deliver("stuck", lead, readIntake(b.intake), null, null, []);
   clearTimeout(timer);
   clearInterval(beat);
   res.end(JSON.stringify(result ? { ok: true, result } : { ok: false, error }));
