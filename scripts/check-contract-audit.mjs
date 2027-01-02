@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { SECTIONS, LEVELS, runAudit, limits } from "../contract-audit.js";
 
 const strong = { problem: "I need more buyers in my area.", felt: "EXPAND", offer: "x", buyers: ["city"], size: "50", state: "tx", vendor: "yes", naics: "yes", statereg: "yes", papers: ["w9", "coi", "refs", "prices"], cash: "yes", time: "yes", cap: "yes", contacts: 12, intel: "yes", find: "yes",
-  quotes: 6, wins: 3, everwon: "yes", lastsub: "yes", speed: "yes", follow: "yes", template: "yes", calendar: "yes", repeat: 3, share: "yes", next: "yes" };
+  quotes: 6, wins: 3, everwon: "yes", totalsubs: 20, lastsub: "yes", lastread: "yes", speed: "yes", follow: "yes", template: "yes", calendar: "yes", repeat: 3, share: "yes", next: "yes" };
 const at = (o) => { const r = runAudit({ ...strong, ...o }); return `${r.level} ${r.key}`; };
 let n = 0;
 const check = (name, fn) => { fn(); n++; console.log("ok  " + name); };
@@ -26,7 +26,7 @@ check("a quote or two is too soon to grade", () => { const r = runAudit({ ...str
 check("every possible answer gives a full result with no dashes in our words", () => {
   const asks = SECTIONS.flatMap((s) => s.ask), seen = new Set();
   let seed = 7; const roll = (k) => (seed = (seed * 48271) % 2147483647) % k;
-  for (let i = 0; i < 4000; i++) {
+  for (let i = 0; i < 20000; i++) {
     const d = Object.fromEntries(asks.map((q) => [q.id, q.type === "text" ? "words" : q.type === "number" ? [null, 0, 1, 3, 12][roll(5)] : q.type === "many" ? (roll(3) ? q.options.filter(() => roll(2)).map(([k]) => k) : []) : q.options[roll(q.options.length)][0]]));
     if (d.wins > d.quotes) d.wins = d.quotes;
     const r = runAudit(d); seen.add(r.key);

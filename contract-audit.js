@@ -9,7 +9,7 @@ export const LEVELS = {
   SCALE: { name: "Scale", tag: "Make the next one take an hour, not a weekend." },
   EXPAND: { name: "Expand", tag: "Turn one good buyer into five." },
 };
-export const MARKS = { contacts: 10, quotes: 3, win: 30, winClose: 15, repeat: 2 };
+export const MARKS = { contacts: 10, quotes: 3, win: 30, winClose: 15, repeat: 2, totalsubs: 5 };
 
 const ynp = (yes, part, no) => [["yes", yes], ["part", part], ["no", no]];
 // type: text, select, number, many. Every question is asked of everybody, so the copy always shows the whole form.
@@ -42,7 +42,9 @@ export const SECTIONS = [
     { id: "quotes", type: "number", label: "Quotes, bids and proposals you sent to public buyers in the last 90 days", help: "Count RFQs (quotes), IFBs (bids) and RFPs (proposals). If it was zero, type 0.", ph: "e.g., 4" },
     { id: "wins", type: "number", label: "How many of those did you win?", help: "A purchase order, a signed agreement or a paid invoice.", ph: "e.g., 1" },
     { id: "everwon", type: "select", label: "Have you ever won a public contract?", options: [["yes", "Yes, at least one"], ["no", "Not yet"]] },
+    { id: "totalsubs", type: "number", label: "Quotes, bids and proposals you have ever submitted", help: "Across your whole time in business. If it is zero, type 0.", ph: "e.g., 12" },
     { id: "lastsub", type: "select", label: "When did you last send a quote, bid or proposal?", options: [["yes", "In the last 90 days"], ["part", "Earlier this year"], ["no", "More than a year ago"], ["never", "I never have"]] },
+    { id: "lastread", type: "select", label: "When did you last read a solicitation?", help: "An RFP, RFQ, IFB or bid notice.", options: [["yes", "In the last 30 days"], ["part", "In the last few months"], ["no", "Not in a while"], ["never", "I never have"]] },
     { id: "speed", type: "select", label: "When a buyer asks for a quote, how fast do you send it?", options: [["yes", "The same day or the next day"], ["part", "Within a week"], ["no", "Longer than a week"], ["never", "Nobody has asked yet"]] },
     { id: "follow", type: "select", label: "Do you follow up after you send a quote?", options: [["yes", "Every time"], ["part", "Sometimes"], ["no", "No, I wait to hear back"], ["never", "I have not sent one yet"]] },
   ] },
@@ -89,6 +91,8 @@ function checks(d) {
   choice("IMPACT", "follow", "Follow up after a quote", "Every time");
   choice("IMPACT", "everwon", "Ever won a public contract", "Yes");
   choice("IMPACT", "lastsub", "Last sent a quote, bid or proposal", "In the last 90 days");
+  choice("IMPACT", "lastread", "Last read a solicitation", "In the last 30 days");
+  count("IMPACT", "totalsubs", "Quotes, bids and proposals ever sent", MARKS.totalsubs);
   choice("SCALE", "template", "Quote template and paper folder", "Both");
   choice("SCALE", "calendar", "List of contract end dates", "Yes");
   if (d.wins !== 0 || d.repeat > 0) count("SCALE", "repeat", "Buyers who ordered again", MARKS.repeat);
@@ -140,6 +144,10 @@ const PLANS = {
     ["Pick one buyer who already knows you and one small job under their quote limit.", "Ask to be one of the three they get a quote from.", "Send a clean, fast quote and follow up."], "You have one real shot at a first order in motion."],
   lastsub: (d) => ["getting back in the game", d.lastsub === "no" ? "It has been over a year. Buyers, contacts and prices have all moved since then." : "The habit gets weak fast. The vendors who win are the ones sending something most months.", "Send one response this month.",
     ["Find one open opportunity that fits, on a buyer page or your state portal.", "Put your response together from your template and papers.", "Send it before the deadline and mark the next one on your calendar."], "One fresh response is in this month."],
+  lastread: (d) => ["getting back in front of what is out there", d.lastread === "no" ? "If you have not read a solicitation in a while, you do not know what buyers are asking for now." : "Reading one a week teaches you how buyers write and score, even before you respond.", "Read one solicitation this week.",
+    ["Open your state portal or a buyer bid page and pick one that fits.", "Read how they score it and what they require.", "Write down the one thing you would need to respond well."], "You have read one live solicitation start to finish."],
+  totalsubs: () => ["building a track record", "The more you send, the more you learn what buyers want. A short history just means you are still early, and that is fine.", "Get your next response out.",
+    ["Pick one open opportunity that fits what you sell.", "Build the response from your template and papers.", "Send it, then save what you learned for the next one."], "Your next response is submitted and logged."],
   grow: () => ["getting into the next buyer", "Everything we checked is holding up. Now do it again with somebody new.", "Take your best job to one new buyer.",
     ["Pick the job you are proudest of and write three lines: the problem, what you did and what changed.", "Send it to the first name on your list of three.", "Ask for 15 minutes, and bring your one page and a price."], "One new buyer has your story and a date to talk."],
 };
