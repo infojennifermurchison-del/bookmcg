@@ -697,7 +697,12 @@ export const asText = (doc) => doc.sections.map((x) => [x.title.toUpperCase(), .
 async function deliver(kind, lead, intake, doc, o, opps) {
   const r = o && rate(o.points), proof = o && o.proof[0];
   const person = {
-    kind, first_name: lead.name, email: lead.email, source: "Resume Audit", heard_from: lead.heard, wants_training: lead.training ? "yes" : "no",
+    kind, ...({
+      results: { tag: "resume audit", headline: "Résumé Audit results", headline_note: "They finished the Résumé Audit. The follow up emails have started." },
+      plan: { tag: "resume audit plan", headline: "6P plan", headline_note: "They picked an idea and built their 6P plan. The plan is below." },
+      stuck: { tag: "resume audit stuck", headline: "Résumé Audit got stuck", headline_note: "They finished the questions, but the ideas did not come back. They were told to try again. If you do not get their results soon, write to them." },
+    })[kind],
+    first_name: lead.name, email: lead.email, source: "Resume Audit", heard_from: lead.heard, wants_training: lead.training ? "yes" : "no",
     city: intake.city, state: intake.state, hours: intake.hours, startup_money: intake.money, revenue_goal: intake.goal ? "$" + intake.goal.toLocaleString("en-US") : "", working_now: intake.working,
     ...(o && {
       idea: o.title, one_line: o.one_line, buyer: o.buyer, first_offer: o.first_offer, watch_out: o.watch_out, proof: proof ? proof.original : "",

@@ -171,7 +171,7 @@ await check("a cut off answer is an error, not half a plan", async () => {
 await check("a failed start tells Jennifer once, and a fixable one does not", async () => {
   assert.equal(leads.length, 2);
   for (const retry of [false, true]) { breakNext = "max_tokens"; assert.equal((await post({ mode: "recommend", lines: rated(), intake, lead, retry })).ok, false); }
-  assert.equal(leads.length, 3); assert.equal(leads[2].kind, "stuck");
+  assert.equal(leads.length, 3); assert.equal(leads[2].kind, "stuck"); assert.deepEqual(leads.map((l) => l.tag), ["resume audit", "resume audit plan", "resume audit stuck"]);
 });
 await check("the score key reads the same with and without the search", () => {
   const at = (proof, demand) => rate({ proof, ...(demand != null && { demand }), report: 0, access: 0, fit: 0, ease: 0 }).level;

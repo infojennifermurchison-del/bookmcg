@@ -236,13 +236,18 @@ spending limit in the Claude Console. Nothing in the code can replace that.
 | `RESUME_AUDIT_MODEL`, `RESUME_AUDIT_EFFORT` | Optional. Default `claude-opus-5-5` and `medium` |
 
 The webhook receives `kind` (`results`, `plan`, or `stuck` when the ideas failed),
+`tag`, `headline`, `headline_note`,
 `first_name`, `email`, `source`, `heard_from`, `wants_training`, `city`, `state`,
 `hours`, `startup_money`, `revenue_goal`, `working_now`, `idea`, `one_line`, `buyer`,
 `first_offer`, `watch_out`, `proof`, `score`, `score_meaning`, `raise`, `all_ideas`,
 and `results` (everything in the PDF, as text, with the résumé lines that back it up).
 It never receives the résumé file. GoHighLevel has contact fields named "Resume
 Audit ..." for the follow up emails to fill in. The emails are in
-`email-templates/resume-audit-nurture.html`. The GoHighLevel workflow is not built yet.
+`email-templates/resume-audit-nurture.html`. Two workflows use them:
+**Resume Audit 1** (the webhook) saves the contact, emails Jennifer a copy, and adds
+the tag. **Resume Audit 2** starts on the tag `resume audit`, sends five emails over
+ten days, and stops when the person replies. It cannot see Google Calendar bookings.
+Keep the webhook address in Vercel only. Anyone who has it can start the emails.
 
 ## Speaker Opportunity Board (member tool)
 
