@@ -31,7 +31,7 @@ await check("sends the answers", async () => {
 await check("typed links and merge fields are harmless", async () => assert.doesNotMatch(sent[0].answers, /https?:|example\.com|[{}]|<b> ?</));
 await check("the Small Contract Audit has its own name, button and daily count", async () => {
   assert.equal((await ask({ mode: "send", audit: "contract" })).status, 200);
-  const last = sent.pop(); assert.equal(last.source, "Small Contract Audit"); assert.match(last.call_url, /strategy-call-mcg/);
+  const last = sent.pop(); assert.equal(last.source, "Small Contract Audit"); assert.match(last.call_url, /calendar\.app\.google/);
   assert.equal((await ask({ mode: "pdf", audit: "contract" })).file, "Small Contract Audit answers.pdf");
 });
 await check("two copies a day for one person", async () => { await ask({ mode: "send" }); assert.equal((await ask({ mode: "send", email: "A@example.com" })).status, 429); assert.equal(sent.length, 2); });

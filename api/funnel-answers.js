@@ -10,7 +10,7 @@ import { asHtml, bullets } from "./_lib/doc.js";
 const AUDITS = {
   funnel: { name: "Funnel Audit", note: "These marks are a starting point. Your industry may run higher or lower, so use them as a direction and not a grade." },
   contract: { name: "Small Contract Audit", note: "These are working marks we use as a starting point. Use them as a direction and not a grade.",
-    call: { line: "If you want to work through it with me, book a grant and contract call. It is $77.77 for 45 minutes on Google Meet, and it is credited toward your service.", label: "Book the grant and contract call", url: "https://api.leadconnectorhq.com/widget/bookings/strategy-call-mcg" } },
+    call: { line: "If you want to work through it with me, book a grant and contract call. It is 45 minutes on Google Meet.", label: "Book the grant and contract call", url: "https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" } },
 };
 
 const LOGO = readFileSync(new URL("./_lib/logo.png", import.meta.url));

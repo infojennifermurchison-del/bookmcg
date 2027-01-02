@@ -44,7 +44,7 @@ const DEADLINE_MS = 280 * 1000; // vercel.json allows 300 seconds
 const MAX_FILE = 3 * 1024 * 1024;
 const MAX_LINES = 30;
 const GHL_URL = process.env.RESUME_AUDIT_WEBHOOK_URL || "";
-const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6"; // the Activation Call
+const CALL_URL = "https://calendar.app.google/Rd8ZnG5ZEotWzKuV6"; // the Activation Call
 const LOGO = fs.readFileSync(new URL("./_lib/logo.png", import.meta.url)).toString("base64");
 
 const REPORT = JSON.parse(fs.readFileSync(new URL("./_lib/jobs-report-2027.json", import.meta.url), "utf8"));

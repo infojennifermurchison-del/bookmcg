@@ -393,6 +393,15 @@ body {
   .door .door-sub { min-height: 34px; }
   .door .door-def { min-height: 88px; }
 }
+/* 4-column desktop: smaller heading so long names sit inside the frame, and
+   fixed row heights so headings, subs and descriptions line up across doors */
+@media (min-width: 941px) {
+  .door h3 { font-size: 21px; line-height: 1.22; min-height: 52px;
+    display: flex; flex-direction: column; justify-content: flex-end; }
+  .home .door h3 { align-items: center; }
+  .door .door-sub { min-height: 38px; }
+  .door .door-def { min-height: 96px; }
+}
 
 /* Trusted by — organizations worked with */
 .trusted-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px 54px; }
