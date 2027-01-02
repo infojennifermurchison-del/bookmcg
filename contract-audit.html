@@ -172,7 +172,20 @@
     let stage = 0;
     $("questions").append(...SECTIONS.map((s) => h("section", { className: "audit-section" },
       s.level && h("div", { className: "stage-num", textContent: `Stage ${++stage} · ${LEVELS[s.level].name}` }),
-      h("h2", { className: "stage-title", textContent: s.title }), h("p", { className: "stage-description", textContent: s.about }), ...s.ask.map(field))));
+      h("h2", { className: "stage-title", textContent: s.title }), h("p", { className: "stage-description", textContent: s.about }),
+      ...s.ask.map((q) => { const el = field(q); if (q.when) { el.dataset.whenId = q.when.id; el.dataset.whenVal = q.when.is; el.hidden = true; } return el; }))));
+    // Every stage shows for everyone. A few questions only appear when another answer calls for them
+    // (for example, which NAICS codes, once they say they know them).
+    function updateConditionals() {
+      for (const el of document.querySelectorAll("[data-when-id]")) {
+        const ctrl = $(el.dataset.whenId), on = !!ctrl && ctrl.value === el.dataset.whenVal;
+        el.hidden = !on;
+        for (const c of el.querySelectorAll("input, select, textarea")) if (c.type !== "checkbox") c.required = on;
+      }
+    }
+    form.addEventListener("input", updateConditionals);
+    form.addEventListener("change", updateConditionals);
+    updateConditionals();
 
     const read = () => Object.fromEntries(SECTIONS.flatMap((s) => s.ask.map((q) => {
       if (q.type === "many") return [q.id, [...form.querySelectorAll(`[name="${q.id}"]:checked`)].map((b) => b.value)];
