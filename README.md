@@ -201,6 +201,20 @@ uses the browser's print dialog, so it needs no server.
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
 
+## Funnel Audit: the copy of their answers
+
+`api/funnel-answers.js` takes what somebody typed into `/audit` and either makes the PDF
+they download or sends the answers to GoHighLevel. The workflow **Funnel Audit: email the
+full answers** then emails them to the person and to Jennifer. The results email is a
+separate workflow, **Funnel Auditor matched to results page**.
+
+| Vercel variable | What it is |
+|---|---|
+| `FUNNEL_ANSWERS_WEBHOOK_URL` | That workflow's Inbound Webhook. Without it nobody gets the copy. Keep it in Vercel only, because anyone who has it can send email from this account |
+
+One person gets two copies a day at most. Run `node scripts/check-funnel-answers.mjs`
+before publishing. It emails nobody.
+
 ## Résumé Audit (public)
 
 Lives at `/resume-audit` (short link `/resume`), next to the Funnel Audit. It is for

@@ -508,6 +508,8 @@
       transition: var(--transition);
     }
     .hero-call { margin-top: 34px; }
+    .results-hero .hero-terms { font-size: 16px; margin-top: 14px; color: white; }
+    .results-body .btn-cta:hover, .results-body .btn-cta:focus-visible { background: #F0731F; }
     .last-call { margin-top: 40px !important; }
     .btn-cta:hover, .btn-cta:focus-visible { background: white; }
     .results-cta .cta-terms { font-size: 15px; margin-top: 18px; }
@@ -544,7 +546,7 @@
     .modal-form .save-spot { display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); margin: 2px 0 16px; cursor: pointer; }
     .modal-form .save-spot input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
     @media print {
-      nav, header, footer, .site-nav, .site-footer, .hero-call, .last-call, .results-cta, .train, .keep { display: none !important; }
+      nav, header, footer, .site-nav, .site-footer, .hero-call, .hero-terms, .last-call, .results-cta, .train, .keep { display: none !important; }
       .results-hero { padding: 20px 0; }
       .results-hero, .results-hero * { color: #0D3B66 !important; background: white !important; }
     }
@@ -924,7 +926,7 @@
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
       <h3>Your focus area and your one step are ready.</h3>
-      <p>Enter your email and your results open right here. We will email them to you too, with a PDF copy of your answers, so check your Promotions tab.</p>
+      <p>Enter your email and your results open right here. We will email them to you too, with a copy of your answers, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
@@ -954,7 +956,8 @@
         <h2 id="phase-name" tabindex="-1"></h2>
         <p class="results-phase-tag" id="phase-tag"></p>
         <ol class="level-track" id="level-track" aria-label="The four RISE levels"></ol>
-        <p class="hero-call"><a href="#book-call" class="btn-cta">Fix this with me, one on one</a></p>
+        <p class="hero-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
+        <p class="hero-terms">45 minutes, one on one. $147, and a month in the RISEhigHER Network is included.</p>
       </div>
     </section>
 
@@ -970,6 +973,7 @@
         <div class="res-focus">
           <h2>Focus on this: <span id="focus-name"></span></h2>
           <p id="focus-why"></p>
+          <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
 
         <div class="res-step">
@@ -977,6 +981,7 @@
           <h3 id="step-title"></h3>
           <ol id="step-list"></ol>
           <p class="step-done" id="step-done"></p>
+          <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
 
         <div class="results-cta" id="book-call">
@@ -989,7 +994,7 @@
             <li>I prepare before we meet and send your follow up after</li>
             <li>One month in the RISEhigHER Network after your call, with the tools and resources to put it all to work</li>
           </ul>
-          <a class="btn-cta" id="call-btn" target="_blank" rel="noopener">Book my Activation Call</a>
+          <a class="btn-cta call-link" target="_blank" rel="noopener">Book my Activation Call</a>
           <p class="cta-terms">$147, and your month in the network is included.</p>
         </div>
 
@@ -1019,6 +1024,7 @@
             <button type="button" id="keep-send">Email me my results</button>
             <button type="button" id="keep-copy">Copy them</button>
             <button type="button" id="keep-print">Print or save as PDF</button>
+            <button type="button" id="keep-answers">Download my answers (PDF)</button>
           </div>
           <p class="keep-note" id="keep-note" role="status"></p>
         </div>
@@ -1031,7 +1037,7 @@
             <tbody id="measure-rows"></tbody>
           </table>
           <p class="measure-note" id="measure-note"></p>
-          <p class="last-call"><a class="btn-cta" id="call-btn-last" target="_blank" rel="noopener">Book my Activation Call</a></p>
+          <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
 
       </div>
@@ -1044,8 +1050,8 @@
     // ============================================================
     const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/p7dDwokaotf2KbB4AHhu";
     const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
-    // Zapier workflow "Funnel Audit: email the full answers as a PDF". It sends the PDF to the person and to Jennifer.
-    const ANSWERS_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/24705944/Uzp1dPIs7aM0hALi/";
+    // Emails the full answers to the person and to Jennifer through GoHighLevel, and makes the PDF. The address it sends to is kept in Vercel.
+    const ANSWERS_API = "/api/funnel-answers";
     // The Monday training list. Until this address is filled in, the button opens an email to Jennifer.
     const TRAINING_WEBHOOK_URL = "";
     const TRAINING_EMAIL = "jennifer@bookmcg.com";
@@ -2094,7 +2100,7 @@
       set('problem-read', problemRead(result, plan));
       set('focus-name', plan.focus);
       set('call-why', callReason(result, plan));
-      for (const id of ['call-btn', 'call-btn-last']) document.getElementById(id).href = CALL_URL;
+      for (const link of document.querySelectorAll('.call-link')) link.href = CALL_URL;
       set('focus-why', plan.why);
       set('step-title', plan.step);
       list('step-list', plan.steps);
@@ -2328,7 +2334,7 @@
       };
     }
 
-    // Every question this person was shown and what they typed, in page order. The PDF copy is built from it.
+    // Every question this person was shown and what they typed, in page order. The emailed copy and the PDF are built from it.
     function fullAnswers() {
       const form = document.getElementById('audit-form');
       const shown = el => { for (let n = el; n && n !== form; n = n.parentElement) if (n.hidden || n.style.display === 'none' || n.classList.contains('place-off')) return false; return true; };
@@ -2344,6 +2350,13 @@
       })).filter(section => section.items.length);
     }
 
+    async function askAnswers(mode, answers, keepalive = false) {
+      const reply = await fetch(ANSWERS_API, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, ...answers }) });
+      const body = await reply.json();
+      if (!body.ok) throw new Error(body.error);
+      return body;
+    }
+
     document.getElementById('email-gate-form').addEventListener('submit', async e => {
       e.preventDefault();
       const firstName = document.getElementById('first-name').value.trim();
@@ -2354,6 +2367,7 @@
       const mail = buildEmail(currentResult, plan);
       const wants = document.getElementById('want-training').checked;
       const heard = document.getElementById('heard-from').value;
+      const answers = { first_name: firstName, email, level: LEVELS[currentResult.phase].name, focus: plan.focus, step: plan.step, answers: fullAnswers() };
       let sent = false;
       if (IS_LIVE) {
         try {
@@ -2415,27 +2429,13 @@
         } catch (err) {
           console.warn('Webhook failed but proceeding with results:', err);
         }
-        // Sent as plain text because Zapier's hooks refuse the check a browser makes before sending JSON.
-        if (ANSWERS_WEBHOOK_URL) fetch(ANSWERS_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          keepalive: true,
-          body: JSON.stringify({
-            first_name: firstName,
-            email: email,
-            level: LEVELS[currentResult.phase].name,
-            focus: plan.focus,
-            step: plan.step,
-            answers: JSON.stringify(fullAnswers()),
-            submitted_at: new Date().toISOString()
-          })
-        }).catch(err => console.warn('PDF copy not sent:', err));
+        askAnswers('send', answers, true).catch(err => console.warn('Copy of the answers not sent:', err));
       }
 
       // Close modal, show results
       document.getElementById('email-modal').classList.remove('active');
       renderResults(currentResult);
-      setUpKeep(plan, email, sent);
+      setUpKeep(plan, email, sent, answers);
       setUpTraining(firstName, email, plan, wants && sent);
     });
 
@@ -2497,7 +2497,7 @@
       ].filter(Boolean).join('\n\n');
     }
 
-    function setUpKeep(plan, email, sent) {
+    function setUpKeep(plan, email, sent, answers) {
       const text = resultsText(currentResult, plan);
       const to = document.getElementById('keep-email');
       const note = document.getElementById('keep-note');
@@ -2522,6 +2522,23 @@
         note.textContent = 'Copied. Paste them into an email or a note.';
       });
       document.getElementById('keep-print').addEventListener('click', () => window.print());
+      const get = document.getElementById('keep-answers');
+      get.addEventListener('click', async () => {
+        get.disabled = true;
+        note.textContent = 'Making your PDF.';
+        try {
+          const { pdf, file } = await askAnswers('pdf', answers);
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(pdf), c => c.charCodeAt(0))], { type: 'application/pdf' }));
+          link.download = file;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+          note.textContent = 'Your PDF is in your downloads. Keep it, and put the two side by side when you take the audit again.';
+        } catch (err) {
+          note.textContent = 'The PDF did not come through. Try again in a minute.';
+        }
+        get.disabled = false;
+      });
     }
   </script>
 
