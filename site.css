@@ -366,6 +366,7 @@
   .reasons td { margin-top: 12px; }
   .reasons td::before { content: attr(data-h); display: block; font-weight: 700; color: #0D3B66; }
 }
+.svc-sec .inside { text-align: center; text-wrap: balance; font-size: 24px; margin: 56px auto 10px; }
 .measure { display: grid; grid-template-columns: 1fr 1fr; max-width: 940px; margin: 40px auto 0; text-align: center; border-top: 5px solid #FFD83D; box-shadow: 0 10px 34px rgba(13,59,102,.12); }
 .hours { background: #0D3B66; color: #fff; padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; }
 .svc-sec .hours p { margin: 0 0 20px; color: #fff; font-size: 18px; text-wrap: balance; }
