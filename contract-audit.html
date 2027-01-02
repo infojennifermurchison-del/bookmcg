@@ -184,7 +184,7 @@
       "We will stop here and focus your plan on getting set up first. A capability statement, and knowing where the work is posted, come before chasing quotes. Answer what is above and run your audit."));
     function updateGates() {
       const cap = $("cap").value, find = $("find").value;
-      const open = (cap === "yes" || cap === "part") && (find === "yes" || find === "part");
+      const open = cap === "yes" && (find === "yes" || find === "part");
       for (const sec of document.querySelectorAll("[data-gated]")) {
         sec.hidden = !open;
         for (const c of sec.querySelectorAll("input, select, textarea")) if (c.type !== "checkbox") c.required = open;
