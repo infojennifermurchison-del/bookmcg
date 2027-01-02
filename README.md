@@ -474,8 +474,8 @@ same password do not clash, because each signs in with their own email.
 classrooms visited, three percentages against the month before, the next teacher training and
 three promises. They answer five questions before each meeting at `/dashboard#update`, which
 opens the form. The coach picks Leadership when adding the client. What makes it a leadership
-dashboard is the `Classroom walks` tab in that client's sheet. Training dates and meeting
-dates are typed into the sheet.
+dashboard is the `Classroom walks` tab in that client's sheet. The client adds the next
+training date on the page. Meeting dates are typed into the sheet.
 
 **Vercel environment variables**
 

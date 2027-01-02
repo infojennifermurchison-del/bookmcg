@@ -78,6 +78,7 @@ const SHAPE = {
   expense: { what: T(160), amount: N, date: D, cat: T(40) },
   todo: { text: T(400), met: D, due: D, doing: T(1500), done: B, doneOn: D },
   walk: { date: D, meet: D, walked: N, claim: N, evid: N, model: N, act: T(400) }, // leadership clients
+  training: { date: D, change: T(400) },
   check: { date: D, did: N, heard: N, came: N, choice: T(60), note: T(1500) },
 };
 const pick = (shape, o) => Object.fromEntries(Object.entries(shape).map(([k, f]) => [k, f(o?.[k])]));

@@ -208,6 +208,8 @@ function value_(v, type, tz) {
   if (type === 'b') return v === true || /^(yes|true|x)$/i.test(String(v).trim());
   if (type === 'd') {
     if (v instanceof Date && !isNaN(v)) return Utilities.formatDate(v, tz, 'yyyy-MM-dd');
+    // a date added by another tool can arrive as the sheet's bare day number
+    if (typeof v === 'number' && v > 36526 && v < 73051) return new Date(Math.floor(v - 25569) * 864e5).toISOString().slice(0, 10);
     const m = String(v).match(/^\d{4}-\d\d-\d\d/); return m ? m[0] : null;
   }
   return v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : v === '' ? null : String(v);
