@@ -5,8 +5,8 @@
 export const LEVELS = {
   FOUNDATION: { name: "Foundation", tag: "Get set up so a public buyer is able to pay you." },
   REACH: { name: "Reach", tag: "Get known by the people who place the orders." },
-  IMPACT: { name: "Impact", tag: "Get your quotes out and get them to yes." },
-  SCALE: { name: "Scale", tag: "Make the next quote take an hour, not a weekend." },
+  IMPACT: { name: "Impact", tag: "Get your quotes, bids and proposals to yes." },
+  SCALE: { name: "Scale", tag: "Make the next one take an hour, not a weekend." },
   EXPAND: { name: "Expand", tag: "Turn one good buyer into five." },
 };
 export const MARKS = { contacts: 10, quotes: 3, win: 30, winClose: 15, repeat: 2 };
@@ -24,19 +24,25 @@ export const SECTIONS = [
     { id: "size", type: "select", label: "What would a normal job cost them?", help: "One purchase from one buyer.", options: [["10", "Under $10,000"], ["50", "$10,000 to $50,000"], ["100", "$50,000 to $100,000"], ["over", "More than $100,000"], ["unsure", "I do not know yet"]] },
     { id: "state", type: "select", label: "Where are those buyers?", help: "The dollar limits are different in every state.", options: [["tx", "Texas"], ["else", "Another state"]] },
   ] },
-  { level: "FOUNDATION", title: "Can they pay you?", about: "A buyer can love you and still not be able to order from you. This is the boring part. It is also where the money gets stuck.", ask: [
+  { level: "FOUNDATION", title: "Can a buyer actually buy from you?", about: "A buyer can love you and still not be able to order from you. This is the boring part. It is also where the money gets stuck.", ask: [
     { id: "vendor", type: "select", label: "Are you set up as a vendor with the buyer you want the most?", help: "Most buyers have a vendor form or an online vendor list on their purchasing page.", options: ynp("Yes, I am set up", "I started and did not finish", "No, or I am not sure") },
+    { id: "naics", type: "select", label: "Do you know your NAICS codes?", help: "The standard codes for what you sell. Buyers use them to find you and list you.", options: ynp("Yes, I know them", "I have heard of them", "No, or I am not sure") },
+    { id: "statereg", type: "select", label: "Are you registered on your state vendor or bid portal?", help: "Many buyers only look at vendors who are already in the state system.", options: ynp("Yes", "I started and did not finish", "No, or I am not sure") },
     { id: "papers", type: "many", label: "Which of these could you send today?", help: "Ready means you could attach it to an email in five minutes.", none: "None of them yet", options: [["w9", "A filled out W9"], ["coi", "A certificate of insurance"], ["refs", "Three references with phone numbers"], ["prices", "A price list"]] },
-    { id: "cash", type: "select", label: "Could you do the job and wait 30 days to be paid?", help: "Public buyers usually pay after the work, not before.", options: ynp("Yes", "It would be tight", "No") },
+    { id: "cash", type: "select", label: "Could you do the job and wait 30 days to be paid?", help: "Public buyers usually pay after the work, not before. Sometimes you have to front the cost.", options: ynp("Yes", "It would be tight", "No") },
+    { id: "time", type: "select", label: "If you won today, would you have the time to deliver?", help: "Be honest about your workload and your staff.", options: ynp("Yes", "It would be tight", "No") },
   ] },
   { level: "REACH", title: "Do the right people know you?", about: "On a small purchase, somebody can often just call three vendors. You want to be one of the three.", ask: [
     { id: "cap", type: "select", label: "Do you have a one page capability statement?", help: "One page: what you do, who you have done it for, your codes and how to reach you.", options: ynp("Yes, and it is current", "I have one, and it is old", "No") },
     { id: "contacts", type: "number", label: "Buyers you contacted in the last 90 days", help: "Real people in purchasing or in the department that uses what you sell. Calls, emails and visits all count.", ph: "e.g., 6" },
     { id: "intel", type: "select", label: "Do you know who they buy this from now, and for how much?", help: "Board agendas and check registers are often posted online. If not, you can ask for them in writing.", options: ynp("Yes", "For one or two buyers", "No") },
+    { id: "find", type: "select", label: "How do you find out about opportunities?", help: "The steady work is usually posted, not whispered.", options: [["yes", "I watch bid sites and state portals"], ["part", "Sometimes, when someone tells me"], ["no", "I do not really know where to look"]] },
   ] },
-  { level: "IMPACT", title: "Do your quotes win?", about: "Type the counts. We do the math.", ask: [
-    { id: "quotes", type: "number", label: "Quotes you sent to public buyers in the last 90 days", help: "Count quotes and small bids. If it was zero, type 0.", ph: "e.g., 4" },
-    { id: "wins", type: "number", label: "How many of those became an order?", help: "A purchase order, a signed agreement or a paid invoice.", ph: "e.g., 1" },
+  { level: "IMPACT", title: "Do your proposals, bids and quotes win?", about: "Type the counts. We do the math.", ask: [
+    { id: "quotes", type: "number", label: "Quotes, bids and proposals you sent to public buyers in the last 90 days", help: "Count RFQs (quotes), IFBs (bids) and RFPs (proposals). If it was zero, type 0.", ph: "e.g., 4" },
+    { id: "wins", type: "number", label: "How many of those did you win?", help: "A purchase order, a signed agreement or a paid invoice.", ph: "e.g., 1" },
+    { id: "everwon", type: "select", label: "Have you ever won a public contract?", options: [["yes", "Yes, at least one"], ["no", "Not yet"]] },
+    { id: "lastsub", type: "select", label: "When did you last send a quote, bid or proposal?", options: [["yes", "In the last 90 days"], ["part", "Earlier this year"], ["no", "More than a year ago"], ["never", "I never have"]] },
     { id: "speed", type: "select", label: "When a buyer asks for a quote, how fast do you send it?", options: [["yes", "The same day or the next day"], ["part", "Within a week"], ["no", "Longer than a week"], ["never", "Nobody has asked yet"]] },
     { id: "follow", type: "select", label: "Do you follow up after you send a quote?", options: [["yes", "Every time"], ["part", "Sometimes"], ["no", "No, I wait to hear back"], ["never", "I have not sent one yet"]] },
   ] },
@@ -63,12 +69,16 @@ function checks(d) {
   const choice = (level, key, label, mark) => { if (d[key] !== "never") add(level, key, label, words(key, d[key]) || "Left blank", mark, grade[d[key]] || "unknown"); };
   const count = (level, key, label, good) => add(level, key, label, d[key] == null ? "Left blank" : String(d[key]), `${good} or more`, d[key] == null ? "unknown" : d[key] >= good ? "healthy" : d[key] > 0 ? "developing" : "broken");
   choice("FOUNDATION", "vendor", "Set up as a vendor", "Yes, I am set up");
+  choice("FOUNDATION", "naics", "Know your NAICS codes", "Yes, I know them");
+  choice("FOUNDATION", "statereg", "Registered on the state portal", "Yes");
   const have = (d.papers || []).filter((x) => x !== "none").length;
   add("FOUNDATION", "papers", "Papers ready to send", `${have} of 4`, "4 of 4", have === 4 ? "healthy" : have > 1 ? "developing" : "broken");
   choice("FOUNDATION", "cash", "Can wait 30 days to be paid", "Yes");
+  choice("FOUNDATION", "time", "Time to deliver if you win", "Yes");
   choice("REACH", "cap", "One page capability statement", "Current");
   count("REACH", "contacts", "Buyers contacted in 90 days", MARKS.contacts);
   choice("REACH", "intel", "Know who they buy from now", "Yes");
+  choice("REACH", "find", "Know where to find opportunities", "Watch portals");
   count("IMPACT", "quotes", "Quotes sent in 90 days", MARKS.quotes);
   if (d.quotes > 0) {
     const win = d.wins == null ? null : Math.round(Math.min(d.wins, d.quotes) / d.quotes * 100);
@@ -77,6 +87,8 @@ function checks(d) {
   }
   choice("IMPACT", "speed", "Time to send a quote", "Same or next day");
   choice("IMPACT", "follow", "Follow up after a quote", "Every time");
+  choice("IMPACT", "everwon", "Ever won a public contract", "Yes");
+  choice("IMPACT", "lastsub", "Last sent a quote, bid or proposal", "In the last 90 days");
   choice("SCALE", "template", "Quote template and paper folder", "Both");
   choice("SCALE", "calendar", "List of contract end dates", "Yes");
   if (d.wins !== 0 || d.repeat > 0) count("SCALE", "repeat", "Buyers who ordered again", MARKS.repeat);
@@ -116,6 +128,18 @@ const PLANS = {
     ["Write down what you did for them and what changed.", "Ask: \"Who does your job in the next city or district over? Would you mind if I used your name?\"", "Call both people this week and use the name."], "Two new buyers have heard from you, with a name they trust."],
   next: () => ["naming your next three buyers", "What you have is working. It grows when you know exactly who is next.", "Name your next three.",
     ["Write down what your best buyer is: what kind, what size and what they needed.", "Find three more just like it, close enough to drive to.", "Ask your buyer if they use a purchasing co op. If they do, ask how vendors get on it."], "Three names are written down and the first one has been called."],
+  naics: () => ["knowing your NAICS codes", "Buyers list and search for vendors by NAICS code. If you do not know yours, you are hard to find in the systems where they look.", "Find your two or three NAICS codes.",
+    ["Search the words for what you sell plus \"NAICS code\" and write down the best matches.", "Most small vendors only need two or three. Pick the ones that fit the work you really do.", "Add them to your vendor profiles and your capability statement."], "You have your NAICS codes written down and on your profiles."],
+  statereg: () => ["registering on your state portal", "Many buyers only look at vendors who are already in the state system. If you are not on it, you never see the invitation.", "Get on your state vendor or bid portal.",
+    ["Search your state name with the words \"vendor registration\" or \"bid portal\".", "Fill out the vendor profile and list your NAICS codes and what you sell.", "Turn on email alerts for the codes and categories that fit you."], "You are registered and getting opportunity emails."],
+  time: () => ["being able to deliver", "Winning work you cannot staff is how a good contract turns into a bad review. Buyers remember who could not finish.", "Know how much new work you can take on right now.",
+    ["Write down the hours a week you and your team really have free.", "Write down what one typical job takes to deliver.", "Only go after what those two numbers say you can finish on time."], "You know how much new work you can deliver this quarter."],
+  find: (d) => ["finding the opportunities", d.find === "no" ? "If you wait for someone to tell you, you hear about the work late, or never." : "Word of mouth is a start, but the steady work is posted where most vendors never look.", "Set up one place to watch.",
+    ["Find your top buyer bid or purchasing page and save it.", "Register on your state portal and turn on alerts for your codes.", "Check one of them every Monday for ten minutes."], "You have one page and one alert bringing you opportunities."],
+  everwon: () => ["getting your first win", "Everybody starts at zero. The first win is the hardest, because you are asking a buyer to go first on you.", "Go after one small, winnable order.",
+    ["Pick one buyer who already knows you and one small job under their quote limit.", "Ask to be one of the three they get a quote from.", "Send a clean, fast quote and follow up."], "You have one real shot at a first order in motion."],
+  lastsub: (d) => ["getting back in the game", d.lastsub === "no" ? "It has been over a year. Buyers, contacts and prices have all moved since then." : "The habit gets weak fast. The vendors who win are the ones sending something most months.", "Send one response this month.",
+    ["Find one open opportunity that fits, on a buyer page or your state portal.", "Put your response together from your template and papers.", "Send it before the deadline and mark the next one on your calendar."], "One fresh response is in this month."],
   grow: () => ["getting into the next buyer", "Everything we checked is holding up. Now do it again with somebody new.", "Take your best job to one new buyer.",
     ["Pick the job you are proudest of and write three lines: the problem, what you did and what changed.", "Send it to the first name on your list of three.", "Ask for 15 minutes, and bring your one page and a price."], "One new buyer has your story and a date to talk."],
 };
