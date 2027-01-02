@@ -68,8 +68,14 @@
 
     .wait { text-align: center; padding: 50px 0; }
     .wait .spin { width: 46px; height: 46px; margin: 0 auto 24px; border: 5px solid var(--line); border-top-color: var(--teal); border-radius: 50%; animation: s 1s linear infinite; }
+    .wait h2 { margin-bottom: 12px; } .wait [role=status] { min-height: 58px; max-width: 480px; margin: 0 auto; }
+    .wait .bar { max-width: 420px; margin: 16px auto 18px; } .wait .bar i { transition: width 1s linear; }
+    .alive { font-weight: 600; color: var(--navy); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+    .alive i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); margin-right: 10px; animation: p 1.4s ease-in-out infinite; }
+    .quiet-line i { background: var(--muted); animation: none; }
+    @keyframes p { 50% { opacity: .25; transform: scale(.75); } }
     @keyframes s { to { transform: rotate(1turn); } }
-    @media (prefers-reduced-motion: reduce) { .wait .spin { animation-duration: 6s; } }
+    @media (prefers-reduced-motion: reduce) { .wait .spin { animation-duration: 6s; } .alive i { animation: none; } }
 
     .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 6px 0 26px; }
     .bar i { display: block; height: 100%; background: var(--teal); }
@@ -191,20 +197,48 @@
     const oops = h("p", { cls: "oops", role: "alert", hidden: true });
     const fail = (t) => { oops.textContent = t; oops.hidden = !t; if (t) oops.scrollIntoView({ block: "center" }); };
 
-    let clock;
-    function wait(title, notes) {
+    /* The waiting screen. The bar is paced by the clock, so it never claims to be done.
+       The server sends a small signal every 10 seconds, and that is how we know it is still working. */
+    const TITLE = document.title, HOLD = ["Still here. Still working on yours.", "I have not forgotten you. This is the part worth waiting for.", "Still going. Good time to refill your coffee.", "Still working. Thank you for waiting."];
+    let clock, lock, stop, beat = 0;
+    function done() {
       clearInterval(clock);
-      const note = h("p", { role: "status" }, notes[0]);
-      show(h("div", { cls: "wait" }, h("div", { cls: "spin" }), h("h2", {}, title), h("br"), note, p("Keep this page open.", "fine")));
-      let i = 0;
-      clock = setInterval(() => { i = Math.min(i + 1, notes.length - 1); note.textContent = notes[i]; }, 20000);
+      if (lock) { lock.then((l) => l && l.release()).catch(() => {}); lock = null; }
+      document.title = document.hidden ? "Come back and look: " + TITLE : TITLE;
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !document.querySelector(".wait")) document.title = TITLE; });
+    function wait(title, notes) {
+      done();
+      const note = h("p", { role: "status" }, notes[0]), time = h("span", {}, "0:00"), live = h("p", { cls: "alive" }, h("i", {}), "Working. ", time), fill = h("i", { style: "width:3%" });
+      show(h("div", { cls: "wait" }, h("div", { cls: "spin" }), h("h2", {}, title), note, h("div", { cls: "bar", "aria-hidden": "true" }, fill), live, p("This part can take a few minutes. Keep this page open and your screen on.", "fine")));
+      document.title = "Working... " + TITLE;
+      // Keeps a phone from going to sleep in the middle, where the browser allows it.
+      if (navigator.wakeLock) lock = navigator.wakeLock.request("screen").catch(() => null);
+      const start = beat = Date.now(), all = [...notes, ...HOLD];
+      let at = 0;
+      clock = setInterval(() => {
+        const secs = Math.floor((Date.now() - start) / 1000), n = Math.floor(secs / 15);
+        time.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")} so far`;
+        fill.style.width = Math.max(3, 95 * (1 - Math.exp(-secs / 70))) + "%";
+        const quiet = Date.now() - beat > 35000, i = quiet ? -1 : n < all.length ? n : notes.length + (n - notes.length) % HOLD.length;
+        if (i !== at) { at = i; note.textContent = quiet ? "The connection is slow. Hold on while I keep trying." : all[i]; }
+        live.classList.toggle("quiet-line", quiet);
+        if (Date.now() - beat > 75000 && stop) stop.abort(); // the connection is gone, so say so
+      }, 1000);
+    }
+    async function readAll(r) {
+      if (!r.body || !r.body.getReader) return r.text();
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      let t = "";
+      for (;;) { const { done: end, value } = await reader.read(); if (end) return t + dec.decode(); beat = Date.now(); t += dec.decode(value, { stream: true }); }
     }
     async function ask(mode, body) {
       let r;
+      stop = new AbortController(); beat = Date.now();
       try {
-        r = await fetch("/api/resume-audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, lead: S.lead, website: S.website || "", ...body }) });
-        r = JSON.parse(await r.text());
-      } catch { throw new Error("The connection dropped. Your answers are saved. Try again."); } finally { clearInterval(clock); }
+        r = await fetch("/api/resume-audit", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, lead: S.lead, website: S.website || "", ...body }) });
+        r = JSON.parse(await readAll(r));
+      } catch { throw new Error(mode === "extract" ? "The connection dropped. Press the button to try again." : "The connection dropped. Your answers are saved. Try again."); } finally { done(); }
       if (!r.ok) throw new Error(r.error || "That did not work. Try again.");
       return r.result;
     }
@@ -238,7 +272,7 @@
         const pasted = box.value;
         try {
           const body = file ? { file: { type: file.type, data: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(file.f); }) } } : { text: pasted };
-          wait("Reading your résumé", ["This takes about a minute.", "Pulling out every line that proves something.", "Almost there. Long career, long résumé."]);
+          wait("Reading your résumé", ["This can take a minute or two.", "Pulling out every line that proves something.", "Almost there. Long career, long résumé."]);
           const r = await ask("extract", body);
           S = { ...blank(), step: 2, lines: r.lines.map((l) => ({ ...l, confidence: 0, enjoy: "", skip: false })), questions: r.questions };
           save(); render();
