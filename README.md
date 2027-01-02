@@ -2,7 +2,7 @@
 
 A four-doors homepage. Each door opens to a service page that ends in a
 45-minute call booking button (payment collected by the booking calendar,
-credited toward the service chosen). The $77.77 price is shown on the site and
+credited toward the service chosen). The price is not shown on the site, and
 it is set in each LeadConnector booking calendar. Built to the Murchison
 Consulting Group Brand Guidelines v1.0.
 
@@ -56,13 +56,13 @@ Consulting Group Brand Guidelines v1.0.
 
 | Door | Booking link |
 |------|--------------|
-| Grant & GovCon | `.../widget/bookings/strategy-call-mcg` |
+| Grant & GovCon, and all three audits | `https://calendar.app.google/Rd8ZnG5ZEotWzKuV6` |
 | Training | `.../widget/bookings/tecpds-support-meeting` |
 | Technical Writing | `.../widget/booking/TNnlBfgEX0l8BuX6gzAw` |
 | Business Consulting | `.../widget/booking/7NNQY5gtIhHaTiPs9yjq` |
 
 To change a link, open the matching `*.html` file and edit the `href` on the
-`.btn-book` anchor. The price is shown on the pages, so update them if a calendar price changes.
+`.btn-book` anchor.
 
 ## Editing
 
@@ -201,10 +201,11 @@ uses the browser's print dialog, so it needs no server.
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
 
-## Funnel Audit: the copy of their answers
+## Funnel Audit and Small Contract Audit: the copy they keep
 
-`api/funnel-answers.js` takes what somebody typed into `/audit` and either makes the PDF
-they download or sends the answers to GoHighLevel. The workflow **Funnel Audit: email the
+`api/funnel-answers.js` takes the whole form and the results from `/audit` or `/contract-audit`
+and either makes the PDF they download or sends the same thing to GoHighLevel. `api/_lib/doc.js`
+turns it into an email and `api/_lib/pdf.js` draws it on paper. The workflow **Funnel Audit: email the
 full answers** then emails them to the person and to Jennifer. The results email is a
 separate workflow, **Funnel Auditor matched to results page**.
 
@@ -214,6 +215,23 @@ separate workflow, **Funnel Auditor matched to results page**.
 
 One person gets two copies a day at most. Run `node scripts/check-funnel-answers.mjs`
 before publishing. It emails nobody.
+
+## Small Contract Audit (public)
+
+Lives at `/contract-audit`, linked from the grants and contracts page. It is for SLED work
+only: cities, counties, school districts, colleges and state agencies, on purchases under
+$100,000. It does not cover federal contracting.
+
+| File | What it does |
+|---|---|
+| `contract-audit.html` | The page |
+| `contract-audit.js` | The questions, the marks, the steps and the dollar limits. Change the words here |
+| `audit.css` | The look, shared with the Funnel Audit |
+| `scripts/check-contract-audit.mjs` | Run it before publishing |
+
+The dollar limits were checked on January 2, 2027. Check them again when the Texas
+legislature changes the purchasing rules. The emails use the same GoHighLevel workflow as
+the Funnel Audit copy, so there is nothing extra to set in Vercel.
 
 ## Résumé Audit (public)
 

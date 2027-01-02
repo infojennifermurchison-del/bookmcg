@@ -9,11 +9,11 @@ globalThis.fetch = async (url, o) => { sent.push({ url, ...JSON.parse(o.body) })
 console.error = () => {};
 const { default: handler } = await import("../api/funnel-answers.js");
 
-const answers = [{ title: "Your business", items: [["What is the problem?", "Nobody books. See https://bad.example.com {{contact.phone}}"], ["Monthly views", ""]] }];
+const answers = [{ title: "Your business", items: [["What is the problem?", "Nobody books. See https://bad.example.com {{contact.phone}} <b>", "Two sentences is plenty."], ["Monthly views", ""]] }];
 async function ask(b, { origin = "https://www.bookmcg.com", ip = "1.1.1.1", method = "POST" } = {}) {
   const out = { status: 0 };
   const res = { setHeader() {}, status(c) { out.status = c; return res; }, json(o) { Object.assign(out, o); } };
-  await handler({ method, headers: { origin, host: "www.bookmcg.com", "x-forwarded-for": ip }, body: { first_name: "Test", email: "a@example.com", level: "Reach", focus: "views", step: "Post once.", answers, ...b } }, res);
+  await handler({ method, headers: { origin, host: "www.bookmcg.com", "x-forwarded-for": ip }, body: { first_name: "Test", email: "a@example.com", level: "Reach", focus: "views", step: "Post once.", why: "You had 20 views. Start there.", steps: ["Write it down.", "Post it."], done: "It is posted.", checks: [["Monthly views", "20", "10,000", "Needs work", "broken"]], answers, ...b } }, res);
   return out;
 }
 let n = 0;
@@ -24,9 +24,16 @@ process.env.FUNNEL_ANSWERS_WEBHOOK_URL = "https://example.com/hook";
 await check("sends the answers", async () => {
   assert.equal((await ask({ mode: "send" })).status, 200);
   assert.equal(sent[0].url, "https://example.com/hook"); assert.equal(sent[0].email, "a@example.com");
-  assert.match(sent[0].answers, /YOUR BUSINESS[\s\S]*Nobody books[\s\S]*Monthly views\nLeft blank/); assert.match(sent[0].summary, /RISE level: Reach/);
+  assert.equal(sent[0].source, "Funnel Audit"); assert.equal(sent[0].call_url, undefined);
+  for (const t of ["Your business", "What is the problem?", "Two sentences is plenty.", "Nobody books.", "Left blank", "<li ", "You had 20 views.", "Post it.", "It is posted.", "Needs work"]) assert.ok(sent[0].answers.includes(t), t);
+  assert.ok(!sent[0].answers.includes("\n"));
 });
-await check("typed links and merge fields are harmless", async () => assert.doesNotMatch(sent[0].answers, /https?:|example\.com|[{}]/));
+await check("typed links and merge fields are harmless", async () => assert.doesNotMatch(sent[0].answers, /https?:|example\.com|[{}]|<b> ?</));
+await check("the Small Contract Audit has its own name, button and daily count", async () => {
+  assert.equal((await ask({ mode: "send", audit: "contract" })).status, 200);
+  const last = sent.pop(); assert.equal(last.source, "Small Contract Audit"); assert.match(last.call_url, /calendar\.app\.google/);
+  assert.equal((await ask({ mode: "pdf", audit: "contract" })).file, "Small Contract Audit answers.pdf");
+});
 await check("two copies a day for one person", async () => { await ask({ mode: "send" }); assert.equal((await ask({ mode: "send", email: "A@example.com" })).status, 429); assert.equal(sent.length, 2); });
 await check("one address cannot flood it", async () => { let last; for (let i = 0; i < 21; i++) last = await ask({ mode: "send", email: `p${i}@example.com` }, { ip: "2.2.2.2" }); assert.equal(last.status, 429); });
 await check("another website cannot use it", async () => assert.equal((await ask({ mode: "send" }, { origin: "https://elsewhere.com" })).status, 403));

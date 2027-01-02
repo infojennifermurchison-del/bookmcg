@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Small Contract Audit for Local Government Sales | Murchison Consulting Group</title>
+  <link rel="canonical" href="https://www.bookmcg.com/contract-audit" />
+  <meta name="description" content="Free 5 minute audit for businesses that want to sell to cities, counties, school districts, colleges and state agencies on purchases under $100,000." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/audit.css">
+  <style>
+    .level-track { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 720px) { .level-track li { font-size: 12px; } }
+    .limits { list-style: none; padding: 0; margin: 8px auto 0; max-width: 640px; text-align: left; }
+    .limits li { padding: 12px 0; border-bottom: 1px solid var(--color-line); font-size: 18px; line-height: 1.55; }
+    .limits li:last-child { border-bottom: none; }
+    .limits a { color: #1D64A6; white-space: nowrap; }
+    .need { margin: 8px 0 0; color: var(--color-danger); font-weight: 600; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <!-- The questions, marks and steps are in contract-audit.js. The look is in audit.css, shared with the Funnel Audit. -->
+  <div id="audit-view">
+    <header class="audit-header">
+      <div class="container">
+        <h1>The <em>Small Contract Audit</em></h1>
+        <p>For businesses that want to sell to cities, counties, school districts, colleges and state agencies. Purchases under $100,000. You may hear it called SLED.</p>
+        <div class="time-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          About 5 minutes · Free
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <p class="guide-line">Want to sell to customers who are not the government? <a href="/audit">Take the Funnel Audit</a> instead.</p>
+        <form id="audit-form">
+          <div id="questions"></div>
+          <div class="submit-wrap"><button type="submit" class="btn-submit">Run My Contract Audit
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="email-modal" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="modal">
+      <div class="modal-teaser"><div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div></div>
+      <h3 id="gate-title">Your focus area and your one step are ready.</h3>
+      <p>Enter your email and your results open right here. We will email you a copy of your answers and your results too, so check your Promotions tab.</p>
+      <form class="modal-form" id="email-gate-form">
+        <input type="text" id="first-name" name="first-name" placeholder="First name" aria-label="First name" autocomplete="given-name" required>
+        <input type="email" id="email" name="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
+        <label class="heard-label" for="heard-from">How did you hear about this audit?</label>
+        <select id="heard-from" name="heard-from" required>
+          <option value="">Select one...</option>
+          <option>Coach Jenn's Monday class, live on TikTok</option>
+          <option>Another TikTok live</option>
+          <option>A video or post</option>
+          <option>Somebody referred me</option>
+          <option>An email</option>
+          <option>An event or a card</option>
+          <option>Google or the website</option>
+          <option>Somewhere else</option>
+        </select>
+        <button type="submit">Show My Results</button>
+      </form>
+      <p class="modal-privacy">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <div class="results-wrap" id="results-view">
+    <section class="results-hero">
+      <div class="container">
+        <h2 id="phase-name" tabindex="-1"></h2>
+        <p class="results-phase-tag" id="phase-tag"></p>
+        <ol class="level-track" id="level-track" aria-label="The five RISE levels"></ol>
+        <p class="hero-call"><a class="btn-cta call-link" href="https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" target="_blank" rel="noopener">Unpack this on a call</a></p>
+        <p class="hero-terms">45 minutes on Google Meet.</p>
+      </div>
+    </section>
+    <section class="results-body">
+      <div class="container">
+        <div class="res-block" id="told-us">
+          <h2>What you told us</h2>
+          <blockquote id="problem-echo"></blockquote>
+          <p id="problem-read"></p>
+        </div>
+        <div class="res-focus">
+          <h2>Focus on this: <span id="focus-name"></span></h2>
+          <p id="focus-why"></p>
+          <p class="last-call"><a class="btn-cta call-link" href="https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" target="_blank" rel="noopener">Unpack this on a call</a></p>
+        </div>
+        <div class="res-step">
+          <h2>Your one step this week</h2>
+          <h3 id="step-title"></h3>
+          <ol id="step-list"></ol>
+          <p class="step-done" id="step-done"></p>
+          <p class="last-call"><a class="btn-cta call-link" href="https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" target="_blank" rel="noopener">Unpack this on a call</a></p>
+        </div>
+        <div class="res-block">
+          <h2>How much can they spend without a formal bid?</h2>
+          <ul class="limits" id="limits"></ul>
+        </div>
+        <div class="results-cta" id="book-call">
+          <h2>Let's get you to a purchase order</h2>
+          <h3>Your grant and contract call</h3>
+          <ul>
+            <li>45 minutes with me on Google Meet</li>
+            <li>We look at your answers and the buyer you want the most</li>
+            <li>You leave knowing what to do next</li>
+          </ul>
+          <a class="btn-cta call-link" href="https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" target="_blank" rel="noopener">Book the grant and contract call</a>
+        </div>
+        <div class="keep">
+          <h2>Keep your results</h2>
+          <p>The PDF has every question, every answer and your steps.</p>
+          <div class="keep-buttons">
+            <button type="button" id="keep-answers">Download my audit (PDF)</button>
+            <button type="button" id="keep-copy">Copy my results</button>
+          </div>
+          <p class="keep-note" id="keep-note" role="status"></p>
+        </div>
+        <div class="res-block res-measure">
+          <h2>How we measured this</h2>
+          <p>We check your answers in the order a purchase happens: they can pay you, they know you, they say yes, they order again, and then you add more buyers. Your level is the first spot that is holding you back.</p>
+          <table class="measure">
+            <thead><tr><th scope="col">What we checked</th><th scope="col">You</th><th scope="col">Our mark</th><th scope="col">Result</th></tr></thead>
+            <tbody id="measure-rows"></tbody>
+          </table>
+          <p class="measure-note">These are working marks we use as a starting point, not published averages. Treat this as a direction and not a grade. It is not legal advice, and it does not promise you a contract.</p>
+          <p class="last-call"><a class="btn-cta call-link" href="https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" target="_blank" rel="noopener">Unpack this on a call</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { SECTIONS, LEVELS, STATUS_LABEL, runAudit, limits, words } from "/contract-audit.js";
+    const API = "/api/funnel-answers", IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
+    const $ = (id) => document.getElementById(id), form = $("audit-form");
+    const h = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids.filter((k) => k != null && k !== false)); return el; };
+
+    // ---------- The form ----------
+    function field(q) {
+      const help = q.help && h("div", { className: "field-help", id: q.id + "-help", textContent: q.help });
+      if (q.type === "many") {
+        const boxes = [...q.options, ...(q.none ? [["none", q.none]] : [])].map(([value, text]) => h("label", { className: value === "none" ? "place-none" : "" }, h("input", { type: "checkbox", name: q.id, value }), " " + text));
+        const set = h("fieldset", { className: "place-set", id: q.id }, h("legend", { className: "field-label", textContent: q.label }), help, h("div", { className: "place-list" }, ...boxes), h("p", { className: "need", hidden: true, textContent: "Pick at least one." }));
+        set.addEventListener("change", (e) => {
+          for (const b of set.querySelectorAll("input")) if (e.target.checked && b !== e.target && (e.target.value === "none" || b.value === "none")) b.checked = false;
+          set.querySelector(".need").hidden = true;
+        });
+        return set;
+      }
+      const input = q.type === "text" ? h("textarea", { className: "field-textarea", maxLength: 600, placeholder: q.ph, required: true })
+        : q.type === "number" ? h("input", { className: "field-input", type: "number", min: 0, step: 1, max: 9999, placeholder: q.ph, required: true })
+        : h("select", { className: "field-select", required: true }, h("option", { value: "", textContent: "Select one..." }), ...q.options.map(([value, textContent]) => h("option", { value, textContent })));
+      input.id = input.name = q.id;
+      if (help) input.setAttribute("aria-describedby", help.id);
+      const group = h("div", { className: "field-group" }, h("label", { className: "field-label", htmlFor: q.id, textContent: q.label }), help, input);
+      if (q.type === "number") {
+        const box = h("input", { type: "checkbox" });
+        box.addEventListener("change", () => { input.disabled = box.checked; if (box.checked) input.value = ""; });
+        group.append(h("label", { className: "unknown-check" }, box, " I don't know this yet"));
+      }
+      return group;
+    }
+    let stage = 0;
+    $("questions").append(...SECTIONS.map((s) => h("section", { className: "audit-section" },
+      s.level && h("div", { className: "stage-num", textContent: `Stage ${++stage} · ${LEVELS[s.level].name}` }),
+      h("h2", { className: "stage-title", textContent: s.title }), h("p", { className: "stage-description", textContent: s.about }), ...s.ask.map(field))));
+
+    const read = () => Object.fromEntries(SECTIONS.flatMap((s) => s.ask.map((q) => {
+      if (q.type === "many") return [q.id, [...form.querySelectorAll(`[name="${q.id}"]:checked`)].map((b) => b.value)];
+      const v = $(q.id).value.trim();
+      return [q.id, q.type === "number" ? (v === "" ? null : Number(v)) : v];
+    })));
+
+    // ---------- The flow ----------
+    let data, result, packet, text;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      data = read();
+      const empty = SECTIONS.flatMap((s) => s.ask).find((q) => q.type === "many" && !data[q.id].length);
+      if (empty) { const set = $(empty.id); set.querySelector(".need").hidden = false; set.scrollIntoView({ block: "center" }); set.querySelector("input").focus({ preventScroll: true }); return; }
+      if (data.wins != null && data.quotes != null && data.wins > data.quotes) { const w = $("wins"); w.setCustomValidity("This cannot be more than the quotes you sent."); w.reportValidity(); return; }
+      result = runAudit(data);
+      $("teaser-phase").textContent = LEVELS[result.level].name;
+      $("email-modal").classList.add("active");
+      $("first-name").focus();
+    });
+    for (const id of ["wins", "quotes"]) $(id).addEventListener("input", () => $("wins").setCustomValidity(""));
+    $("email-modal").addEventListener("keydown", (e) => { if (e.key === "Escape") $("email-modal").classList.remove("active"); });
+
+    async function ask(mode, keepalive = false) {
+      const r = await fetch(API, { method: "POST", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ audit: "contract", mode, ...packet }) });
+      const body = await r.json();
+      if (!body.ok) throw new Error(body.error);
+      return body;
+    }
+
+    $("email-gate-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const first_name = $("first-name").value.trim(), email = $("email").value.trim(), r = result;
+      packet = { first_name, email, level: LEVELS[r.level].name, focus: r.focus, step: r.step, why: r.why, steps: r.steps, done: r.done, notes: limits(data).map(([t]) => t),
+        checks: r.checks.map((c) => [c.label, c.you, c.mark, STATUS_LABEL[c.status], c.status]),
+        answers: [...SECTIONS.map((s) => ({ title: s.title, about: s.about, items: s.ask.map((q) => [q.label, data[q.id] === null ? "I don't know this yet" : words(q.id, data[q.id]), q.help || ""]) })),
+          { title: "Your contact details", items: [["First name", first_name], ["Email", email], ["How did you hear about this audit?", $("heard-from").value]] }] };
+      // Only the live site sends anything. Previews and tests show the results and email nobody.
+      if (IS_LIVE) ask("send", true).then(() => { $("keep-note").textContent = "We emailed this to you too. Check your Promotions tab."; }, (err) => console.warn("Copy not sent:", err));
+      $("email-modal").classList.remove("active");
+      show();
+    });
+
+    function show() {
+      const r = result, set = (id, t) => { $(id).textContent = t; };
+      set("phase-name", `Your RISE level is ${LEVELS[r.level].name}`);
+      set("phase-tag", LEVELS[r.level].tag);
+      $("level-track").replaceChildren(...Object.entries(LEVELS).map(([k, l]) => { const li = h("li", { textContent: l.name }); if (k === r.level) { li.className = "here"; li.setAttribute("aria-current", "step"); } return li; }));
+      set("problem-echo", `\u201C${data.problem}\u201D`); set("problem-read", r.read);
+      set("focus-name", r.focus); set("focus-why", r.why); set("step-title", r.step); set("step-done", `You are done when: ${r.done}`);
+      $("step-list").replaceChildren(...r.steps.map((t) => h("li", { textContent: t })));
+      $("limits").replaceChildren(...limits(data).map(([t, label, href]) => h("li", {}, t + " ", href && h("a", { href, target: "_blank", rel: "noopener", textContent: label }))));
+      $("measure-rows").replaceChildren(...r.checks.flatMap((c) => {
+        const row = h("tr", { className: c.key === r.key ? "focus has-fix" : "" }, ...[c.label, c.you, c.mark].map((textContent) => h("td", { textContent })), h("td", {}, h("span", { className: c.status, textContent: STATUS_LABEL[c.status] })));
+        return c.key !== r.key ? [row] : [row, h("tr", { className: "fix focus" }, h("td", { colSpan: 4 }, h("strong", { textContent: "Start here:" }), " " + r.step))];
+      }));
+      text = [`My RISE level: ${LEVELS[r.level].name}`, `Focus on this: ${r.focus}`, `My one step this week: ${r.step}`, r.steps.map((t, i) => `${i + 1}. ${t}`).join("\n"), `Done when: ${r.done}`, "Take the audit again: https://www.bookmcg.com/contract-audit"].join("\n\n");
+      $("audit-view").style.display = "none";
+      $("results-view").classList.add("active");
+      scrollTo(0, 0);
+      $("phase-name").focus({ preventScroll: true });
+    }
+
+    $("keep-copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text); $("keep-note").textContent = "Copied. Paste them into an email or a note."; }
+      catch { $("keep-note").textContent = "Your browser did not allow that. Download the PDF instead."; }
+    });
+    $("keep-answers").addEventListener("click", async (e) => {
+      const btn = e.currentTarget; btn.disabled = true; $("keep-note").textContent = "Making your PDF.";
+      try {
+        const { pdf, file } = await ask("pdf"), url = URL.createObjectURL(new Blob([Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0))], { type: "application/pdf" }));
+        const a = h("a", { href: url, download: file }); a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+        $("keep-note").textContent = "Your PDF is in your downloads. Keep it, and compare the two when you take the audit again.";
+      } catch { $("keep-note").textContent = "The PDF did not come through. Try again in a minute."; }
+      btn.disabled = false;
+    });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
