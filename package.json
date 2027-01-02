@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "description": "bookmcg.com static site plus the password protected Exit Ticket Builder API (api/).",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
-    "docx": "^9.5.0"
+    "docx": "^9.5.0",
+    "pdf-lib": "^1.17.1"
   }
 }

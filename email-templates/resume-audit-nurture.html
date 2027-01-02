@@ -1,0 +1,75 @@
+<!-- Go High Level: the Résumé Audit follow up emails, for the workflow started by kind = results.
+     Stop when they reply or book. Blanks fill in from the "Resume Audit ..." contact fields. -->
+
+<!-- EMAIL 1, right away. Subject: Your Résumé Audit results. Preview: Your score, and what it means -->
+<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
+<p style="margin:0 0 16px">Hi {{default contact.first_name "there"}},</p>
+<p style="margin:0 0 16px">You did the part most people skip. You looked at what you have already done and asked who would pay for it. Your strongest place to start is:</p>
+<p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{contact.resume_audit_idea}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">Your score</p>
+<p style="margin:0 0 16px">{{contact.resume_audit_score}}. {{contact.resume_audit_score_meaning}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">What would raise it</p>
+<p style="margin:0 0 16px">{{contact.resume_audit_raise_score}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">All of your ideas</p>
+<p style="margin:0 0 16px">{{contact.resume_audit_all_ideas}}</p>
+<p style="margin:0 0 16px">Read them all, then pick one. Just one. The other ideas will not get their feelings hurt.</p>
+<p style="margin:0 0 16px">Your full results are on <a href="https://www.bookmcg.com/resume-audit" style="color:#1D64A6">the Résumé Audit page</a>, on the same device you used. Download your PDF there, then press the button to build your 6P plan.</p>
+<p style="margin:0 0 16px">If you want help choosing, let’s talk. It is 45 minutes, one on one. It is $147, and a month in the RISEhigHER Network is included.</p>
+<p style="margin:0 0 24px"><a href="https://calendar.app.google/3Gkj9vzT4vQYd4aG6" style="display:inline-block;background:#FF8A3D;color:#0D3B66;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:6px">Book my Activation Call</a></p>
+<p style="margin:0 0 16px">Jennifer</p>
+<p style="margin:24px 0 0;font-size:13px;color:#586573">Murchison Consulting Group, LLC<br>PO Box 19174, Hockley, TX 77447</p>
+</div>
+
+<!-- EMAIL 2, day 2. Subject: You already have proof. Preview: Use this line when somebody asks, “Why you?” -->
+<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
+<p style="margin:0 0 16px">Hi {{default contact.first_name "there"}},</p>
+<p style="margin:0 0 16px">Most people start a business by trying to sound impressive. You do not have to. You have receipts.</p>
+{{#if contact.resume_audit_proof}}<p style="margin:0 0 16px">This is straight from your résumé:</p><p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{contact.resume_audit_proof}}</p>{{/if}}
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">Do this today</p>
+<p style="margin:0 0 16px">Say that result out loud in one sentence a neighbor would understand. No job title. No fancy words. Just what was wrong, what you did, and what changed.</p>
+<p style="margin:0 0 16px">Then send it to one person who saw you do it and ask, “Is that how you remember it?” What they say back could be your first testimonial. Ask before you use it.</p>
+<p style="margin:0 0 16px">What God has already brought you through is not wasted. Some of it is your sales pitch.</p>
+<p style="margin:0 0 16px">Jennifer</p>
+<p style="margin:24px 0 0;font-size:13px;color:#586573">Murchison Consulting Group, LLC<br>PO Box 19174, Hockley, TX 77447</p>
+</div>
+
+<!-- EMAIL 3, day 4. Subject: Who pays for this?. Preview: The person who needs it is not always the person who pays -->
+<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
+<p style="margin:0 0 16px">Hi {{default contact.first_name "there"}},</p>
+<p style="margin:0 0 16px">The person who needs your help and the person who pays for it are not always the same person. For your idea, start here:</p>
+<p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{contact.resume_audit_buyer}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">Do this today</p>
+<p style="margin:0 0 16px">Write down five real names. Not “women” and not “small businesses.” Names, with phones.</p>
+<p style="margin:0 0 16px">Ask each one, “What are you doing about this right now, and what is it costing you?” Then be quiet. The quiet is the hard part.</p>
+<p style="margin:0 0 16px">If three of the five are already spending money on it, that is a real sign. If none are, you just saved yourself a logo.</p>
+<p style="margin:0 0 16px">Jennifer</p>
+<p style="margin:24px 0 0;font-size:13px;color:#586573">Murchison Consulting Group, LLC<br>PO Box 19174, Hockley, TX 77447</p>
+</div>
+
+<!-- EMAIL 4, day 7. Subject: Sell something small first. Preview: Your first offer, in plain words -->
+<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
+<p style="margin:0 0 16px">Hi {{default contact.first_name "there"}},</p>
+<p style="margin:0 0 16px">You do not need a website, a course, or a five year plan. You need one small thing one person can say yes to. Yours could be:</p>
+<p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{contact.resume_audit_first_offer}}</p>
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">Do this today</p>
+<p style="margin:0 0 16px">Go back to the five people you talked to. Tell the one who sounded the most tired of the problem what you will do, how long it takes, and what it costs. Then ask, “Do you want me to do that for you?”</p>
+<p style="margin:0 0 16px">That is the whole pitch. Faith without works is dead, and so is an offer nobody has heard.</p>
+<p style="margin:0 0 16px">If you want to work out the price and the words together, that is exactly what the Activation Call is for.</p>
+<p style="margin:0 0 24px"><a href="https://calendar.app.google/3Gkj9vzT4vQYd4aG6" style="display:inline-block;background:#FF8A3D;color:#0D3B66;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:6px">Book my Activation Call</a></p>
+<p style="margin:0 0 16px">Jennifer</p>
+<p style="margin:24px 0 0;font-size:13px;color:#586573">Murchison Consulting Group, LLC<br>PO Box 19174, Hockley, TX 77447</p>
+</div>
+
+<!-- EMAIL 5, day 10. Subject: Before you go any further. Preview: One thing to watch, and one decision -->
+<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#22303C;max-width:600px">
+<p style="margin:0 0 16px">Hi {{default contact.first_name "there"}},</p>
+<p style="margin:0 0 16px">I would rather tell you this now than let you find out the expensive way. With your idea, watch out for this:</p>
+<p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{contact.resume_audit_watch_out}}</p>
+<p style="margin:0 0 16px">It is not a reason to stop. It is a reason to plan.</p>
+<p style="margin:0 0 16px">So here is the decision. You can keep {{contact.resume_audit_idea}} as a nice idea, or you can give it 45 minutes.</p>
+<p style="margin:0 0 16px">On the Activation Call we look at your results together, find what is keeping you stuck, and you leave with your next steps. It is $147, and it comes with one month in the RISEhigHER Network so you are not doing this by yourself.</p>
+<p style="margin:0 0 24px"><a href="https://calendar.app.google/3Gkj9vzT4vQYd4aG6" style="display:inline-block;background:#FF8A3D;color:#0D3B66;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:6px">Book my Activation Call</a></p>
+<p style="margin:0 0 16px">And if now is not the time, just reply and tell me that. I am not going to chase you. I will pray for you, though. That part is not optional.</p>
+<p style="margin:0 0 16px">Jennifer</p>
+<p style="margin:24px 0 0;font-size:13px;color:#586573">Murchison Consulting Group, LLC<br>PO Box 19174, Hockley, TX 77447</p>
+</div>

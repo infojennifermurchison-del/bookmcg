@@ -89,6 +89,11 @@
       "permanent": false
     },
     {
+      "source": "/resume",
+      "destination": "/resume-audit",
+      "permanent": false
+    },
+    {
       "source": "/rise",
       "destination": "/members",
       "permanent": false
@@ -125,6 +130,10 @@
     },
     "api/funnel-architect.js": {
       "maxDuration": 180
+    },
+    "api/resume-audit.js": {
+      "maxDuration": 300,
+      "includeFiles": "api/_lib/**"
     },
     "api/rise.js": {
       "maxDuration": 10,
