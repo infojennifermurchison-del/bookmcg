@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Small Business Funnel Audit | Murchison Consulting Group</title>
 <link rel="canonical" href="https://www.bookmcg.com/audit" />
-  <meta name="description" content="Free 5 minute funnel audit for small business owners. Describe the problem, enter your numbers and get your RISE level, one focus area and one step to take this week." />
+  <meta name="description" content="Free funnel audit for small business owners. Answer a few short questions and get your RISE level, one focus for each quarter and one step to take this week." />
 
   <!-- ============================================================
        CONFIG: GHL webhook + booking link are set in the script below.
@@ -17,10 +17,96 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/audit.css">
+  <style>
+    .res-focus h2 span.plain { color: inherit; }
+    /* ===== SHORT AUDIT: one question on the screen at a time ===== */
+    body.short #audit-view, body:not(.short) #short-view, body.short #sentence-check, body:not(.short) #year-plan { display: none; }
+    #short-view .audit-header { padding: 36px 0 40px; }
+    #short-view .audit-header h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 12px; }
+    #short-view main { padding: 32px 0 72px; }
+    .ask { max-width: 620px; margin: 0 auto; text-align: center; }
+    .ask-count { font-weight: 600; font-size: 16px; color: #0A757A; }
+    .ask-bar { height: 8px; border-radius: 4px; background: var(--color-line); margin: 8px 0 32px; overflow: hidden; }
+    .ask-bar div { height: 100%; background: var(--color-teal); transition: width 300ms; }
+    .ask h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 4vw, 32px); line-height: 1.25; margin-bottom: 10px; outline: none; text-wrap: balance; }
+    .ask-help { font-size: 18px; line-height: 1.5; color: var(--color-ink-soft); margin-bottom: 22px; }
+    .ask-help a { color: #1D64A6; font-weight: 600; }
+    .ask-choices { display: grid; gap: 10px; }
+    .ask-choices.many { grid-template-columns: 1fr 1fr; }
+    .ask-choices.many .wide { grid-column: 1 / -1; }
+    .ask button { font: inherit; cursor: pointer; border-radius: var(--radius); }
+    .ask-choices button { min-height: 54px; padding: 12px 14px; font-size: 17px; line-height: 1.3; color: var(--color-ink); background: white; border: 2px solid #B9C4CE; }
+    .ask-choices button:hover, .ask-choices button[aria-pressed="true"] { border-color: #0A757A; background: #EFF8F8; }
+    .ask input { width: 100%; max-width: 320px; padding: 16px; font: inherit; font-size: 26px; font-weight: 600; text-align: center; color: var(--color-ink); border: 2px solid #B9C4CE; border-radius: var(--radius); }
+    .ask-error { min-height: 24px; margin: 8px 0; font-size: 16px; font-weight: 600; color: #A85618; }
+    .ask-go { display: grid; gap: 12px; max-width: 320px; margin: 0 auto; }
+    .ask .ask-next { padding: 16px; font-size: 18px; font-weight: 700; color: var(--color-ink); background: var(--color-gold); border: none; }
+    .ask .ask-next:hover { background: #F0731F; }
+    .ask .ask-unknown { padding: 14px; font-size: 17px; font-weight: 600; color: var(--color-ink); background: white; border: 2px solid var(--color-ink); }
+    .ask .ask-back { margin-top: 26px; padding: 12px 18px; font-size: 16px; color: #1D64A6; background: none; border: none; text-decoration: underline; }
+    .ask [hidden] { display: none; }
+    .ask-other { max-width: 620px; margin: 32px auto 0; text-align: center; font-size: 17px; color: var(--color-ink-soft); }
+    .ask-other a { color: #1D64A6; font-weight: 600; }
+    .ask-other[hidden] { display: none; }
+    .quarters { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 24px; }
+    .quarters li { border: 1px solid var(--color-line); border-top: 4px solid #55C4E0; border-radius: 0 0 var(--radius) var(--radius); padding: 18px 12px; }
+    .quarters li:first-child { border-top-color: #FFD83D; background: var(--color-cream); }
+    .quarters .when { font-size: 16px; font-weight: 600; color: #0A757A; }
+    .quarters h3 { font-family: var(--font-display); font-weight: 700; font-size: 20px; margin: 2px 0 8px; }
+    .quarters .what, .quarters .watch { font-size: 17px; line-height: 1.4; }
+    .quarters .watch { margin-top: 12px; }
+    .quarters .watch strong { display: block; color: var(--color-ink); }
+    @media (max-width: 720px) { .quarters { grid-template-columns: 1fr; } }
+    /* The printed plan is one page. */
+    @media print {
+      body.short .hero-call, body.short .level-track, body.short .res-measure { display: none !important; }
+      body.short .results-body { padding: 0; }
+      body.short .results-hero h2 { font-size: 28px; margin-bottom: 4px; }
+      body.short .results-body h2 { font-size: 20px; margin-bottom: 6px; }
+      body.short .res-block, body.short .res-step, body.short .res-focus { padding: 10px 0; break-inside: avoid; }
+      body.short .results-body p, body.short .res-block blockquote, body.short .res-step li { font-size: 14px; line-height: 1.4; margin-bottom: 4px; }
+      body.short .res-step li { padding: 5px 0; }
+      body.short .res-step h3 { font-size: 16px; margin-bottom: 6px; }
+      body.short .quarters { grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+      body.short .quarters li { padding: 8px 6px; }
+      body.short .quarters h3 { font-size: 15px; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ============ AUDIT FORM VIEW ============ -->
+  <!-- ============ SHORT AUDIT: what everybody sees first. The long one below opens at /audit?full ============ -->
+  <div id="short-view">
+    <header class="audit-header">
+      <div class="container">
+        <h1>The <em>Funnel Auditor</em></h1>
+        <p>Seven short questions. You get a one page plan for your year and one step to start this week. "I don't know" is a fine answer.</p>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <form class="ask" id="ask" novalidate>
+          <p class="ask-count" id="ask-count"></p>
+          <div class="ask-bar" aria-hidden="true"><div id="ask-bar"></div></div>
+          <h2 id="ask-title" tabindex="-1"></h2>
+          <p class="ask-help" id="ask-help"></p>
+          <div class="ask-choices" id="ask-choices"></div>
+          <div id="ask-number">
+            <input type="text" inputmode="numeric" autocomplete="off" id="ask-input" aria-labelledby="ask-title" aria-describedby="ask-help ask-error">
+            <p class="ask-error" id="ask-error" role="alert"></p>
+            <div class="ask-go">
+              <button type="submit" class="ask-next">Next</button>
+              <button type="button" class="ask-unknown" id="ask-unknown">I don't know</button>
+            </div>
+          </div>
+          <button type="button" class="ask-back" id="ask-back">Go back one question</button>
+        </form>
+        <p class="ask-other" id="ask-other">No business yet? <a href="/resume-audit">Take the Résumé Audit</a> instead. It shows you which one to start.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ LONG AUDIT FORM VIEW ============ -->
   <div id="audit-view">
 
     <header class="audit-header">
@@ -358,7 +444,7 @@
       <div class="modal-teaser">
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
-      <h3>Your focus area and your one step are ready.</h3>
+      <h3 id="gate-title">Your focus area and your one step are ready.</h3>
       <p>Enter your email and your results open right here. We will email them to you too, with a copy of your answers, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
@@ -403,8 +489,15 @@
           <p id="problem-read"></p>
         </div>
 
+        <div class="res-block" id="year-plan">
+          <h2 id="year-title"></h2>
+          <p id="year-goal"></p>
+          <ol class="quarters" id="quarters"></ol>
+          <p class="year-note" id="year-note"></p>
+        </div>
+
         <div class="res-focus">
-          <h2>Focus on this: <span id="focus-name"></span></h2>
+          <h2><span class="plain" id="focus-lead">Focus on this:</span> <span id="focus-name"></span></h2>
           <p id="focus-why"></p>
           <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
@@ -919,6 +1012,7 @@
     }
 
     function buildChecks(result) {
+      if (result.data.short) return shortChecks(result);
       const d = result.data, s = result.stageScores, B = BENCHMARKS;
       const eng = B.engagementRate[d.platform] || B.engagementRate.other;
       const watch = readWatch(d);
@@ -1373,6 +1467,7 @@
     }
 
     function buildPlan(result) {
+      if (result.data.short) return shortPlan(result);
       const checks = buildChecks(result);
       const key = pickFocus(result, checks);
       const missing = result.missing;
@@ -1523,14 +1618,14 @@
       };
 
       set('phase-name', `Your RISE level is ${LEVELS[result.phase].name}`);
-      set('phase-tag', plan.missing ? 'Some of your numbers are missing, so we stop here until we can see them.' : LEVELS[result.phase].tag);
+      set('phase-tag', result.data.short && !plan.missing ? SHORT_TAGS[result.phase] || LEVELS[result.phase].tag : plan.missing ? 'Some of your numbers are missing, so we stop here until we can see them.' : LEVELS[result.phase].tag);
       list('level-track', Object.values(LEVELS).map(l => l.name));
       const here = document.getElementById('level-track').children[Object.keys(LEVELS).indexOf(result.phase)];
       here.className = 'here';
       here.setAttribute('aria-current', 'step');
 
-      set('problem-echo', `\u201C${result.data.problem}\u201D`);
-      set('problem-read', problemRead(result, plan));
+      set('problem-echo', result.data.short ? result.data.problem : `\u201C${result.data.problem}\u201D`);
+      set('problem-read', result.data.short ? shortRead(result, plan) : problemRead(result, plan));
       set('focus-name', plan.focus);
       set('call-why', callReason(result, plan));
       for (const link of document.querySelectorAll('.call-link')) link.href = CALL_URL;
@@ -1538,9 +1633,10 @@
       set('step-title', plan.step);
       list('step-list', plan.steps);
       set('step-done', plan.done);
-      showSentence(result.data.icp);
+      if (result.data.short) showYear(result, plan);
+      else showSentence(result.data.icp);
 
-      set('measure-rule', result.data.platform === 'none'
+      set('measure-rule', result.data.short && !plan.missing && result.phase !== 'REACH' ? SHORT_RULE[result.phase] : result.data.platform === 'none'
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. You told us there is no place to find you yet, so we stopped at the first one.'
         : plan.missing
         ? 'We check your numbers in the order customers find you: they see you, click, buy and come back. Your level stops at the first step where the number is missing, because we cannot see past the blank.'
@@ -1571,7 +1667,8 @@
       document.getElementById('measure-rows').replaceChildren(...rows);
 
       const published = [];
-      if (ENGAGEMENT_PUBLISHED.includes(result.data.platform)) published.push('The engagement mark comes from <a href="https://buffer.com/resources/state-of-social-media-engagement-2026/" target="_blank" rel="noopener">Buffer\'s 2026 report</a>.');
+      if (result.data.short && !listing(result.data)) published.push('Views count people who saw your posts. They do not tell you if those people know what you sell.');
+      if (!result.data.short && ENGAGEMENT_PUBLISHED.includes(result.data.platform)) published.push('The engagement mark comes from <a href="https://buffer.com/resources/state-of-social-media-engagement-2026/" target="_blank" rel="noopener">Buffer\'s 2026 report</a>.');
       if (listing(result.data) && result.data.platform !== 'none') published.push(`We did not find a mark we trust for ${place(result.data).name}, so compare those numbers to your own from last month.`);
       const watch = readWatch(result.data);
       if (watch) published.push(watch.status === 'compare'
@@ -1583,11 +1680,12 @@
       else if (signups !== 'na' && signups !== 'unknown') published.push(result.data.effectiveType === 'product'
         ? 'The email sign up mark is close to the average for sign up pop ups in <a href="https://omnisend.com/blog/email-popup-statistics/" target="_blank" rel="noopener">Omnisend\'s numbers</a>, which count pop up views and not visitors.'
         : 'We did not find a trusted average for email sign ups in service businesses. Our mark is a starting point.');
-      if (result.data.effectiveType === 'product') published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
+      if (plan.checks.some(c => c.key === 'checkoutRate')) published.push('The checkout mark comes from <a href="https://baymard.com/lists/cart-abandonment-rate" target="_blank" rel="noopener">Baymard\'s cart research</a>.');
       document.getElementById('measure-note').innerHTML = published.join(' ')
-        + ' The revenue mark is the goal you gave us.' + (result.data.platform === 'none' ? '' : ' The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.');
+        + (result.data.short ? '' : ' The revenue mark is the goal you gave us.') + (result.data.platform === 'none' ? '' : ' The rest are working marks we use as a starting point. Your industry may run higher or lower, so treat this as a direction and not a grade.');
 
       document.getElementById('audit-view').style.display = 'none';
+      document.getElementById('short-view').style.display = 'none';
       document.getElementById('results-view').classList.add('active');
       window.scrollTo(0, 0);
       document.getElementById('phase-name').focus({ preventScroll: true });
@@ -1600,15 +1698,20 @@
 
     document.getElementById('audit-form').addEventListener('submit', e => {
       e.preventDefault();
+      openResults(runAudit());
+    });
 
-      currentResult = runAudit();
+    function openResults(result) {
+      currentResult = result;
 
       // Fill in teaser
       document.getElementById('teaser-phase').textContent = LEVELS[currentResult.phase].name;
 
       // Show email gate
+      if (result.data.short) document.getElementById('gate-title').textContent = `${YEAR.title} is ready.`;
       document.getElementById('email-modal').classList.add('active');
-    });
+      document.getElementById('first-name').focus();
+    }
 
     // Picks which results email Go High Level sends. The names match the branches in its workflow.
     function emailVersion(result) {
@@ -1731,9 +1834,9 @@
       const d = result.data;
       const felt = d.feltProblem;
       const order = Object.keys(LEVELS);
-      const said = ownWords(d.problem, 220) || feltLabel(felt);
+      const said = d.short ? d.problem : ownWords(d.problem, 220) || feltLabel(felt);
       const blanks = plan.checks.filter(c => c.status === 'unknown').map(c => c.label.charAt(0).toLowerCase() + c.label.slice(1));
-      const read = d.platform === 'none' ? 'I believe you. People cannot buy from a business they cannot find, so this comes first.'
+      const read = d.short ? shortRead(result, plan) : d.platform === 'none' ? 'I believe you. People cannot buy from a business they cannot find, so this comes first.'
         : plan.missing ? 'I believe you. I cannot tell you where it is coming from yet, because ' + (blanks.length === 1 ? 'one of your numbers is blank.' : 'some of your numbers are blank.')
         : felt === result.phase ? 'Your numbers say the same thing, so trust yourself on this one.'
         : order.indexOf(felt) > order.indexOf(result.phase) ? 'That is real. Your numbers also show something that comes before it, so that is where I would start.'
@@ -1745,16 +1848,17 @@
           : blanks.length <= 4 ? `The blanks are ${blanks.slice(0, -1).join(', ')} and ${blanks[blanks.length - 1]}.`
           : `You have ${blanks.length} blanks. Start with ${blanks.includes('monthly revenue') ? 'monthly revenue' : findNumber(plan.key, d)[0]}, because it is the closest one to a sale.`)
           + ' Filling in the blanks first keeps you from paying to fix the wrong thing.'
-      } : EMAIL_LINES[plan.key || 'expand'](d);
+      } : plan.lines || EMAIL_LINES[plan.key || 'expand'](d);
 
       const icp = WRITING_STEPS.includes(plan.key) && !plan.missing && !plan.noWriting && readSentence(d.icp).clear ? ownWords(d.icp, 320) : '';
       return {
         mail_subject: lines.subject,
-        mail_said: `\u201C${said}\u201D`,
+        mail_said: d.short ? said : `\u201C${said}\u201D`,
         mail_read: read,
-        mail_level: plan.missing
+        mail_level: (plan.missing
           ? `For now your RISE level is ${LEVELS[result.phase].name}. That is as far as I can see with ${blanks.length === 1 ? 'a blank' : 'blanks'}, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
-          : `Your RISE level is ${LEVELS[result.phase].name}. ${LEVELS[result.phase].tag}`,
+          : `Your RISE level is ${LEVELS[result.phase].name}. ${d.short && SHORT_TAGS[result.phase] || LEVELS[result.phase].tag}`)
+          + (d.short ? ' ' + yearText(result, plan, ' ') : ''),
         mail_number: lines.number,
         mail_step: plan.step,
         mail_step_1: plan.steps[0],
@@ -1769,6 +1873,7 @@
 
     // Every question this person was shown and what they typed, in page order. The emailed copy and the PDF are built from it.
     function fullAnswers() {
+      if (document.body.classList.contains('short')) return shortAnswers();
       const form = document.getElementById('audit-form');
       const shown = el => { for (let n = el; n && n !== form; n = n.parentElement) if (n.hidden || n.style.display === 'none' || n.classList.contains('place-off')) return false; return true; };
       const text = el => el.textContent.replace(/\s+/g, ' ').trim();
@@ -1828,9 +1933,12 @@
               step_done: plan.done,
               ...mail,
               email_subject: mail.mail_subject,
-              email_sign: feltLabel(currentResult.data.feltProblem),
+              email_sign: currentResult.data.short ? 'Took the short audit' : feltLabel(currentResult.data.feltProblem),
               icp: currentResult.data.icp,
-              icp_check: sentenceVerdict(readSentence(currentResult.data.icp)),
+              icp_check: currentResult.data.short ? '' : sentenceVerdict(readSentence(currentResult.data.icp)),
+              yearly_goal: currentResult.data.yearGoal || null,
+              year_plan: currentResult.data.short ? yearText(currentResult, plan, '\n') : '',
+              audit_version: currentResult.data.short ? 'short' : 'full',
               // The lead notice prints the platform, so how they heard about us and a training sign up are written beside it.
               platform: currentResult.data.platform + (currentResult.data.places.length > 1 ? ` (also: ${currentResult.data.places.filter(v => v !== currentResult.data.platform).join(', ')})` : '') + ` | HEARD FROM: ${heard}` + (wants ? ' | SIGNED UP FOR THE MONDAY TRAINING' : ''),
               heard_from: heard,
@@ -1923,7 +2031,8 @@
       const row = plan.checks.find(c => c.key === plan.key);
       return [
         `My RISE level: ${LEVELS[result.phase].name}`,
-        `Focus on this: ${plan.focus}`,
+        result.data.short ? yearText(result, plan, '\n') : '',
+        `${result.data.short ? 'Start here' : 'Focus on this'}: ${plan.focus}`,
         row ? `The number to watch: ${row.label}. Mine is ${row.you}. The mark is ${row.mark}.` : '',
         `My one step this week: ${plan.step}`,
         plan.steps.map((t, i) => `${i + 1}. ${t}`).join('\n'),
@@ -1931,7 +2040,7 @@
         `Fix it with Coach Jenn on an Activation Call: ${CALL_URL}`,
         TRAINING_LINE,
         TIKTOK_LINE,
-        'Take the audit again: https://www.bookmcg.com/audit'
+        `${result.data.short ? 'Take the audit again once a quarter' : 'Take the audit again'}: https://www.bookmcg.com/audit`
       ].filter(Boolean).join('\n\n');
     }
 
@@ -1977,6 +2086,330 @@
         }
         get.disabled = false;
       });
+    }
+    // ============================================================
+    //  THE SHORT AUDIT
+    //  Seven questions, one at a time. The result is a plan for the year, and people come back once a quarter.
+    //  The plan says what to work on and which number to watch. How to do it is taught in the Monday training. It uses the same marks, steps and results page as the long audit.
+    //  It never asks about repeat customers, so the furthest it can see is Scale.
+    // ============================================================
+    const SHORT_TAGS = {
+      IMPACT: 'People are getting to you. The next job is turning them into paying customers.',
+      SCALE: 'People are reaching you and buying. The next job is bringing them back.'
+    };
+    const SHORT_RULE = {
+      IMPACT: 'We check your numbers in the order customers find you: they see you, visit you, take a step and buy. Your level is the first job that is holding you back. Start with the highlighted row.',
+      SCALE: 'We check your numbers in the order customers find you: they see you, visit you, take a step and buy. Read together, yours hold up. We did not ask about repeat customers, so Scale is as far as these questions can see.'
+    };
+    // "Services" or "products": people who sell both answer for the one that brings in more.
+    const answers = {};
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    // The plan covers four quarters. In the last month of a quarter it starts with the next one.
+    const YEAR = (today => {
+      const start = Math.floor((today.getMonth() + 1) / 3) % 4;
+      const year = today.getFullYear() + (today.getMonth() === 11 ? 1 : 0);
+      const quarters = [0, 1, 2, 3].map(i => {
+        const q = (start + i) % 4, y = year + Math.floor((start + i) / 4);
+        return `${MONTHS[q * 3]} to ${MONTHS[q * 3 + 2]}${start ? ' ' + y : ''}`;
+      });
+      return start ? { title: 'Your 12 month plan', when: 'in the next 12 months', goal: '12 month sales goal', quarters }
+        : { title: `Your ${year} plan`, when: `in ${year}`, goal: `${year} sales goal`, quarters };
+    })(new Date());
+    const sellsProducts = () => answers.sell === 'product';
+    const askedPlace = () => PLACES[answers.place] || PLACES.other;
+    const QUESTIONS = [
+      { id: 'sell', title: 'What brings in most of your money?', help: 'If you sell both, pick the bigger one.',
+        choices: [['service', 'Services: my time, coaching, care or done for you work'], ['product', 'Products: things people add to a cart']] },
+      { id: 'place', title: 'Where do most people find you?', help: 'Pick the one that brings you the most people.',
+        choices: () => placeBoxes.map(b => [b.value, placeLabel(b.value)]) },
+      { id: 'kind', when: () => answers.place === 'none' && !sellsProducts(), title: 'Which one sounds the most like your business?', help: 'This tells us which place to get you listed first.',
+        choices: () => [...document.getElementById('business-kind').options].filter(o => o.value && o.value !== 'goods').map(o => [o.value, o.textContent]) },
+      { id: 'views', when: () => !(askedPlace().skip || []).includes('monthly-views'),
+        title: () => askedPlace().seen === 'new client' ? `How many new clients came from ${askedPlace().name} in the last 30 days?`
+          : answers.place === 'other' ? 'How many views did you get there in the last 30 days?' : `How many views did you get on ${askedPlace().name} in the last 30 days?`,
+        help: () => askedPlace().help || 'Your best guess is okay.' },
+      { id: 'visitors', when: () => !(askedPlace().skip || []).includes('website-visitors'),
+        title: 'How many people visited your website, store or booking page in the last 30 days?', help: 'If you do not have one yet, type 0.' },
+      { id: 'steps', when: () => answers.place !== 'none',
+        title: () => sellsProducts() ? 'How many carts were started in the last 30 days?' : 'How many calls or appointments were booked in the last 30 days?',
+        help: () => sellsProducts() ? 'Count everybody who added something to a cart, even if they left.' : 'Count new people, not clients you already had.' },
+      { id: 'bought', when: () => answers.place !== 'none' && answers.steps !== 0,
+        title: () => sellsProducts() ? 'How many of those carts were paid for?' : 'How many of those people paid you?',
+        help: () => answers.steps ? `You told us ${count(answers.steps)}.` : 'Your best guess is okay.' },
+      { id: 'goal', title: `How much do you want to make in sales ${YEAR.when}?`, help: 'The whole year, before expenses. Your best guess is okay.' }
+    ];
+    const say = v => typeof v === 'function' ? v() : v;
+    const asking = () => QUESTIONS.filter(q => !q.when || q.when());
+    // The place decides how many questions are left. Until it is picked, plan on seven.
+    const howMany = () => answers.place ? asking().length : 7;
+    let askAt = 0;
+
+    function showQuestion(move) {
+      const q = asking()[askAt], el = id => document.getElementById(id);
+      el('ask-count').textContent = `Question ${askAt + 1} of ${howMany()}`;
+      el('ask-bar').style.width = `${(askAt + 1) / howMany() * 100}%`;
+      el('ask-title').textContent = say(q.title);
+      el('ask-help').replaceChildren(say(q.help));
+      if (q.id === 'views' && GUIDES.includes(answers.place)) {
+        const a = document.createElement('a');
+        a.href = `/assets/guides/${answers.place}.pdf`; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Show me where to look (PDF)';
+        el('ask-help').append(' ', a);
+      }
+      const choices = say(q.choices);
+      el('ask-choices').hidden = !choices;
+      el('ask-number').hidden = Boolean(choices);
+      el('ask-choices').className = 'ask-choices' + (choices && choices.length > 5 ? ' many' : '');
+      el('ask-choices').replaceChildren(...(choices || []).map(([value, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = label;
+        b.setAttribute('aria-pressed', answers[q.id] === value);
+        if (value === 'none') b.className = 'wide';
+        b.addEventListener('click', () => answer(value));
+        return b;
+      }));
+      el('ask-input').value = typeof answers[q.id] === 'number' ? answers[q.id] : '';
+      el('ask-error').textContent = '';
+      el('ask-back').hidden = askAt === 0;
+      el('ask-other').hidden = askAt > 0;
+      if (move) { window.scrollTo(0, 0); el(choices ? 'ask-title' : 'ask-input').focus({ preventScroll: true }); }
+    }
+
+    function answer(value) {
+      answers[asking()[askAt].id] = value;
+      if (askAt + 1 >= asking().length) return openResults(runShortAudit());
+      askAt++;
+      // The phone's own back button goes back one question instead of leaving the page.
+      history.pushState({ ask: askAt }, '');
+      showQuestion(true);
+    }
+
+    document.getElementById('ask').addEventListener('submit', e => {
+      e.preventDefault();
+      const q = asking()[askAt], error = document.getElementById('ask-error');
+      if (q.choices) return;
+      const typed = document.getElementById('ask-input').value.replace(/[$,\s]/g, '');
+      if (!/^\d{1,12}$/.test(typed)) { error.textContent = 'Type a whole number like 250, or tap "I don\'t know."'; return; }
+      const n = Number(typed);
+      if (q.id === 'bought' && answers.steps && n > answers.steps) {
+        error.textContent = `That is more than the ${count(answers.steps)} you typed before. Check it, or go back one question.`;
+        return;
+      }
+      answer(n);
+    });
+    document.getElementById('ask-unknown').addEventListener('click', () => answer(null));
+    document.getElementById('ask-back').addEventListener('click', () => history.back());
+    window.addEventListener('popstate', e => {
+      if (!document.body.classList.contains('short') || document.getElementById('results-view').classList.contains('active')) return;
+      document.getElementById('email-modal').classList.remove('active');
+      askAt = Math.min((e.state && e.state.ask) || 0, asking().length - 1);
+      showQuestion(true);
+    });
+
+    function runShortAudit() {
+      const ids = asking().map(q => q.id);
+      const got = id => ids.includes(id) && answers[id] !== undefined ? answers[id] : null;
+      const platform = answers.place, product = sellsProducts();
+      const visitors = got('visitors'), steps = got('steps'), bought = got('bought');
+      const d = {
+        short: true, platform, places: [platform], problem: '', feltProblem: '', icp: '', yearGoal: got('goal') || null, revenueTarget: got('goal') ? Math.round(got('goal') / 12) : null, revenueActual: null,
+        businessKind: product ? 'goods' : got('kind') || '', businessType: answers.sell, effectiveType: answers.sell,
+        views: platform === 'website' ? visitors : got('views'), websiteVisitors: visitors,
+        callsBooked: product ? null : steps, newClients: product ? null : bought, carts: product ? steps : null, orders: product ? bought : null,
+        bookingRate: product ? null : share(steps, visitors), closeRate: product ? null : share(bought, steps),
+        atcRate: product ? share(steps, visitors) : null, checkoutRate: product ? share(bought, steps) : null,
+        pageClicks: null, responses: null, engagement: null, watchTime: null, videoLength: null, linkClicks: null, ctr: null,
+        downloads: null, signupRate: null, mainButton: '', aov: null, repeatRate: null, reviews: null, referrals: null
+      };
+      d.problem = shortSummary(d, ids, steps, bought);
+
+      const none = platform === 'none', B = BENCHMARKS;
+      const siteTraffic = visitors !== null && visitors >= B.signupRate.enoughVisitors;
+      const viewStatus = none ? 'broken' : listing(d) ? (d.views === null ? 'unknown' : d.views === 0 ? 'broken' : 'compare') : rate(d.views, B.monthlyViews);
+      // We do not ask for link clicks. Everybody who visited is the most that could have clicked, so visitors are held to the click mark.
+      let reached = 'na';
+      if (ids.includes('visitors') && platform !== 'website') {
+        if (visitors === null) reached = 'unknown';
+        else if (visitors === 0) reached = 'broken';
+        else if (siteTraffic) reached = 'healthy';
+        else if (listing(d) || !d.views) reached = 'compare';
+        else reached = rate(visitors / d.views * 100, clickMark(d));
+      }
+      const asked = id => ids.includes(id);
+      const step = !asked('visitors') ? 'na' : rate(product ? d.atcRate : d.bookingRate, product ? B.atcRate : B.bookingRate);
+      const buy = !asked('bought') ? 'na' : rate(product ? d.checkoutRate : d.closeRate, product ? B.checkoutRate : B.closeRate);
+      const weak = v => v === 'broken' || v === 'developing';
+
+      let phase, missing = false;
+      if (none || (!siteTraffic && (viewStatus === 'broken' || weak(reached)))) phase = 'REACH';
+      // People who booked or filled a cart got there somehow, so a blank visitor count does not stop them here.
+      else if (!siteTraffic && (viewStatus === 'unknown' || (reached === 'unknown' && !steps))) { phase = 'REACH'; missing = true; }
+      else if (weak(step) || weak(buy) || steps === 0) phase = 'IMPACT';
+      else if (step === 'unknown' || buy === 'unknown') { phase = 'IMPACT'; missing = true; }
+      else phase = 'SCALE';
+
+      const status = { views: viewStatus, reached, step, buy };
+      return { data: d, short: status, stageScores: { interest: { downloads: 'na' } }, stageStatus: status, phase, missing,
+        hasAnyUnknown: Object.values(status).includes('unknown') };
+    }
+
+    // Their answers as one line, for the results page, the email and the lead notice.
+    function shortSummary(d, ids, steps, bought) {
+      const n = (v, word) => v === null ? `${word}s: not known` : plural(v, word);
+      const parts = [];
+      if (ids.includes('views')) parts.push(n(d.views, place(d).seen || 'view'));
+      if (ids.includes('visitors')) parts.push(n(d.websiteVisitors, 'visitor'));
+      if (ids.includes('steps')) parts.push(n(steps, isProduct(d) ? 'cart' : 'call'));
+      if (ids.includes('bought')) parts.push(n(bought, isProduct(d) ? 'order' : 'new client'));
+      const sell = isProduct(d) ? 'You sell products.' : 'You sell services.';
+      return (d.platform === 'none' ? `${sell} You are not listed anywhere yet.`
+        : `${sell} Most people find you ${d.platform === 'other' ? 'somewhere we did not list' : 'through ' + place(d).name}. In the last 30 days: ${parts.join(', ')}.`)
+        + ` Your ${YEAR.goal}: ${d.yearGoal ? money(d.yearGoal) : 'not set yet'}.`;
+    }
+
+    // The same shape as the long audit's answers, with the year plan after them, for the PDF copy.
+    function shortAnswers() {
+      const shown = q => {
+        const v = answers[q.id], choices = say(q.choices);
+        if (v === null || v === undefined) return "I don't know this yet";
+        return choices ? choices.find(c => c[0] === v)[1] : q.id === 'goal' ? money(v) : count(v);
+      };
+      const plan = buildPlan(currentResult);
+      return [
+        { title: 'Your answers', about: 'Everything you told us in the short audit.', items: asking().map(q => [say(q.title), shown(q), say(q.help)]) },
+        { title: YEAR.title, items: yearPlan(currentResult, plan).map(q => [`${q.when}: ${q.name}`, `${q.what}. Watch: ${q.watch.charAt(0).toLowerCase() + q.watch.slice(1)}, aim for ${q.aim}.`]) }
+      ];
+    }
+
+    function shortRead(result, plan) {
+      if (result.data.platform === 'none') return 'People cannot buy from a business they cannot find, so this comes first.';
+      if (plan.missing) return 'Thank you for being honest about what you do not know. That tells us where to start.';
+      return result.phase === 'SCALE' ? 'Those numbers hold up. Here is what comes next.' : 'Your plan starts at the first place those numbers fall short.';
+    }
+
+    // ============================================================
+    //  THE YEAR, ONE FOCUS A QUARTER
+    //  It starts with the number holding them back, then follows the RISE order.
+    // ============================================================
+    function yearPlan(result, plan) {
+      const d = result.data, s = result.short, B = BENCHMARKS, product = isProduct(d);
+      const seen = { level: 'REACH', what: 'Get seen by the right people', watch: place(d).row || 'Monthly views', aim: listing(d) ? 'more than the month before' : `${count(B.monthlyViews.healthy)} a month` };
+      const visit = { level: 'REACH', what: 'Give people a clear next step', watch: 'Website visitors a month', aim: `${count(visitorMark(d))} or more` };
+      const step = product
+        ? { level: 'IMPACT', what: 'Turn visitors into carts', watch: 'Visitors who add to cart', aim: `${B.atcRate.healthy} out of 100` }
+        : { level: 'IMPACT', what: 'Turn interest into calls', watch: 'Visitors who book a call', aim: `${B.bookingRate.healthy} out of 100` };
+      const buy = product
+        ? { level: 'IMPACT', what: 'Turn carts into orders', watch: 'Carts that check out', aim: `${B.checkoutRate.healthy} out of 100` }
+        : { level: 'IMPACT', what: 'Turn calls into clients', watch: 'Calls that become clients', aim: `${B.closeRate.healthy} out of 100` };
+      const again = { level: 'SCALE', what: 'Bring customers back', watch: 'Customers who buy again', aim: `${repeatMark(d).healthy} out of 100` };
+      const refer = { level: 'SCALE', what: 'Get happy customers to send you people', watch: 'Referrals', aim: `${B.referrals.healthy} in the quarter` };
+      const grow = { level: 'EXPAND', what: 'Choose the one offer to grow', watch: 'Sales from that offer', aim: 'more than the quarter before' };
+      const next = { level: 'EXPAND', what: 'Make room for more, then plan the next year', watch: 'Sales for the year', aim: d.yearGoal ? money(d.yearGoal) : 'the goal you set' };
+      const listed = { level: 'REACH', what: 'Get listed in one place, then get seen there', watch: 'Places people can find you', aim: '1 to start' };
+      const byKey = { views: d.platform === 'none' ? listed : seen, ctr: visit, atcRate: step, bookingRate: step, closeRate: buy, checkoutRate: buy };
+      // A directory gives no visitor count, so there is no percent to watch.
+      if (d.platform !== 'none' && s.step === 'na') Object.assign(step, { watch: 'Calls booked a month', aim: 'more than the month before' });
+      const holds = v => v === 'healthy' || v === 'compare';
+
+      const first = result.phase === 'SCALE' ? again
+        : result.missing ? { ...byKey[plan.key], what: `Know your numbers, then ${byKey[plan.key].what.charAt(0).toLowerCase() + byKey[plan.key].what.slice(1)}` } : byKey[plan.key];
+      const list = result.phase === 'REACH' ? [first, holds(s.step) && s.buy !== 'na' ? buy : step, again, grow]
+        : result.phase === 'SCALE' ? [again, refer, grow, next]
+        : byKey[plan.key] === step && !holds(s.buy) ? [first, buy, again, grow] : [first, again, refer, grow];
+      return list.map((q, i) => ({ ...q, when: YEAR.quarters[i], name: LEVELS[q.level].name }));
+    }
+
+    // Their goal, a month at a time, beside what they sold in the last 30 days.
+    function goalLine(d) {
+      if (!d.yearGoal) return 'You have not picked a sales goal yet. Choose one this month, even a rough one, so you know what the plan is working toward.';
+      const month = Math.ceil(d.yearGoal / 12), sold = isProduct(d) ? d.orders : d.newClients;
+      const thing = isProduct(d) ? 'order' : 'new client';
+      const now = sold === null ? '' : sold === 0 ? ` In the last 30 days you had no ${thing}s, so the first one is the first win.`
+        : ` In the last 30 days you had ${plural(sold, thing)}. At ${count(sold)} a month, each one would need to bring in about ${money(Math.ceil(month / sold))}.`;
+      return `Your goal is ${money(d.yearGoal)} in sales ${YEAR.when}. That is about ${money(month)} a month.${now}`;
+    }
+    const yearNote = plan => (plan.missing ? 'Some of your numbers are missing, so treat this as a first draft. When you find them, come back and fill them in. ' : '')
+      + 'Take the audit again at the start of each quarter. If your level moves, your next focus moves with it.';
+
+    const yearText = (result, plan, gap) => [`${YEAR.title}. ${goalLine(result.data)}`,
+      ...yearPlan(result, plan).map(q => `${q.when}: ${q.name}. ${q.what}. Watch: ${q.watch.charAt(0).toLowerCase() + q.watch.slice(1)}, aim for ${q.aim}.`), yearNote(plan)].join(gap);
+
+    function showYear(result, plan) {
+      document.getElementById('year-title').textContent = YEAR.title;
+      document.getElementById('year-goal').textContent = goalLine(result.data);
+      document.getElementById('year-note').textContent = yearNote(plan);
+      document.getElementById('focus-lead').textContent = 'Start here:';
+      document.getElementById('quarters').replaceChildren(...yearPlan(result, plan).map(q => {
+        const li = document.createElement('li');
+        const add = (tag, name, text) => { const el = document.createElement(tag); el.className = name; el.textContent = text; li.append(el); return el; };
+        add('p', 'when', q.when); add('h3', '', q.name); add('p', 'what', q.what);
+        const lead = document.createElement('strong'); lead.textContent = 'Number to watch';
+        add('p', 'watch', `${q.watch}: ${q.aim}`).prepend(lead);
+        return li;
+      }));
+    }
+
+    const visitorMark = d => listing(d) || !d.views ? BENCHMARKS.signupRate.enoughVisitors
+      : Math.min(BENCHMARKS.signupRate.enoughVisitors, Math.ceil(d.views * clickMark(d).healthy / 100));
+
+    function shortChecks(result) {
+      const d = result.data, s = result.short, B = BENCHMARKS, product = isProduct(d), none = d.platform === 'none';
+      return [
+        ['views', place(d).row || 'Monthly views', none ? 0 : d.views, none ? '1 to start' : listing(d) ? 'Your last month' : count(B.monthlyViews.healthy), s.views, count],
+        ['ctr', 'Website visitors a month', d.websiteVisitors, s.reached === 'compare' ? 'Your last month' : count(visitorMark(d)), s.reached, count],
+        product ? ['atcRate', 'Visitors who add to cart', d.atcRate, pct(B.atcRate.healthy), s.step, pct]
+                : ['bookingRate', 'Visitors who book a call', d.bookingRate, pct(B.bookingRate.healthy), s.step, pct],
+        product ? ['checkoutRate', 'Carts that check out', d.checkoutRate, pct(B.checkoutRate.healthy), s.buy, pct]
+                : ['closeRate', 'Calls that become clients', d.closeRate, pct(B.closeRate.healthy), s.buy, pct]
+      ].filter(c => c[4] !== 'na').map(([key, label, value, mark, status, show]) =>
+        ({ key, label, mark, status, you: value === null ? 'Not known' : show(value) }));
+    }
+
+    function shortPlan(result) {
+      const d = result.data, checks = shortChecks(result);
+      if (result.phase === 'SCALE') {
+        return {
+          key: null, checks, missing: false,
+          focus: 'bringing customers back',
+          why: 'Your numbers hold up from the first look to the sale. What we have not seen is what happens after somebody pays you.',
+          step: 'Count how many customers came back. Today, 10 minutes.',
+          steps: ['List everybody who paid you in the last 6 months.', 'Put a star beside each one who paid you more than once.', `Pick one person with no star. Send a short note asking how things are going ${isProduct(d) ? 'with what they bought' : 'since you worked together'}.`],
+          done: 'Send four more notes this week. On Friday, count your replies.',
+          lines: { subject: 'Your funnel audit: people find you and they buy', number: 'Read together, your numbers hold up from the first look to the sale, which does not happen by accident. I did not ask about repeat customers, so that is the next thing to count.' }
+        };
+      }
+      const key = pickFocus(result, checks) || 'bookingRate';
+      if (result.missing) {
+        const plan = missingPlan(key, checks, d);
+        if (key === 'ctr') Object.assign(plan, {
+          step: 'Find your website visitors. Today, 10 minutes.',
+          steps: ['Open the visitor report for your website, store or booking page.', 'Set it to the last 30 days and write down the visitors.', plan.steps[2]]
+        });
+        plan.done = 'Fill in the rest as you find them, then come back and finish your plan.';
+        return { key, checks, missing: true, ...plan };
+      }
+      const plan = { key, checks, missing: false, ...PLANS[key](d) };
+      // A directory gives no visitor count, so there is no percent to talk about.
+      if (key === 'bookingRate' && d.bookingRate === null) {
+        plan.focus = 'turning interest into calls';
+        plan.why = `Nobody booked a call last month. The people who find you through ${place(d).name} need a clearer reason to reach out.`;
+        Object.assign(plan, LISTING_CLICK(d));
+        plan.lines = { subject: 'Your funnel audit: no calls booked last month', number: plan.why };
+      }
+      if (key === 'ctr') {
+        const visits = d.websiteVisitors === 1 ? '1 person' : `${count(d.websiteVisitors)} people`;
+        plan.why = listing(d) ? `${d.websiteVisitors ? visits : 'Nobody'} made it to your website last month. The people who find you need a clearer reason to take the next step.`
+          : `You had ${plural(d.views, 'view')}, and ${d.websiteVisitors ? visits : 'nobody'} made it to your website. Being seen is not the same as people knowing what you sell, so give them a clear next step.`;
+        plan.lines = { subject: `Your funnel audit: ${plural(d.websiteVisitors, 'website visitor')} last month`, number: plan.why };
+      }
+      return plan;
+    }
+
+    // The long audit stays open at /audit?full for clients.
+    if (!new URLSearchParams(location.search).has('full')) {
+      document.body.classList.add('short');
+      history.replaceState({ ask: 0 }, '');
+      showQuestion(false);
     }
   </script>
 
