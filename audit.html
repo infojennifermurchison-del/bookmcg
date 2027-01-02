@@ -508,6 +508,8 @@
       transition: var(--transition);
     }
     .hero-call { margin-top: 34px; }
+    .results-hero .hero-terms { font-size: 16px; margin-top: 14px; color: white; }
+    .results-body .btn-cta:hover, .results-body .btn-cta:focus-visible { background: #F0731F; }
     .last-call { margin-top: 40px !important; }
     .btn-cta:hover, .btn-cta:focus-visible { background: white; }
     .results-cta .cta-terms { font-size: 15px; margin-top: 18px; }
@@ -544,7 +546,7 @@
     .modal-form .save-spot { display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); margin: 2px 0 16px; cursor: pointer; }
     .modal-form .save-spot input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
     @media print {
-      nav, header, footer, .site-nav, .site-footer, .hero-call, .last-call, .results-cta, .train, .keep { display: none !important; }
+      nav, header, footer, .site-nav, .site-footer, .hero-call, .hero-terms, .last-call, .results-cta, .train, .keep { display: none !important; }
       .results-hero { padding: 20px 0; }
       .results-hero, .results-hero * { color: #0D3B66 !important; background: white !important; }
     }
@@ -954,7 +956,8 @@
         <h2 id="phase-name" tabindex="-1"></h2>
         <p class="results-phase-tag" id="phase-tag"></p>
         <ol class="level-track" id="level-track" aria-label="The four RISE levels"></ol>
-        <p class="hero-call"><a href="#book-call" class="btn-cta">Fix this with me, one on one</a></p>
+        <p class="hero-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
+        <p class="hero-terms">45 minutes, one on one. $147, and a month in the RISEhigHER Network is included.</p>
       </div>
     </section>
 
@@ -970,6 +973,7 @@
         <div class="res-focus">
           <h2>Focus on this: <span id="focus-name"></span></h2>
           <p id="focus-why"></p>
+          <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
 
         <div class="res-step">
@@ -977,6 +981,7 @@
           <h3 id="step-title"></h3>
           <ol id="step-list"></ol>
           <p class="step-done" id="step-done"></p>
+          <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
 
         <div class="results-cta" id="book-call">
@@ -989,7 +994,7 @@
             <li>I prepare before we meet and send your follow up after</li>
             <li>One month in the RISEhigHER Network after your call, with the tools and resources to put it all to work</li>
           </ul>
-          <a class="btn-cta" id="call-btn" target="_blank" rel="noopener">Book my Activation Call</a>
+          <a class="btn-cta call-link" target="_blank" rel="noopener">Book my Activation Call</a>
           <p class="cta-terms">$147, and your month in the network is included.</p>
         </div>
 
@@ -1032,7 +1037,7 @@
             <tbody id="measure-rows"></tbody>
           </table>
           <p class="measure-note" id="measure-note"></p>
-          <p class="last-call"><a class="btn-cta" id="call-btn-last" target="_blank" rel="noopener">Book my Activation Call</a></p>
+          <p class="last-call"><a class="btn-cta call-link" target="_blank" rel="noopener">Unpack this on a call</a></p>
         </div>
 
       </div>
@@ -2095,7 +2100,7 @@
       set('problem-read', problemRead(result, plan));
       set('focus-name', plan.focus);
       set('call-why', callReason(result, plan));
-      for (const id of ['call-btn', 'call-btn-last']) document.getElementById(id).href = CALL_URL;
+      for (const link of document.querySelectorAll('.call-link')) link.href = CALL_URL;
       set('focus-why', plan.why);
       set('step-title', plan.step);
       list('step-list', plan.steps);
