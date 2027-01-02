@@ -274,10 +274,10 @@ filter, add it to the address: `/members?stage=reach`.
 `node scripts/check-tools.mjs` also checks that every card has a real filter,
 a classroom link, and a page that exists.
 
-## The seventeen kit tools (member tools)
+## The eighteen kit tools (member tools)
 
 Rebuilt in December 2026, ten from Jennifer's Canva versions, five from her
-Gemini Gems, and two from her ChatGPT GPTs. All of them live behind
+Gemini Gems, and three from her ChatGPT GPTs. All of them live behind
 the member code and run in the member's browser. They never call a server or an
 AI, so they cost nothing to run. Some end with a prompt the member can paste into
 an AI of their own.
@@ -304,6 +304,7 @@ serves people who already have a niche or business and are stuck.
 | `/members/content-planner` | Content Planner | Anchor Statement & Content Pillar Generator (Gem) |
 | `/members/mvo-blueprint` | MVO Blueprint Builder | MVO Blueprint Generator (GPT) |
 | `/members/success-path` | Success Path Builder | MVO Framework Builder (GPT) |
+| `/members/referral-partners` | Referral Partner Planner | Partner Architect (GPT) |
 
 The blueprint answers carry forward on the same device. `success-path` and
 `funnel` read `rise_mvo_blueprint_v1` when the member has not typed anything there
@@ -378,3 +379,52 @@ holds the rest; Resume shifts the held dates so the next one goes today. Every
 email gets the business name, mailing address, and a reply STOP line. The
 member is told plainly that the CRM cannot know whether an email was delivered
 or read; the only signal is a reply.
+
+## Client business dashboard
+
+Lives at `/dashboard`. Jennifer gives a client a temporary code. It works once, within
+14 days, and only to pick an email and password of their own, which they sign in with
+from then on. Each client sees only their own plan, sales, expenses, promises and checks. The coach code
+opens every client on one screen, adds clients, makes new codes and closes access.
+**Practice with made up numbers** needs no code and saves nothing. Add `#practice`
+to the address to also see the coach view with made up clients.
+
+Entries are kept in one Google Sheet per client in Jennifer's Drive, so Jennifer and
+Claude can read and edit them there. Clients never open the sheets. The unit math
+always rounds up, from Jennifer's revenue unit goals lesson.
+
+Passwords are stored only as a salted scrypt result, so nobody can read one. Five wrong
+tries lock that client for 15 minutes, and one network gets 30 tries in 15 minutes. A new
+code clears the old password and signs the client out everywhere. Clients who pick the
+same password do not clash, because each signs in with their own email.
+
+| File | Purpose |
+|------|---------|
+| `dashboard.html` | The page. It holds no client data |
+| `dashboard-help.html`, `assets/dashboard-how-to.mp4` | The how to video and the steps for putting it on a phone. No sign in needed |
+| `dashboard.webmanifest`, `assets/dashboard-icon-*.png` | The name and icon a phone uses on the home screen |
+| `dashboard-sample.json` | The made up businesses used for practice |
+| `api/dashboard.js` | Codes, sign in, and the only path to the sheets. The client always comes from the signed cookie, never the request |
+| `api/_dashboard/Code.gs`, `appsscript.json` | The Apps Script that reads and writes the sheets |
+| `scripts/check-dashboard.mjs` | Run `node scripts/check-dashboard.mjs` before publishing a change. Add `--serve` to try it on your computer |
+
+**Vercel environment variables**
+
+| Name | Value |
+|------|-------|
+| `DASHBOARD_SCRIPT_URL` | The Apps Script web app address, ending in `/exec` |
+| `DASHBOARD_SECRET` | The connection key from the sheet menu. Changing it means every client needs a new code |
+| `DASHBOARD_COACH_CODE` | Jennifer's own code, at least 12 letters and numbers. Changing it signs everyone out |
+
+Until all three are set, the page says it is not open yet and practice still works.
+
+**Setup, once**
+
+1. Make a new Google Sheet named `MCG Client Dashboards`. Extensions, Apps Script.
+2. Paste in `Code.gs`. In Project Settings show the manifest, then paste in `appsscript.json`. Save.
+3. Reload the sheet. Menu MCG Dashboards, Set up. Allow it, then copy the key into Vercel.
+4. In Apps Script choose Deploy, New deployment, Web app. Execute as: Me. Who has access: Anyone. Copy the address into Vercel.
+5. Add the coach code in Vercel and redeploy. Open `/dashboard` and sign in with it.
+
+"Anyone" lets bookmcg.com reach the script. Every request without the connection key is refused.
+After a change to `Code.gs`, use Deploy, Manage deployments, Edit, New version, so the address stays the same.
