@@ -1,5 +1,5 @@
 // The Funnel Audit and the Small Contract Audit: the whole form and the results, as an email through GoHighLevel or as a PDF.
-// POST { audit: "funnel" | "contract", mode: "send" | "pdf", first_name, email, level, focus, step, why, done, steps: [text],
+// POST { audit: "funnel" | "contract", mode: "send" | "pdf", first_name, email, level, focus, step, why, done, steps: [text], notes: [text],
 //        answers: [{ title, about, items: [[question, answer, help text]] }], checks: [[check, you, mark, read, status]] }
 //   FUNNEL_ANSWERS_WEBHOOK_URL   the Inbound Webhook of the GoHighLevel workflow "Funnel Audit: email the full answers".
 //                                Keep it in Vercel only. Anyone who has it can send email from this account.
@@ -41,13 +41,14 @@ const readAnswers = (v) => list(v, 14).map((s) => ({
 
 // Everything on one document: the result, this week's steps, the whole form with what they typed, and how each answer reads.
 function copyOf(b, a, sections) {
-  const got = (k, max) => clean(b[k], max), steps = list(b.steps, 6).map((t) => clean(t, 400)).filter(Boolean), why = bullets(got("why", 900)), done = got("done", 500);
+  const got = (k, max) => clean(b[k], max), steps = list(b.steps, 6).map((t) => clean(t, 400)).filter(Boolean), why = bullets(got("why", 900)), done = got("done", 500), notes = list(b.notes, 8).map((t) => clean(t, 400)).filter(Boolean);
   const checks = list(b.checks, 20).filter(Array.isArray).map((r) => [clean(r[0], 80), clean(r[1], 60), clean(r[2], 80), clean(r[3], 40), clean(r[4], 20)]);
   const top = [["Your RISE level", got("level", 60)], ["Work on this first", got("focus", 160)], ["Your one step this week", got("step", 400)]].filter(([, v]) => v);
   return [
     top.length && { title: "Your result at a glance", blocks: [...top.map((t) => ["qa", t]), ...(why.length ? [["h", "Why this comes first"], ...why] : [])] },
     steps.length && { title: "Your steps this week", blocks: [["p", { lead: got("step", 400), text: "" }], ...steps.map((t) => ["li", t]), ...(done ? [["li", { lead: "You are done when:", text: done }]] : [])] },
     ...sections.map((s) => ({ title: s.title, sub: s.about, blocks: s.items.map((t) => ["qa", t]) })),
+    notes.length && { title: "How much they can spend without a formal bid", blocks: notes.map((t) => ["li", t]) },
     checks.length && { title: "How your answers read", blocks: [["marks", checks], ["li", a.note]] },
   ].filter(Boolean);
 }
