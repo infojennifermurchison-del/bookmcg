@@ -160,6 +160,8 @@ if (process.argv.includes("--serve")) {
   const lead = await call({ action: "load" }, p); assert.equal(lead.client.leader, true); assert.deepEqual(lead.entries[0], walk); assert.equal(lead.entries.length, 2);
   for (const action of ["save", "plan"]) assert.equal((await call({ action, entry: sale, plan }, p)).status, 502);
   const leadBook = Object.values(books).find((x) => x.getSheetByName("Classroom walks")); assert.deepEqual(leadBook.sheets.map((x) => x.name), ["Classroom walks", "Promises", "Teacher trainings", "Meetings"]);
+  // a date typed into the sheet by another tool can lose its date format and arrive as a bare day number
+  const ps = leadBook.getSheetByName("Promises"), keep = ps.g[1][2]; ps.g[1][2] = 46393; assert.equal((await call({ action: "load" }, p)).entries.find((e) => e.kind === "todo").due, "2027-01-06"); ps.g[1][2] = keep;
   await login("b@example.com", PW, b); const before = Object.values(books).find((x) => x.getSheetByName("Checks")).sheets.map((x) => x.name);
   assert.equal((await call({ action: "save", entry: walk }, b)).status, 502); assert.equal((await call({ action: "load" }, b)).client.leader, false);
   assert.deepEqual(before, ["Plan", "People and sales", "Expenses", "Promises", "Checks"]); assert.equal(Object.values(books).filter((x) => x.getSheetByName("Classroom walks")).length, 1);
