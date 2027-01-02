@@ -34,6 +34,13 @@ await check("the Small Contract Audit has its own name, button and daily count",
   const last = sent.pop(); assert.equal(last.source, "Small Contract Audit"); assert.match(last.call_url, /calendar\.app\.google/);
   assert.equal((await ask({ mode: "pdf", audit: "contract" })).file, "Small Contract Audit answers.pdf");
 });
+await check("every score line arrives, even when the audit grows", async () => {
+  const { MARKS } = await import("../contract-audit.js"), count = Math.max(40, Object.keys(MARKS).length);
+  const checks = Array.from({ length: count }, (_, i) => [`Score line ${i + 1}.`, "No", "Yes", "Needs work", "broken"]);
+  await ask({ mode: "send", audit: "contract", email: "grow@example.com", checks }, { ip: "4.4.4.4" });
+  const last = sent.pop(); for (const [t] of checks) assert.ok(last.answers.includes(t), t);
+  assert.doesNotMatch(last.call_line + last.call_label, /grant/i);
+});
 await check("two copies a day for one person", async () => { await ask({ mode: "send" }); assert.equal((await ask({ mode: "send", email: "A@example.com" })).status, 429); assert.equal(sent.length, 2); });
 await check("one address cannot flood it", async () => { let last; for (let i = 0; i < 21; i++) last = await ask({ mode: "send", email: `p${i}@example.com` }, { ip: "2.2.2.2" }); assert.equal(last.status, 429); });
 await check("another website cannot use it", async () => assert.equal((await ask({ mode: "send" }, { origin: "https://elsewhere.com" })).status, 403));

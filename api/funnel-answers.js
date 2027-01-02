@@ -10,7 +10,7 @@ import { asHtml, bullets } from "./_lib/doc.js";
 const AUDITS = {
   funnel: { name: "Funnel Audit", note: "These marks are a starting point. Your industry may run higher or lower, so use them as a direction and not a grade." },
   contract: { name: "Small Contract Audit", note: "These are working marks we use as a starting point. Use them as a direction and not a grade.",
-    call: { line: "If you want to work through it with me, book a grant and contract call. It is 45 minutes on Google Meet.", label: "Book the grant and contract call", url: "https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" } },
+    call: { line: "If you want to work through it with me, book your contract call. It is 45 minutes on Google Meet.", label: "Book the contract call", url: "https://calendar.app.google/Rd8ZnG5ZEotWzKuV6" } },
 };
 
 const LOGO = readFileSync(new URL("./_lib/logo.png", import.meta.url));
@@ -36,13 +36,13 @@ function tooMany(key, limit) {
 const list = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
 const readAnswers = (v) => list(v, 14).map((s) => ({
   title: clean(s && s.title, 120), about: clean(s && s.about, 400),
-  items: list(s && s.items, 25).filter(Array.isArray).map(([q, a, help]) => [clean(q, 200), clean(a, 1500) || "Left blank", clean(help, 500)]),
+  items: list(s && s.items, 40).filter(Array.isArray).map(([q, a, help]) => [clean(q, 200), clean(a, 1500) || "Left blank", clean(help, 500)]),
 })).filter((s) => s.items.length);
 
 // Everything on one document: the result, this week's steps, the whole form with what they typed, and how each answer reads.
 function copyOf(b, a, sections) {
   const got = (k, max) => clean(b[k], max), steps = list(b.steps, 6).map((t) => clean(t, 400)).filter(Boolean), why = bullets(got("why", 900)), done = got("done", 500), notes = list(b.notes, 8).map((t) => clean(t, 400)).filter(Boolean);
-  const checks = list(b.checks, 20).filter(Array.isArray).map((r) => [clean(r[0], 80), clean(r[1], 60), clean(r[2], 80), clean(r[3], 40), clean(r[4], 20)]);
+  const checks = list(b.checks, 60).filter(Array.isArray).map((r) => [clean(r[0], 80), clean(r[1], 60), clean(r[2], 80), clean(r[3], 40), clean(r[4], 20)]);
   const top = [["Your RISE level", got("level", 60)], ["Work on this first", got("focus", 160)], ["Your one step this week", got("step", 400)]].filter(([, v]) => v);
   return [
     top.length && { title: "Your result at a glance", blocks: [...top.map((t) => ["qa", t]), ...(why.length ? [["h", "Why this comes first"], ...why] : [])] },
