@@ -578,7 +578,7 @@
       const P6 = [["Proof", "What have I proven I can do?"], ["Problem", "What problem can I solve?"], ["People", "Who will pay me to solve it?"], ["Positioning", "Where can I get in front of them?"], ["Point of Entry", "What will get them to hire me first?"], ["Pipeline", "How do I turn prospects into paying customers?"]];
       const six = (n, ...kids) => h("div", { cls: "part", id: "p" + n }, h("div", { cls: "phead" }, badge(n), h("div", {}, h("h3", {}, P6[n - 1][0]), p(P6[n - 1][1]))), ...kids);
       const sub = (title, ...kids) => h("div", { cls: "part sub" }, h("h3", {}, title), ...kids);
-      const tiles = (rows) => h("div", { cls: "tiles" }, rows.filter(([, v]) => v && v.length).map(([t, v]) => h("div", {}, h("h4", {}, t), Array.isArray(v) ? ul(v) : typeof v === "string" ? p(v) : v)));
+      const tiles = (rows) => h("div", { cls: "tiles" }, rows.filter(([, v]) => v && (v.nodeType || v.length)).map(([t, v]) => h("div", {}, h("h4", {}, t), Array.isArray(v) ? ul(v) : typeof v === "string" ? p(v) : v)));
       const how = (title, s) => h("div", {}, h("h5", {}, title), dl([["What they do", s.they], ["What you do", s.you], ["Where", s.where]]), h("dl", {}, h("dt", {}, "What you say"), h("dd", {}, say(s.say))), h("p", { cls: "ask" }, h("strong", {}, "Ask for this: "), s.ask), dl([["Tool", s.tool], ["Let AI help", s.ai], ["Count this", s.count]]));
       const plan = h("div", { cls: "plan" },
         h("div", { cls: "printed" }, h("img", { src: "/assets/mcg-logo-transparent.webp", alt: "Murchison Consulting Group" })),

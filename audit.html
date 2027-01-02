@@ -924,7 +924,7 @@
         <div class="modal-teaser-text">Your RISE level is <strong id="teaser-phase"></strong>.</div>
       </div>
       <h3>Your focus area and your one step are ready.</h3>
-      <p>Enter your email and your results open right here. We will email them to you too, with a PDF copy of your answers, so check your Promotions tab.</p>
+      <p>Enter your email and your results open right here. We will email them to you too, with a copy of your answers, so check your Promotions tab.</p>
       <form class="modal-form" id="email-gate-form">
         <input type="text" id="first-name" name="first-name" placeholder="First name" required>
         <input type="email" id="email" name="email" placeholder="your@email.com" required>
@@ -1019,6 +1019,7 @@
             <button type="button" id="keep-send">Email me my results</button>
             <button type="button" id="keep-copy">Copy them</button>
             <button type="button" id="keep-print">Print or save as PDF</button>
+            <button type="button" id="keep-answers">Download my answers (PDF)</button>
           </div>
           <p class="keep-note" id="keep-note" role="status"></p>
         </div>
@@ -1044,8 +1045,8 @@
     // ============================================================
     const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/XoVf2eRwvuDDguFuYdbc/webhook-trigger/p7dDwokaotf2KbB4AHhu";
     const IS_LIVE = /(^|\.)bookmcg\.com$/.test(location.hostname);
-    // Zapier workflow "Funnel Audit: email the full answers as a PDF". It sends the PDF to the person and to Jennifer.
-    const ANSWERS_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/24705944/Uzp1dPIs7aM0hALi/";
+    // Emails the full answers to the person and to Jennifer through GoHighLevel, and makes the PDF. The address it sends to is kept in Vercel.
+    const ANSWERS_API = "/api/funnel-answers";
     // The Monday training list. Until this address is filled in, the button opens an email to Jennifer.
     const TRAINING_WEBHOOK_URL = "";
     const TRAINING_EMAIL = "jennifer@bookmcg.com";
@@ -2328,7 +2329,7 @@
       };
     }
 
-    // Every question this person was shown and what they typed, in page order. The PDF copy is built from it.
+    // Every question this person was shown and what they typed, in page order. The emailed copy and the PDF are built from it.
     function fullAnswers() {
       const form = document.getElementById('audit-form');
       const shown = el => { for (let n = el; n && n !== form; n = n.parentElement) if (n.hidden || n.style.display === 'none' || n.classList.contains('place-off')) return false; return true; };
@@ -2344,6 +2345,13 @@
       })).filter(section => section.items.length);
     }
 
+    async function askAnswers(mode, answers, keepalive = false) {
+      const reply = await fetch(ANSWERS_API, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, ...answers }) });
+      const body = await reply.json();
+      if (!body.ok) throw new Error(body.error);
+      return body;
+    }
+
     document.getElementById('email-gate-form').addEventListener('submit', async e => {
       e.preventDefault();
       const firstName = document.getElementById('first-name').value.trim();
@@ -2354,6 +2362,7 @@
       const mail = buildEmail(currentResult, plan);
       const wants = document.getElementById('want-training').checked;
       const heard = document.getElementById('heard-from').value;
+      const answers = { first_name: firstName, email, level: LEVELS[currentResult.phase].name, focus: plan.focus, step: plan.step, answers: fullAnswers() };
       let sent = false;
       if (IS_LIVE) {
         try {
@@ -2415,27 +2424,13 @@
         } catch (err) {
           console.warn('Webhook failed but proceeding with results:', err);
         }
-        // Sent as plain text because Zapier's hooks refuse the check a browser makes before sending JSON.
-        if (ANSWERS_WEBHOOK_URL) fetch(ANSWERS_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          keepalive: true,
-          body: JSON.stringify({
-            first_name: firstName,
-            email: email,
-            level: LEVELS[currentResult.phase].name,
-            focus: plan.focus,
-            step: plan.step,
-            answers: JSON.stringify(fullAnswers()),
-            submitted_at: new Date().toISOString()
-          })
-        }).catch(err => console.warn('PDF copy not sent:', err));
+        askAnswers('send', answers, true).catch(err => console.warn('Copy of the answers not sent:', err));
       }
 
       // Close modal, show results
       document.getElementById('email-modal').classList.remove('active');
       renderResults(currentResult);
-      setUpKeep(plan, email, sent);
+      setUpKeep(plan, email, sent, answers);
       setUpTraining(firstName, email, plan, wants && sent);
     });
 
@@ -2497,7 +2492,7 @@
       ].filter(Boolean).join('\n\n');
     }
 
-    function setUpKeep(plan, email, sent) {
+    function setUpKeep(plan, email, sent, answers) {
       const text = resultsText(currentResult, plan);
       const to = document.getElementById('keep-email');
       const note = document.getElementById('keep-note');
@@ -2522,6 +2517,23 @@
         note.textContent = 'Copied. Paste them into an email or a note.';
       });
       document.getElementById('keep-print').addEventListener('click', () => window.print());
+      const get = document.getElementById('keep-answers');
+      get.addEventListener('click', async () => {
+        get.disabled = true;
+        note.textContent = 'Making your PDF.';
+        try {
+          const { pdf, file } = await askAnswers('pdf', answers);
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(pdf), c => c.charCodeAt(0))], { type: 'application/pdf' }));
+          link.download = file;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+          note.textContent = 'Your PDF is in your downloads. Keep it, and put the two side by side when you take the audit again.';
+        } catch (err) {
+          note.textContent = 'The PDF did not come through. Try again in a minute.';
+        }
+        get.disabled = false;
+      });
     }
   </script>
 

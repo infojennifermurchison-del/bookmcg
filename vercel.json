@@ -135,6 +135,10 @@
       "maxDuration": 300,
       "includeFiles": "api/_lib/**"
     },
+    "api/funnel-answers.js": {
+      "maxDuration": 20,
+      "includeFiles": "api/_lib/**"
+    },
     "api/rise.js": {
       "maxDuration": 10,
       "includeFiles": "api/_rise/**"
