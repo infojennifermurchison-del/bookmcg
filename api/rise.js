@@ -41,6 +41,7 @@ const PAGES = {
   "mvo-blueprint": ["mvo-blueprint.html", "text/html; charset=utf-8"],
   "success-path": ["success-path.html", "text/html; charset=utf-8"],
   "content-planner": ["content-planner.html", "text/html; charset=utf-8"],
+  "referral-partners": ["referral-partners.html", "text/html; charset=utf-8"],
 };
 
 const LOCK = (configured) => `<!DOCTYPE html>

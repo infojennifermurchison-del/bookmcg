@@ -274,10 +274,10 @@ filter, add it to the address: `/members?stage=reach`.
 `node scripts/check-tools.mjs` also checks that every card has a real filter,
 a classroom link, and a page that exists.
 
-## The seventeen kit tools (member tools)
+## The eighteen kit tools (member tools)
 
 Rebuilt in December 2026, ten from Jennifer's Canva versions, five from her
-Gemini Gems, and two from her ChatGPT GPTs. All of them live behind
+Gemini Gems, and three from her ChatGPT GPTs. All of them live behind
 the member code and run in the member's browser. They never call a server or an
 AI, so they cost nothing to run. Some end with a prompt the member can paste into
 an AI of their own.
@@ -304,6 +304,7 @@ serves people who already have a niche or business and are stuck.
 | `/members/content-planner` | Content Planner | Anchor Statement & Content Pillar Generator (Gem) |
 | `/members/mvo-blueprint` | MVO Blueprint Builder | MVO Blueprint Generator (GPT) |
 | `/members/success-path` | Success Path Builder | MVO Framework Builder (GPT) |
+| `/members/referral-partners` | Referral Partner Planner | Partner Architect (GPT) |
 
 The blueprint answers carry forward on the same device. `success-path` and
 `funnel` read `rise_mvo_blueprint_v1` when the member has not typed anything there
