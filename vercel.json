@@ -54,6 +54,11 @@
       "permanent": false
     },
     {
+      "source": "/api/_dashboard/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/exit-tickets",
       "destination": "/exit-ticket-builder",
       "permanent": false
@@ -81,6 +86,11 @@
     {
       "source": "/funnel",
       "destination": "/members/funnel",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume-audit",
       "permanent": false
     },
     {
@@ -121,9 +131,20 @@
     "api/funnel-architect.js": {
       "maxDuration": 180
     },
+    "api/resume-audit.js": {
+      "maxDuration": 300,
+      "includeFiles": "api/_lib/**"
+    },
+    "api/funnel-answers.js": {
+      "maxDuration": 20,
+      "includeFiles": "api/_lib/**"
+    },
     "api/rise.js": {
       "maxDuration": 10,
       "includeFiles": "api/_rise/**"
+    },
+    "api/dashboard.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -168,6 +189,40 @@
         {
           "key": "Referrer-Policy",
           "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard-help",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
         }
       ]
     }

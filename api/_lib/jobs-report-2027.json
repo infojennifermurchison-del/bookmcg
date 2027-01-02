@@ -1,0 +1,697 @@
+{
+"source": "World Economic Forum, Future of Jobs Report 2027 (December 2026)",
+"scope": "The survey covered 1,568 companies worldwide. The target was companies with 500 or more employees, and small enterprises were left out (p. 107 to 108).",
+"rolesPage": "24",
+"rolesAverage": 6,
+"rolesNote": "Measured from the chart on page 24, which prints no numbers. Good to about one point.",
+"facts": [
+{
+"id": "train64",
+"page": "7",
+"text": "Out of every 100 workers worldwide, 64 are expected to need training by 2032.",
+"tags": "training"
+},
+{
+"id": "train14",
+"page": "58",
+"text": "About 14 of every 100 workers need new training but are not expected to get it.",
+"tags": "training"
+},
+{
+"id": "train_offer",
+"page": "84",
+"text": "46% of employers surveyed worldwide say effective reskilling and upskilling would help them find and keep talent.",
+"tags": "training hr"
+},
+{
+"id": "progress47",
+"page": "84",
+"text": "47% of employers surveyed worldwide say better progression and promotion would help them find and keep talent. It is their top answer.",
+"tags": "leadership hr"
+},
+{
+"id": "well41",
+"page": "84",
+"text": "41% of employers surveyed worldwide say supporting employee health and well being would help them find and keep talent.",
+"tags": "wellness hr health"
+},
+{
+"id": "care20",
+"page": "86",
+"text": "20% of employers surveyed worldwide say supporting workers who are caregivers would help them find and keep talent.",
+"tags": "family hr"
+},
+{
+"id": "skillhire19",
+"page": "86",
+"text": "19% of employers surveyed worldwide see promise in dropping degree requirements and hiring for skills.",
+"tags": "hr recruiting"
+},
+{
+"id": "remote30",
+"page": "86",
+"text": "30% of employers surveyed worldwide see promise in offering more remote and hybrid work.",
+"tags": "operations hr"
+},
+{
+"id": "roi54",
+"page": "60",
+"text": "54% of employers expect training to take six months or more to pay off.",
+"tags": "training measurement"
+},
+{
+"id": "redesign59",
+"page": "82",
+"text": "59% of employers surveyed worldwide plan to restructure jobs so people do different tasks.",
+"tags": "operations change leadership"
+},
+{
+"id": "transition50",
+"page": "82",
+"text": "50% of employers surveyed worldwide plan to move staff from shrinking roles into growing ones.",
+"tags": "change training hr"
+},
+{
+"id": "outsource20",
+"page": "82",
+"text": "20% of employers surveyed worldwide expect to send more work to outside providers.",
+"tags": "outsourcing operations"
+},
+{
+"id": "fixed17",
+"page": "82",
+"text": "17% of employers surveyed worldwide plan to use more fixed term contract roles.",
+"tags": "outsourcing fractional"
+},
+{
+"id": "us_people76",
+"page": "226",
+"text": "76% of employers surveyed for the United States rate people and skills gaps as a high or very high barrier to adapting. Worldwide it is 71%.",
+"tags": "training leadership hr us"
+},
+{
+"id": "us_ai74",
+"page": "225",
+"text": "74% of employers surveyed for the United States expect AI to shape their growth by 2032. Worldwide it is 60%.",
+"tags": "ai us"
+},
+{
+"id": "us_aiskill48",
+"page": "225",
+"text": "48% of employers surveyed for the United States say building workforce skills is a top way to get results from AI.",
+"tags": "ai training us"
+},
+{
+"id": "us_sales17",
+"page": "225",
+"text": "Sales, account, and relationship manager jobs are projected to grow 17% among employers surveyed for the United States.",
+"tags": "sales us"
+},
+{
+"id": "us_admin",
+"page": "225",
+"text": "Administrative assistant jobs are projected to shrink 20% among employers surveyed for the United States.",
+"tags": "admin us declining"
+},
+{
+"id": "ai_skill44",
+"page": "98",
+"text": "44% of employers surveyed worldwide say building workforce skills to use AI in daily work is a top way to get results from it. It is their top answer.",
+"tags": "ai training"
+},
+{
+"id": "ai_connect42",
+"page": "98",
+"text": "42% of employers surveyed worldwide say connecting AI tools to their software and data is a top way to get results from it.",
+"tags": "ai systems"
+},
+{
+"id": "ai_automate38",
+"page": "98",
+"text": "38% of employers surveyed worldwide say automating existing tasks is a top way to get results from AI.",
+"tags": "ai automation operations admin"
+},
+{
+"id": "ai_data33",
+"page": "98",
+"text": "33% of employers surveyed worldwide say better data quality and governance is a top way to get results from AI.",
+"tags": "ai data compliance"
+},
+{
+"id": "ai_redesign26",
+"page": "98",
+"text": "26% of employers surveyed worldwide say redesigning workflows and jobs is a top way to get results from AI.",
+"tags": "ai operations change"
+},
+{
+"id": "ai_misuse47",
+"page": "99",
+"text": "47% of employers surveyed worldwide expect to actively reduce the misuse of AI by employees.",
+"tags": "ai compliance risk"
+},
+{
+"id": "ai_errors43",
+"page": "99",
+"text": "43% of employers surveyed worldwide expect to actively reduce unreliable AI output in their work.",
+"tags": "ai quality compliance"
+},
+{
+"id": "ai_erosion",
+"page": "99",
+"text": "53% of employers surveyed worldwide expect to watch for AI wearing down worker skills, but only 29% expect to act on it.",
+"tags": "ai training risk"
+},
+{
+"id": "rise_ai82",
+"page": "43",
+"text": "82% of employers surveyed worldwide expect the use of AI literacy skills to rise by 2032.",
+"tags": "ai training"
+},
+{
+"id": "rise_auto80",
+"page": "43",
+"text": "80% of employers surveyed worldwide expect the use of AI, automation, and data skills to rise.",
+"tags": "ai automation data"
+},
+{
+"id": "rise_cyber68",
+"page": "43",
+"text": "68% of employers surveyed worldwide expect the use of cybersecurity and network skills to rise.",
+"tags": "cybersecurity it"
+},
+{
+"id": "rise_tech64",
+"page": "43",
+"text": "64% of employers surveyed worldwide expect the use of general technology skills to rise.",
+"tags": "technology training"
+},
+{
+"id": "rise_agility63",
+"page": "43",
+"text": "63% of employers surveyed worldwide expect the use of agility, flexibility, and resilience to rise.",
+"tags": "change wellness training"
+},
+{
+"id": "rise_creative62",
+"page": "43",
+"text": "62% of employers surveyed worldwide expect the use of creative thinking to rise.",
+"tags": "creative marketing"
+},
+{
+"id": "rise_analytic59",
+"page": "43",
+"text": "59% of employers surveyed worldwide expect the use of analytical and systems thinking to rise.",
+"tags": "strategy data"
+},
+{
+"id": "rise_lead54",
+"page": "43",
+"text": "54% of employers surveyed worldwide expect the use of leadership and social influence skills to rise.",
+"tags": "leadership"
+},
+{
+"id": "rise_collab51",
+"page": "43",
+"text": "51% of employers surveyed worldwide expect the use of collaboration skills to rise.",
+"tags": "leadership team"
+},
+{
+"id": "rise_talent49",
+"page": "43",
+"text": "49% of employers surveyed worldwide expect the use of talent management skills to rise.",
+"tags": "hr leadership"
+},
+{
+"id": "rise_quality47",
+"page": "43",
+"text": "47% of employers surveyed worldwide expect the use of quality and risk management skills to rise.",
+"tags": "compliance quality operations"
+},
+{
+"id": "rise_service47",
+"page": "43",
+"text": "47% of employers surveyed worldwide expect the use of customer service skills to rise, while 12% expect it to fall.",
+"tags": "service"
+},
+{
+"id": "rise_listen44",
+"page": "43",
+"text": "44% of employers surveyed worldwide expect the use of active listening and empathy to rise.",
+"tags": "counseling coaching service"
+},
+{
+"id": "rise_ethics43",
+"page": "43",
+"text": "43% of employers surveyed worldwide expect the use of business ethics and governance skills to rise.",
+"tags": "compliance governance"
+},
+{
+"id": "rise_mentor38",
+"page": "43",
+"text": "38% of employers surveyed worldwide expect the use of mentoring and teaching skills to rise.",
+"tags": "coaching teaching training"
+},
+{
+"id": "rise_detail38",
+"page": "43",
+"text": "38% of employers surveyed worldwide expect the use of attention to detail and dependability to rise.",
+"tags": "admin quality"
+},
+{
+"id": "rise_write35",
+"page": "43",
+"text": "35% of employers surveyed worldwide expect the use of writing and speaking skills to rise, while 15% expect it to fall.",
+"tags": "writing communication"
+},
+{
+"id": "rise_money34",
+"page": "43",
+"text": "34% of employers surveyed worldwide expect the use of economic and financial literacy skills to rise.",
+"tags": "finance"
+},
+{
+"id": "rise_fin33",
+"page": "43",
+"text": "33% of employers surveyed worldwide expect the use of financial and operations management skills to rise.",
+"tags": "finance operations"
+},
+{
+"id": "rise_market32",
+"page": "43",
+"text": "32% of employers surveyed worldwide expect the use of marketing and media skills to rise, while 15% expect it to fall.",
+"tags": "marketing"
+},
+{
+"id": "rise_lang31",
+"page": "43",
+"text": "31% of employers surveyed worldwide expect the use of more than one language to rise, while 20% expect it to fall.",
+"tags": "language"
+},
+{
+"id": "rise_care26",
+"page": "43",
+"text": "26% of employers surveyed worldwide expect the use of assisting and caring skills to rise, while 16% expect it to fall.",
+"tags": "care health"
+},
+{
+"id": "hard_ai33",
+"page": "49",
+"text": "33% of employers say AI skills are hard to hire for. No other skill is cited as often.",
+"tags": "ai hr"
+},
+{
+"id": "hard_lead",
+"page": "49",
+"text": "Leadership and social influence is among the ten hardest skills for employers to hire.",
+"tags": "leadership hr"
+},
+{
+"id": "pipe12",
+"page": "88",
+"text": "Only 12% of employers think their usual ways of recruiting will be enough over the next five years.",
+"tags": "hr recruiting"
+},
+{
+"id": "early49",
+"page": "88",
+"text": "49% of employers surveyed worldwide say workers under 25 and new graduates matter more to their future.",
+"tags": "youth career readiness"
+},
+{
+"id": "nontrad35",
+"page": "88",
+"text": "35% of employers surveyed worldwide say people from vocational programs, credentials, and career changes matter more to their future.",
+"tags": "career adult education workforce"
+},
+{
+"id": "later28",
+"page": "88",
+"text": "28% of employers surveyed worldwide say experienced workers over 55 matter more to their future.",
+"tags": "career"
+},
+{
+"id": "assess52",
+"page": "89",
+"text": "52% of employers surveyed worldwide expect to rely on their own skill tests when they hire.",
+"tags": "hr assessment training"
+},
+{
+"id": "cert42",
+"page": "89",
+"text": "42% of employers surveyed worldwide expect to rely on professional certifications when they hire.",
+"tags": "training certification"
+},
+{
+"id": "gov_train41",
+"page": "90",
+"text": "41% of employers surveyed worldwide want government to provide reskilling, and 37% want government to fund it.",
+"tags": "government workforce training grants"
+},
+{
+"id": "edu30",
+"page": "90",
+"text": "30% of employers surveyed worldwide say improving public education would help grow the talent supply.",
+"tags": "education school"
+},
+{
+"id": "newtask28",
+"page": "93",
+"text": "Asked what new work AI will create, 28% of employer answers described directing and supervising AI agents and mixed teams.",
+"tags": "ai operations leadership"
+},
+{
+"id": "newcheck19",
+"page": "93",
+"text": "Asked what new work AI will create, 19% of employer answers described checking and correcting what AI produces.",
+"tags": "ai quality writing"
+},
+{
+"id": "care_jobs",
+"page": "25",
+"text": "Social work and counseling jobs are expected to grow by about 5 million worldwide, and nursing jobs by about 8 million.",
+"tags": "counseling social health care"
+},
+{
+"id": "early_teach",
+"page": "25",
+"text": "Primary school and early childhood teaching jobs are expected to grow by about 2 million worldwide.",
+"tags": "education childcare"
+},
+{
+"id": "construct_jobs",
+"page": "25",
+"text": "Construction trades jobs are expected to grow by about 10 million worldwide.",
+"tags": "construction"
+},
+{
+"id": "food_jobs",
+"page": "25",
+"text": "Food and beverage serving jobs are expected to grow by about 7 million worldwide.",
+"tags": "food hospitality"
+},
+{
+"id": "clerical",
+"page": "6",
+"text": "Clerical jobs are expected to shrink the most of any group. Cashiers, stock clerks, and administrative assistants lose the largest numbers.",
+"tags": "admin declining"
+},
+{
+"id": "ind_gov",
+"page": "275",
+"text": "In government, public sector, and nonprofit organizations, 69% say building AI skills is a top way to get results from AI, against 44% worldwide.",
+"tags": "government nonprofit ai training"
+},
+{
+"id": "ind_gov_roles",
+"page": "275",
+"text": "In government, public sector, and nonprofit organizations, about 25% of roles are expected to be disrupted by 2032.",
+"tags": "government nonprofit change"
+},
+{
+"id": "ind_edu",
+"page": "265",
+"text": "In education and training organizations, 54% expect the use of mentoring and teaching skills to rise, against 38% worldwide.",
+"tags": "education training"
+},
+{
+"id": "ind_edu_ai",
+"page": "265",
+"text": "In education and training organizations, 68% expect AI to drive change.",
+"tags": "education ai"
+},
+{
+"id": "ind_edu_people",
+"page": "266",
+"text": "In education and training organizations, 68% rate people and skills gaps as a high or very high barrier to adapting.",
+"tags": "education leadership"
+},
+{
+"id": "ind_health",
+"page": "277",
+"text": "In healthcare, 43% say building workforce skills is a top way to get results from AI. It is their top answer.",
+"tags": "health ai training"
+},
+{
+"id": "ind_health_detail",
+"page": "277",
+"text": "In healthcare, 46% expect the use of attention to detail and dependability to rise, against 38% worldwide.",
+"tags": "health quality compliance"
+},
+{
+"id": "ind_health_nurse",
+"page": "277",
+"text": "In healthcare, nursing jobs are projected to grow 38%.",
+"tags": "health nursing"
+},
+{
+"id": "ind_care",
+"page": "259",
+"text": "In care, personal, and social services, 59% say building AI skills is a top way to get results from AI, and about 34% of roles are expected to be disrupted.",
+"tags": "care social childcare ai"
+},
+{
+"id": "ind_care_age",
+"page": "259",
+"text": "In care, personal, and social services, 44% say aging populations will shape their growth, against 32% worldwide.",
+"tags": "care aging"
+},
+{
+"id": "ind_bank",
+"page": "257",
+"text": "In banking, 48% say reskilling would help them find and keep talent, and 31% call financial literacy a core skill.",
+"tags": "finance banking training"
+},
+{
+"id": "ind_insure",
+"page": "285",
+"text": "In insurance and asset management, about 71% of workers are expected to need training by 2032.",
+"tags": "finance insurance training"
+},
+{
+"id": "ind_it",
+"page": "281",
+"text": "In information and technology services, 50% say connecting AI to their software and data is a top way to get results, and 43% call cybersecurity a core skill.",
+"tags": "it ai cybersecurity"
+},
+{
+"id": "ind_prof",
+"page": "293",
+"text": "In professional services, 48% say connecting AI to their systems is a top way to get results, and about 28% of roles are expected to shift.",
+"tags": "consulting ai professional"
+},
+{
+"id": "ind_retail",
+"page": "263",
+"text": "In consumer goods and retail, 57% say better progression and promotion would help them find and keep talent, and 45% expect marketing and media skills to rise.",
+"tags": "retail marketing hr"
+},
+{
+"id": "ind_logistics",
+"page": "297",
+"text": "In supply chain and transportation, 78% see people and skills gaps as a barrier, and 64% plan to restructure jobs.",
+"tags": "logistics operations training"
+},
+{
+"id": "ind_construct",
+"page": "273",
+"text": "In engineering and construction, 55% expect to add workers by 2032, and 51% say building AI skills is a top way to get results from AI.",
+"tags": "construction training"
+},
+{
+"id": "ind_manufact",
+"page": "279",
+"text": "In manufacturing, about 65% of workers are expected to need training, and 55% plan to restructure jobs.",
+"tags": "manufacturing training"
+},
+{
+"id": "ind_realestate",
+"page": "295",
+"text": "In real estate, 65% of employers expect to add workers by 2032.",
+"tags": "real estate"
+},
+{
+"id": "ind_travel",
+"page": "301",
+"text": "In travel and tourism, 57% expect to add workers by 2032, and 55% say better progression and promotion would help them keep talent.",
+"tags": "hospitality travel hr"
+},
+{
+"id": "ind_media",
+"page": "287",
+"text": "In media, entertainment, and sport, 64% say building AI skills is a top way to get results from AI.",
+"tags": "media ai creative"
+},
+{
+"id": "ind_energy",
+"page": "271",
+"text": "In energy technology, 39% say safer workplaces would help them find and keep talent, twice the worldwide share.",
+"tags": "energy safety"
+},
+{
+"id": "ind_food",
+"page": "251",
+"text": "In agriculture, food, and beverage, 60% expect to add workers by 2032.",
+"tags": "food agriculture"
+}
+],
+"roles": {
+"Security management specialists": 44,
+"Process automation specialists": 43,
+"AI and machine learning specialists": 38,
+"Internet of things specialists": 35,
+"Data warehousing specialists": 35,
+"Information security analysts": 34,
+"Mathematicians, actuaries and statisticians": 33,
+"Nurses": 33,
+"Full stack engineers": 32,
+"Big data specialists": 31,
+"Broadcasting technicians": 29,
+"Autonomous and electric vehicle specialists": 28,
+"Solar energy installation and system engineers": 26,
+"Data analysts and scientists": 25,
+"Environmental engineers": 25,
+"Digital transformation specialists": 25,
+"Robotics engineers": 24,
+"Renewable energy engineers": 24,
+"Fintech engineers": 24,
+"Data engineers": 23,
+"Sustainability specialists": 22,
+"Special education teachers": 22,
+"Energy engineers": 22,
+"Blockchain developers": 21,
+"Social work and counselling professionals": 20,
+"Entertainers and performers, sports and related workers": 20,
+"Power production plant operators": 19,
+"Renewable energy technicians": 19,
+"Business intelligence analysts": 19,
+"Database and network professionals": 19,
+"Public relations professionals": 19,
+"Devops engineer": 18,
+"Media and communication workers": 18,
+"Industrial engineers": 18,
+"Civil engineers": 18,
+"System engineers": 18,
+"Digital marketing and strategy specialists": 18,
+"Health technologists and technicians": 17,
+"Chefs and cooks": 17,
+"Risk management specialists": 17,
+"Personal care workers": 17,
+"Pharmacists": 16,
+"Electrical engineers": 15,
+"Construction laborers": 15,
+"Investment fund managers": 15,
+"Sales, account, and relationship managers": 14,
+"Life scientists": 14,
+"Construction trades workers": 14,
+"Organizational development specialists": 14,
+"Project managers": 14,
+"Supply chain and logistics specialists": 14,
+"Architects and surveyors": 14,
+"Strategic advisors": 14,
+"Paramedical and emergency medical technicians": 13,
+"Hotel and restaurant managers": 13,
+"Chemical engineers": 13,
+"Generalist medical practitioners": 13,
+"Specialist medical practitioners": 12,
+"Chemical processing plant operators": 12,
+"Food scientists and technologists": 12,
+"University and higher education teachers": 11,
+"Arbitrators, mediators, and conciliators": 11,
+"Medical and health services managers": 11,
+"Biochemical and biomedical engineers": 11,
+"Sales representatives, wholesale and manufacturing": 11,
+"Heavy truck and bus drivers": 11,
+"Product managers": 11,
+"Mechanical engineers": 11,
+"Light truck or delivery services drivers": 11,
+"Mechanics": 11,
+"Primary school and early childhood teachers": 10,
+"Food processing workers": 10,
+"Environmental protection professionals": 10,
+"Psychologists and psychiatrists": 10,
+"Petroleum and natural gas refining plant operators": 10,
+"Gardeners, horticultural and nursery workers": 10,
+"Electronics and telecommunications installers and repairers": 10,
+"Home appliance installers and repairers": 10,
+"Mining, petroleum and other extraction workers": 10,
+"Online merchants": 9,
+"Securities and finance dealers and brokers": 9,
+"Financial and investment advisers": 9,
+"Vocational education teachers": 8,
+"Forestry workers": 8,
+"Online learning managers": 8,
+"Agricultural workers": 8,
+"Social media strategist": 8,
+"ICT operations and user support technicians": 8,
+"Software and applications developers": 7,
+"Food and beverage serving workers": 7,
+"Occupational health and safety specialists": 7,
+"Fashion designers": 7,
+"Manufacturing, mining, construction, and distribution managers": 7,
+"Secondary education teachers": 7,
+"Baristas": 7,
+"Fishing and hunting workers": 7,
+"Firefighters": 6,
+"Economists": 6,
+"Janitors and other building cleaners": 6,
+"Drafters, engineering technicians, and mapping technicians": 6,
+"Advertising professionals": 5,
+"Sales and purchasing agents and brokers": 5,
+"Security guards": 5,
+"Social scientists and related workers": 5,
+"Database administrators": 5,
+"Car, van and motorcycle drivers": 5,
+"Regulatory and government associate professionals": 4,
+"Management and organization analysts": 4,
+"Event managers": 4,
+"Judicial law clerks": 4,
+"Transportation inspectors": 4,
+"Training and development specialists": 3,
+"Compliance officers": 3,
+"Writers and authors": 3,
+"General and operations managers": 3,
+"Claims adjusters, examiners, and investigators": 3,
+"Managing directors and chief executives": 3,
+"UI and UX designers": 3,
+"Law enforcement workers": 3,
+"Assembly and factory workers": 3,
+"Water transportation workers": 2,
+"Human resources professionals": 2,
+"Commercial and industrial designers": 2,
+"Concierges": 2,
+"Printing and related trades workers": 2,
+"Garment and related trades workers": 1,
+"Religious professionals": 1,
+"Lawyers": 1,
+"Marketing professionals": 0,
+"Transportation attendants and conductors": 0,
+"Financial analysts": 0,
+"Finance and insurance clerks": 0,
+"Sheet and structural metal workers": -1,
+"Credit and loans officers": -2,
+"Shop salespersons": -2,
+"Business services and administration managers": -4,
+"Title examiners, abstractors, and searchers": -6,
+"Paralegals and legal assistants": -7,
+"Survey researchers": -8,
+"Recruiters": -10,
+"Accountants and auditors": -10,
+"Graphic designers": -11,
+"Insurance underwriters": -12,
+"Executive assistants": -13,
+"Street and door-to-door sales workers": -14,
+"Telemarketers": -14,
+"Handicraft workers": -15,
+"Cashiers": -16,
+"Customer service workers": -16,
+"Software testers": -16,
+"Legal secretaries": -17,
+"Bank tellers and related clerks": -20,
+"Accounting, bookkeeping and payroll clerks": -21,
+"Administrative assistants": -22,
+"Web developers": -22,
+"Material-recording and stock-keeping clerks": -25,
+"Data entry clerks": -26,
+"Postal workers": -30
+}
+}

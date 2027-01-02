@@ -201,6 +201,68 @@ uses the browser's print dialog, so it needs no server.
 The page never sees the webhook URL, so it cannot be copied from the page
 source.
 
+## Funnel Audit: the copy of their answers
+
+`api/funnel-answers.js` takes what somebody typed into `/audit` and either makes the PDF
+they download or sends the answers to GoHighLevel. The workflow **Funnel Audit: email the
+full answers** then emails them to the person and to Jennifer. The results email is a
+separate workflow, **Funnel Auditor matched to results page**.
+
+| Vercel variable | What it is |
+|---|---|
+| `FUNNEL_ANSWERS_WEBHOOK_URL` | That workflow's Inbound Webhook. Without it nobody gets the copy. Keep it in Vercel only, because anyone who has it can send email from this account |
+
+One person gets two copies a day at most. Run `node scripts/check-funnel-answers.mjs`
+before publishing. It emails nobody.
+
+## Résumé Audit (public)
+
+Lives at `/resume-audit` (short link `/resume`), next to the Funnel Audit. It is for
+people with no business yet: résumé in, 3 to 5 ranked business ideas out, then a
+full plan (Proof, Problem, People, Positioning, Point of Entry, Pipeline) for the
+one they choose.
+
+| File | Purpose |
+|------|---------|
+| `resume-audit.html` | The page |
+| `api/resume-audit.js` | The coaching rules, the score, the live search, and the Claude calls |
+| `api/_lib/pdf.js`, `api/_lib/logo.png` | Draw the PDF people download |
+| `api/_lib/jobs-report-2027.json` | The facts from the World Economic Forum Future of Jobs Report 2027, each with its page number |
+| `scripts/check-resume-audit.mjs` | Run `node scripts/check-resume-audit.mjs` before publishing. It uses a pretend Claude, so it costs nothing |
+
+Claude can only pick facts from the facts file, and a link shows only if the live
+search returned it. The score is arithmetic in `basePoints` and `demandPoints`:
+results 25, proof that people pay 25, the report 20, access to buyers 15,
+confidence and interest 10, ease 5. The score key is `KEY`: 70 and up is a strong
+start, 50 to 69 is worth testing, under 50 is not yet. Those cutoffs are a judgment
+call, not research. `PS` and `FUNNEL` hold the 6 Ps and the five funnel stages.
+
+One full run is five requests to Claude, two of them with live web search, billed
+to the account behind `ANTHROPIC_API_KEY`. This page is public, so set a monthly
+spending limit in the Claude Console. Nothing in the code can replace that.
+
+**Vercel environment variables**
+
+| Variable | |
+|------|---------|
+| `RESUME_AUDIT_WEBHOOK_URL` | GoHighLevel Inbound Webhook. Without it the tool works but **leads are not saved** |
+| `RESUME_AUDIT_HOURLY_LIMIT` | Optional. Requests per address per hour, default 30 (six full runs). Raise it before a class on shared wifi |
+| `RESUME_AUDIT_MODEL`, `RESUME_AUDIT_EFFORT` | Optional. Default `claude-opus-5-5` and `medium` |
+
+The webhook receives `kind` (`results`, `plan`, or `stuck` when the ideas failed),
+`tag`, `headline`, `headline_note`,
+`first_name`, `email`, `source`, `heard_from`, `wants_training`, `city`, `state`,
+`hours`, `startup_money`, `revenue_goal`, `working_now`, `idea`, `one_line`, `buyer`,
+`first_offer`, `watch_out`, `proof`, `score`, `score_meaning`, `raise`, `all_ideas`,
+and `results` (everything in the PDF, as text, with the résumé lines that back it up).
+It never receives the résumé file. GoHighLevel has contact fields named "Resume
+Audit ..." for the follow up emails to fill in. The emails are in
+`email-templates/resume-audit-nurture.html`. Two workflows use them:
+**Resume Audit 1** (the webhook) saves the contact, emails Jennifer a copy, and adds
+the tag. **Resume Audit 2** starts on the tag `resume audit`, sends five emails over
+ten days, and stops when the person replies. It cannot see Google Calendar bookings.
+Keep the webhook address in Vercel only. Anyone who has it can start the emails.
+
 ## Speaker Opportunity Board (member tool)
 
 Lives at `/members/speaking` (short link `/speaking`), behind the member code.
@@ -274,10 +336,10 @@ filter, add it to the address: `/members?stage=reach`.
 `node scripts/check-tools.mjs` also checks that every card has a real filter,
 a classroom link, and a page that exists.
 
-## The seventeen kit tools (member tools)
+## The eighteen kit tools (member tools)
 
 Rebuilt in December 2026, ten from Jennifer's Canva versions, five from her
-Gemini Gems, and two from her ChatGPT GPTs. All of them live behind
+Gemini Gems, and three from her ChatGPT GPTs. All of them live behind
 the member code and run in the member's browser. They never call a server or an
 AI, so they cost nothing to run. Some end with a prompt the member can paste into
 an AI of their own.
@@ -304,6 +366,7 @@ serves people who already have a niche or business and are stuck.
 | `/members/content-planner` | Content Planner | Anchor Statement & Content Pillar Generator (Gem) |
 | `/members/mvo-blueprint` | MVO Blueprint Builder | MVO Blueprint Generator (GPT) |
 | `/members/success-path` | Success Path Builder | MVO Framework Builder (GPT) |
+| `/members/referral-partners` | Referral Partner Planner | Partner Architect (GPT) |
 
 The blueprint answers carry forward on the same device. `success-path` and
 `funnel` read `rise_mvo_blueprint_v1` when the member has not typed anything there
@@ -378,3 +441,52 @@ holds the rest; Resume shifts the held dates so the next one goes today. Every
 email gets the business name, mailing address, and a reply STOP line. The
 member is told plainly that the CRM cannot know whether an email was delivered
 or read; the only signal is a reply.
+
+## Client business dashboard
+
+Lives at `/dashboard`. Jennifer gives a client a temporary code. It works once, within
+14 days, and only to pick an email and password of their own, which they sign in with
+from then on. Each client sees only their own plan, sales, expenses, promises and checks. The coach code
+opens every client on one screen, adds clients, makes new codes and closes access.
+**Practice with made up numbers** needs no code and saves nothing. Add `#practice`
+to the address to also see the coach view with made up clients.
+
+Entries are kept in one Google Sheet per client in Jennifer's Drive, so Jennifer and
+Claude can read and edit them there. Clients never open the sheets. The unit math
+always rounds up, from Jennifer's revenue unit goals lesson.
+
+Passwords are stored only as a salted scrypt result, so nobody can read one. Five wrong
+tries lock that client for 15 minutes, and one network gets 30 tries in 15 minutes. A new
+code clears the old password and signs the client out everywhere. Clients who pick the
+same password do not clash, because each signs in with their own email.
+
+| File | Purpose |
+|------|---------|
+| `dashboard.html` | The page. It holds no client data |
+| `dashboard-help.html`, `assets/dashboard-how-to.mp4` | The how to video and the steps for putting it on a phone. No sign in needed |
+| `dashboard.webmanifest`, `assets/dashboard-icon-*.png` | The name and icon a phone uses on the home screen |
+| `dashboard-sample.json` | The made up businesses used for practice |
+| `api/dashboard.js` | Codes, sign in, and the only path to the sheets. The client always comes from the signed cookie, never the request |
+| `api/_dashboard/Code.gs`, `appsscript.json` | The Apps Script that reads and writes the sheets |
+| `scripts/check-dashboard.mjs` | Run `node scripts/check-dashboard.mjs` before publishing a change. Add `--serve` to try it on your computer |
+
+**Vercel environment variables**
+
+| Name | Value |
+|------|-------|
+| `DASHBOARD_SCRIPT_URL` | The Apps Script web app address, ending in `/exec` |
+| `DASHBOARD_SECRET` | The connection key from the sheet menu. Changing it means every client needs a new code |
+| `DASHBOARD_COACH_CODE` | Jennifer's own code, at least 12 letters and numbers. Changing it signs everyone out |
+
+Until all three are set, the page says it is not open yet and practice still works.
+
+**Setup, once**
+
+1. Make a new Google Sheet named `MCG Client Dashboards`. Extensions, Apps Script.
+2. Paste in `Code.gs`. In Project Settings show the manifest, then paste in `appsscript.json`. Save.
+3. Reload the sheet. Menu MCG Dashboards, Set up. Allow it, then copy the key into Vercel.
+4. In Apps Script choose Deploy, New deployment, Web app. Execute as: Me. Who has access: Anyone. Copy the address into Vercel.
+5. Add the coach code in Vercel and redeploy. Open `/dashboard` and sign in with it.
+
+"Anyone" lets bookmcg.com reach the script. Every request without the connection key is refused.
+After a change to `Code.gs`, use Deploy, Manage deployments, Edit, New version, so the address stays the same.

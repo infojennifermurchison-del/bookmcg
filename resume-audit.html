@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Résumé Audit: Find the Business in Your Résumé | Murchison Consulting Group</title>
+  <link rel="canonical" href="https://www.bookmcg.com/resume-audit" />
+  <meta name="description" content="No business yet? Upload your résumé and see which problems you already know how to solve, who pays for that help, and where to start." />
+  <!-- The questions and the plan are written by api/resume-audit.js. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy: #0D3B66; --deep: #0A2F52; --teal: #00A0A8; --teal-d: #075457; --orange: #FF8A3D; --blue: #1D64A6; --lemon: #FFD83D; --ink: #22303C; --muted: #586573; --line: #E4E9EE; --tint: #F6F8FA; --r: 8px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, .btn, .num { font-family: "Poppins", "Segoe UI", sans-serif; }
+    h2, h3, h4 { color: var(--navy); line-height: 1.25; text-wrap: balance; }
+    a { color: var(--blue); }
+    .in { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+    .top { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; text-align: center; padding: 26px 0 60px; border-bottom: 7px solid var(--lemon); }
+    .top .home { color: #fff; font-size: 16px; text-decoration: none; display: inline-block; padding: 8px; }
+    .top .home img { display: block; height: 140px; width: auto; }
+    .top .time { display: inline-block; margin-top: 22px; padding: 7px 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; font-size: 16px; }
+    .printed { display: none; }
+    .top h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -.02em; margin: 6px 0 18px; }
+    .top p { max-width: 620px; margin: 0 auto; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+    .top .fork { margin-top: 24px; font-size: 17px; }
+    .top .fork a { color: #fff; font-weight: 700; }
+    main { padding: 48px 0 80px; }
+
+    .steps { display: flex; justify-content: center; gap: 10px 28px; flex-wrap: wrap; list-style: none; margin: 0 0 34px; padding: 0; font-size: 16px; color: var(--muted); }
+    .steps li[aria-current] { color: var(--navy); font-weight: 700; border-bottom: 3px solid var(--teal); }
+    .lead { color: var(--muted); margin: 10px 0 26px; }
+    section > h2 { font-size: 30px; }
+    section > h2:focus { outline: none; }
+
+    label, legend { font-weight: 600; color: var(--navy); display: block; margin-bottom: 6px; }
+    fieldset { border: 0; margin: 0 0 28px; }
+    .f { margin: 0 0 28px; }
+    .help { font-size: 16px; color: var(--muted); margin: -2px 0 8px; }
+    input[type=text], input[type=email], input[type=number], select, textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #B9C6D2; border-radius: var(--r); padding: 12px 14px; }
+    textarea { min-height: 96px; resize: vertical; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pick { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pick label { margin: 0; font-weight: 400; color: var(--ink); cursor: pointer; display: flex; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #B9C6D2; border-radius: var(--r); }
+    .pick input { width: 19px; height: 19px; margin: 0 10px 0 0; accent-color: #0A757A; flex: none; }
+    .pick label:has(:checked) { border-color: #0A757A; background: #EFF8F8; font-weight: 600; }
+    .stack { display: grid; }
+    .drop { border: 2px dashed #9DB0C1; border-radius: var(--r); background: var(--tint); padding: 30px 24px; text-align: center; margin-bottom: 24px; }
+    .drop.over { border-color: var(--teal); background: #EFF8F8; }
+    .drop input { max-width: 100%; font: inherit; font-size: 16px; }
+    .drop .file { font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+    .fine { font-size: 16px; color: var(--muted); }
+
+    .btn { display: inline-block; font-size: 17px; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; border-radius: 4px; padding: 15px 28px; border: 0; background: var(--orange); color: var(--deep); }
+    .btn:hover { background: #F0731F; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .quiet { background: #fff; color: var(--navy); border: 1px solid var(--navy); padding: 13px 22px; font-size: 16px; font-weight: 600; }
+    .quiet:hover { background: var(--tint); }
+    .text { font: inherit; font-size: 16px; background: none; border: 0; color: var(--blue); text-decoration: underline; cursor: pointer; padding: 10px 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
+    .oops { color: var(--deep); background: #FFF6EF; border-left: 4px solid var(--orange); padding: 12px 16px; margin-top: 20px; }
+    .trap { position: absolute; left: -9999px; }
+
+    .wait { text-align: center; padding: 50px 0; }
+    .wait .spin { width: 46px; height: 46px; margin: 0 auto 24px; border: 5px solid var(--line); border-top-color: var(--teal); border-radius: 50%; animation: s 1s linear infinite; }
+    .wait h2 { margin-bottom: 12px; } .wait [role=status] { min-height: 58px; max-width: 480px; margin: 0 auto; }
+    .wait .bar { max-width: 420px; margin: 16px auto 18px; } .wait .bar i { transition: width 1s linear; }
+    .alive { font-weight: 600; color: var(--navy); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+    .alive i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); margin-right: 10px; animation: p 1.4s ease-in-out infinite; }
+    .quiet-line i { background: var(--muted); animation: none; }
+    @keyframes p { 50% { opacity: .25; transform: scale(.75); } }
+    @keyframes s { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { .wait .spin { animation-duration: 6s; } .alive i { animation: none; } }
+
+    .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 6px 0 26px; }
+    .bar i { display: block; height: 100%; background: var(--teal); }
+    .line { background: var(--tint); border-top: 5px solid var(--lemon); padding: 22px 24px; margin-bottom: 26px; }
+    .line blockquote { font-size: 21px; line-height: 1.45; color: var(--navy); overflow-wrap: anywhere; }
+    .line p { font-size: 16px; color: var(--muted); margin-top: 10px; }
+
+    /* The 6 Ps. Each P is the same badge everywhere: here, on the ideas, and in the plan. */
+    .wide { max-width: 1080px; }
+    .b { flex: none; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r); background: var(--navy); color: var(--lemon); font: 800 20px/1 "Poppins", sans-serif; }
+    .ps { background: var(--tint); padding: 52px 0 56px; }
+    .ps h2 { text-align: center; font-size: clamp(28px, 4vw, 36px); } .ps .lead { text-align: center; }
+    .ps ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ps li { margin: 0; background: #fff; border-top: 5px solid var(--teal); border-radius: var(--r); padding: 22px; box-shadow: 0 2px 14px rgba(13,59,102,.08); }
+    .ps li:last-child { border-color: var(--lemon); }
+    .ps h3 { font-size: 20px; margin: 14px 0 4px; } .ps li p { line-height: 1.4; }
+
+    .good { --c: #0E8A8F; --t: #0A757A; } .mid { --c: #D97706; --t: #A85200; } .low { --c: #DC2626; --t: #B91C1C; }
+    .ring { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(closest-side, #fff 78%, transparent 79%), conic-gradient(var(--c) calc(var(--n) * 1%), var(--line) 0); text-align: center; }
+    .ring b { display: block; font: 800 32px/1 "Poppins", sans-serif; color: var(--navy); } .ring small { font-size: 14px; color: var(--muted); }
+    .tag { display: inline-block; background: #fff; color: var(--t); border: 2px solid var(--c); border-radius: 999px; font: 600 15px/1.2 "Poppins", sans-serif; padding: 6px 14px; }
+    .board { display: grid; gap: 10px; margin: 30px 0 46px; }
+    .board a { display: grid; grid-template-columns: 1fr minmax(120px, 30%) 52px 148px; gap: 20px; align-items: center; text-decoration: none; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 15px 20px; box-shadow: 0 2px 10px rgba(13,59,102,.06); }
+    .board a:hover { border-color: var(--teal); }
+    .board strong { font-size: 19px; line-height: 1.3; } .board b { font: 800 26px/1 "Poppins", sans-serif; text-align: right; }
+    .board i, .rows i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(var(--c, var(--teal)), var(--c, var(--teal))) 0 / calc(var(--n) * 1%) no-repeat, var(--line); }
+    .board .tag { text-align: center; }
+
+    .opp { border-radius: 14px; margin: 0 0 54px; overflow: hidden; box-shadow: 0 6px 32px rgba(13,59,102,.16); scroll-margin-top: 20px; }
+    .opp > header { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; padding: 32px 36px; display: flex; gap: 28px; align-items: center; }
+    .opp > header h3 { color: #fff; font-size: clamp(23px, 3vw, 30px); margin: 10px 0 6px; }
+    .opp .body { padding: 34px 36px 38px; }
+    .opp h4, .plan h4 { font-size: 18px; margin: 24px 0 6px; }
+    .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .pp { display: flex; gap: 16px; border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+    .pp > div { min-width: 0; } .pp h4 { margin: 0 0 6px; } .pp h4 small { display: block; font: 400 16px/1.3 "Source Sans 3", sans-serif; color: var(--muted); }
+    .pp p + p { margin-top: 10px; } .pp.next { background: var(--tint); border-style: dashed; }
+    .pp blockquote { border-left: 4px solid var(--teal); padding-left: 14px; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-top: 12px; }
+    .stats > div { background: #EFF8F8; border-radius: var(--r); padding: 18px 20px; line-height: 1.4; }
+    .stats b { display: block; font: 800 34px/1.1 "Poppins", sans-serif; color: #0A757A; margin-bottom: 6px; }
+    .truth { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; }
+
+    .key { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--r); padding: 26px 28px; margin-top: 32px; }
+    .key > h4 { margin: 0; font-size: 21px; }
+    .scale { position: relative; display: grid; grid-template-columns: 50fr 20fr 30fr; gap: 3px; margin: 44px 0 16px; text-align: center; font-size: 16px; line-height: 1.3; }
+    .scale span::before { content: ""; display: block; height: 14px; background: var(--c); opacity: .35; margin-bottom: 8px; } .scale .on { font-weight: 700; } .scale .on::before { opacity: 1; }
+    .scale small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+    .scale em { position: absolute; left: clamp(4%, calc(var(--n) * 1%), 96%); top: -38px; transform: translateX(-50%); font: 800 18px/1 "Poppins", sans-serif; color: var(--navy); }
+    .scale em::after { content: ""; display: block; margin: 5px auto 0; width: 0; border: 7px solid transparent; border-top-color: var(--navy); border-bottom: 0; }
+    .key p { margin-top: 8px; }
+    .rows { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 18px; align-items: center; font-size: 16px; margin-top: 12px; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 0 0 8px; }
+    .src { color: var(--muted); font-size: 16px; }
+    details { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--blue); padding: 6px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; }
+    th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+    th:last-child, td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+    .more { margin: 44px 0 0; }
+    .more h2 { font-size: 26px; margin: 40px 0 12px; }
+
+    .hero { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; border-radius: 14px; padding: 40px; }
+    .hero h2 { color: #fff; font-size: clamp(28px, 4vw, 40px); margin-bottom: 10px; } .hero p { font-size: 20px; max-width: 640px; }
+    .jump { position: sticky; top: 0; z-index: 2; background: #fff; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 14px 0; margin-top: 12px; }
+    .jump a { text-align: center; text-decoration: none; color: var(--navy); background: var(--tint); border-radius: var(--r); padding: 9px 4px; font: 600 15px/1.3 "Poppins", sans-serif; }
+    .jump a:hover { background: #E3F3F3; } .jump b { display: block; color: #0A757A; font-weight: 800; font-size: 18px; }
+    .plan .part { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 40px; scroll-margin-top: 76px; }
+    .phead { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; } .phead .b { width: 64px; height: 64px; font-size: 27px; }
+    .phead h3 { font-size: 30px; } .phead p { color: var(--muted); font-size: 19px; }
+    .plan .part > h3 { font-size: 25px; margin: 0 0 12px; } .plan .part.sub { border: 0; margin-top: 12px; padding-top: 32px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 16px; }
+    .tiles > div { background: var(--tint); border-radius: var(--r); padding: 20px 22px; } .tiles h4 { margin: 0 0 6px; } .tiles h4 ~ h4 { margin-top: 16px; } .tiles ul { margin-top: 4px; }
+    .big { background: var(--navy); color: #fff; font-size: 21px; line-height: 1.5; border-radius: var(--r); padding: 26px 30px; margin-bottom: 18px; }
+
+    /* The funnel. Each band links to its stage. */
+    .funnel { list-style: none; padding: 0; max-width: 820px; margin: 8px auto 20px; }
+    .funnel li { margin: 0 auto 6px; width: calc(100% - var(--i) * 9%); }
+    .funnel a { display: block; text-align: center; text-decoration: none; color: #fff; background: var(--f); padding: 17px 9%; clip-path: polygon(0 0, 100% 0, calc(100% - 4.5%) 100%, 4.5% 100%); font-size: 17px; line-height: 1.3; }
+    .funnel b { display: block; font: 700 21px/1.3 "Poppins", sans-serif; }
+    .s0 { --f: #0D3B66; } .s1 { --f: #1D64A6; } .s2 { --f: #0A757A; } .s3 { --f: #075457; } .s4 { --f: #FFD83D; --on: #0A2F52; } .funnel .s4 a { color: var(--on); }
+    .loop { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+    .step { border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(13,59,102,.13); margin: 0 0 30px; scroll-margin-top: 84px; }
+    .step > header { background: var(--f); color: var(--on, #fff); padding: 20px 28px; } .step > header h4 { color: inherit; font-size: 24px; margin: 0; }
+    .sides { display: grid; grid-template-columns: 1fr 1fr; } .sides > div { padding: 26px 28px; min-width: 0; } .sides > div + div { border-left: 1px solid var(--line); }
+    .sides h5 { font: 700 19px/1.3 "Poppins", sans-serif; color: #0A757A; margin-bottom: 6px; }
+    .step dt { margin-top: 12px; } .step dd { line-height: 1.5; }
+    .step .ask { background: #FFF8D6; border-radius: var(--r); padding: 12px 16px; margin-top: 14px; }
+    .why { background: var(--tint); padding: 16px 28px; font-size: 16px; }
+    .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+    .posts .stage { margin: 0; }
+    .plan dl { margin-top: 14px; }
+    .plan dt { font-weight: 700; color: var(--navy); margin-top: 14px; }
+    .say { background: #EFF8F8; border-left: 4px solid var(--teal); padding: 14px 18px; margin: 10px 0; white-space: pre-line; }
+    .stage { border: 1px solid #C9D5E0; border-radius: var(--r); padding: 22px 24px; margin: 18px 0; }
+    .stage > h4 { font-size: 21px; margin: 0 0 4px; }
+    .math { background: var(--tint); padding: 20px 24px; margin-top: 20px; }
+    .math input { max-width: 180px; }
+    .unpack { margin-top: 24px; } .unpack p { font-size: 16px; margin-top: 10px; }
+    .lead + .unpack { margin: 0 0 32px; }
+    .call { background: var(--navy); color: #fff; text-align: center; padding: 42px 30px; border-radius: var(--r); margin-top: 52px; }
+    .call h2 { color: #fff; font-size: 28px; margin-bottom: 12px; }
+    .call p { max-width: 540px; margin: 0 auto 22px; }
+    .call .terms { margin: 16px auto 0; font-size: 16px; }
+    footer.end { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-size: 16px; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .in { padding: 0 20px; } .two { grid-template-columns: 1fr; gap: 0; }
+      .two .f { margin-bottom: 20px; }
+      .opp > header { padding: 24px 20px; gap: 18px; flex-direction: column; align-items: flex-start; } .opp .body, .stage { padding: 20px; }
+      .ps ol, .quad, .truth, .sides { grid-template-columns: 1fr; } .ps li { display: grid; grid-template-columns: 46px 1fr; gap: 0 16px; padding: 16px 18px; } .ps .b { grid-row: span 2; } .ps h3 { margin: 0; font-size: 18px; }
+      .board a { grid-template-columns: 1fr auto; gap: 10px 14px; } .board strong { grid-column: 1 / -1; } .board b { order: 1; } .board .tag { order: 2; justify-self: start; } .board i { grid-column: 1 / -1; order: 3; }
+      .pp { padding: 18px; } .pp.next { flex-wrap: wrap; } .pp.next > div { flex-basis: 100%; } .key { padding: 20px; } .hero { padding: 28px 22px; } .big { padding: 20px; font-size: 19px; }
+      .jump { grid-template-columns: repeat(6, 1fr); gap: 5px; } .jump a { font-size: 0; padding: 11px 0; }
+      .funnel li { width: calc(100% - var(--i) * 6%); } .funnel a { padding: 14px 8%; font-size: 16px; } .funnel b { font-size: 18px; }
+      .sides > div { padding: 20px; } .sides > div + div { border-left: 0; border-top: 1px solid var(--line); } .step > header, .why { padding: 16px 20px; }
+     
+      .row .btn { width: 100%; } .top p { font-size: 18px; } .top { padding-bottom: 44px; }
+    }
+    @media print {
+      .printed { display: block; } .printed img { height: 110px; width: auto; }
+      .top, .steps, .row, .jump, .ps, .call, .keep, .math input, .math label, footer.end, .noprint { display: none !important; }
+      body { font-size: 11pt; } main { padding: 0; } .stage, .say { break-inside: avoid; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .in { max-width: none; padding: 0; } .in.wide { max-width: none; } .plan .part { margin-top: 24px; padding-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="in">
+      <a class="home" href="/"><img src="/assets/mcg-logo-reverse.webp" alt="Murchison Consulting Group, home page"></a>
+      <h1>The Résumé Audit</h1>
+      <p>Your résumé was written to help you find another job. Let’s use it to help you build your own business.</p>
+      <p class="time">Estimated time: about 20 minutes. Free.</p>
+      <p class="fork">Have a business? <a href="/audit">Take the Funnel Audit</a>. Know it’s time? You are in the right place.</p>
+    </div>
+  </header>
+
+  <section class="ps" id="ps">
+    <div class="in wide">
+      <h2>From résumé to revenue</h2>
+      <p class="lead">This is the RISEhigHER 6P Framework. You walk in with a résumé and walk out with all six.</p>
+      <ol>
+        <li><span class="b">P1</span><h3>Proof</h3><p>What have I proven I can do?</p></li>
+        <li><span class="b">P2</span><h3>Problem</h3><p>What problem can I solve?</p></li>
+        <li><span class="b">P3</span><h3>People</h3><p>Who will pay me to solve it?</p></li>
+        <li><span class="b">P4</span><h3>Positioning</h3><p>Where can I get in front of them?</p></li>
+        <li><span class="b">P5</span><h3>Point of Entry</h3><p>What will get them to hire me first?</p></li>
+        <li><span class="b">P6</span><h3>Pipeline</h3><p>How do I turn prospects into paying customers?</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <main>
+    <div class="in" id="wrap">
+      <ol class="steps" id="steps" aria-label="Steps"><li>Your résumé</li><li>What you can do</li><li>Your real life</li><li>Your opportunities</li></ol>
+      <noscript>This tool needs JavaScript. Turn it on and refresh the page.</noscript>
+      <div id="app"></div>
+    </div>
+  </main>
+
+  <footer class="end"><div class="in"><p>© <span class="year">2027</span> Murchison Consulting Group, LLC. All rights reserved.</p><p>The Résumé Audit and its contents are protected by copyright. Your plan is yours to use in your own business.</p><p><a href="/privacy">Privacy Policy</a></p></div></footer>
+
+  <script>
+  (() => {
+    const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6"; // same Activation Call as the Funnel Audit
+    const KEY = "mcg-resume-audit-2", YEAR = new Date().getFullYear();
+    document.querySelector(".year").textContent = YEAR;
+    const app = document.getElementById("app");
+    const blank = () => ({ step: 1, lines: [], questions: [], at: 0, intake: {}, lead: {}, found: null, chosen: 0, plans: {} });
+    let S = blank();
+    try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { /* start fresh */ }
+    // The résumé file itself is never saved here, only the lines and answers.
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode */ } };
+
+    /* ---------- Page helpers. Everything goes in as text, never as HTML ---------- */
+    function h(tag, props, ...kids) {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(props || {})) {
+        if (v == null || v === false) continue;
+        if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+        else if (k in el && typeof v !== "string") el[k] = v;
+        else el.setAttribute(k === "cls" ? "class" : k, v === true ? "" : v);
+      }
+      kids.flat(3).forEach((c) => { if (c != null && c !== false && c !== "") el.append(c); });
+      return el;
+    }
+    const p = (t, cls) => h("p", { cls }, t);
+    const ul = (xs, tag = "ul") => h(tag, {}, xs.map((x) => h("li", {}, x)));
+    const link = (url, t) => (/^https?:\/\//.test(url) ? h("a", { href: url, target: "_blank", rel: "noopener nofollow" }, t || url) : t);
+    const btn = (t, onclick, cls = "btn") => h("button", { type: "button", cls, onclick }, t);
+    const sign = (n) => (n > 0 ? "up " + n + "%" : n < 0 ? "down " + Math.abs(n) + "%" : "flat");
+
+    function show(...kids) {
+      document.querySelectorAll("#steps li").forEach((li, i) => (i === S.step - 1 ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current")));
+      const sec = h("section", {}, ...kids);
+      app.replaceChildren(sec);
+      const t = sec.querySelector("h2");
+      if (t) { t.tabIndex = -1; if (show.ready) { t.focus({ preventScroll: true }); document.getElementById("steps").scrollIntoView({ block: "start" }); } }
+      show.ready = true;
+    }
+    const oops = h("p", { cls: "oops", role: "alert", hidden: true });
+    const fail = (t) => { oops.textContent = t; oops.hidden = !t; if (t) oops.scrollIntoView({ block: "center" }); };
+
+    /* The waiting screen. The bar is paced by the clock, so it never claims to be done.
+       The server sends a small signal every 10 seconds, and that is how we know it is still working. */
+    const TITLE = document.title, HOLD = ["Still here. Still working on yours.", "I have not forgotten you. This is the part worth waiting for.", "Still going. Good time to refill your coffee.", "Still working. Thank you for waiting."];
+    let clock, lock, stop, beat = 0;
+    function done() {
+      clearInterval(clock);
+      if (lock) { lock.then((l) => l && l.release()).catch(() => {}); lock = null; }
+      document.title = document.hidden ? "Come back and look: " + TITLE : TITLE;
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !document.querySelector(".wait")) document.title = TITLE; });
+    function wait(title, notes) {
+      done();
+      const note = h("p", { role: "status" }, notes[0]), time = h("span", {}, "0:00"), live = h("p", { cls: "alive" }, h("i", {}), "Working. ", time), fill = h("i", { style: "width:3%" });
+      show(h("div", { cls: "wait" }, h("div", { cls: "spin" }), h("h2", {}, title), note, h("div", { cls: "bar", "aria-hidden": "true" }, fill), live, p("This part can take a few minutes. Keep this page open and your screen on.", "fine")));
+      document.title = "Working... " + TITLE;
+      // Keeps a phone from going to sleep in the middle, where the browser allows it.
+      if (navigator.wakeLock) lock = navigator.wakeLock.request("screen").catch(() => null);
+      const start = beat = Date.now(), all = [...notes, ...HOLD];
+      let at = 0;
+      clock = setInterval(() => {
+        const secs = Math.floor((Date.now() - start) / 1000), n = Math.floor(secs / 15);
+        time.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")} so far`;
+        fill.style.width = Math.max(3, 95 * (1 - Math.exp(-secs / 70))) + "%";
+        const quiet = Date.now() - beat > 35000, i = quiet ? -1 : n < all.length ? n : notes.length + (n - notes.length) % HOLD.length;
+        if (i !== at) { at = i; note.textContent = quiet ? "The connection is slow. Hold on while I keep trying." : all[i]; }
+        live.classList.toggle("quiet-line", quiet);
+        if (Date.now() - beat > 75000 && stop) stop.abort(); // the connection is gone, so say so
+      }, 1000);
+    }
+    async function readAll(r) {
+      if (!r.body || !r.body.getReader) return r.text();
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      let t = "";
+      for (;;) { const { done: end, value } = await reader.read(); if (end) return t + dec.decode(); beat = Date.now(); t += dec.decode(value, { stream: true }); }
+    }
+    async function ask(mode, body) {
+      let r;
+      stop = new AbortController(); beat = Date.now();
+      try {
+        r = await fetch("/api/resume-audit", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, lead: S.lead, website: S.website || "", ...body }) });
+        r = JSON.parse(await readAll(r));
+      } catch { throw new Error(mode === "extract" ? "The connection dropped. Press the button to try again." : "The connection dropped. Your answers are saved. Try again."); } finally { done(); }
+      if (!r.ok) throw new Error(r.error || "That did not work. Try again.");
+      return r.result;
+    }
+    const startOver = () => btn("Start over and erase my answers", () => {
+      if (!confirm("Erase everything on this device and start over?")) return;
+      S = blank(); try { localStorage.removeItem(KEY); } catch { /* fine */ } render();
+    }, "text");
+
+    /* ---------- Step 1: the résumé ---------- */
+    function stepResume() {
+      let file = null;
+      const name = p("", "file");
+      const box = h("textarea", { id: "paste", rows: "7" });
+      const input = h("input", { type: "file", id: "file", accept: ".pdf,.docx", onchange: () => take(input.files[0]) });
+      function take(f) {
+        fail("");
+        file = null; name.textContent = "";
+        if (!f) return;
+        const type = (f.name.match(/\.(pdf|docx)$/i) || [])[1];
+        if (!type) return fail("Use a PDF or a Word file that ends in .docx. You can also paste the words.");
+        if (f.size > 3 * 1024 * 1024) return fail("That file is over 3 MB. Save a smaller copy, or paste the words instead.");
+        file = { type: type.toLowerCase(), f }; name.textContent = "Ready: " + f.name;
+      }
+      const drop = h("div", { cls: "drop",
+        ondragover: (e) => { e.preventDefault(); drop.classList.add("over"); }, ondragleave: () => drop.classList.remove("over"),
+        ondrop: (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files[0]); } },
+        h("label", { for: "file" }, "Upload your résumé (PDF or Word)"), input, name);
+      async function go() {
+        fail("");
+        if (!file && box.value.trim().length < 80) return fail("Add your résumé first. Upload the file or paste the words.");
+        const pasted = box.value;
+        try {
+          const body = file ? { file: { type: file.type, data: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(file.f); }) } } : { text: pasted };
+          wait("Reading your résumé", ["This can take a minute or two.", "Pulling out every line that proves something.", "Almost there. Long career, long résumé."]);
+          const r = await ask("extract", body);
+          S = { ...blank(), step: 2, lines: r.lines.map((l) => ({ ...l, confidence: 0, enjoy: "", skip: false })), questions: r.questions };
+          save(); render();
+        } catch (e) { render(); const again = document.getElementById("paste"); if (again) again.value = pasted; fail(e.message || "That file could not be read. Paste the words instead."); }
+      }
+      show(h("h2", {}, "What do you have in the house?"),
+        p("That is what Elisha asked the widow in 2 Kings 4:2. First she said she had nothing. Then she remembered the oil. Your oil may be sitting in a bullet point. Your answers save as you go, so you can stop and come back on this device.", "lead"),
+        drop, h("div", { cls: "f" }, h("label", { for: "paste" }, "Or paste it here"), box),
+        p("When you press the button, your résumé goes to Claude, an AI service from Anthropic, to be read. We do not keep a copy of the file. Take your address and phone number off first if you like. AI can get things wrong, so check what it says about you.", "fine"),
+        oops, h("div", { cls: "row" }, btn("Read my résumé", go)));
+    }
+
+    /* ---------- Step 2: one line at a time ---------- */
+    const RATE = [[1, "I would need a lot of help"], [2, "I could do it with some guidance"], [3, "I can do it on my own"], [4, "I can do it for another organization"], [5, "I can teach it or lead it"]];
+    const radios = (name, options, now, set, cls = "pick") => h("div", { cls }, options.map(([v, t]) =>
+      h("label", {}, h("input", { type: "radio", name, value: String(v), checked: now === v, onchange: () => { set(v); save(); } }), t)));
+
+    function stepLines() {
+      const total = S.lines.length, i = Math.min(S.at, total - 1), l = S.lines[i];
+      const good = () => S.lines.filter((x) => !x.skip && x.confidence >= 3).length;
+      const move = (to) => { fail(""); S.at = to; save(); render(); };
+      const done = () => {
+        if (good() < 3) return fail("I need at least three lines you can do on your own. Rate a few more as 3 or higher.");
+        fail(""); S.step = 3; save(); render();
+      };
+      const next = () => {
+        if (!l.confidence) return fail("Pick one of the five, or skip this line.");
+        l.skip = false; if (i + 1 < total) move(i + 1); else done();
+      };
+      const result = h("textarea", { id: "result", rows: "3", oninput: () => { l.result = result.value; save(); } }); result.value = l.result;
+      show(h("h2", {}, "How sure are you?"),
+        p("Rate what you can do today, even if you have not done it in a while.", "lead"),
+        p(`Line ${i + 1} of ${total}`, "fine"), h("div", { cls: "bar" }, h("i", { style: `width:${Math.round((i + 1) / total * 100)}%` })),
+        h("div", { cls: "line" }, h("blockquote", {}, l.original), p([l.job, "Skill: " + l.skill].filter(Boolean).join(". "))),
+        h("fieldset", {}, h("legend", {}, "Could you do this for somebody else?"), radios("conf", RATE.map(([v, t]) => [v, v + ". " + t]), l.confidence, (v) => { l.confidence = v; }, "pick stack")),
+        h("div", { cls: "f" }, h("label", { for: "result" }, l.ask && !l.result ? l.ask : "What changed because of your work?"), p("A number is great. A true sentence is fine. Leave it blank if you are not sure.", "help"), result),
+        h("fieldset", {}, h("legend", {}, "Would you enjoy doing it again?"), radios("joy", [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No, thank you"]], l.enjoy, (v) => { l.enjoy = v; })),
+        oops,
+        h("div", { cls: "row" }, btn(i + 1 < total ? "Next line" : "Finish", next), i > 0 && btn("Back", () => move(i - 1), "btn quiet"),
+          btn("Skip this line", () => { l.skip = true; l.confidence = 0; if (i + 1 < total) move(i + 1); else done(); }, "text")),
+        good() >= 5 && i + 1 < total && h("p", { cls: "row" }, btn("That is enough. Move on with what I rated.", done, "text")),
+        startOver());
+    }
+
+    /* ---------- Step 3: real life ---------- */
+    function stepLife() {
+      const k = S.intake, L = S.lead;
+      const set = (o, key) => (e) => { o[key] = e.target.value; save(); };
+      const field = (id, label, help, o, key, props = {}) => {
+        const el = h(props.area ? "textarea" : "input", { id, type: props.area ? null : props.type || "text", oninput: set(o, key), autocomplete: props.auto, inputmode: props.mode, min: props.min });
+        el.value = o[key] || "";
+        return h("div", { cls: "f" }, h("label", { for: id }, label), help && p(help, "help"), el);
+      };
+      const one = (key, label, opts) => h("fieldset", {}, h("legend", {}, label), radios(key, opts.map((x) => [x, x]), k[key], (v) => { k[key] = v; }));
+      const many = (key, label, opts) => h("fieldset", {}, h("legend", {}, label), h("div", { cls: "pick" }, opts.map((x) => h("label", {}, h("input", { type: "checkbox", checked: (k[key] || []).includes(x), onchange: (e) => { k[key] = (k[key] || []).filter((y) => y !== x).concat(e.target.checked ? x : []); save(); } }), x))));
+      k.answers = S.questions.map((q, i) => ({ q, a: ((k.answers || [])[i] || {}).a || "" }));
+      const heard = h("select", { id: "heard", onchange: set(L, "heard") }, ["", "Coach Jenn's Monday class, live on TikTok", "Another TikTok live", "A video or post", "Somebody referred me", "An email", "An event or a card", "Google or the website", "Somewhere else"].map((x) => h("option", { value: x }, x || "Select one...")));
+      heard.value = L.heard || "";
+      const trap = h("input", { type: "text", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", name: "website", oninput: (e) => { S.website = e.target.value; } });
+      function go() {
+        if (!k.city || !k.state) return fail("Add your city and state. That is how we find places near you.");
+        if (!k.hours) return fail("Pick how many hours a week you really have.");
+        if (!k.money) return fail("Pick what you can spend to start.");
+        if (!(L.name || "").trim()) return fail("Add your first name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((L.email || "").trim())) return fail("Add a working email.");
+        fail(""); S.found = null; S.plans = {}; S.chosen = 0; save(); find();
+      }
+      show(h("h2", {}, "Now tell me about your real life"),
+        p("The best idea in the world does not help if it needs forty hours and you have four. City, hours, and money are required. Answer what you can on the rest.", "lead"),
+        h("div", { cls: "two" }, field("city", "City", "", k, "city", { auto: "address-level2" }), field("state", "State", "", k, "state", { auto: "address-level1" })),
+        one("hours", "Hours a week you can give this", ["Under 3", "3 to 5", "6 to 10", "11 to 20", "More than 20"]),
+        one("money", "Money you can spend to start", ["Under $100", "$100 to $500", "$500 to $2,000", "More than $2,000"]),
+        field("goal", "What you want it to bring in each month", "In dollars. This is your goal, not a promise.", k, "goal", { type: "number", mode: "numeric", min: "0" }),
+        one("working", "Are you working now?", ["Yes, full time", "Yes, part time", "Not right now", "Retired"]),
+        many("buyers", "Who would you like to help?", ["Companies", "Schools or government", "Nonprofits or churches", "Small business owners", "Families or individuals", "Not sure"]),
+        many("style", "How do you like to work?", ["One on one", "Teaching a group", "Doing it for them", "Writing or making things", "Fixing systems", "Speaking"]),
+        field("paid", "What do people already ask you for? Has anybody paid you for it?", "Outside of a job. The thing your cousin keeps calling about counts.", k, "paid", { area: true }),
+        field("know", "Who do you know that has this kind of problem, or could introduce you?", "Use roles, not names. Example: two principals, a clinic manager, my old boss.", k, "know", { area: true }),
+        field("online", "Where are you already online?", "Pages, groups, email lists, or nowhere yet.", k, "online"),
+        field("limits", "Anything you will not do?", "Example: no videos, no nights, or a rule at your job about outside work.", k, "limits"),
+        k.answers.map((a, i) => field("q" + i, a.q, i ? "" : "This one came from your résumé.", a, "a", { area: true })),
+        h("div", { cls: "two" }, field("name", "First name", "", L, "name", { auto: "given-name" }), field("email", "Email", "", L, "email", { type: "email", auto: "email" })),
+        h("div", { cls: "f" }, h("label", { for: "heard" }, "How did you hear about the Résumé Audit?"), heard),
+        h("div", { cls: "f pick" }, h("label", {}, h("input", { type: "checkbox", checked: !!L.training, onchange: (e) => { L.training = e.target.checked; save(); } }), "Sign me up for the free training too. Every Monday at 5 PM Central, live on TikTok.")),
+        h("div", { cls: "trap" }, trap),
+        p("You can download a PDF of your results. We also keep a copy of them so we can email you and Coach Jenn can follow up. They include the résumé lines that back up your ideas, but never your résumé file. We also keep your name, your email, and your answers about city, hours, money, goal, and work, and we send you a few follow up emails. Unsubscribe anytime.", "fine"),
+        oops, h("div", { cls: "row" }, btn("Show me my opportunities", go), btn("Back to my lines", () => { fail(""); S.step = 2; save(); render(); }, "btn quiet")), startOver());
+    }
+    // Skipped lines are left out, so the line numbers the server sees are its own.
+    const used = () => S.lines.filter((l) => !l.skip && l.confidence).map(({ original, job, skill, result, confidence, enjoy }) => ({ original, job, skill, result, confidence, enjoy }));
+
+    async function find() {
+      S.step = 4;
+      wait("Looking for the business in your résumé", ["Matching what you have done to what employers say they need.", "Reading the jobs report so you do not have to. It is 345 pages.", "Checking each idea against your hours and your money.", "Still working. This step can take two minutes."]);
+      try {
+        S.found = await ask("recommend", { lines: used(), intake: S.intake, retry: !!S.retry });
+        S.retry = false; save();
+        await check();
+      } catch (e) { S.step = 3; S.retry = true; save(); render(); fail(e.message); }
+    }
+    async function check() {
+      wait("Checking who already pays for this", ["Searching the web for posted prices, contracts, and paid roles.", "A good idea is nice. A buyer is better.", "Still searching. This step can take two minutes."]);
+      try {
+        const r = await ask("demand", { opportunities: S.found.opportunities, intake: S.intake });
+        r.checked.forEach((c) => Object.assign(S.found.opportunities.find((o) => o.id === c.id) || {}, { links: c.links, points: c.points, rating: c.rating }));
+        S.found.checked = r.searched; S.found.sent = r.sent;
+      } catch { S.found.checked = false; }
+      S.found.opportunities.sort((a, b) => b.rating.total - a.rating.total);
+      save(); render();
+    }
+
+    /* ---------- Step 4: the opportunities ---------- */
+    const PARTS = [["proof", "Results you can show", 25], ["demand", "Proof that people pay", 25], ["report", "Fits what employers say they need", 20], ["access", "How close you are to buyers", 15], ["fit", "You are sure of it and enjoy it", 10], ["ease", "How easy it is to start", 5]];
+    const KIND = { price: "Posted price", contract: "Contract", hiring: "Paid role" };
+    const COLOR = { strong: "good", test: "mid", early: "low" };
+    const share = (r) => Math.round(r.total / r.max * 100);
+    const badge = (n) => h("span", { cls: "b" }, "P" + n);
+    const pp = (n, title, sub, ...kids) => h("div", { cls: "pp" }, badge(n), h("div", {}, h("h4", {}, title, h("small", {}, sub)), ...kids));
+    const callLink = (words, cls) => h("a", { cls, href: CALL_URL, target: "_blank", rel: "noopener" }, words);
+    // The same call button, in several places on the results and the plan.
+    const TERMS = "45 minutes, one on one. $147, and a month in the RISEhigHER Network is included.";
+    const unpack = (terms) => h("div", { cls: "unpack noprint" }, callLink("Unpack this on a call", "btn"), terms && p(TERMS));
+
+    // The key under every idea: where the number falls, what it means, and how to raise it.
+    function key(o) {
+      const r = o.rating, zone = (cls, level, name, range) => h("span", { cls: cls + (r.level === level ? " on" : "") }, name, h("small", {}, range));
+      const at = (pct) => Math.ceil(r.max * pct / 100);
+      return h("div", { cls: "key " + COLOR[r.level] }, h("h4", {}, `Is ${r.total} a good score? ${r.label}.`),
+        h("div", { cls: "scale", style: `--n:${share(r)}` }, h("em", {}, String(r.total)),
+          zone("low", "early", "Not yet", `under ${at(50)}`), zone("mid", "test", "Worth testing", `${at(50)} to ${at(70) - 1}`), zone("good", "strong", "Strong start", `${at(70)} and up`)),
+        p(r.means), p(r.raise),
+        h("details", {}, h("summary", {}, "See how the points add up"), h("div", { cls: "rows" }, PARTS.map(([k, t, max]) => [h("span", {}, t), h("i", { style: `--n:${(o.points[k] || 0) / max * 100}` }), h("span", {}, o.points[k] == null ? "not checked" : `${o.points[k]} of ${max}`)])),
+          p("A guide to where to start, not a grade on you.", "src")));
+    }
+    function card(o, i) {
+      const rep = S.found.report, r = o.rating;
+      return h("article", { cls: "opp", id: "idea" + o.id },
+        h("header", {}, h("div", { cls: "ring " + COLOR[r.level], style: `--n:${share(r)}` }, h("div", {}, h("b", {}, String(r.total)), h("small", {}, "of " + r.max))),
+          h("div", { cls: COLOR[r.level] }, h("span", { cls: "tag" }, r.label), h("h3", {}, `${i + 1}. ${o.title}`), p(o.one_line), unpack())),
+        h("div", { cls: "body" },
+          h("div", { cls: "quad" },
+            pp(1, "Proof", "What you have proven", o.proof.slice(0, 3).map((x) => h("blockquote", {}, `“${x.original}”`, x.job && h("span", { cls: "src" }, " " + x.job), x.result && !x.original.includes(x.result) && h("strong", {}, " Result: " + x.result)))),
+            pp(2, "Problem", "What needs solving", p(o.problem), p(o.how)),
+            pp(3, "People", "Who pays", p(o.buyer)),
+            pp(5, "Point of Entry", "Your first offer", p(o.first_offer), p("After that: " + o.next_offer))),
+          h("div", { cls: "pp next", style: "margin-top:18px" }, badge(4), badge(6), h("div", {}, h("h4", {}, "Positioning and Pipeline"), p("These two come with your plan: where to go, what to post, what to say, and how a stranger becomes a customer."))),
+          (o.roles.length || o.facts.length) > 0 && [h("h4", {}, "What the report says"), h("div", { cls: "stats" },
+            o.roles.map((x) => h("div", {}, h("b", {}, `${Math.abs(x.change)}%`), `${x.name}: jobs expected to be ${sign(x.change)} by 2032. The average is ${sign(rep.rolesAverage)}.`, h("span", { cls: "src" }, ` (p. ${rep.rolesPage})`))),
+            o.facts.map((f) => { const big = f.text.match(/\d+%/); return h("div", {}, big && h("b", {}, big[0]), f.text, h("span", { cls: "src" }, ` (p. ${f.page})`)); }))],
+          h("h4", {}, "Proof that people pay"),
+          !S.found.checked ? p("The live search did not finish, so this is not checked yet.") : o.links.length ? ul(o.links.map((l) => [`${KIND[l.kind]}. ${l.shows} `, link(l.url, l.title || l.url)])) : p("The search did not find any. That does not mean nobody pays. It means you ask five buyers before you build anything."),
+          h("div", { cls: "truth" }, h("div", {}, h("h4", {}, "What the report does not prove"), p(o.report_gap)), h("div", {}, h("h4", {}, "Watch out for this"), p(o.watch_out))),
+          key(o),
+          h("div", { cls: "row" }, btn(S.plans[o.id] ? "Open my 6P plan" : "Build my 6P plan for this one", () => choose(o.id)), callLink("Unpack this on a call", "btn quiet"))));
+    }
+    // A real PDF file. If it cannot be made, the browser's own print box opens instead.
+    function pdfBtn(body) {
+      const b = btn("Download my PDF", async () => {
+        b.disabled = true; b.textContent = "Making your PDF...";
+        try {
+          const r = await ask("pdf", body), bytes = Uint8Array.from(atob(r.pdf), (c) => c.charCodeAt(0));
+          const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+          const a = h("a", { href: url, download: r.file }); document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } catch { print(); }
+        b.disabled = false; b.textContent = "Download my PDF";
+      }, "btn quiet");
+      return b;
+    }
+    const mailed = (sent) => sent ? p(`A copy is on its way to ${S.lead.email} too. Check your spam folder if you do not see it.`, "fine") : null;
+    function stepFound() {
+      const F = S.found, n = ["", "one", "two", "three", "four", "five"][F.opportunities.length];
+      show(h("h2", {}, `${S.lead.name}, you have ${n} places to start`),
+        p(`Ranked by what you can prove, who pays for it, and what employers say they need. Read them all, then pick one. Just one.`, "lead"), unpack(true),
+        h("nav", { cls: "board", "aria-label": "Your ideas, ranked" }, F.opportunities.map((o, i) => h("a", { href: "#idea" + o.id, cls: COLOR[o.rating.level] }, h("strong", {}, `${i + 1}. ${o.title}`), h("i", { style: `--n:${share(o.rating)}` }), h("b", {}, String(o.rating.total)), h("span", { cls: "tag" }, o.rating.label)))),
+        h("div", { cls: "row keep", style: "margin:-20px 0 40px" }, pdfBtn({ opportunities: F.opportunities }), mailed(F.sent)),
+        !F.checked && h("div", { cls: "oops", style: "margin-bottom:30px" }, p("The live search for paying buyers did not finish, so these are scored without it."), btn("Run the search again", check, "text")),
+        F.opportunities.map(card), oops,
+        h("div", { cls: "more" },
+          F.fading.length > 0 && [h("h2", {}, "Skills that need a partner"), p("The report expects fewer of these jobs. The skill still counts when you pair it with one that is growing."), h("br"), ul(F.fading.map((f) => [`${f.skill}. ${f.role}: jobs expected to be ${sign(f.change)} by 2032 (p. ${F.report.rolesPage}). Pair it with this: ${f.pair_with}`]))],
+          F.passed_over.length > 0 && [h("h2", {}, "What I passed over"), ul(F.passed_over.map((x) => [h("strong", {}, x.idea + ". "), x.why]))],
+          h("h2", {}, "Where this comes from"),
+          p(`${F.report.source}. ${F.report.scope} So it tells you which skills are wanted. It does not tell you a small business or a family will buy. That is why we search for buyers too. Job growth numbers: ${F.report.rolesNote}`, "src"),
+          h("br"), p("AI wrote these ideas from your answers and it can be wrong. Nobody can promise you income, and we do not.", "src")),
+        callBox(), h("div", { cls: "row" }, btn("Change my answers", () => { S.step = 3; save(); render(); }, "btn quiet"), startOver()));
+    }
+
+    /* ---------- The plan ---------- */
+    async function choose(id) {
+      fail("");
+      const o = S.found.opportunities.find((x) => x.id === id);
+      if (!S.plans[id]) {
+        try {
+          wait("Finding where your buyers gather", ["Searching for real places, online and near you.", "Groups, chapters, and events where the person who pays shows up.", "Still searching. This step can take two minutes."]);
+          const body = { opportunity: o, intake: S.intake };
+          let places = null;
+          try { places = (await ask("places", body)).places; } catch { /* the plan still works without them */ }
+          wait("Writing your plan", ["What to post, what to say, and who to say it to.", "Writing it two ways: online and face to face.", "Building your funnel, from stranger to customer.", "Almost done. Good plans take a minute. Or three."]);
+          const plan = await ask("plan", { ...body, lines: used(), places: places || [] });
+          S.plans[id] = { ...plan, places };
+        } catch (e) { render(); return fail(e.message); }
+      }
+      S.chosen = id; save(); render();
+    }
+    const say = (t) => h("div", { cls: "say" }, t);
+    const dl = (rows) => h("dl", {}, rows.filter(([, v]) => v && v.length).map(([t, v]) => [h("dt", {}, t), h("dd", {}, Array.isArray(v) ? ul(v) : v)]));
+
+    function stepPlan() {
+      const o = S.found.opportunities.find((x) => x.id === S.chosen), P = S.plans[S.chosen];
+      const spots = (side) => {
+        const xs = (P.places || []).filter((x) => x.side === side);
+        return xs.length ? ul(xs.map((x) => [h("strong", {}, x.name), ". " + x.who + " " + x.how + " ", link(x.url, "Open the page")])) : p(P.places ? "The search did not find one I could back up with a link. Your steps below give you the words to search for." : "The live search did not finish. Your steps below give you the words to search for.");
+      };
+      const goal = Number(S.intake.goal) || 0, math = p("", "");
+      const price = h("input", { type: "number", id: "price", min: "0", inputmode: "decimal", oninput: () => { P.price = price.value; save(); sum(); } });
+      price.value = P.price || "";
+      function sum() {
+        const n = Number(price.value);
+        math.textContent = !(n > 0) ? "" : goal ? `At $${n.toLocaleString("en-US")}, your goal of $${goal.toLocaleString("en-US")} a month takes ${Math.ceil(goal / n).toLocaleString("en-US")} ${Math.ceil(goal / n) === 1 ? "sale" : "sales"} a month, before costs and taxes. Does that fit in your hours (${S.intake.hours} a week)? If not, the price or the offer has to change.` : "Add a monthly goal in your answers and I will do this math.";
+      }
+      sum();
+
+      const note = h("span", { role: "status", cls: "fine" });
+      const P6 = [["Proof", "What have I proven I can do?"], ["Problem", "What problem can I solve?"], ["People", "Who will pay me to solve it?"], ["Positioning", "Where can I get in front of them?"], ["Point of Entry", "What will get them to hire me first?"], ["Pipeline", "How do I turn prospects into paying customers?"]];
+      const six = (n, ...kids) => h("div", { cls: "part", id: "p" + n }, h("div", { cls: "phead" }, badge(n), h("div", {}, h("h3", {}, P6[n - 1][0]), p(P6[n - 1][1]))), ...kids);
+      const sub = (title, ...kids) => h("div", { cls: "part sub" }, h("h3", {}, title), ...kids);
+      const tiles = (rows) => h("div", { cls: "tiles" }, rows.filter(([, v]) => v && (v.nodeType || v.length)).map(([t, v]) => h("div", {}, h("h4", {}, t), Array.isArray(v) ? ul(v) : typeof v === "string" ? p(v) : v)));
+      const how = (title, s) => h("div", {}, h("h5", {}, title), dl([["What they do", s.they], ["What you do", s.you], ["Where", s.where]]), h("dl", {}, h("dt", {}, "What you say"), h("dd", {}, say(s.say))), h("p", { cls: "ask" }, h("strong", {}, "Ask for this: "), s.ask), dl([["Tool", s.tool], ["Let AI help", s.ai], ["Count this", s.count]]));
+      const first = h("div", { cls: "plan" },
+        h("div", { cls: "printed" }, h("img", { src: "/assets/mcg-logo-transparent.webp", alt: "Murchison Consulting Group" })),
+        h("div", { cls: "hero" }, h("h2", {}, o.title), p(o.one_line), unpack(true)));
+      const plan = h("div", { cls: "plan" },
+        h("nav", { cls: "jump", "aria-label": "The 6 Ps" }, P6.map(([name], i) => h("a", { href: "#p" + (i + 1), "aria-label": name }, h("b", {}, "P" + (i + 1)), name))),
+        six(1, p("You have already done this. Use these lines when somebody asks, “Why you?”"), h("br"), o.proof.map((x) => say(`“${x.original}”${x.result && !x.original.includes(x.result) ? " Result: " + x.result : ""}`))),
+        six(2, p(o.problem), tiles([["The most painful piece", P.entry.pain]])),
+        six(3, tiles([["Who uses your help", P.people.end_user], ["What kind of organization", P.people.organization], ["Who says yes", P.people.decision_maker], ["Who holds the money", P.people.budget_holder], ["Who can refer you", P.people.referral_partners], ["What happens right before they look for help", P.people.triggers]]), unpack()),
+        six(4, h("div", { cls: "big" }, P.position.statement), p(P.position.angle), tiles([["Where to hang out online", spots("online")], ["Where to show up in person", spots("in_person")], ["Be known for talking about", P.position.topics]]), h("br"), p("Check the page before you go. Dates and rules change.", "src")),
+        six(5, h("div", { cls: "big" }, P.entry.offer), tiles([["What they get", P.entry.includes], ["How long it takes", P.entry.time], ["How to price it", P.entry.pricing], ["When to bring it up", P.entry.when_to_offer], ["What to offer next", P.entry.next_offer]]),
+          h("div", { cls: "math" }, h("label", { for: "price" }, "Try a price and see the math"), price, math), unpack()),
+        six(6, p("This is your sales funnel. A stranger goes in the top, and each step hands them to the next one."),
+          h("ol", { cls: "funnel" }, P.funnel.map((f, i) => h("li", { cls: "s" + i, style: `--i:${i}` }, h("a", { href: "#stage" + i }, h("b", {}, f.stage), f.question)))),
+          p("Then somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them. Do one side well, online or face to face, before you do both.", "loop"), unpack(),
+          P.funnel.map((f, i) => h("div", { cls: "step s" + i, id: "stage" + i }, h("header", {}, h("h4", {}, `${i + 1}. ${f.stage}`), p(f.question)),
+            h("div", { cls: "sides" }, how("Online", P.online[i]), how("Face to face", P.in_person[i])),
+            h("p", { cls: "why" }, h("strong", {}, "From the report: "), f.facts.map((x) => `${x.text} (p. ${x.page}) `))))),
+        sub("What to post: seven, ready to paste", h("div", { cls: "posts" }, P.posts.map((x, i) => h("div", { cls: "stage" }, h("h4", {}, `Post ${i + 1}`), p(x.where, "src"), say([x.hook, x.say, x.ask].join("\n\n")))))),
+        sub("What to teach: free classes", h("div", { cls: "posts" }, P.webinars.map((w) => h("div", { cls: "stage" }, h("h4", {}, w.title), dl([["Teach this", w.teach], ["They leave with", w.take_home], ["Ask for this", w.ask]]))))),
+        sub("What to say in person", tiles([["Your introduction", P.talk.intro], ["Ask these", P.talk.questions], ["Send this the next day", P.talk.follow_up]])),
+        sub("Your week", tiles(P.week.map((d) => [d.day, ul([[h("strong", {}, "Online: "), d.online], [h("strong", {}, "In person: "), d.in_person]])]))),
+        sub("Your first 30 days", tiles(P.month.map((m, i) => [`Week ${i + 1}. ${m.focus}`, h("div", {}, ul(m.steps), p("Done when: " + m.done_when))])), unpack()),
+        P.before_start.length > 0 && sub("Settle this first", ul(P.before_start)),
+        h("br"), p("AI wrote this plan from your answers and a live search. Read the scripts out loud and make them sound like you. If a line is not true, take it out. Nobody can promise you income, and we do not.", "src"),
+        p(`The Résumé Audit. © ${YEAR} Murchison Consulting Group, LLC. All rights reserved.`, "src"));
+      const copy = async () => { try { await navigator.clipboard.writeText([o.title, o.one_line, plan.innerText.replace(/Unpack this on a call\n*/g, "")].join("\n\n")); note.textContent = "Copied. Paste it into a document."; } catch { note.textContent = "Your browser did not allow that. Download the PDF."; } };
+      const file = { opportunity: o, plan: P, places: P.places || [] };
+      show(first, h("div", { cls: "row keep", style: "margin:26px 0 30px" }, btn("Back to my opportunities", () => { S.chosen = 0; save(); render(); }, "btn quiet"), pdfBtn(file), btn("Copy my plan", copy, "btn quiet"), note, mailed(P.sent)), plan, callBox(), h("div", { cls: "row" }, pdfBtn(file), startOver()));
+    }
+
+    const callBox = () => h("div", { cls: "call" }, h("h2", {}, "Want to talk it through first?"),
+      p("Your RISEhigHER Activation Call is 45 minutes, one on one with me. Bring your results. We settle which one you start with and you leave with your next steps."),
+      h("a", { cls: "btn", href: CALL_URL, target: "_blank", rel: "noopener" }, "Book my Activation Call"), p("$147, and it includes one month in the RISEhigHER Network.", "terms"));
+
+    function render() {
+      document.getElementById("ps").hidden = S.step > 1;
+      document.getElementById("wrap").classList.toggle("wide", S.step === 4);
+      if (S.step === 4 && !S.found) S.step = 3;
+      if (S.step > 1 && !S.lines.length) S.step = 1;
+      if (S.step === 1) stepResume();
+      else if (S.step === 2) stepLines();
+      else if (S.step === 3) stepLife();
+      else if (S.chosen && S.plans[S.chosen]) stepPlan();
+      else stepFound();
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
