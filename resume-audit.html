@@ -23,8 +23,10 @@
 
     .top { background: linear-gradient(135deg, var(--navy), var(--deep)); color: #fff; text-align: center; padding: 26px 0 60px; border-bottom: 7px solid var(--lemon); }
     .top .home { color: #fff; font-size: 16px; text-decoration: none; display: inline-block; padding: 8px; }
-    .top .home:hover { text-decoration: underline; }
-    .top h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -.02em; margin: 30px 0 18px; }
+    .top .home img { display: block; height: 140px; width: auto; }
+    .top .time { display: inline-block; margin-top: 22px; padding: 7px 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; font-size: 16px; }
+    .printed { display: none; }
+    .top h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -.02em; margin: 6px 0 18px; }
     .top p { max-width: 620px; margin: 0 auto; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
     .top .fork { margin-top: 24px; font-size: 17px; }
     .top .fork a { color: #fff; font-weight: 700; }
@@ -120,6 +122,7 @@
       .row .btn { width: 100%; } .top p { font-size: 18px; } .top { padding-bottom: 44px; }
     }
     @media print {
+      .printed { display: block; } .printed img { height: 110px; width: auto; }
       .top, .steps, .row, .tabs, .call, .keep, .math input, .math label, footer.end, .noprint { display: none !important; }
       body { font-size: 11pt; } main { padding: 0; } .stage, .say { break-inside: avoid; } .side[hidden] { display: block !important; }
       .in { max-width: none; padding: 0; } .plan .part { margin-top: 24px; padding-top: 16px; }
@@ -129,9 +132,10 @@
 <body>
   <header class="top">
     <div class="in">
-      <a class="home" href="/">Murchison Consulting Group</a>
+      <a class="home" href="/"><img src="/assets/mcg-logo-reverse.webp" alt="Murchison Consulting Group, home page"></a>
       <h1>The Résumé Audit</h1>
       <p>Your résumé was written to help you find another job. Let’s use it to help you build your own business.</p>
+      <p class="time">Estimated time: about 20 minutes. Free.</p>
       <p class="fork">Have a business? <a href="/audit">Take the Funnel Audit</a>. Know it’s time? You are in the right place.</p>
     </div>
   </header>
@@ -144,12 +148,13 @@
     </div>
   </main>
 
-  <footer class="end"><div class="in">Murchison Consulting Group, LLC. <a href="/privacy">Privacy Policy</a></div></footer>
+  <footer class="end"><div class="in"><p>© <span class="year">2027</span> Murchison Consulting Group, LLC. All rights reserved.</p><p>The Résumé Audit and its contents are protected by copyright. Your plan is yours to use in your own business.</p><p><a href="/privacy">Privacy Policy</a></p></div></footer>
 
   <script>
   (() => {
     const CALL_URL = "https://calendar.app.google/3Gkj9vzT4vQYd4aG6"; // same Activation Call as the Funnel Audit
-    const KEY = "mcg-resume-audit";
+    const KEY = "mcg-resume-audit", YEAR = new Date().getFullYear();
+    document.querySelector(".year").textContent = YEAR;
     const app = document.getElementById("app");
     const blank = () => ({ step: 1, lines: [], questions: [], at: 0, intake: {}, lead: {}, found: null, chosen: 0, plans: {} });
     let S = blank();
@@ -240,7 +245,7 @@
         } catch (e) { render(); const again = document.getElementById("paste"); if (again) again.value = pasted; fail(e.message || "That file could not be read. Paste the words instead."); }
       }
       show(h("h2", {}, "What do you have in the house?"),
-        p("That is what Elisha asked the widow in 2 Kings 4:2. First she said she had nothing. Then she remembered the oil. Your oil may be sitting in a bullet point.", "lead"),
+        p("That is what Elisha asked the widow in 2 Kings 4:2. First she said she had nothing. Then she remembered the oil. Your oil may be sitting in a bullet point. Your answers save as you go, so you can stop and come back on this device.", "lead"),
         drop, h("div", { cls: "f" }, h("label", { for: "paste" }, "Or paste it here"), box),
         p("When you press the button, your résumé goes to Claude, an AI service from Anthropic, to be read. We do not keep a copy of the file. Take your address and phone number off first if you like. AI can get things wrong, so check what it says about you.", "fine"),
         oops, h("div", { cls: "row" }, btn("Read my résumé", go)));
@@ -422,6 +427,7 @@
 
       const note = h("span", { role: "status", cls: "fine" });
       const plan = h("div", { cls: "plan" },
+        h("div", { cls: "printed" }, h("img", { src: "/assets/mcg-logo-transparent.webp", alt: "Murchison Consulting Group" })),
         h("h2", {}, o.title), p(o.one_line, "lead"),
         part("1. Proof", p("What you have already done. Use these lines when somebody asks, “Why you?”"), h("br"), ul(o.proof.map((x) => [`“${x.original}”`, x.result && !x.original.includes(x.result) && " Result: " + x.result]))),
         part("2. Problem", p(o.problem), dl([["The most painful piece", P.entry.pain]])),
@@ -436,7 +442,8 @@
         part("Your week", P.week.map((d) => [h("h4", {}, d.day), ul([["Online: ", d.online], ["In person: ", d.in_person]])])),
         part("Your first 30 days", P.month.map((m, i) => [h("h4", {}, `Week ${i + 1}. ${m.focus}`), ul(m.steps), p("Done when: " + m.done_when)])),
         P.before_start.length > 0 && part("Settle this first", ul(P.before_start)),
-        h("br"), p("AI wrote this plan from your answers and a live search. Read the scripts out loud and make them sound like you. If a line is not true, take it out. Nobody can promise you income, and we do not.", "src"));
+        h("br"), p("AI wrote this plan from your answers and a live search. Read the scripts out loud and make them sound like you. If a line is not true, take it out. Nobody can promise you income, and we do not.", "src"),
+        p(`The Résumé Audit. © ${YEAR} Murchison Consulting Group, LLC. All rights reserved.`, "src"));
       const copy = async () => {
         const hid = [...plan.querySelectorAll(".side[hidden]")]; hid.forEach((x) => (x.hidden = false));
         const words = plan.innerText; hid.forEach((x) => (x.hidden = true));
