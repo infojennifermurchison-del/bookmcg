@@ -1857,8 +1857,8 @@
         mail_read: read,
         mail_level: (plan.missing
           ? `For now your RISE level is ${LEVELS[result.phase].name}. That is as far as I can see with ${blanks.length === 1 ? 'a blank' : 'blanks'}, and filling ${blanks.length === 1 ? 'it' : 'them'} in may move you.`
-          : `Your RISE level is ${LEVELS[result.phase].name}. ${d.short && SHORT_TAGS[result.phase] || LEVELS[result.phase].tag}`)
-          + (d.short ? ' ' + yearText(result, plan, ' ') : ''),
+          : `Your RISE level is ${LEVELS[result.phase].name}. ${d.short && SHORT_TAGS[result.phase] || LEVELS[result.phase].tag}`),
+        ...(d.short ? yearMail(result, plan) : {}),
         mail_number: lines.number,
         mail_step: plan.step,
         mail_step_1: plan.steps[0],
@@ -2333,6 +2333,13 @@
 
     const yearText = (result, plan, gap) => [`${YEAR.title}. ${goalLine(result.data)}`,
       ...yearPlan(result, plan).map(q => `${q.when}: ${q.name}. ${q.what}. Watch: ${q.watch.charAt(0).toLowerCase() + q.watch.slice(1)}, aim for ${q.aim}.`), yearNote(plan)].join(gap);
+
+    // The same plan in pieces, so the email can set each quarter as its own bullet.
+    const yearMail = (result, plan) => Object.assign({ mail_plan_title: YEAR.title, mail_plan_goal: goalLine(result.data), mail_plan_note: yearNote(plan) },
+      ...yearPlan(result, plan).map((q, i) => ({
+        [`mail_plan_${i + 1}_when`]: `${q.when}: ${q.name}`,
+        [`mail_plan_${i + 1}_what`]: `${q.what}. Watch ${q.watch.charAt(0).toLowerCase() + q.watch.slice(1)}. Aim for ${q.aim}.`
+      })));
 
     function showYear(result, plan) {
       document.getElementById('year-title').textContent = YEAR.title;

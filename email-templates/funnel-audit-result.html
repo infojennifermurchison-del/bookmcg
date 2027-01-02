@@ -6,6 +6,17 @@
 <p style="margin:0 0 16px;padding-left:14px;border-left:4px solid #FFD83D;color:#0D3B66;font-weight:bold">{{inboundWebhookRequest.mail_said}}</p>
 <p style="margin:0 0 16px">{{inboundWebhookRequest.mail_read}}</p>
 <p style="margin:0 0 16px">{{inboundWebhookRequest.mail_level}}</p>
+{{#if inboundWebhookRequest.mail_plan_title}}
+<p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">{{inboundWebhookRequest.mail_plan_title}}</p>
+<p style="margin:0 0 8px">{{inboundWebhookRequest.mail_plan_goal}}</p>
+<ul style="margin:0 0 16px;padding-left:22px">
+<li style="margin:0 0 8px"><b>{{inboundWebhookRequest.mail_plan_1_when}}</b><br>{{inboundWebhookRequest.mail_plan_1_what}}</li>
+<li style="margin:0 0 8px"><b>{{inboundWebhookRequest.mail_plan_2_when}}</b><br>{{inboundWebhookRequest.mail_plan_2_what}}</li>
+<li style="margin:0 0 8px"><b>{{inboundWebhookRequest.mail_plan_3_when}}</b><br>{{inboundWebhookRequest.mail_plan_3_what}}</li>
+<li style="margin:0 0 8px"><b>{{inboundWebhookRequest.mail_plan_4_when}}</b><br>{{inboundWebhookRequest.mail_plan_4_what}}</li>
+</ul>
+<p style="margin:0 0 16px">{{inboundWebhookRequest.mail_plan_note}}</p>
+{{/if}}
 <p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">What your numbers say</p>
 <p style="margin:0 0 16px">{{inboundWebhookRequest.mail_number}}</p>
 <p style="margin:0 0 6px;font-weight:bold;color:#0D3B66">{{inboundWebhookRequest.mail_step}}</p>
