@@ -33,7 +33,7 @@ class Sheet {
   }
 }
 const book = (id) => (books[id] ??= { sheets: [new Sheet("Sheet1")], getId: () => id, getUrl: () => "https://sheets.test/" + id, getSpreadsheetTimeZone: () => "America/Chicago",
-  getSheets() { return this.sheets; }, getSheetByName(n) { return this.sheets.find((s) => s.name === n) || null; }, insertSheet(n) { const s = new Sheet(n); this.sheets.push(s); return s; } });
+  getSheets() { return this.sheets; }, getSheetByName(n) { return this.sheets.find((s) => s.name === n) || null; }, deleteSheet(s) { this.sheets = this.sheets.filter((x) => x !== s); }, insertSheet(n) { const s = new Sheet(n); this.sheets.push(s); return s; } });
 let cache = {};
 const sandbox = {
   console, SpreadsheetApp: { getActive: () => book("list"), create: () => book(crypto.randomUUID()), openById: (id) => { assert(books[id], "unknown sheet"); return books[id]; }, flush() {} },
@@ -151,6 +151,19 @@ if (process.argv.includes("--serve")) {
   await call({ action: "status", client: A.client, active: false }, coach);
   assert.equal((await call({ action: "load" }, a)).status, 401); assert.equal((await login("tasha@example.com", "a whole new phrase")).status, 401);
   assert.equal((await call({ action: "load" }, coach)).clients.length, 2);
+
+  // a leadership client gets only the small version, and neither kind of client can save into the other kind
+  const P = await call({ action: "add", name: "Leader P", leader: true }, coach), p = {}; cache = {};
+  assert.equal((await started(P.code, "p@example.com", p)).status, 200);
+  const walk = { id: "walk000001", kind: "walk", date: "2027-01-05", meet: "2027-01-06", walked: 6, claim: 3, evid: 2, model: 0, act: "=One question" };
+  assert.equal((await call({ action: "save", entry: walk }, p)).status, 200); await call({ action: "save", entry: { ...todo, id: "todo000009" } }, p);
+  const lead = await call({ action: "load" }, p); assert.equal(lead.client.leader, true); assert.deepEqual(lead.entries[0], walk); assert.equal(lead.entries.length, 2);
+  for (const action of ["save", "plan"]) assert.equal((await call({ action, entry: sale, plan }, p)).status, 502);
+  const leadBook = Object.values(books).find((x) => x.getSheetByName("Classroom walks")); assert.deepEqual(leadBook.sheets.map((x) => x.name), ["Classroom walks", "Promises", "Teacher trainings", "Meetings"]);
+  await login("b@example.com", PW, b); const before = Object.values(books).find((x) => x.getSheetByName("Checks")).sheets.map((x) => x.name);
+  assert.equal((await call({ action: "save", entry: walk }, b)).status, 502); assert.equal((await call({ action: "load" }, b)).client.leader, false);
+  assert.deepEqual(before, ["Plan", "People and sales", "Expenses", "Promises", "Checks"]); assert.equal(Object.values(books).filter((x) => x.getSheetByName("Classroom walks")).length, 1);
+  book("list").getSheetByName("Clients").g.splice(3); assert.equal(formulas, 0);
 
   // a list made before passwords gets the new columns, and its codes keep working for 14 days
   const g = book("list").getSheetByName("Clients").g; g.forEach((r) => { r.length = 8; }); const key = crypto.createHmac("sha256", process.env.DASHBOARD_SECRET + "|code").update("ABCDEFGHJKMN").digest("base64url"); g[2][7] = key;
