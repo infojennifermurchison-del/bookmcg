@@ -325,3 +325,68 @@
 .fork .fork-n { font-size: 16px; line-height: 1.45; margin: 12px 0 0; text-wrap: balance; }
 .svc-book .fork-q, .home-book .fork-q { color: #fff; }
 @media (max-width: 600px) { .fork { grid-template-columns: 1fr; gap: 30px; } }
+/* ---------- Business page: who Jennifer is, client results and reviews ---------- */
+.who-am-i { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; max-width: 900px; }
+.who-am-i > img { width: 100%; height: 360px; object-fit: cover; object-position: center 15%; border-radius: 150px 150px 6px 6px; display: block; }
+.who-am-i > div { text-align: center; }
+.who-am-i p { margin: 0 0 14px; font-size: 18px; text-wrap: balance; }
+.who-am-i dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 26px 0 0; }
+.who-am-i dt, .wins b { font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; color: #0D3B66; line-height: 1.15; }
+.who-am-i dt { font-size: 32px; }
+.who-am-i dd { margin: 4px 0 0; font-size: 16px; line-height: 1.45; text-wrap: balance; }
+.wins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 900px; margin: 36px auto 0; text-align: center; }
+.wins b { display: block; font-size: 38px; }
+.wins p { margin: 8px auto 0; max-width: 240px; text-wrap: balance; }
+.svc-sec .wins-note { text-align: center; font-size: 16px; color: #586573; margin: 28px auto 0; max-width: 560px; text-wrap: balance; }
+.said { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 56px; max-width: 940px; margin: 52px auto 0; text-align: center; }
+.said-one:first-child { grid-column: 1 / -1; max-width: 740px; margin: 0 auto; }
+.svc-sec .said-text { margin: 0 0 10px; text-wrap: balance; }
+.svc-sec .said-one:first-child .said-text { font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 500; font-size: 22px; line-height: 1.5; color: #0D3B66; }
+.svc-sec .said-by { margin: 0; font-size: 15.5px; color: #586573; }
+.said-by strong { color: #0D3B66; }
+.today .none-yet { font-size: 17px; }
+.home .quote-three .quote-card:last-child { column-span: none; max-width: none; margin: 0; }
+@media (max-width: 860px) {
+  .who-am-i { grid-template-columns: 1fr; gap: 28px; }
+  .who-am-i > img { max-width: 220px; height: 260px; margin: 0 auto; }
+  .wins, .said { grid-template-columns: 1fr; }
+  .svc-sec .said-one:first-child .said-text { font-size: 19px; }
+}
+.reasons { width: 100%; max-width: 1040px; margin: 40px auto 0; border-collapse: collapse; text-align: center; }
+.reasons thead th { font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 600; font-size: 17px; color: #fff; background: #0D3B66; padding: 14px 20px; }
+.reasons tbody th, .reasons td { width: 33.33%; padding: 26px 22px; border-bottom: 1px solid #D8E1E9; vertical-align: middle; font-size: 17.5px; line-height: 1.5; text-wrap: balance; }
+.reasons tbody th { font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 600; font-size: 19px; line-height: 1.35; color: #1D64A6; }
+.reasons td b { color: #0D3B66; }
+.svc-sec .reasons-close { margin-top: 34px; }
+.reasons-go { text-align: center; margin: 24px 0 0; }
+.path { list-style: none; counter-reset: p; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding: 0; margin: 40px auto 0; max-width: 1040px; text-align: center; }
+.path li { counter-increment: p; }
+.path li::before { content: counter(p); display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: #0A757A; margin-bottom: 12px; }
+.path h3 { margin: 0 0 8px; text-wrap: balance; }
+.path p { margin: 0; text-wrap: balance; }
+@media (max-width: 860px) {
+  .path { grid-template-columns: 1fr; }
+  .reasons, .reasons tbody, .reasons tr, .reasons tbody th, .reasons td { display: block; width: auto; }
+  .reasons thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .reasons tr { border-bottom: 1px solid #D8E1E9; padding: 26px 0; }
+  .reasons tbody th, .reasons td { border: 0; padding: 0; }
+  .reasons td { margin-top: 12px; }
+  .reasons td::before { content: attr(data-h); display: block; font-weight: 700; color: #0D3B66; }
+}
+.svc-sec .inside { text-align: center; text-wrap: balance; font-size: 24px; margin: 56px auto 10px; }
+.measure { display: grid; grid-template-columns: 1fr 1fr; max-width: 940px; margin: 40px auto 0; text-align: center; border-top: 5px solid #FFD83D; box-shadow: 0 10px 34px rgba(13,59,102,.12); }
+.hours { background: #0D3B66; color: #fff; padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; }
+.svc-sec .hours p { margin: 0 0 20px; color: #fff; font-size: 18px; text-wrap: balance; }
+.hours b { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 42px; line-height: 1.1; color: #fff; }
+.svc-sec .hours .hours-note { margin: 4px 0 0; font-size: 16.5px; }
+.svc-sec .renew { max-width: 620px; margin: 32px auto 0; text-align: center; text-wrap: balance; }
+.measure ul { list-style: none; margin: 0; padding: 22px 38px; background: #fff; }
+.measure li { padding: 20px 0; font-size: 17.5px; line-height: 1.5; text-wrap: balance; }
+.measure li + li { border-top: 1px solid #D8E1E9; }
+.measure li b { display: block; font-family: "Poppins", "Segoe UI", sans-serif; font-size: 19px; color: #0D3B66; }
+@media (max-width: 860px) { .measure { grid-template-columns: 1fr; } .measure ul { padding: 14px 26px; } }
+/* People reach this page from a card at events, so on a phone the message comes before the menu. */
+@media (max-width: 600px) {
+  .svc-consulting .masthead-text, .svc-consulting .header-cta { display: none; }
+  .svc-consulting .masthead-logo { height: 58px; }
+}
