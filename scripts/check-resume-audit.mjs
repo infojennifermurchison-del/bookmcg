@@ -145,7 +145,7 @@ await check("only links the search returned are shown, and they count once", asy
 });
 await check("the results go to GoHighLevel once, with the full copy", () => {
   assert.equal(leads.length, 1);
-  assert.equal(leads[0].email, lead.email); assert.equal(leads[0].idea, "Idea 2"); assert.equal(leads[0].score, `${ranked[0].rating.total} of 100`); assert.match(leads[0].results, /Score: \d+ of 100/); assert.ok(!/undefined|\[object/.test(leads[0].results));
+  assert.equal(leads[0].email, lead.email); assert.equal(leads[0].idea, "Idea 2"); assert.equal(leads[0].score, `${ranked[0].rating.total} of 100`); assert.match(leads[0].results, /\d+ of 100\. /); assert.ok((leads[0].results.match(/<li/g) || []).length > 30); assert.ok(!/[{}\n]/.test(leads[0].results)); assert.ok(!/undefined|\[object/.test(leads[0].results));
 });
 const isPdf = (r, name) => { assert.equal(r.ok, true, r.error); const d = Buffer.from(r.result.pdf, "base64"); assert.equal(d.subarray(0, 5).toString(), "%PDF-"); if (process.env.KEEP) fs.writeFileSync(`${process.env.KEEP}/${name}.pdf`, d); };
 await check("the results download as a PDF", async () => isPdf(await post({ mode: "pdf", opportunities: rec.opportunities.map((o) => ({ ...o, ...ranked.find((c) => c.id === o.id) })), lead }), "results"));
@@ -161,7 +161,7 @@ await check("the plan is complete and in order", async () => {
   for (const k of ["online", "in_person"]) assert.deepEqual(r.result[k].map((s) => s.stage), ["Awareness", "Interest", "Decision", "Conversion", "Retention"]);
   assert.equal(r.result.week[0].day, "Monday");
   assert.equal(r.result.funnel.length, 5); for (const f of r.result.funnel) assert.ok(f.question && f.facts.every((x) => x.page));
-  assert.equal(leads.length, 2); assert.equal(leads[1].kind, "plan"); assert.match(leads[1].results, /PIPELINE/); assert.ok(!/undefined|\[object/.test(leads[1].results));
+  assert.equal(leads.length, 2); assert.equal(leads[1].kind, "plan"); assert.match(leads[1].results, /P6 Pipeline/); assert.ok(!/undefined|\[object/.test(leads[1].results));
   isPdf(await post({ mode: "pdf", opportunity: rec.opportunities[0], plan: r.result, places: found, lead }), "plan");
 });
 await check("a cut off answer is an error, not half a plan", async () => {

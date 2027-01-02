@@ -35,6 +35,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import Anthropic from "@anthropic-ai/sdk";
 import { buildPdf } from "./_lib/pdf.js";
+import { asHtml, bits, bullets, point } from "./_lib/doc.js";
 
 const MODEL = process.env.RESUME_AUDIT_MODEL || "claude-opus-5-5";
 const EFFORT = process.env.RESUME_AUDIT_EFFORT || "medium";
@@ -174,6 +175,8 @@ Fields:
 * next_offer: the bigger offer that comes after it.
 * watch_out: the one thing most likely to trip them up.
 
+How it will be read: problem, how, buyer, first_offer, next_offer, report_gap and watch_out are shown as bullet points, one sentence to a bullet. Write one to three sentences in each, under 18 words a sentence, one idea a sentence. Each sentence has to make sense by itself. Never write a list inside a sentence when two short sentences would do.
+
 fading: up to 3 of their skills that match jobs with a negative number in the JOB LIST, the exact job title, and which growing skill of theirs to pair it with. If there are none, leave it empty.
 passed_over: one to three ideas they might expect that you did not recommend, and why.
 
@@ -205,6 +208,9 @@ You get a list of PLACES that a live search found today. Use them by exact name 
 ## Scripts
 Write words they can say or paste as is. They may only claim what the lines they rated show. Use [YOUR NAME], [PRICE], [DATE], [LINK], or [ADD RESULT] where something is missing. Lead with the buyer's problem, not the person's background.
 Do not suggest reaching out to an employer's clients or using an employer's private information. Cold texts and automated messages are not allowed.
+
+## How it will be read
+Everything except the scripts is shown as bullet points, one sentence to a bullet. Write one to four sentences in a field, under 18 words a sentence, one idea a sentence. Each sentence has to make sense by itself.
 
 ## The six parts are Proof, Problem, People, Positioning, Point of Entry, and Pipeline. Write only the parts you are asked for.
 ${VOICE}`.trim();
@@ -467,7 +473,7 @@ export function rate(points) {
 /* ---------- The PDF ---------- */
 const today = () => new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", dateStyle: "long" });
 const sign = (n) => (n > 0 ? `up ${n}%` : n < 0 ? `down ${-n}%` : "flat");
-const callBlocks = [["h", "Want to talk it through with me?"], ["p", "Your RISEhigHER Activation Call is 45 minutes, one on one. We settle where you start and you leave with your next steps. It is $147 and includes one month in the RISEhigHER Network."], ["link", "Book my Activation Call", CALL_URL]];
+const callBlocks = [["h", "Want to talk it through with me?"], ...bullets("Your RISEhigHER Activation Call is 45 minutes, one on one. We settle where you start, and you leave with your next steps. It is $147 and includes one month in the RISEhigHER Network."), ["link", "Book my Activation Call", CALL_URL]];
 const honest = "AI wrote this from your answers and a live search, and it can be wrong. Nobody can promise you income, and we do not.";
 
 export function resultsDoc(lead, opps) {
@@ -476,24 +482,24 @@ export function resultsDoc(lead, opps) {
     title: "Your Résumé Audit", sub: `${lead.name || "Your results"}   |   ${today()}`,
     sections: [
       { title: "How to read your scores", blocks: [
-        ...KEY.map((k, i) => ["li", `${k.label} (${!i ? at(k.from) + " and up" : k.from ? `${at(k.from)} to ${at(KEY[i - 1].from) - 1}` : "under " + at(KEY[i - 1].from)}, out of ${max}). ${k.means}`]),
-        ["p", "Each score is added up from your answers, the report, and a live search. It is a guide to where to start, not a grade on you."]] },
+        ...KEY.map((k, i) => ["li", { lead: `${k.label} (${!i ? at(k.from) + " and up" : k.from ? `${at(k.from)} to ${at(KEY[i - 1].from) - 1}` : "under " + at(KEY[i - 1].from)}, out of ${max}).`, text: k.means }]),
+        ["li", { lead: "Where it comes from.", text: "Your answers, the report, and a live search. It is a guide to where to start, not a grade on you." }]] },
       ...opps.map((o, i) => {
         const r = rate(o.points);
         return { title: `${i + 1}. ${o.title}`, fresh: i > 0, blocks: [
           ["p", o.one_line], ["score", r],
-          ["h", "P1 Proof. What you have proven"], ...o.proof.map((x) => ["li", `"${x.original}" ${x.job}${x.result && !x.original.includes(x.result) ? ". Result: " + x.result : ""}`]),
-          ["h", "P2 Problem. What needs solving"], ["p", o.problem], ["p", "How you solve it: " + o.how], ["h", "P3 People. Who pays"], ["p", o.buyer],
-          ["h", "P5 Point of Entry. Your first offer"], ["p", o.first_offer], ["p", "What comes next: " + o.next_offer],
+          ["h", "P1 Proof. What you have proven"], ...o.proof.flatMap((x) => [["li", `"${x.original}"`], ...(x.job ? [["sub", x.job]] : []), ...(x.result && !x.original.includes(x.result) ? [["sub", { lead: "Result:", text: x.result }]] : [])]),
+          ["h", "P2 Problem. What needs solving"], ...bullets(o.problem), ["h", "How you solve it"], ...bullets(o.how), ["h", "P3 People. Who pays"], ...bullets(o.buyer),
+          ["h", "P5 Point of Entry. Your first offer"], ...bullets(o.first_offer), ["h", "What to offer after that"], ...bullets(o.next_offer),
           ["h", "What the report says"],
           ...o.roles.map((x) => ["li", `${x.name}: jobs expected to be ${sign(x.change)} by 2032. The average is ${sign(REPORT.rolesAverage)}. (p. ${REPORT.rolesPage})`]),
           ...o.facts.map((f) => ["li", `${f.text} (p. ${f.page})`]),
-          ["h", "What the report does not prove"], ["p", o.report_gap],
-          ["h", "Proof that people pay"], ...(o.links.length ? o.links.flatMap((l) => [["li", l.shows], ["link", l.title || l.url, l.url]]) : [["p", o.points.demand == null ? "The live search did not finish, so this is not checked yet." : "The search did not find any. Ask five buyers before you build anything."]]),
-          ["h", "Watch out for this"], ["p", o.watch_out],
+          ["h", "What the report does not prove"], ...bullets(o.report_gap),
+          ["h", "Proof that people pay"], ...(o.links.length ? o.links.flatMap((l) => [["li", l.shows], ["link", l.title || l.url, l.url]]) : bullets(o.points.demand == null ? "The live search did not finish, so this is not checked yet." : "The search did not find any. Ask five buyers before you build anything.")),
+          ["h", "Watch out for this"], ...bullets(o.watch_out),
           ["link", "Talk this one through with me", CALL_URL]] };
       }),
-      { title: "Your next step", blocks: [["p", "Pick one. Just one. Then build the plan for it. That is where P4 Positioning and P6 Pipeline come in: where to go, what to say, and how a stranger becomes a customer."], ...callBlocks, ["h", "Where this comes from"], ["p", `${REPORT.source}. ${REPORT.scope} ${REPORT.rolesNote}`], ["p", honest]] },
+      { title: "Your next step", blocks: [["li", "Pick one. Just one."], ["li", "Build the plan for it on the same page."], ["li", "P4 Positioning and P6 Pipeline come with the plan: where to go, what to say, and how a stranger becomes a customer."], ...callBlocks, ["h", "Where this comes from"], ["li", `${REPORT.source}.`], ...bullets(`${REPORT.scope} ${REPORT.rolesNote}`), ...bullets(honest)] },
     ],
   };
 }
@@ -501,10 +507,10 @@ export function resultsDoc(lead, opps) {
 // The plan comes back from the page for the PDF, so every value is read as plain text.
 export function planDoc(lead, o, plan, places) {
   const P = plan && typeof plan === "object" ? plan : {}, t = (v) => text(v, 1500), at = (k) => (P[k] && typeof P[k] === "object" ? P[k] : {});
-  const lis = (v) => arr(v, 12).map((x) => ["li", t(x)]), pair = (h, v) => [["h", h], ...(Array.isArray(v) ? lis(v) : [["p", t(v)]])];
+  const lis = (v) => arr(v, 12).map((x) => ["li", t(x)]), pair = (h, v) => [["h", h], ...(Array.isArray(v) ? lis(v) : bullets(t(v)))];
   const e = at("entry"), who = at("people"), pos = at("position"), talk = at("talk");
-  const spots = (side) => arr(places, 11).filter((x) => x && x.side === side).flatMap((x) => [["li", `${t(x.name)}. ${t(x.who)} ${t(x.how)}`], ["link", "Open the page", text(x.url, 500)]]);
-  const side = (x) => [["li", "What they do: " + t(x.they)], ["li", "What you do: " + t(x.you)], ["li", "Where: " + t(x.where)], ["say", t(x.say)], ["li", "Ask for this: " + t(x.ask)], ["li", "Tool: " + t(x.tool)], ["li", "Let AI help: " + t(x.ai)], ["li", "Count this: " + t(x.count)]];
+  const spots = (side) => arr(places, 11).filter((x) => x && x.side === side).flatMap((x) => [["li", { lead: t(x.name), text: "" }], ...bits(t(x.who)).concat(bits(t(x.how))).map((w) => ["sub", w]), ["link", "Open the page", text(x.url, 500)]]);
+  const side = (x) => [...point("What they do:", t(x.they)), ...point("What you do:", t(x.you)), ...point("Where:", t(x.where)), ["li", { lead: "What you say:", text: "" }], ["say", t(x.say)], ...point("Ask for this:", t(x.ask)), ...point("Tool:", t(x.tool)), ...point("Let AI help:", t(x.ai)), ...point("Count this:", t(x.count))];
   const at5 = (k, stage) => arr(P[k], 5).find((x) => x && x.stage === stage) || {};
   const six = (i, blocks, more) => ({ badge: "P" + (i + 1), title: PS[i][0], sub: PS[i][1], blocks, ...more });
   return {
@@ -512,18 +518,18 @@ export function planDoc(lead, o, plan, places) {
     sections: [
       { title: o.title, blocks: [["p", o.one_line]] },
       six(0, o.proof.map((x) => ["say", `"${x.original}"${x.result && !x.original.includes(x.result) ? " Result: " + x.result : ""}`])),
-      six(1, [["p", o.problem], ...pair("The most painful piece", e.pain)]),
+      six(1, [...bullets(o.problem), ...pair("The most painful piece", e.pain)]),
       six(2, [...pair("Who uses your help", who.end_user), ...pair("What kind of organization", who.organization), ...pair("Who says yes", who.decision_maker), ...pair("Who holds the money", who.budget_holder), ...pair("Who can refer you", who.referral_partners), ...pair("What happens right before they look for help", who.triggers)]),
-      six(3, [["say", t(pos.statement)], ["p", t(pos.angle)], ...pair("Be known for talking about", pos.topics), ["h", "Where to hang out online"], ...spots("online"), ["h", "Where to show up in person"], ...spots("in_person"), ["p", "Check the page before you go. Dates and rules change."]]),
+      six(3, [["say", t(pos.statement)], ["h", "Why you"], ...bullets(t(pos.angle)), ...pair("Be known for talking about", pos.topics), ["h", "Where to hang out online"], ...spots("online"), ["h", "Where to show up in person"], ...spots("in_person"), ["li", { lead: "Before you go:", text: "check the page. Dates and rules change." }]]),
       six(4, [...pair(t(e.offer), e.includes), ...pair("How long it takes", e.time), ...pair("How to price it", e.pricing), ...pair("What to offer next", e.next_offer), ...pair("When to bring it up", e.when_to_offer)]),
-      six(5, [["funnel", FUNNEL.map((f) => [f.stage, f.question])], ["p", "Each step hands the buyer to the next one. Somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them."]], { fresh: true }),
+      six(5, [["funnel", FUNNEL.map((f) => [f.stage, f.question])], ...bullets("Each step hands the buyer to the next one. Somebody who loves your work sends you the next person, and it starts over. Keep everybody in one list, no matter where you met them.")], { fresh: true }),
       ...FUNNEL.map((f, i) => ({ title: `${i + 1}. ${f.stage}`, sub: f.question, blocks: [["h", "Online"], ...side(at5("online", f.stage)), ["h", "Face to face"], ...side(at5("in_person", f.stage)), ["h", "Why this matters now"], ...f.facts.map((x) => ["li", `${x.text} (p. ${x.page})`])] })),
       { title: "Seven posts, ready to paste", blocks: arr(P.posts, 7).flatMap((x, i) => [["h", `Post ${i + 1}. ${t(x.where)}`], ["say", `${t(x.hook)} ${t(x.say)} ${t(x.ask)}`]]) },
-      { title: "Free classes you can teach", blocks: arr(P.webinars, 4).flatMap((x) => [["h", t(x.title)], ["p", t(x.teach)], ["p", "They leave with: " + t(x.take_home)], ["p", "Ask for this: " + t(x.ask)]]) },
+      { title: "Free classes you can teach", blocks: arr(P.webinars, 4).flatMap((x) => [["h", t(x.title)], ...point("Teach this:", t(x.teach)), ...point("They leave with:", t(x.take_home)), ...point("Ask for this:", t(x.ask))]) },
       { title: "What to say in person", blocks: [["say", t(talk.intro)], ...pair("Ask these", talk.questions), ["h", "Send this the next day"], ["say", t(talk.follow_up)]] },
-      { title: "Your week", blocks: arr(P.week, 5).flatMap((x) => [["h", t(x.day)], ["li", "Online: " + t(x.online)], ["li", "In person: " + t(x.in_person)]]) },
-      { title: "Your first 30 days", blocks: arr(P.month, 4).flatMap((x, i) => [["h", `Week ${i + 1}. ${t(x.focus)}`], ...lis(x.steps), ["p", "Done when: " + t(x.done_when)]]) },
-      { title: "Settle this first", blocks: [...lis(P.before_start), ...callBlocks, ["p", honest]] },
+      { title: "Your week", blocks: arr(P.week, 5).flatMap((x) => [["h", t(x.day)], ...point("Online:", t(x.online)), ...point("In person:", t(x.in_person))]) },
+      { title: "Your first 30 days", blocks: arr(P.month, 4).flatMap((x, i) => [["h", `Week ${i + 1}. ${t(x.focus)}`], ...lis(x.steps), ...point("Done when:", t(x.done_when))]) },
+      { title: "Settle this first", blocks: [...lis(P.before_start), ...callBlocks, ...bullets(honest)] },
     ].filter((s) => s.blocks.length),
   };
 }
@@ -689,10 +695,6 @@ async function post(name, url, body) {
   } catch (err) { console.error(`resume audit ${name} failed`, err && err.message); return false; }
 }
 
-// The results as plain words, for the emails GoHighLevel sends.
-export const asText = (doc) => doc.sections.map((x) => [x.title.toUpperCase(), ...x.blocks.map(([kind, v, url]) =>
-  kind === "score" ? `Score: ${v.total} of ${v.max}. ${v.label}. ${v.means} ${v.raise}` : kind === "funnel" ? "" : `${kind === "li" ? "* " : ""}${v || ""}${url ? " " + url : ""}`).filter((t) => t.trim())].join("\n")).join("\n\n");
-
 // Gives GoHighLevel what its emails fill in. Never the résumé file. Returns true if it took them.
 async function deliver(kind, lead, intake, doc, o, opps) {
   const r = o && rate(o.points), proof = o && o.proof[0];
@@ -707,10 +709,10 @@ async function deliver(kind, lead, intake, doc, o, opps) {
     ...(o && {
       idea: o.title, one_line: o.one_line, buyer: o.buyer, first_offer: o.first_offer, watch_out: o.watch_out, proof: proof ? proof.original : "",
       score: o.points.demand == null && kind === "plan" ? "" : `${r.total} of ${r.max}`, score_meaning: `${r.label}. ${r.means}`, raise: r.raise,
-      all_ideas: opps.map((x, i) => `${i + 1}. ${x.title} (${rate(x.points).total} of ${rate(x.points).max})`).join("; "),
+      all_ideas: opps.map((x, i) => `${i + 1}. ${x.title} (${rate(x.points).total} of ${rate(x.points).max})`).join("\n"),
     }),
   };
-  return post("lead", GHL_URL, { ...person, results: doc ? asText(doc) : "" });
+  return post("lead", GHL_URL, { ...person, results: doc ? asHtml(doc) : "" });
 }
 
 export default async function handler(req, res) {
