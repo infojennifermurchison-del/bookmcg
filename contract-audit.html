@@ -170,9 +170,30 @@
       return group;
     }
     let stage = 0;
-    $("questions").append(...SECTIONS.map((s) => h("section", { className: "audit-section" },
-      s.level && h("div", { className: "stage-num", textContent: `Stage ${++stage} · ${LEVELS[s.level].name}` }),
-      h("h2", { className: "stage-title", textContent: s.title }), h("p", { className: "stage-description", textContent: s.about }), ...s.ask.map(field))));
+    const GATED = new Set(["IMPACT", "SCALE", "EXPAND"]);
+    $("questions").append(...SECTIONS.map((s) => {
+      const sec = h("section", { className: "audit-section" },
+        s.level && h("div", { className: "stage-num", textContent: `Stage ${++stage} · ${LEVELS[s.level].name}` }),
+        h("h2", { className: "stage-title", textContent: s.title }), h("p", { className: "stage-description", textContent: s.about }), ...s.ask.map(field));
+      if (s.level && GATED.has(s.level)) sec.dataset.gated = "1";
+      return sec;
+    }));
+    // The advanced stages only make sense once the basics are in place. Until then we hold them back
+    // and tell the person why, so a brand new vendor is not asked how many quotes they win.
+    $("questions").append(h("p", { className: "guide-line", id: "gate-note", hidden: true },
+      "We will stop here and focus your plan on getting set up first. A capability statement, and knowing where the work is posted, come before chasing quotes. Answer what is above and run your audit."));
+    function updateGates() {
+      const cap = $("cap").value, find = $("find").value;
+      const open = (cap === "yes" || cap === "part") && (find === "yes" || find === "part");
+      for (const sec of document.querySelectorAll("[data-gated]")) {
+        sec.hidden = !open;
+        for (const c of sec.querySelectorAll("input, select, textarea")) if (c.type !== "checkbox") c.required = open;
+      }
+      $("gate-note").hidden = !(cap && find && !open);
+    }
+    form.addEventListener("input", updateGates);
+    form.addEventListener("change", updateGates);
+    updateGates();
 
     const read = () => Object.fromEntries(SECTIONS.flatMap((s) => s.ask.map((q) => {
       if (q.type === "many") return [q.id, [...form.querySelectorAll(`[name="${q.id}"]:checked`)].map((b) => b.value)];

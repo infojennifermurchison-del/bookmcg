@@ -20,22 +20,23 @@ export const SECTIONS = [
   ] },
   { title: "Now the basics.", about: "What you sell and who you want to sell it to.", ask: [
     { id: "offer", type: "text", label: "What do you sell?", help: "Finish this sentence: I help [which buyers] with [what] so they can [result]. (Example: \"I help school districts with same week lock repair so they can pass their safety checks.\")", ph: "I help ___ with ___ so they can ___." },
-    { id: "buyers", type: "many", label: "Which buyers do you want?", help: "Pick every one that fits.", options: [["k12", "School districts and charter schools"], ["city", "Cities"], ["county", "Counties"], ["college", "Colleges and universities"], ["state", "State agencies"], ["other", "Another local public buyer, like a library, hospital or water district"]] },
-    { id: "size", type: "select", label: "What would a normal job cost them?", help: "One purchase from one buyer.", options: [["10", "Under $10,000"], ["50", "$10,000 to $50,000"], ["100", "$50,000 to $100,000"], ["over", "More than $100,000"], ["unsure", "I do not know yet"]] },
-    { id: "state", type: "select", label: "Where are those buyers?", help: "The dollar limits are different in every state.", options: [["tx", "Texas"], ["else", "Another state"]] },
+    { id: "buyers", type: "many", label: "Who do you want to sell to?", help: "Pick every public buyer that fits.", options: [["k12", "School districts and charter schools"], ["city", "Cities and towns"], ["county", "Counties"], ["college", "Colleges and universities"], ["state", "State agencies"], ["special", "Special districts, like water, transit or hospital districts"], ["housing", "Housing or port authorities"], ["library", "Libraries"], ["other", "Another local public buyer"]] },
+    { id: "size", type: "select", label: "How much do you normally charge for this work?", help: "Your usual price for one job for one buyer.", options: [["10", "Under $10,000"], ["50", "$10,000 to $50,000"], ["100", "$50,000 to $100,000"], ["over", "More than $100,000"], ["unsure", "It depends on the job"]] },
+    { id: "state", type: "select", label: "What state are your buyers in?", help: "The dollar limits are different in every state.", options: [["tx", "Texas"], ["else", "Another state"]] },
   ] },
-  { level: "FOUNDATION", title: "Can a buyer actually buy from you?", about: "A buyer can love you and still not be able to order from you. This is the boring part. It is also where the money gets stuck.", ask: [
+  { level: "FOUNDATION", title: "Can the government actually buy from your business?", about: "The government buys from registered vendors, not from individuals. This is the boring part. It is also where the money gets stuck.", ask: [
     { id: "vendor", type: "select", label: "Are you set up as a vendor with the buyer you want the most?", help: "Most buyers have a vendor form or an online vendor list on their purchasing page.", options: ynp("Yes, I am set up", "I started and did not finish", "No, or I am not sure") },
     { id: "naics", type: "select", label: "Do you know your NAICS codes?", help: "The standard codes for what you sell. Buyers use them to find you and list you.", options: ynp("Yes, I know them", "I have heard of them", "No, or I am not sure") },
     { id: "statereg", type: "select", label: "Are you registered on your state vendor or bid portal?", help: "Many buyers only look at vendors who are already in the state system.", options: ynp("Yes", "I started and did not finish", "No, or I am not sure") },
+    { id: "standing", type: "select", label: "Is your business in good standing with the state?", help: "Registered, active and current on what your state asks of a business.", options: ynp("Yes, registered and current", "I think so, but I have not checked", "No, or I am not sure") },
     { id: "papers", type: "many", label: "Which of these could you send today?", help: "Ready means you could attach it to an email in five minutes.", none: "None of them yet", options: [["w9", "A filled out W9"], ["coi", "A certificate of insurance"], ["refs", "Three references with phone numbers"], ["prices", "A price list"]] },
-    { id: "cash", type: "select", label: "Could you do the job and wait 30 days to be paid?", help: "Public buyers usually pay after the work, not before. Sometimes you have to front the cost.", options: ynp("Yes", "It would be tight", "No") },
-    { id: "time", type: "select", label: "If you won today, would you have the time to deliver?", help: "Be honest about your workload and your staff.", options: ynp("Yes", "It would be tight", "No") },
+    { id: "cash", type: "select", label: "If you won, how much could you cover up front before the government pays you?", help: "The government usually pays after the work. You may carry payroll and materials for weeks.", options: ynp("More than $25,000", "A few thousand dollars", "Close to nothing right now") },
+    { id: "time", type: "select", label: "How much time do you have to deliver if you win?", help: "Look at your real workload and your staff.", options: ynp("Plenty, I could start now", "Some, I would have to juggle", "Very little right now") },
   ] },
   { level: "REACH", title: "Do the right people know you?", about: "On a small purchase, somebody can often just call three vendors. You want to be one of the three.", ask: [
-    { id: "cap", type: "select", label: "Do you have a one page capability statement?", help: "One page: what you do, who you have done it for, your codes and how to reach you.", options: ynp("Yes, and it is current", "I have one, and it is old", "No") },
-    { id: "contacts", type: "number", label: "Buyers you contacted in the last 90 days", help: "Real people in purchasing or in the department that uses what you sell. Calls, emails and visits all count.", ph: "e.g., 6" },
-    { id: "intel", type: "select", label: "Do you know who they buy this from now, and for how much?", help: "Board agendas and check registers are often posted online. If not, you can ask for them in writing.", options: ynp("Yes", "For one or two buyers", "No") },
+    { id: "cap", type: "select", label: "Do you have a one page capability statement?", help: "One page: what you do, who you have done it for, your codes and how to reach you. It is how a buyer knows your business at a glance.", options: [["yes", "Yes, and it is current"], ["part", "I have one, and it is old"], ["no", "No, I do not have one"], ["huh", "I am not sure what that is"]] },
+    { id: "contacts", type: "number", label: "Government departments you have sent your capability statement to in the last 90 days", help: "Purchasing offices or the departments that use what you sell. If you do not have a statement yet, this is zero.", ph: "e.g., 6" },
+    { id: "intel", type: "select", label: "Do you know which company currently does this work for your buyer, and what they charge?", help: "Past contracts and payment records are often public. You can ask purchasing for them in writing.", options: ynp("Yes", "For one or two buyers", "No") },
     { id: "find", type: "select", label: "How do you find out about opportunities?", help: "The steady work is usually posted, not whispered.", options: [["yes", "I watch bid sites and state portals"], ["part", "Sometimes, when someone tells me"], ["no", "I do not really know where to look"]] },
   ] },
   { level: "IMPACT", title: "Do your proposals, bids and quotes win?", about: "Type the counts. We do the math.", ask: [
@@ -73,13 +74,14 @@ function checks(d) {
   choice("FOUNDATION", "vendor", "Set up as a vendor", "Yes, I am set up");
   choice("FOUNDATION", "naics", "Know your NAICS codes", "Yes, I know them");
   choice("FOUNDATION", "statereg", "Registered on the state portal", "Yes");
+  choice("FOUNDATION", "standing", "Business in good standing", "Registered and current");
   const have = (d.papers || []).filter((x) => x !== "none").length;
   add("FOUNDATION", "papers", "Papers ready to send", `${have} of 4`, "4 of 4", have === 4 ? "healthy" : have > 1 ? "developing" : "broken");
-  choice("FOUNDATION", "cash", "Can wait 30 days to be paid", "Yes");
-  choice("FOUNDATION", "time", "Time to deliver if you win", "Yes");
+  choice("FOUNDATION", "cash", "Cash to carry a contract", "Enough to start");
+  choice("FOUNDATION", "time", "Time to deliver if you win", "Plenty");
   choice("REACH", "cap", "One page capability statement", "Current");
-  count("REACH", "contacts", "Buyers contacted in 90 days", MARKS.contacts);
-  choice("REACH", "intel", "Know who they buy from now", "Yes");
+  count("REACH", "contacts", "Departments you sent your statement to", MARKS.contacts);
+  choice("REACH", "intel", "Know who has the work now", "Yes");
   choice("REACH", "find", "Know where to find opportunities", "Watch portals");
   count("IMPACT", "quotes", "Quotes sent in 90 days", MARKS.quotes);
   if (d.quotes > 0) {
@@ -106,8 +108,10 @@ const PLANS = {
     ["Pick the one buyer you want the most. One.", "Search their name with the words \"vendor registration\" and fill out the form.", "Call purchasing and ask, \"Am I all set up, and what codes should I be listed under?\""], "You have a vendor number or an email that says you are set up."],
   papers: (d) => { const left = ASK.papers.options.filter(([k]) => !(d.papers || []).includes(k)).map(([, t]) => t.replace(/^(A|An|Three) /, (m) => m.toLowerCase())); return ["getting your papers ready", `You are missing ${left.length > 1 ? left.slice(0, -1).join(", ") + " and " + left.at(-1) : left[0]}. A buyer in a hurry goes to the vendor who can send it now.`, "Put all four papers in one folder.",
     ["Make one folder and name it Ready to Send.", "Put in what you already have. Write down what is missing.", "Get the missing ones this week. Call your insurance agent for the certificate, and ask your references before you list them."], "You could email all four to a buyer in five minutes."]; },
-  cash: () => ["being able to wait for the money", "Public buyers usually pay after the work is done. Winning a job you cannot afford to do is a bad day with a purchase order attached.", "Find the biggest job you can carry for 30 days.",
-    ["Add up what one job costs you before you get paid: supplies, help and gas.", "Look at what you could cover for 30 days without touching the rent. That is your limit for now.", "Ask the buyer two things before you quote: \"How soon do you pay after an invoice?\" and \"Can we bill in parts?\""], "You have one number written down: the largest job you can carry today."],
+  cash: () => ["the cash to carry a contract", "The government pays after the work, not before. Winning a job you cannot fund is a bad day with a purchase order attached.", "Know how much you could front before you get paid.",
+    ["Add up what one job costs you before the invoice clears: supplies, help and payroll.", "Look at what you could cover for a month without touching the rent. That is your ceiling for now.", "Ask the buyer two things before you quote: \"How soon do you pay after an invoice?\" and \"Can we bill in parts?\""], "You have one number written down: the biggest contract you can fund today."],
+  standing: () => ["getting your business in good standing", "Before a buyer sends an order, they check that your business is real, active and current with the state. A lapsed registration stops you at the door.", "Check your standing with the state this week.",
+    ["Search your state business or secretary of state site for your business name.", "Make sure it shows active, and that anything the state asks for is current.", "Fix whatever is behind, and save the proof with your other papers."], "Your business shows active and current with the state."],
   cap: (d) => ["your one page capability statement", d.cap === "part" ? "An old one tells the buyer about the business you used to have." : "Buyers ask for it early. Without it you are a nice phone call they cannot forward to anybody.", d.cap === "part" ? "Bring your one page up to date." : "Write your one page.",
     [d.cap === "part" ? "Check four short parts: what you do, who you have done it for, what makes you different and how to reach you. Take out anything that is not true today." : "Write four short parts: what you do, who you have done it for, what makes you different and how to reach you.", "Add your vendor codes and the kinds of buyers you serve.", "Send it to one person who does not do your work. If they cannot tell you what you sell, fix it."], "It fits on one page and it is saved as a PDF."],
   contacts: (d) => ["being known by buyers", d.contacts ? `You contacted ${plural(d.contacts, "buyer")} in 90 days. On a small purchase they call who they know, and right now that is somebody else.` : "You have not contacted a buyer in 90 days. On a small purchase they call who they know, and right now that is somebody else.", "Call three buyers this week.",

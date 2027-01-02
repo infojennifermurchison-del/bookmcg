@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { SECTIONS, LEVELS, runAudit, limits } from "../contract-audit.js";
 
-const strong = { problem: "I need more buyers in my area.", felt: "EXPAND", offer: "x", buyers: ["city"], size: "50", state: "tx", vendor: "yes", naics: "yes", statereg: "yes", papers: ["w9", "coi", "refs", "prices"], cash: "yes", time: "yes", cap: "yes", contacts: 12, intel: "yes", find: "yes",
+const strong = { problem: "I need more buyers in my area.", felt: "EXPAND", offer: "x", buyers: ["city"], size: "50", state: "tx", vendor: "yes", naics: "yes", statereg: "yes", standing: "yes", papers: ["w9", "coi", "refs", "prices"], cash: "yes", time: "yes", cap: "yes", contacts: 12, intel: "yes", find: "yes",
   quotes: 6, wins: 3, everwon: "yes", totalsubs: 20, lastsub: "yes", lastread: "yes", speed: "yes", follow: "yes", template: "yes", calendar: "yes", repeat: 3, share: "yes", next: "yes" };
 const at = (o) => { const r = runAudit({ ...strong, ...o }); return `${r.level} ${r.key}`; };
 let n = 0;
